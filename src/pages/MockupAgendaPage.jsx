@@ -65,19 +65,21 @@ export default function MockupAgendaPage() {
   const set = (p) => mockCfg.set(p);
   const abas = useAbaMobile();
   const hist = useHistorico(mockCfg);
-  const [srcs, setSrcs] = useState({ capa: null, p1: null, p2: null });
+  const [srcs, setSrcs] = useState({ capa: null, p1: null, p2: null, fundo: null });
   const cvF = useRef(null), cvA = useRef(null);
   const capaInp = useRef(null);
+  const fundoInp = useRef(null);
+  const enviarFundo = async (f) => { if (!f) return; try { const s = await lerImagem(f, 2000); setSrcs((o) => ({ ...o, fundo: s })); set({ fundo: "imagem" }); toast.success("Foto de fundo carregada."); } catch { toast.error("Não foi possível ler a imagem."); } };
   const [pronto, setPronto] = useState(false);
 
   useEffect(() => {
     let vivo = true;
     (async () => {
       try { await Promise.all(["italic 40px 'Great Vibes'", "20px 'Montserrat'", "20px 'Playfair Display'", `40px ${cfg.tituloFonte}`].map((f) => document.fonts.load(f))); } catch { /* fontes opcionais */ }
-      const [capa, p1, p2] = await Promise.all([carregarImg(srcs.capa), carregarImg(srcs.p1), carregarImg(srcs.p2)]);
+      const [capa, p1, p2, fundoImg] = await Promise.all([carregarImg(srcs.capa), carregarImg(srcs.p1), carregarImg(srcs.p2), carregarImg(srcs.fundo)]);
       if (!vivo) return;
-      if (cvF.current) desenharFechada(cvF.current, cfg, { capa });
-      if (cvA.current) desenharAberta(cvA.current, cfg, { p1, p2 });
+      if (cvF.current) desenharFechada(cvF.current, cfg, { capa, fundo: fundoImg });
+      if (cvA.current) desenharAberta(cvA.current, cfg, { p1, p2, fundo: fundoImg });
       setPronto(true);
     })();
     return () => { vivo = false; };
@@ -178,8 +180,25 @@ export default function MockupAgendaPage() {
             <div className="grid grid-cols-2 gap-3">
               <Faixa rotulo="Giro" valor={cfg.yaw} min={8} max={60} un="°" onChange={(v) => set({ yaw: v })} />
               <Faixa rotulo="Inclinação" valor={cfg.pitch} min={0} max={40} un="°" onChange={(v) => set({ pitch: v })} />
-              <Campo rotulo="Fundo"><select className={entrada} value={cfg.fundo} onChange={(e) => set({ fundo: e.target.value })}><option value="estudio">Estúdio</option><option value="cor">Cor lisa</option><option value="transparente">Transparente (PNG)</option></select></Campo>
+              <Campo rotulo="Fundo"><select className={entrada} value={cfg.fundo} onChange={(e) => set({ fundo: e.target.value })}><option value="estudio">Estúdio</option><option value="imagem">Minha foto / imagem de fundo</option><option value="cor">Cor lisa</option><option value="transparente">Transparente (PNG)</option></select></Campo>
               <Campo rotulo="Cor do fundo"><input type="color" className="h-8 w-full" value={cfg.corFundo} onChange={(e) => set({ corFundo: e.target.value })} /></Campo>
+            </div>
+            <button type="button" onClick={() => set({ yaw: 8, pitch: 0, giroPlano: -2 })} className="self-start px-3 py-2 rounded-xl border border-[#D8CBA8] bg-white text-xs font-semibold text-[#24344D]">📸 Vista de cima (foto de mesa / flat lay)</button>
+            <Faixa rotulo="Girar a agenda sobre o fundo" valor={cfg.giroPlano} min={-30} max={30} step={0.5} un="°" onChange={(v) => set({ giroPlano: v })} />
+            <div className="flex flex-col gap-2 border border-[#E8DFC8] rounded-xl bg-white p-2.5">
+              <div className="flex flex-wrap gap-2 items-center">
+                <button type="button" onClick={() => fundoInp.current?.click()} className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#24344D] text-white text-xs font-semibold"><MdUploadFile /> {srcs.fundo ? "Trocar foto de fundo" : "Enviar foto de fundo"}</button>
+                {srcs.fundo && <button type="button" onClick={() => { setSrcs((o) => ({ ...o, fundo: null })); set({ fundo: "estudio" }); }} className="px-3 py-2 rounded-xl border border-[#D8CBA8] text-xs">Remover</button>}
+                <input ref={fundoInp} type="file" accept="image/*" hidden onChange={(e) => { enviarFundo(e.target.files[0]); e.target.value = ""; }} />
+              </div>
+              <p className="text-[11px] text-[#8B6A1F]">Use uma foto de mesa, tecido ou ambiente sem caderno: a agenda é colocada por cima, com sombra.</p>
+              {srcs.fundo && (
+                <div className="grid grid-cols-3 gap-2">
+                  <Faixa rotulo="Zoom" valor={cfg.fundoZoom} min={1} max={3} step={0.02} un="×" onChange={(v) => set({ fundoZoom: v })} />
+                  <Faixa rotulo="Horiz." valor={cfg.fundoX} min={-100} max={100} onChange={(v) => set({ fundoX: v })} />
+                  <Faixa rotulo="Vert." valor={cfg.fundoY} min={-100} max={100} onChange={(v) => set({ fundoY: v })} />
+                </div>
+              )}
             </div>
           </Painel>
         </Fluxo>

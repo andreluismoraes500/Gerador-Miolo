@@ -16,6 +16,7 @@ export const mockCfg = criarStore("mock-agenda-cfg", {
   corCapa: "#d6567a", corBorda: "#9fb0c0", papel: "#fffdf8", corTitulo: "#ffffff", tituloX: 50, tituloY: 50, tituloTam: 11, tituloFonte: "'Great Vibes', cursive", cantos: 2, brilho: true,
   fundo: "estudio", corFundo: "#eee9e1", ajuste: "inteira", folhaZoom: 1, folhaX: 0, folhaY: 0, capaModo: "inteira", capaZoom: 1, capaX: 0, capaY: 0, tituloAgenda: "minha agenda", pertence: "Pertence a:",
   src1: "branco", src2: "pertence",
+  fundoZoom: 1, fundoX: 0, fundoY: 0, giroPlano: 0,
 });
 
 /* ---------- utilidades ---------- */
@@ -164,9 +165,14 @@ function texturaEm(ctx, tex, P, N = 12, M = 16) {
   }
 }
 
-function fundo(ctx, W, H, cfg) {
+function fundo(ctx, W, H, cfg, img) {
   ctx.clearRect(0, 0, W, H);
-  if (cfg.fundo === "transparente") return;
+  if (cfg._objeto || cfg.fundo === "transparente") return;
+  if (cfg.fundo === "imagem") {
+    ctx.fillStyle = cfg.corFundo; ctx.fillRect(0, 0, W, H);
+    if (img) cobrir(ctx, img, W, H, "preencher", { zoom: cfg.fundoZoom || 1, x: cfg.fundoX || 0, y: cfg.fundoY || 0 });
+    return;
+  }
   if (cfg.fundo === "cor") { ctx.fillStyle = cfg.corFundo; ctx.fillRect(0, 0, W, H); return; }
   const g = ctx.createRadialGradient(W * 0.5, H * 0.42, W * 0.05, W * 0.5, H * 0.5, W * 0.75);
   g.addColorStop(0, claro(cfg.corFundo, 0.7)); g.addColorStop(1, escuro(cfg.corFundo, 0.1));
@@ -183,9 +189,21 @@ function tracar(ctx, pts, cor, lw) {
 const nAneis = (cfg, h) => Math.max(2, Math.floor((h - cfg.passo * 1.4) / cfg.passo) + 1);
 
 /* ---------- vista fechada (3/4) ---------- */
-export function desenharFechada(cv, cfg, imgs) {
+// Com foto de fundo ou giro: a agenda é desenhada num canvas à parte (com sombra) e colada, girada, sobre a foto.
+function comCena(cv, cfg, imgs, fn) {
+  const giro = Number(cfg.giroPlano) || 0;
+  if (cfg.fundo !== "imagem" && !giro) return fn(cv, cfg, imgs);
+  const W = cv.width, H = cv.height, ctx = cv.getContext("2d");
+  ctx.setTransform(1, 0, 0, 1, 0, 0); fundo(ctx, W, H, cfg, imgs.fundo);
+  const tmp = novoCanvas(W, H); fn(tmp, { ...cfg, _objeto: true }, imgs);
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(rad(giro)); ctx.translate(-W / 2, -H / 2); ctx.drawImage(tmp, 0, 0); ctx.restore();
+}
+export const desenharFechada = (cv, cfg, imgs) => comCena(cv, cfg, imgs, desenharFechadaBase);
+export const desenharAberta = (cv, cfg, imgs) => comCena(cv, cfg, imgs, desenharAbertaBase);
+
+function desenharFechadaBase(cv, cfg, imgs) {
   const ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
-  ctx.setTransform(1, 0, 0, 1, 0, 0); fundo(ctx, W, H, cfg);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); fundo(ctx, W, H, cfg, imgs.fundo);
   const [, w, h] = FORMATOS[cfg.formato], t = cfg.espessura;
   const proj = camera(cfg, w, h, t), espiral = cfg.tipoWire === "espiral";
   const wireMm = espiral ? 1.5 : 1.25, hole = 4.5, r = t / 2 + 1.7, q = Math.sqrt(r * r - (t * t) / 4), x0 = hole - q, zc = -t / 2;
@@ -257,9 +275,9 @@ export function desenharFechada(cv, cfg, imgs) {
 }
 
 /* ---------- vista aberta ---------- */
-export function desenharAberta(cv, cfg, imgs) {
+function desenharAbertaBase(cv, cfg, imgs) {
   const ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
-  ctx.setTransform(1, 0, 0, 1, 0, 0); fundo(ctx, W, H, cfg);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); fundo(ctx, W, H, cfg, imgs.fundo);
   const [, w, h] = FORMATOS[cfg.formato];
   const bd = Math.max(3.2, w * 0.03), g = 2.4, totW = 2 * (w + bd) + g, totH = h + 2 * bd;
   const sc = Math.min((W * 0.88) / totW, (H * 0.8) / totH), ox = (W - totW * sc) / 2, oy = (H - totH * sc) / 2 - H * 0.01;
