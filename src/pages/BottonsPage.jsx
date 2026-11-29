@@ -1,5 +1,6 @@
 // Bottons: suba várias imagens, defina a quantidade de cada uma e imprima as folhas
 // com cada imagem em um quadrado (guia circular de corte e área visível).
+import NumInput from "../components/ui/NumInput";
 import { useMemo, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import { MdDeleteOutline, MdPrint, MdUploadFile } from "react-icons/md";
@@ -121,7 +122,7 @@ export default function BottonsPage() {
             <input ref={inp} type="file" accept="image/*" multiple hidden onChange={(e) => { enviar([...e.target.files]); e.target.value = ""; }} />
             {imgs.length > 1 && (
               <div className="flex items-center gap-2 text-xs"><span>Mesma quantidade para todas:</span>
-                <input type="number" min={1} max={500} defaultValue={1} className="w-16 rounded-lg border border-[#D8CBA8] px-2 py-1" onChange={(e) => todas(Math.max(0, Number(e.target.value) || 0))} /></div>
+                <NumInput min={1} max={500} defaultValue={1} className="w-16 rounded-lg border border-[#D8CBA8] px-2 py-1" onChange={(e) => todas(Math.max(0, Number(e.target.value) || 0))} /></div>
             )}
             {!imgs.length && <p className="text-[11px] text-[#8B6A1F]">Cada imagem vira um quadrado na folha, já com o círculo de corte do botton. Defina quantos bottons de cada imagem você quer.</p>}
             <ul className="flex flex-col gap-3">
@@ -135,7 +136,7 @@ export default function BottonsPage() {
                       <span className="truncate flex-1 font-semibold" title={im.nome}>{im.nome}</span>
                       <button type="button" aria-label="Remover" onClick={() => setImgs((l) => l.filter((i) => i.id !== im.id))}><MdDeleteOutline size={18} /></button>
                     </div>
-                    <label className="flex items-center gap-2">Quantidade <input type="number" min={0} max={1000} value={im.qtd} onChange={(e) => alt(im.id, { qtd: Math.max(0, Number(e.target.value) || 0) })} className="w-16 rounded-lg border border-[#D8CBA8] px-2 py-1" /></label>
+                    <label className="flex items-center gap-2">Quantidade <NumInput min={0} max={1000} value={im.qtd} onChange={(e) => alt(im.id, { qtd: Math.max(0, Number(e.target.value) || 0) })} className="w-16 rounded-lg border border-[#D8CBA8] px-2 py-1" /></label>
                     <ControlesImagem a={{ ...AJ_PADRAO, ...im }} bgAuto={im.bgAuto} mudar={(p) => alt(im.id, p)} />
                   </div>
                 </li>
@@ -152,12 +153,12 @@ export default function BottonsPage() {
                 <select className={entrada} value={DIAMETROS.includes(cfg.diametro) ? cfg.diametro : "x"} onChange={(e) => e.target.value !== "x" && set({ diametro: Number(e.target.value) })}>
                   {DIAMETROS.map((d) => <option key={d} value={d}>{d} mm</option>)}<option value="x">Outro…</option>
                 </select>
-                {!DIAMETROS.includes(cfg.diametro) && <input type="number" className={entrada} value={cfg.diametro} onChange={(e) => set({ diametro: Math.max(10, Number(e.target.value) || 10) })} />}
+                {!DIAMETROS.includes(cfg.diametro) && <NumInput className={entrada} value={cfg.diametro} onChange={(e) => set({ diametro: Math.max(10, Number(e.target.value) || 10) })} />}
               </Campo>
-              <Campo rotulo="Dobra (mm)" dica={`Corte = ${(cfg.diametro + 2 * cfg.dobra).toFixed(1)} mm. Confira com a sua máquina.`}><input type="number" step={0.5} min={0} className={entrada} value={cfg.dobra} onChange={(e) => set({ dobra: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
+              <Campo rotulo="Dobra (mm)" dica={`Corte = ${(cfg.diametro + 2 * cfg.dobra).toFixed(1)} mm. Confira com a sua máquina.`}><NumInput step={0.5} min={0} className={entrada} value={cfg.dobra} onChange={(e) => set({ dobra: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
               <Campo rotulo="Papel"><select className={entrada} value={cfg.papel} onChange={(e) => set({ papel: e.target.value })}>{Object.entries(PAPEIS).map(([k, v]) => <option key={k} value={k}>{v.nome}</option>)}</select></Campo>
-              <Campo rotulo="Margem (mm)"><input type="number" min={0} className={entrada} value={cfg.margem} onChange={(e) => set({ margem: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
-              <Campo rotulo="Espaço entre quadrados (mm)"><input type="number" min={0} className={entrada} value={cfg.espaco} onChange={(e) => set({ espaco: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
+              <Campo rotulo="Margem (mm)"><NumInput min={0} className={entrada} value={cfg.margem} onChange={(e) => set({ margem: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
+              <Campo rotulo="Espaço entre quadrados (mm)"><NumInput min={0} className={entrada} value={cfg.espaco} onChange={(e) => set({ espaco: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
               <Campo rotulo="Posição"><select className={entrada} value={cfg.orientacao} onChange={(e) => set({ orientacao: e.target.value })}><option value="auto">Automática</option><option value="retrato">Em pé</option><option value="paisagem">Deitada</option></select></Campo>
             </div>
             <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs">

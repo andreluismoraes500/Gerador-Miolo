@@ -1,5 +1,6 @@
 // Adesivos: redondo, quadrado, retângulo, oval, selo e coração — com modelos prontos,
 // imagem com ajuste automático, textos, anel e folha com vários por página.
+import NumInput from "../components/ui/NumInput";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import { MdContentCopy, MdDeleteOutline, MdPrint, MdUploadFile, MdAdd } from "react-icons/md";
@@ -166,7 +167,7 @@ export default function AdesivosPage() {
 
             <div className="grid grid-cols-2 gap-3 border-t border-[#E8DFC8] pt-3">
               <Campo rotulo="Nome (só para você)"><input className={entrada} value={item.nome} onChange={(e) => setItem({ nome: e.target.value })} /></Campo>
-              <Campo rotulo="Quantidade"><input type="number" min={0} max={2000} className={entrada} value={item.qtd} onChange={(e) => setItem({ qtd: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
+              <Campo rotulo="Quantidade"><NumInput min={0} max={2000} className={entrada} value={item.qtd} onChange={(e) => setItem({ qtd: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
               <Campo rotulo="Conteúdo"><select className={entrada} value={item.layout} onChange={(e) => setItem({ layout: e.target.value })}>{Object.entries(LAYOUTS_AD).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></Campo>
               <Campo rotulo="Fundo">
                 <select className={entrada} value={item.padrao} onChange={(e) => setItem({ padrao: e.target.value })}>{Object.entries(PADROES_AD).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
@@ -225,13 +226,13 @@ export default function AdesivosPage() {
                   {FORMAS[cfg.forma].tam.map(([w, h], i) => <option key={i} value={i}>{w} × {h} mm</option>)}<option value="x">Personalizado…</option>
                 </select>
               </Campo>
-              <Campo rotulo="Largura (mm)"><input type="number" min={8} step={0.5} className={entrada} value={cfg.w} onChange={(e) => { const v = Number(e.target.value) || 8; FORMAS[cfg.forma].quadradas ? tamanhoIgual(v, v) : tamanhoIgual(v, cfg.h); }} /></Campo>
-              <Campo rotulo="Altura (mm)"><input type="number" min={8} step={0.5} className={entrada} value={cfg.h} onChange={(e) => { const v = Number(e.target.value) || 8; FORMAS[cfg.forma].quadradas ? tamanhoIgual(v, v) : tamanhoIgual(cfg.w, v); }} /></Campo>
-              <Campo rotulo="Sangria (mm)" dica="A arte passa do corte para não sobrar borda branca."><input type="number" min={0} max={5} step={0.5} className={entrada} value={cfg.sangria} onChange={(e) => set({ sangria: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
+              <Campo rotulo="Largura (mm)"><NumInput min={8} step={0.5} className={entrada} value={cfg.w} onChange={(e) => { const v = Number(e.target.value) || 8; FORMAS[cfg.forma].quadradas ? tamanhoIgual(v, v) : tamanhoIgual(v, cfg.h); }} /></Campo>
+              <Campo rotulo="Altura (mm)"><NumInput min={8} step={0.5} className={entrada} value={cfg.h} onChange={(e) => { const v = Number(e.target.value) || 8; FORMAS[cfg.forma].quadradas ? tamanhoIgual(v, v) : tamanhoIgual(cfg.w, v); }} /></Campo>
+              <Campo rotulo="Sangria (mm)" dica="A arte passa do corte para não sobrar borda branca."><NumInput min={0} max={5} step={0.5} className={entrada} value={cfg.sangria} onChange={(e) => set({ sangria: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
               <Campo rotulo="Papel"><select className={entrada} value={cfg.papel} onChange={(e) => set({ papel: e.target.value })}>{Object.entries(PAPEIS).map(([k, v]) => <option key={k} value={k}>{v.nome}</option>)}</select></Campo>
               <Campo rotulo="Posição"><select className={entrada} value={cfg.orientacao} onChange={(e) => set({ orientacao: e.target.value })}><option value="auto">Automática</option><option value="retrato">Em pé</option><option value="paisagem">Deitada</option></select></Campo>
-              <Campo rotulo="Margem (mm)"><input type="number" min={0} className={entrada} value={cfg.margem} onChange={(e) => set({ margem: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
-              <Campo rotulo="Espaço entre adesivos (mm)"><input type="number" min={0} step={0.5} className={entrada} value={cfg.espaco} onChange={(e) => set({ espaco: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
+              <Campo rotulo="Margem (mm)"><NumInput min={0} className={entrada} value={cfg.margem} onChange={(e) => set({ margem: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
+              <Campo rotulo="Espaço entre adesivos (mm)"><NumInput min={0} step={0.5} className={entrada} value={cfg.espaco} onChange={(e) => set({ espaco: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
               <Campo rotulo="Linha de corte"><div className="flex items-center gap-2"><input type="checkbox" checked={cfg.guias} onChange={(e) => set({ guias: e.target.checked })} /><input type="color" className="h-7 w-12 rounded" value={cfg.corGuia} onChange={(e) => set({ corGuia: e.target.value })} disabled={!cfg.guias} /></div></Campo>
             </div>
             <div className="rounded-xl bg-white border border-[#D8CBA8] p-3 text-sm text-[#24344D] leading-relaxed">

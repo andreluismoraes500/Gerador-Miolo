@@ -1,3 +1,4 @@
+import NumInput from "./ui/NumInput";
 import { agendaAnualCfg, montarPaginasAnual, ESTILOS } from "../lib/configAgendaAnual";
 import { devocionalCfg, montarPaginas, PALETAS, FONTES_TITULO } from "../lib/configDevocional";
 import { horarioCfg } from "../lib/configHorario";
@@ -48,7 +49,7 @@ export function LadosImpressao({ compacto = false }) {
           {wire && (
             <>
               <label className="flex items-center gap-1 text-[11px] text-[#24344D]">
-                <input type="number" min={4} max={40} step={1} value={wireMm} onChange={(e) => impressao.set({ wireMm: Math.min(40, Math.max(0, Number(e.target.value) || 0)) })} aria-label="Largura da margem do wire-o em mm" className="w-14 rounded-md border border-[#D8CBA8] bg-white px-1.5 py-0.5 text-right text-xs font-semibold" /> mm
+                <NumInput min={4} max={40} step={1} value={wireMm} onChange={(e) => impressao.set({ wireMm: Math.min(40, Math.max(0, Number(e.target.value) || 0)) })} aria-label="Largura da margem do wire-o em mm" className="w-14 rounded-md border border-[#D8CBA8] bg-white px-1.5 py-0.5 text-right text-xs font-semibold" /> mm
               </label>
               <select value={wireLado} onChange={(e) => impressao.set({ wireLado: e.target.value })} aria-label="Lado do wire-o" className={sel}>
                 {LADOS_WIRE.map((l) => <option key={l.id} value={l.id}>{l.nome}</option>)}
@@ -182,8 +183,7 @@ export function PartiturasOpcoes() {
         )}
         <label className="flex items-center gap-2">
           Páginas de pauta:
-          <input
-            type="number"
+          <NumInput
             min="2"
             max="80"
             step="2"
@@ -212,7 +212,7 @@ export function PartiturasOpcoes() {
 export function HorarioOpcoes() {
   const c = horarioCfg.useStore();
   const num = (k, min, max) => (
-    <input type="number" min={min} max={max} value={c[k]} onChange={(e) => horarioCfg.set({ [k]: Math.max(min, Math.min(max, +e.target.value || min)) })} className="w-16 border rounded px-2 py-1 text-xs" />
+    <NumInput min={min} max={max} value={c[k]} onChange={(e) => horarioCfg.set({ [k]: Math.max(min, Math.min(max, +e.target.value || min)) })} className="w-16 border rounded px-2 py-1 text-xs" />
   );
   return (
     <div className="bg-[#FBF8F1] border border-[#D8CBA8] rounded-xl p-4 flex flex-wrap items-end gap-4 print:hidden text-xs text-[#24344D]">
@@ -235,7 +235,7 @@ export function DevocionalOpcoes() {
   const total = montarPaginas(c).length;
   const num = (k, min, max, rotulo) => (
     <label className="flex flex-col gap-1">{rotulo}
-      <input type="number" min={min} max={max} value={c[k]} onChange={(e) => devocionalCfg.set({ [k]: Math.max(min, Math.min(max, Number(e.target.value) || 0)) })} className="w-20 border rounded px-2 py-1 text-xs bg-white" />
+      <NumInput min={min} max={max} value={c[k]} onChange={(e) => devocionalCfg.set({ [k]: Math.max(min, Math.min(max, Number(e.target.value) || 0)) })} className="w-20 border rounded px-2 py-1 text-xs bg-white" />
     </label>
   );
   const chk = (k, rotulo) => (
@@ -301,7 +301,7 @@ export function AgendaAnualOpcoes({ fixo = false }) {
   const sel = "border rounded px-2 py-1 bg-white";
   const num = (k, min, max, rotulo) => (
     <label className="flex flex-col gap-1">{rotulo}
-      <input type="number" min={min} max={max} value={c[k]} onChange={(e) => agendaAnualCfg.set({ [k]: Math.max(min, Math.min(max, Number(e.target.value) || 0)) })} className="w-20 border rounded px-2 py-1 text-xs bg-white" />
+      <NumInput min={min} max={max} value={c[k]} onChange={(e) => agendaAnualCfg.set({ [k]: Math.max(min, Math.min(max, Number(e.target.value) || 0)) })} className="w-20 border rounded px-2 py-1 text-xs bg-white" />
     </label>
   );
   const chk = (k, rotulo) => (

@@ -1,3 +1,4 @@
+import NumInput from "../ui/NumInput";
 import { useEffect } from "react";
 import { cssTalonario, talonarioExtras } from "../../lib/configTalonario";
 import Faixa from "../ui/Faixa";
@@ -30,7 +31,7 @@ export default function ExtrasPanel() {
 
       <label className="flex items-center justify-between gap-3 text-sm">
         Linhas extras para escrever
-        <input type="number" min="0" max="40" className={num} value={c.linhasExtras} disabled={c.soPautado}
+        <NumInput min="0" max="40" className={num} value={c.linhasExtras} disabled={c.soPautado}
           onChange={(e) => talonarioExtras.set({ linhasExtras: Math.max(0, Math.min(40, Number(e.target.value) || 0)) })} />
       </label>
 
@@ -41,7 +42,7 @@ export default function ExtrasPanel() {
       {c.soPautado && (
         <label className="flex items-center justify-between gap-3 text-sm">
           Linhas da pauta
-          <input type="number" min="4" max="40" className={num} value={c.linhasPauta}
+          <NumInput min="4" max="40" className={num} value={c.linhasPauta}
             onChange={(e) => talonarioExtras.set({ linhasPauta: Math.max(4, Math.min(40, Number(e.target.value) || 18)) })} />
         </label>
       )}

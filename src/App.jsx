@@ -11,6 +11,7 @@ import CartaoVisitaPage from "./pages/CartaoVisitaPage";
 import BottonsPage from "./pages/BottonsPage";
 import CalendarioPage from "./pages/CalendarioPage";
 import MockupAgendaPage from "./pages/MockupAgendaPage";
+import MockupCenasPage from "./pages/MockupCenasPage";
 import CartazesPage from "./pages/CartazesPage";
 import EncartePage from "./pages/EncartePage";
 import AdesivosPage from "./pages/AdesivosPage";
@@ -48,6 +49,7 @@ export default function App() {
                 <Route path="bottons" element={<BottonsPage />} />
                 <Route path="calendarios" element={<CalendarioPage />} />
                 <Route path="mockup-agenda" element={<MockupAgendaPage />} />
+                <Route path="mockup-cenas" element={<MockupCenasPage />} />
                 <Route path="cartazes" element={<CartazesPage />} />
                 <Route path="encarte" element={<EncartePage />} />
                 <Route path="adesivos" element={<AdesivosPage />} />

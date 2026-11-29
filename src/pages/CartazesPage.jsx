@@ -1,4 +1,5 @@
 // Cartazes de supermercado: modelos prontos, foto do produto, logo, cores e layout ajustáveis.
+import NumInput from "../components/ui/NumInput";
 import { useMemo, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import { MdContentCopy, MdDeleteOutline, MdAdd, MdPrint, MdUploadFile } from "react-icons/md";
@@ -131,7 +132,7 @@ export default function CartazesPage() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <Campo rotulo="Selo (vazio = padrão do modelo)"><input className={entrada} value={item.selo} placeholder={cfg.seloPadrao} onChange={(e) => setItem({ selo: e.target.value })} /></Campo>
-              <Campo rotulo="Cópias"><input type="number" min={1} max={500} className={entrada} value={item.copias} onChange={(e) => setItem({ copias: Math.max(1, Number(e.target.value) || 1) })} /></Campo>
+              <Campo rotulo="Cópias"><NumInput min={1} max={500} className={entrada} value={item.copias} onChange={(e) => setItem({ copias: Math.max(1, Number(e.target.value) || 1) })} /></Campo>
             </div>
             <Campo rotulo="Observação (rodapé)"><input className={entrada} value={item.obs} onChange={(e) => setItem({ obs: e.target.value })} /></Campo>
             <div className="flex flex-wrap gap-2 items-center">
@@ -185,8 +186,8 @@ export default function CartazesPage() {
               <Campo rotulo="Tamanho do cartaz"><select className={entrada} value={cfg.formato} onChange={(e) => set({ formato: e.target.value })}>{Object.entries(FORMATOS_CZ).map(([k, v]) => <option key={k} value={k}>{v[0]}</option>)}</select></Campo>
               <Campo rotulo="Posição"><select className={entrada} value={cfg.orient} onChange={(e) => set({ orient: e.target.value })}><option value="retrato">Em pé</option><option value="paisagem">Deitado</option></select></Campo>
               <Campo rotulo="Papel da impressora"><select className={entrada} value={cfg.papel} onChange={(e) => set({ papel: e.target.value })}>{Object.entries(PAPEIS).map(([k, v]) => <option key={k} value={k}>{v.nome}</option>)}</select></Campo>
-              {!igual && <Campo rotulo="Margem (mm)"><input type="number" min={0} className={entrada} value={cfg.margem} onChange={(e) => set({ margem: Math.max(0, Number(e.target.value) || 0) })} /></Campo>}
-              {!igual && <Campo rotulo="Espaço (mm)"><input type="number" min={0} className={entrada} value={cfg.espaco} onChange={(e) => set({ espaco: Math.max(0, Number(e.target.value) || 0) })} /></Campo>}
+              {!igual && <Campo rotulo="Margem (mm)"><NumInput min={0} className={entrada} value={cfg.margem} onChange={(e) => set({ margem: Math.max(0, Number(e.target.value) || 0) })} /></Campo>}
+              {!igual && <Campo rotulo="Espaço (mm)"><NumInput min={0} className={entrada} value={cfg.espaco} onChange={(e) => set({ espaco: Math.max(0, Number(e.target.value) || 0) })} /></Campo>}
               {!igual && <label className="flex gap-2 items-center text-xs mt-5"><input type="checkbox" checked={cfg.guias} onChange={(e) => set({ guias: e.target.checked })} />Guias de corte</label>}
             </div>
             <div className="text-xs text-[#24344D]">{N.porFolha ? <><b>{todos.length}</b> {todos.length === 1 ? "cartaz" : "cartazes"} · <b>{N.porFolha} por folha</b> → <b>{folhas.length}</b> {folhas.length === 1 ? "folha" : "folhas"}.{semMargem > N.porFolha ? ` Dica: com margem e espaço 0, cabem ${semMargem} por folha.` : ""}</> : <span className="text-red-700">Esse cartaz não cabe nesse papel.</span>}</div>

@@ -1,4 +1,5 @@
 // Embalagens: moldes de sacola, caixas, cone, pirâmide e marcador, com arte por peça, stickers e vários por folha.
+import NumInput from "../components/ui/NumInput";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import { MdAdd, MdContentCopy, MdDeleteOutline, MdPrint, MdRestartAlt, MdUploadFile } from "react-icons/md";
@@ -165,7 +166,7 @@ export default function EmbalagensPage() {
                 ? <label key={c.k} className="flex gap-2 items-center text-xs col-span-2"><input type="checkbox" checked={!!P[c.k]} onChange={(e) => setParam(c.k, e.target.checked)} />{c.rotulo}</label>
                 : c.tipo === "sel"
                   ? <Campo key={c.k} rotulo={c.rotulo}><select className={entrada} value={P[c.k]} onChange={(e) => setParam(c.k, e.target.value)}>{c.ops.map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select></Campo>
-                  : <Campo key={c.k} rotulo={c.rotulo}><input type="number" min={c.min} max={c.max} step={c.passo} className={entrada} value={P[c.k]} onChange={(e) => setParam(c.k, Math.max(c.min, Math.min(c.max, Number(e.target.value) || c.min)))} /></Campo>)}
+                  : <Campo key={c.k} rotulo={c.rotulo}><NumInput min={c.min} max={c.max} step={c.passo} className={entrada} value={P[c.k]} onChange={(e) => setParam(c.k, Math.max(c.min, Math.min(c.max, Number(e.target.value) || c.min)))} /></Campo>)}
             </div>
             <p className="text-[11px] text-[#6B6458]">Molde aberto: <b>{Math.round(geo.w)} × {Math.round(geo.h)} mm</b>. Linha cheia = corte; tracejada = dobra.</p>
           </Painel>
@@ -259,8 +260,8 @@ export default function EmbalagensPage() {
             <div className="grid grid-cols-2 gap-3">
               <Campo rotulo="Papel"><select className={entrada} value={cfg.papel} onChange={(e) => set({ papel: e.target.value })}>{Object.entries(PAPEIS).map(([k, v]) => <option key={k} value={k}>{v.nome}</option>)}</select></Campo>
               <Campo rotulo="Posição da folha"><select className={entrada} value={cfg.orient} onChange={(e) => set({ orient: e.target.value })}><option value="auto">Automática (a que couber mais)</option><option value="retrato">Em pé</option><option value="paisagem">Deitada</option></select></Campo>
-              <Campo rotulo="Margem (mm)"><input type="number" min={0} className={entrada} value={cfg.margem} onChange={(e) => set({ margem: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
-              <Campo rotulo="Espaço entre moldes (mm)"><input type="number" min={0} className={entrada} value={cfg.espaco} onChange={(e) => set({ espaco: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
+              <Campo rotulo="Margem (mm)"><NumInput min={0} className={entrada} value={cfg.margem} onChange={(e) => set({ margem: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
+              <Campo rotulo="Espaço entre moldes (mm)"><NumInput min={0} className={entrada} value={cfg.espaco} onChange={(e) => set({ espaco: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
             </div>
             <Faixa rotulo="Tamanho do molde" valor={cfg.escala} min={20} max={150} un="%" onChange={(v) => set({ escala: v })} />
             <div className="flex flex-wrap gap-3 items-center text-xs">
@@ -270,7 +271,7 @@ export default function EmbalagensPage() {
             <label className="flex gap-2 items-center text-xs"><input type="checkbox" checked={cfg.usarNomes} onChange={(e) => set({ usarNomes: e.target.checked })} />Um molde para cada nome (use <b>{"{nome}"}</b> nos textos)</label>
             {cfg.usarNomes
               ? <textarea rows={5} className={`${entrada} font-mono text-xs`} value={cfg.nomes} onChange={(e) => set({ nomes: e.target.value })} placeholder={"Maria\nJoão"} />
-              : <Campo rotulo="Quantidade de moldes"><input type="number" min={1} max={2000} className={entrada} value={cfg.qtd} onChange={(e) => set({ qtd: Math.max(1, Number(e.target.value) || 1) })} /></Campo>}
+              : <Campo rotulo="Quantidade de moldes"><NumInput min={1} max={2000} className={entrada} value={cfg.qtd} onChange={(e) => set({ qtd: Math.max(1, Number(e.target.value) || 1) })} /></Campo>}
             <div className="text-xs text-[#24344D]">
               {N.porFolha ? <><b>{N.porFolha} por folha</b> ({N.cols} × {N.rows}) → <b>{folhas.length}</b> {folhas.length === 1 ? "folha" : "folhas"} para {copias.length} molde(s).</>
                 : <span className="text-red-700">O molde ({Math.round(cw)} × {Math.round(ch)} mm) não cabe nessa folha. Use “Ajustar à folha”, papel A3 ou reduza as medidas.</span>}

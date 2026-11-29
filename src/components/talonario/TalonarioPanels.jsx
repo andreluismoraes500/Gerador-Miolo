@@ -3,6 +3,7 @@
 // Formulários da barra lateral do Talonário, um por aba (Pedido,
 // Receituário, Receita) mais o painel de marca d'água, compartilhado.
 
+import NumInput from "../ui/NumInput";
 import { useState, useEffect } from "react";
 import { MdImage, MdCasino, MdRestartAlt, MdPalette } from "react-icons/md";
 import { TAL_COLOR_PRESETS } from "../../hooks/useTalonarioBuilder";
@@ -43,7 +44,7 @@ export function TextInput(props) {
   return <input type="text" {...props} className={inputCls} />;
 }
 export function NumberInput(props) {
-  return <input type="number" {...props} className={inputCls} />;
+  return <NumInput {...props} className={inputCls} />;
 }
 export function TextArea(props) {
   return <textarea {...props} className={`${inputCls} min-h-14 resize-y`} />;
@@ -334,8 +335,8 @@ export function OrdemServicoPanel({ ordemServico, setField, range }) {
         className="w-full border border-[#D8CBA8] rounded-lg px-2.5 py-2 text-xs bg-[#FBF8F1] text-[#24344D]"
       />
       <Label>Linhas da tabela (produtos/serviços)</Label>
-      <TextInput
-        type="number"
+      <NumInput
+        className="w-full border border-[#D8CBA8] rounded-lg px-2.5 py-2 text-xs bg-[#FBF8F1] text-[#24344D]"
         min={1}
         max={30}
         value={ordemServico.linhas ?? 10}

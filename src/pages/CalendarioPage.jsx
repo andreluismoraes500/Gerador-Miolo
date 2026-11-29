@@ -1,4 +1,5 @@
 // Gerador de calendários: parede, pôster anual, mesa triangular, ímã/bolso e planner de mesa.
+import NumInput from "../components/ui/NumInput";
 import { useMemo, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import { MdDeleteOutline, MdPrint, MdUploadFile } from "react-icons/md";
@@ -150,10 +151,10 @@ export default function CalendarioPage() {
             <GradeModelos itens={Object.entries(MODELOS_CAL).map(([k, m]) => ({ id: k, rotulo: m.nome.split(" — ")[0], miniatura: <MiniCalendario id={k} /> }))} valor={cfg.modelo} colunas={3} onChange={(k) => { set({ modelo: k, tam: MODELOS_CAL[k].tam }); setSel(0); }} />
             <p className="text-[11px] text-[#8B6A1F]"><b>{mod.nome}.</b> {mod.desc}</p>
             <div className="grid grid-cols-2 gap-3">
-              {cfg.modelo !== "cabecalho" && <Campo rotulo="Ano"><input type="number" min={1900} max={2200} className={entrada} value={cfg.ano} onChange={(e) => set({ ano: Math.min(2200, Math.max(1900, Number(e.target.value) || cfg.ano)) })} /></Campo>}
+              {cfg.modelo !== "cabecalho" && <Campo rotulo="Ano"><NumInput min={1900} max={2200} className={entrada} value={cfg.ano} onChange={(e) => set({ ano: Math.min(2200, Math.max(1900, Number(e.target.value) || cfg.ano)) })} /></Campo>}
               {cfg.modelo !== "cabecalho" && <Campo rotulo="Semana começa em"><select className={entrada} value={cfg.semanaComeca} onChange={(e) => set({ semanaComeca: Number(e.target.value) })}><option value={0}>Domingo</option><option value={1}>Segunda</option></select></Campo>}
               <Campo rotulo="Tamanho"><select className={entrada} value={cfg.tam} onChange={(e) => set({ tam: e.target.value })}>{Object.entries(mod.tamanhos).map(([k, v]) => <option key={k} value={k}>{v[0]}</option>)}</select></Campo>
-              {cfg.tam === "pers" && (copias || minis) && <><Campo rotulo="Largura (mm)"><input type="number" min={20} max={400} className={entrada} value={cfg.persW} onChange={(e) => set({ persW: Number(e.target.value) || 20 })} /></Campo><Campo rotulo="Altura (mm)"><input type="number" min={20} max={400} className={entrada} value={cfg.persH} onChange={(e) => set({ persH: Number(e.target.value) || 20 })} /></Campo></>}
+              {cfg.tam === "pers" && (copias || minis) && <><Campo rotulo="Largura (mm)"><NumInput min={20} max={400} className={entrada} value={cfg.persW} onChange={(e) => set({ persW: Number(e.target.value) || 20 })} /></Campo><Campo rotulo="Altura (mm)"><NumInput min={20} max={400} className={entrada} value={cfg.persH} onChange={(e) => set({ persH: Number(e.target.value) || 20 })} /></Campo></>}
               {["parede", "poster"].includes(cfg.modelo) && <Campo rotulo="Posição"><select className={entrada} value={cfg.orientacao} onChange={(e) => set({ orientacao: e.target.value })}><option value="retrato">Em pé</option><option value="paisagem">Deitado</option></select></Campo>}
             </div>
           </Painel>
@@ -258,10 +259,10 @@ export default function CalendarioPage() {
             <Painel titulo="🧩 Folha de impressão">
               <div className="grid gap-3 sm:grid-cols-3">
                 <Campo rotulo="Papel"><select className={entrada} value={cfg.papel} onChange={(e) => set({ papel: e.target.value })}>{Object.entries(PAPEIS).map(([k, v]) => <option key={k} value={k}>{v.nome}</option>)}</select></Campo>
-                <Campo rotulo="Margem (mm)"><input type="number" min={0} className={entrada} value={cfg.margem} onChange={(e) => set({ margem: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
-                <Campo rotulo="Espaço (mm)"><input type="number" min={0} className={entrada} value={cfg.espaco} onChange={(e) => set({ espaco: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
-                {minis && <Campo rotulo="Conjuntos de 12 meses"><input type="number" min={1} max={500} className={entrada} value={qtd} onChange={(e) => setQtd(Math.max(1, Number(e.target.value) || 1))} /></Campo>}
-                {copias && <Campo rotulo={"Quantidade de ímãs"}><input type="number" min={1} max={5000} className={entrada} value={qtd} onChange={(e) => setQtd(Math.max(1, Number(e.target.value) || 1))} /></Campo>}
+                <Campo rotulo="Margem (mm)"><NumInput min={0} className={entrada} value={cfg.margem} onChange={(e) => set({ margem: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
+                <Campo rotulo="Espaço (mm)"><NumInput min={0} className={entrada} value={cfg.espaco} onChange={(e) => set({ espaco: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
+                {minis && <Campo rotulo="Conjuntos de 12 meses"><NumInput min={1} max={500} className={entrada} value={qtd} onChange={(e) => setQtd(Math.max(1, Number(e.target.value) || 1))} /></Campo>}
+                {copias && <Campo rotulo={"Quantidade de ímãs"}><NumInput min={1} max={5000} className={entrada} value={qtd} onChange={(e) => setQtd(Math.max(1, Number(e.target.value) || 1))} /></Campo>}
                 <label className="flex gap-2 items-center text-xs mt-5"><input type="checkbox" checked={cfg.marcas} onChange={(e) => set({ marcas: e.target.checked })} />Guias de corte</label>
               </div>
               <div className="text-xs text-[#24344D]">{N?.porFolha ? <><b>{N.porFolha} por folha</b> ({N.cols} × {N.rows}) → <b>{folhas.length}</b> {folhas.length === 1 ? "folha" : "folhas"}. {cfg.modelo === "mesa" && "Dobre cada painel ao meio/em prisma conforme o suporte."}</> : <span className="text-red-700">Não cabe nessa folha.</span>}</div>

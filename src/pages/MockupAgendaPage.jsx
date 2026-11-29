@@ -1,4 +1,5 @@
 // Mockup de agenda: capa fechada em 3/4 e folhas abertas, com wire-o/espiral coloridos e elástico.
+import NumInput from "../components/ui/NumInput";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import { MdDownload, MdUploadFile } from "react-icons/md";
@@ -49,7 +50,7 @@ function FonteFolha({ titulo, tipo, onTipo, onImagem }) {
       </select>
       <div className="flex items-center gap-2 flex-wrap">
         <button type="button" onClick={() => arq.current?.click()} className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#24344D] text-white text-xs font-semibold"><MdUploadFile size={15} /> Enviar imagem ou PDF</button>
-        {doc && <label className="text-xs flex items-center gap-1">Página <input type="number" min={1} max={doc.numPages} value={pag} onChange={(e) => irPara(Number(e.target.value) || 1)} className="w-16 rounded-lg border border-[#D8CBA8] px-2 py-1" /> de {doc.numPages}</label>}
+        {doc && <label className="text-xs flex items-center gap-1">Página <NumInput min={1} max={doc.numPages} value={pag} onChange={(e) => irPara(Number(e.target.value) || 1)} className="w-16 rounded-lg border border-[#D8CBA8] px-2 py-1" /> de {doc.numPages}</label>}
       </div>
       <input ref={arq} type="file" accept="image/*,application/pdf" hidden onChange={(e) => { escolher(e.target.files[0]); e.target.value = ""; }} />
     </div>
