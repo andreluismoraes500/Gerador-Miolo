@@ -9,7 +9,7 @@
 import { cssFonte, fonteCfg } from "../lib/configFonte";
 import { useEffect, useRef, useState } from "react";
 import { Outlet, NavLink, useNavigate, useLocation } from "react-router-dom";
-import { MdPrint, MdGridView, MdTune, MdVisibility, MdReceiptLong, MdFavorite, MdPictureAsPdf, MdBadge, MdRadioButtonChecked, MdCalendarMonth, MdAutoStories, MdLocalOffer, MdSell, MdMenuBook, MdInventory2, MdViewModule, MdExpandMore } from "react-icons/md";
+import { MdPrint, MdGridView, MdTune, MdVisibility, MdReceiptLong, MdFavorite, MdPictureAsPdf, MdBadge, MdRadioButtonChecked, MdCalendarMonth, MdAutoStories, MdLocalOffer, MdSell, MdMenuBook, MdInventory2, MdViewModule, MdExpandMore, MdQrCode2 } from "react-icons/md";
 import { Toaster } from "react-hot-toast";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -31,6 +31,7 @@ const NAV_ITEMS = [
   { to: "/bottons", label: "Bottons", icon: MdRadioButtonChecked },
   { to: "/calendarios", label: "Calendários", icon: MdCalendarMonth },
   { to: "/mockup-cenas", label: "Mockup da agenda", icon: MdAutoStories },
+  { to: "/qr-code", label: "QR Code", icon: MdQrCode2 },
   { to: "/cartazes", label: "Cartazes", icon: MdLocalOffer },
   { to: "/encarte", label: "Encarte", icon: MdViewModule },
   { to: "/adesivos", label: "Adesivos", icon: MdSell },
@@ -42,7 +43,7 @@ const NAV_ITEMS = [
 // Menu agrupado por assunto: cada grupo abre uma lista com as ferramentas dele.
 const GRUPOS = [
   { id: "agenda", nome: "Agenda", icon: MdAutoStories, itens: ["/templates", "/config", "/preview", "/calendarios", "/mockup-cenas"] },
-  { id: "papelaria", nome: "Papelaria", icon: MdMenuBook, itens: ["/capas", "/cartao-de-visita", "/bottons", "/adesivos", "/embalagens"] },
+  { id: "papelaria", nome: "Papelaria", icon: MdMenuBook, itens: ["/capas", "/cartao-de-visita", "/qr-code", "/bottons", "/adesivos", "/embalagens"] },
   { id: "comercio", nome: "Comércio", icon: MdLocalOffer, itens: ["/talonario", "/cartazes", "/encarte"] },
   { id: "imprimir", nome: "Imprimir PDF", curto: "PDF", icon: MdPictureAsPdf, itens: ["/imprimir-pdf"] },
   { id: "sobre", nome: "Sobre", icon: MdFavorite, itens: ["/sobre"] },
@@ -117,7 +118,7 @@ export default function AppLayout() {
     return () => st.remove();
   }, [escalaFonte]);
 
-  const rotaPropria = ["/talonario", "/sobre", "/imprimir-pdf", "/cartao-de-visita", "/bottons", "/calendarios", "/mockup-cenas", "/cartazes", "/encarte", "/adesivos", "/capas", "/embalagens"].includes(location.pathname);
+  const rotaPropria = ["/talonario", "/sobre", "/imprimir-pdf", "/cartao-de-visita", "/bottons", "/calendarios", "/mockup-cenas", "/qr-code", "/cartazes", "/encarte", "/adesivos", "/capas", "/embalagens"].includes(location.pathname);
   const headerRef = useRef(null);
   const mainRef = useRef(null);
 
