@@ -10,7 +10,6 @@ import ImprimirPdfPage from "./pages/ImprimirPdfPage";
 import CartaoVisitaPage from "./pages/CartaoVisitaPage";
 import BottonsPage from "./pages/BottonsPage";
 import CalendarioPage from "./pages/CalendarioPage";
-import MockupAgendaPage from "./pages/MockupAgendaPage";
 import MockupCenasPage from "./pages/MockupCenasPage";
 import CartazesPage from "./pages/CartazesPage";
 import EncartePage from "./pages/EncartePage";
@@ -48,7 +47,7 @@ export default function App() {
                 <Route path="cartao-de-visita" element={<CartaoVisitaPage />} />
                 <Route path="bottons" element={<BottonsPage />} />
                 <Route path="calendarios" element={<CalendarioPage />} />
-                <Route path="mockup-agenda" element={<MockupAgendaPage />} />
+                <Route path="mockup-agenda" element={<Navigate to="/mockup-cenas" replace />} />
                 <Route path="mockup-cenas" element={<MockupCenasPage />} />
                 <Route path="cartazes" element={<CartazesPage />} />
                 <Route path="encarte" element={<EncartePage />} />

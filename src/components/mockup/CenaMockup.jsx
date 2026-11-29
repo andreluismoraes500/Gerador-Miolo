@@ -1,6 +1,7 @@
 // Palco do mockup: fundo → sombra → capa → textura/luz → encadernação metálica (SVG).
 import { forwardRef, useId } from "react";
-import { TEXTURAS, razao, tonsMetal } from "../../lib/cenas";
+import { TEXTURAS, corMetal, razao } from "../../lib/cenas";
+import { claro, escuro } from "../../lib/cores";
 
 const rad = (d) => (d * Math.PI) / 180;
 
@@ -38,61 +39,79 @@ function CapaPadrao({ titulo, subtitulo, cor, destaque }) {
   );
 }
 
-// Encadernação: desenhada em SVG com a borda esquerda da capa no centro do desenho.
-function Encadernacao({ tipo, metal, n, aspecto, sombra }) {
-  const id = useId().replace(/:/g, "");
-  const [luz, meio, esc] = tonsMetal(metal);
-  const H = 1000;
-  const W = H * 0.24 * aspecto; // 24% da largura da capa
-  const e = W / 2; // borda esquerda do papel
-  const p = H / n; // passo
-  const lw = Math.max(4, p * (tipo === "wire-o" ? 0.17 : 0.26));
-  const inset = p * 0.85;
-  const xH = e + inset; // furo
-  const xO = e - p * 0.95; // fora, à esquerda
-  const y0 = p / 2;
-  const fio = (d, k) => (
-    <g key={k} fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <path d={d} stroke={esc} strokeWidth={lw * 1.18} />
-      <path d={d} stroke={meio} strokeWidth={lw * 0.86} />
-      <path d={d} stroke={luz} strokeWidth={lw * 0.3} transform={`translate(${-lw * 0.16} ${-lw * 0.18})`} opacity=".9" />
-    </g>
-  );
-  const furos = [];
-  const fios = [];
-  const fiosAtras = [];
-  if (tipo === "wire-o") {
-    for (let i = 0; i < n; i++) {
-      const y = y0 + i * p;
-      furos.push(<g key={`h${i}`}><rect x={xH - p * 0.34} y={y - p * 0.2} width={p * 0.68} height={p * 0.4} rx={p * 0.06} fill="#241d19" opacity=".82" /><rect x={xH - p * 0.34} y={y - p * 0.2} width={p * 0.68} height={p * 0.1} rx={p * 0.05} fill="#000" opacity=".4" /></g>);
-    }
-    for (let i = 0; i + 1 < n; i += 2) {
-      const y1 = y0 + i * p; const y2 = y1 + p; const r = p * 0.42;
-      fios.push(fio(`M${xH} ${y1} L${xO + r} ${y1} Q${xO} ${y1} ${xO} ${y1 + r} L${xO} ${y2 - r} Q${xO} ${y2} ${xO + r} ${y2} L${xH} ${y2}`, `r${i}`));
-    }
-  } else {
-    for (let i = 0; i < n; i++) {
-      const y = y0 + i * p;
-      furos.push(<g key={`h${i}`}><ellipse cx={xH} cy={y} rx={p * 0.27} ry={p * 0.27} fill="#241d19" opacity=".82" /><ellipse cx={xH - p * 0.03} cy={y - p * 0.1} rx={p * 0.2} ry={p * 0.1} fill="#000" opacity=".4" /></g>);
-      // fio frontal inclinado: do furo até a volta à esquerda; a volta de trás fica por baixo do papel
-      fios.push(fio(`M${xH} ${y} C${xH - p * 0.9} ${y + p * 0.05} ${xO - p * 0.1} ${y + p * 0.1} ${xO} ${y + p * 0.5}`, `s${i}`));
-      fiosAtras.push(<path key={`b${i}`} d={`M${xO} ${y + p * 0.5} C${xO - p * 0.05} ${y + p * 0.85} ${e - p * 0.3} ${y + p * 0.95} ${e - p * 0.05} ${y + p}`} fill="none" stroke={esc} strokeWidth={lw * 1.1} strokeLinecap="round" opacity=".9" />);
+// Encadernação: mesma geometria 3D do mockup de agenda (anéis em volta da lombada, em mm).
+// Camada "trás" fica sob a capa; camada "frente" (furos + anéis) por cima. Vista de cima com leve inclinação (K).
+const K = 0.36;
+function geometria({ tipo, n: n0, aspecto, t }) {
+  const n = tipo === "spiral" ? n0 : Math.max(6, Math.round(n0 / 1.7)); // wire-o: um par de hastes a cada ~2 furos
+  const H = 210, W = H * aspecto, espiral = tipo === "spiral";
+  const hole = 4.5, r = t / 2 + 1.7, q = Math.sqrt(r * r - (t * t) / 4), x0 = hole - q, zc = -t / 2;
+  const m = H * 0.065, passo = (H - 2 * m) / Math.max(1, n - 1);
+  const dup = espiral ? [0] : [-passo * 0.2, passo * 0.2];
+  const tras = []; const frente = [];
+  const X = (x) => x.toFixed(2);
+  for (let i = 0; i < n; i += 1) for (const off of dup) {
+    const yi = m + i * passo + off; const pts = [];
+    for (let k = 0; k <= 40; k += 1) { const a = (k / 40) * Math.PI * 2; pts.push([x0 + r * Math.cos(a), yi + (espiral ? passo * (k / 40) - passo / 2 : 0), zc + r * Math.sin(a)]); }
+    let cur = null;
+    for (let k = 0; k < 40; k += 1) {
+      const A = pts[k], B = pts[k + 1]; const mx = (A[0] + B[0]) / 2, mz = (A[2] + B[2]) / 2;
+      if (mx > 0 && mx < W && mz < 0 && mz > -t) { cur = null; continue; } // dentro do bloco de folhas
+      const cam = mz >= zc ? "f" : "t";
+      if (!cur || cur.cam !== cam) { cur = { cam, pts: [A] }; (cam === "f" ? frente : tras).push(cur); }
+      cur.pts.push(B);
     }
   }
+  const d = (seg) => seg.pts.map(([x, y, z], i) => `${i ? "L" : "M"}${X(x)} ${X(y + z * K)}`).join(" ");
+  const furos = [];
+  for (let i = 0; i < n; i += 1) for (const off of dup) furos.push([hole, m + i * passo + off + (espiral ? 0 : 0)]);
+  return { H, W, espiral, hole, r, x0, passo, tras: tras.map(d), frente: frente.map(d), furos, lw: espiral ? 2.1 : 1.9, xmin: x0 - r - 5, xmax: hole + 6 };
+}
+
+function Encadernacao({ camada, tipo, cor, n, aspecto, t, sombra, dx, dy }) {
+  const id = useId().replace(/:/g, "");
+  const g = geometria({ tipo, n, aspecto, t });
+  const pad = 16;
+  const caminhos = camada === "tras" ? g.tras : g.frente;
+  const fio = (dstr, k, lw) => (
+    <g key={k} fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path d={dstr} stroke={escuro(cor, 0.55)} strokeWidth={lw + 0.55} />
+      <path d={dstr} stroke={cor} strokeWidth={lw} />
+      <path d={dstr} stroke={claro(cor, 0.35)} strokeWidth={lw * 0.55} transform={`translate(${-lw * 0.1} ${-lw * 0.16})`} opacity=".8" />
+      <path d={dstr} stroke={claro(cor, 0.85)} strokeWidth={lw * 0.2} transform={`translate(${-lw * 0.2} ${-lw * 0.28})`} opacity=".95" />
+    </g>
+  );
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" style={{ position: "absolute", left: "-12%", top: 0, width: "24%", height: "100%", overflow: "visible", pointerEvents: "none" }}>
-      <defs><filter id={`s${id}`} x="-50%" y="-5%" width="200%" height="110%"><feDropShadow dx={lw * 0.35} dy={lw * 0.5} stdDeviation={lw * 0.4} floodColor="#000" floodOpacity={Math.min(0.7, sombra + 0.15)} /></filter></defs>
-      <g>{furos}</g>
-      <g>{fiosAtras}</g>
-      <g filter={`url(#s${id})`}>{fios}</g>
+    <svg viewBox={`${g.xmin} ${-pad} ${g.xmax - g.xmin} ${g.H + 2 * pad}`} preserveAspectRatio="none"
+      style={{ position: "absolute", left: `${(g.xmin / g.W) * 100}%`, width: `${((g.xmax - g.xmin) / g.W) * 100}%`, top: `${(-pad / g.H) * 100}%`, height: `${((g.H + 2 * pad) / g.H) * 100}%`, overflow: "visible", pointerEvents: "none" }}>
+      <defs>
+        <filter id={`s${id}`} x="-30%" y="-10%" width="170%" height="120%"><feDropShadow dx={dx * 1.0} dy={dy * 1.1} stdDeviation="0.9" floodColor="#1a0f08" floodOpacity={Math.min(0.75, sombra + 0.25)} /></filter>
+        <filter id={`t${id}`} x="-60%" y="-10%" width="220%" height="120%"><feGaussianBlur stdDeviation="1.6" /></filter>
+        <radialGradient id={`h${id}`} cx=".4" cy=".35" r=".8"><stop offset="0" stopColor="#0d0907" /><stop offset="1" stopColor="#3a2e26" /></radialGradient>
+      </defs>
+      {camada === "tras" && (
+        <g>
+          <g opacity={sombra * 0.9} filter={`url(#t${id})`} transform={`translate(${dx * 2.2} ${dy * 2.4})`} fill="none" stroke="#000" strokeWidth={g.lw * 1.2} strokeLinecap="round">{caminhos.map((c, i) => <path key={i} d={c} />)}</g>
+          {caminhos.map((c, i) => fio(c, i, g.lw * 0.95))}
+        </g>
+      )}
+      {camada === "frente" && (
+        <g>
+          {g.furos.map(([x, y], i) => g.espiral
+            ? <g key={i}><ellipse cx={x} cy={y} rx="2.1" ry="2.1" fill={`url(#h${id})`} /><ellipse cx={x - 0.2} cy={y - 0.9} rx="1.5" ry="0.7" fill="#000" opacity=".5" /></g>
+            : <g key={i}><rect x={x - 1.9} y={y - 1.25} width="3.8" height="2.5" rx="0.6" fill={`url(#h${id})`} /><rect x={x - 1.9} y={y - 1.25} width="3.8" height="0.8" rx="0.4" fill="#000" opacity=".5" /></g>)}
+          <g filter={`url(#s${id})`}>{caminhos.map((c, i) => fio(c, i, g.lw))}</g>
+        </g>
+      )}
     </svg>
   );
 }
 
-const CenaMockup = forwardRef(function CenaMockup({ cena, capaUrl, titulo, subtitulo, corCapa = "#f6efe4", corDestaque = "#c4788a", tipo = "spiral", metal = "gold", aneis = 28, guia }, ref) {
+const CenaMockup = forwardRef(function CenaMockup({ cena, capaUrl, titulo, subtitulo, corCapa = "#f6efe4", corDestaque = "#c4788a", tipo = "spiral", metal = "gold", aneis = 22, espessura = 14, guia }, ref) {
   const { coverTransform: t, lighting: l } = cena;
   const ar = razao(cena.aspectRatio);
   const aspecto = (t.width * ar) / t.height; // largura/altura reais da capa em pixels
+  const cor = corMetal(metal);
   const sx = -Math.sin(rad(l.lightAngle));
   const sy = Math.cos(rad(l.lightAngle));
   // direção da sombra: oposta à luz, girada para o referencial da capa
@@ -110,6 +129,7 @@ const CenaMockup = forwardRef(function CenaMockup({ cena, capaUrl, titulo, subti
         {/* espessura das folhas */}
         <div style={{ position: "absolute", inset: 0, borderRadius: `${t.borderRadius}%`, background: "repeating-linear-gradient(90deg,#f4efe8 0 .25cqw,#d9d2c7 .25cqw .32cqw)", transform: "translate(.55cqw,.5cqw)", boxShadow: "inset 0 0 .6cqw rgba(0,0,0,.25)" }} />
         <div style={{ position: "absolute", inset: 0, borderRadius: `${t.borderRadius}%`, background: "#efe9e0", transform: "translate(.3cqw,.28cqw)" }} />
+        <Encadernacao camada="tras" tipo={tipo} cor={cor} n={aneis} aspecto={aspecto} t={espessura} sombra={l.shadowOpacity} dx={dx} dy={dy} />
         {/* 3. capa + 4. textura / luz */}
         <div style={{ position: "absolute", inset: 0, borderRadius: `${t.borderRadius}%`, overflow: "hidden", isolation: "isolate", background: "#fbf5f0" }}>
           {capaUrl ? <img src={capaUrl} alt="" crossOrigin="anonymous" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} /> : <CapaPadrao titulo={titulo} subtitulo={subtitulo} cor={corCapa} destaque={corDestaque} />}
@@ -120,7 +140,7 @@ const CenaMockup = forwardRef(function CenaMockup({ cena, capaUrl, titulo, subti
           <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(0,0,0,.28), rgba(0,0,0,.06) 5%, rgba(0,0,0,0) 12%, rgba(255,255,255,.08) 96%, rgba(0,0,0,.12))", mixBlendMode: "multiply" }} />
         </div>
         {/* 5. encadernação */}
-        <Encadernacao tipo={tipo} metal={metal} n={aneis} aspecto={aspecto} sombra={l.shadowOpacity} />
+        <Encadernacao camada="frente" tipo={tipo} cor={cor} n={aneis} aspecto={aspecto} t={espessura} sombra={l.shadowOpacity} dx={dx} dy={dy} />
         {guia && <div style={{ position: "absolute", inset: 0, outline: "2px dashed #e0245e", pointerEvents: "none" }} />}
       </div>
       <div style={{ position: "absolute", inset: 0, pointerEvents: "none", background: "radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 65%, rgba(30,18,10,.2) 100%)" }} />

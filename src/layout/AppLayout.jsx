@@ -30,8 +30,7 @@ const NAV_ITEMS = [
   { to: "/cartao-de-visita", label: "Cartão de visita", icon: MdBadge },
   { to: "/bottons", label: "Bottons", icon: MdRadioButtonChecked },
   { to: "/calendarios", label: "Calendários", icon: MdCalendarMonth },
-  { to: "/mockup-agenda", label: "Mockup agenda", icon: MdAutoStories },
-  { to: "/mockup-cenas", label: "Mockup em cenas", icon: MdAutoStories },
+  { to: "/mockup-cenas", label: "Mockup da agenda", icon: MdAutoStories },
   { to: "/cartazes", label: "Cartazes", icon: MdLocalOffer },
   { to: "/encarte", label: "Encarte", icon: MdViewModule },
   { to: "/adesivos", label: "Adesivos", icon: MdSell },
@@ -42,7 +41,7 @@ const NAV_ITEMS = [
 
 // Menu agrupado por assunto: cada grupo abre uma lista com as ferramentas dele.
 const GRUPOS = [
-  { id: "agenda", nome: "Agenda", icon: MdAutoStories, itens: ["/templates", "/config", "/preview", "/calendarios", "/mockup-agenda", "/mockup-cenas"] },
+  { id: "agenda", nome: "Agenda", icon: MdAutoStories, itens: ["/templates", "/config", "/preview", "/calendarios", "/mockup-cenas"] },
   { id: "papelaria", nome: "Papelaria", icon: MdMenuBook, itens: ["/capas", "/cartao-de-visita", "/bottons", "/adesivos", "/embalagens"] },
   { id: "comercio", nome: "Comércio", icon: MdLocalOffer, itens: ["/talonario", "/cartazes", "/encarte"] },
   { id: "imprimir", nome: "Imprimir PDF", curto: "PDF", icon: MdPictureAsPdf, itens: ["/imprimir-pdf"] },
@@ -118,7 +117,7 @@ export default function AppLayout() {
     return () => st.remove();
   }, [escalaFonte]);
 
-  const rotaPropria = ["/talonario", "/sobre", "/imprimir-pdf", "/cartao-de-visita", "/bottons", "/calendarios", "/mockup-agenda", "/mockup-cenas", "/cartazes", "/encarte", "/adesivos", "/capas", "/embalagens"].includes(location.pathname);
+  const rotaPropria = ["/talonario", "/sobre", "/imprimir-pdf", "/cartao-de-visita", "/bottons", "/calendarios", "/mockup-cenas", "/cartazes", "/encarte", "/adesivos", "/capas", "/embalagens"].includes(location.pathname);
   const headerRef = useRef(null);
   const mainRef = useRef(null);
 

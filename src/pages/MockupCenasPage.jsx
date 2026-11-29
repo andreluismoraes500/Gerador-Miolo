@@ -4,7 +4,7 @@ import { toast } from "react-hot-toast";
 import { toPng } from "html-to-image";
 import { MdDownload, MdUploadFile, MdTune, MdContentCopy } from "react-icons/md";
 import CenaMockup from "../components/mockup/CenaMockup";
-import { METAIS, PRESETS_CENA } from "../lib/cenas";
+import { FIOS, PRESETS_CENA } from "../lib/cenas";
 import { lerImagem } from "../lib/lerImagem";
 import Faixa from "../components/ui/Faixa";
 
@@ -25,8 +25,9 @@ export default function MockupCenasPage() {
   const [presets, setPresets] = useState(PRESETS_CENA);
   const [id, setId] = useState("madeira");
   const [tipo, setTipo] = useState("spiral");
-  const [metal, setMetal] = useState("gold");
-  const [aneis, setAneis] = useState(28);
+  const [metal, setMetal] = useState("#d4a63c");
+  const [aneis, setAneis] = useState(22);
+  const [espessura, setEspessura] = useState(14);
   const [capaUrl, setCapaUrl] = useState(null);
   const [titulo, setTitulo] = useState("Planner da Noiva");
   const [subtitulo, setSubtitulo] = useState("2026");
@@ -39,7 +40,6 @@ export default function MockupCenasPage() {
   const fundoArq = useRef(null);
 
   const cena = presets.find((p) => p.id === id);
-  const par = (n) => (tipo === "wire-o" ? n - (n % 2) : n);
   const setCena = (fn) => setPresets((l) => l.map((p) => (p.id === id ? fn(p) : p)));
   const setT = (k, v) => setCena((p) => ({ ...p, coverTransform: { ...p.coverTransform, [k]: v } }));
   const setL = (k, v) => setCena((p) => ({ ...p, lighting: { ...p.lighting, [k]: v } }));
@@ -78,14 +78,15 @@ export default function MockupCenasPage() {
           </div>
         </Bloco>
         <Bloco titulo="2. Encadernação">
-          <Seg valor={tipo} onChange={(v) => { setTipo(v); if (v === "wire-o") setAneis((n) => n - (n % 2)); }} itens={[["wire-o", "Wire-o"], ["spiral", "Espiral"]]} />
+          <Seg valor={tipo} onChange={setTipo} itens={[["wire-o", "Wire-o"], ["spiral", "Espiral"]]} />
           <div className="flex flex-wrap gap-2 items-center">
-            {Object.entries(METAIS).map(([k, m]) => (
-              <button key={k} type="button" title={m.nome} aria-label={m.nome} onClick={() => setMetal(k)} style={{ background: `linear-gradient(135deg, ${m.c[0]}, ${m.c[1]} 55%, ${m.c[2]})` }} className={`w-9 h-9 rounded-full border-2 shadow ${metal === k ? "border-[#24344D] ring-2 ring-[#24344D]/30" : "border-white"}`} />
+            {FIOS.map((m) => (
+              <button key={m.cor} type="button" title={m.nome} aria-label={m.nome} onClick={() => setMetal(m.cor)} style={{ background: `radial-gradient(circle at 35% 30%, #fff8, ${m.cor} 45%, #0006)` }} className={`w-8 h-8 rounded-full border-2 shadow ${metal === m.cor ? "border-[#24344D] ring-2 ring-[#24344D]/30" : "border-white"}`} />
             ))}
             <input type="color" value={/^#/.test(metal) ? metal : "#c9a66b"} onChange={(e) => setMetal(e.target.value)} className="w-9 h-9 rounded-full" aria-label="Cor personalizada do metal" />
           </div>
-          <Faixa rotulo="Quantidade de furos" valor={aneis} min={14} max={44} step={2} onChange={(v) => setAneis(par(v))} />
+          <Faixa rotulo="Quantidade de argolas" valor={aneis} min={10} max={40} step={1} onChange={setAneis} />
+          <Faixa rotulo="Espessura do caderno (mm)" valor={espessura} min={6} max={30} step={1} onChange={setEspessura} />
         </Bloco>
         <Bloco titulo="3. Capa">
           <div className="flex gap-2 flex-wrap">
@@ -128,7 +129,7 @@ export default function MockupCenasPage() {
       </div>
       <div className="order-1 lg:order-2 lg:sticky lg:top-[calc(var(--cab-h,70px)+12px)] flex flex-col gap-3">
         <div className="rounded-2xl border border-[#E8DFC8] bg-white p-2 shadow-sm">
-          <CenaMockup ref={stage} cena={cena} capaUrl={capaUrl} titulo={titulo} subtitulo={subtitulo} corCapa={corCapa} corDestaque={corDestaque} tipo={tipo} metal={metal} aneis={par(aneis)} guia={calib} />
+          <CenaMockup ref={stage} cena={cena} capaUrl={capaUrl} titulo={titulo} subtitulo={subtitulo} corCapa={corCapa} corDestaque={corDestaque} tipo={tipo} metal={metal} aneis={aneis} espessura={espessura} guia={calib} />
         </div>
         <button type="button" onClick={baixar} disabled={gerando} className="self-start inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#8f1d2c] text-white font-semibold disabled:opacity-60"><MdDownload size={18} /> {gerando ? "Gerando…" : "Baixar PNG"}</button>
       </div>

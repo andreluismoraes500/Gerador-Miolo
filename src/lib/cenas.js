@@ -159,22 +159,16 @@ export const PRESETS_CENA = [
     lighting: { lightAngle: 135, highlightOpacity: 0.22, shadowOpacity: 0.3, paperTexture: "smooth", ambientTint: "#ffffff" } },
 ].map((p) => ({ ...p, thumbnailUrl: p.backgroundUrl }));
 
-export const METAIS = {
-  silver: { nome: "Prata", c: ["#fbfbfd", "#b8bec8", "#6a7079"] },
-  gold: { nome: "Dourado", c: ["#fff3c4", "#d6aa3c", "#86600f"] },
-  "rose-gold": { nome: "Ouro rosé", c: ["#fee3da", "#d9977f", "#8a5240"] },
-  black: { nome: "Preto", c: ["#7a7a80", "#2c2c30", "#09090b"] },
-  bronze: { nome: "Bronze", c: ["#f2cc98", "#a9713a", "#5b3817"] },
-};
+// Cores do fio (as mesmas do mockup de agenda anterior).
+export const FIOS = [
+  { nome: "Branco", cor: "#f4f4f2" }, { nome: "Prata", cor: "#c4c8ce" }, { nome: "Dourado", cor: "#d4a63c" }, { nome: "Rosé gold", cor: "#d9a08f" },
+  { nome: "Cobre", cor: "#b8693a" }, { nome: "Preto", cor: "#26272b" }, { nome: "Azul", cor: "#2f6fd0" }, { nome: "Rosa", cor: "#e86a9a" },
+  { nome: "Vermelho", cor: "#c9243a" }, { nome: "Verde", cor: "#3f9a6a" }, { nome: "Roxo", cor: "#7b5cc4" }, { nome: "Laranja", cor: "#ef8a2f" },
+];
+const NOMES_METAL = { silver: "#c4c8ce", gold: "#d4a63c", "rose-gold": "#d9a08f", black: "#26272b", bronze: "#b8693a" };
+// Aceita nome (silver/gold/rose-gold/black/bronze) ou cor #hex.
+export const corMetal = (m) => NOMES_METAL[m] || (/^#[0-9a-f]{3,6}$/i.test(m) ? m : "#d4a63c");
 
-// Aceita chave de METAIS ou cor hex (#c9a66b): gera luz/meio/sombra automaticamente.
-export function tonsMetal(m) {
-  if (METAIS[m]) return METAIS[m].c;
-  const h = /^#[0-9a-f]{6}$/i.test(m) ? m : "#c9a66b";
-  const n = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-  const mix = (t, k) => "#" + n.map((v) => Math.round(v + (t - v) * k).toString(16).padStart(2, "0")).join("");
-  return [mix(255, 0.7), h, mix(0, 0.58)];
-}
 export const razao = (s) => { const [a, b] = String(s).split("/").map(Number); return a / b; };
 
 // Texturas sutis de papel (SVG como imagem de fundo, misturadas com multiply).
