@@ -1,5 +1,5 @@
 // Um cartaz de supermercado desenhado em milímetros (4 layouts × retrato/paisagem).
-import { claro, escuro } from "../../lib/mockupAgenda";
+import { claro, escuro } from "../../lib/cores";
 import { useEffect, useState } from "react";
 import { fitTexto, limparCacheMedida, splitPreco } from "../../lib/cartaz";
 
