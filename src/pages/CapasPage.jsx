@@ -1,4 +1,5 @@
 // Capas: edição direta (arrastar textos), mala direta por CSV e molde de corte (frente e verso).
+import NumInput from "../components/ui/NumInput";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import { MdAdd, MdContentCopy, MdDeleteOutline, MdUploadFile, MdChevronLeft, MdChevronRight, MdRestartAlt } from "react-icons/md";
@@ -229,7 +230,7 @@ export default function CapasPage() {
                 <Faixa rotulo="Tamanho da letra" valor={item.tam} min={6} max={300} un=" pt" onChange={(v) => setItem({ tam: v })} />
                 <div className="flex items-center gap-2 text-xs text-[#24344D]">
                   <span className="font-semibold">Digite o tamanho:</span>
-                  <input type="number" min={4} max={600} value={item.tam} className="w-20 rounded-lg border border-[#D8CBA8] bg-white px-2 py-1 text-sm text-center" onChange={(e) => setItem({ tam: Math.max(4, Math.min(600, Number(e.target.value) || 4)) })} /> pt
+                  <NumInput min={4} max={600} value={item.tam} className="w-20 rounded-lg border border-[#D8CBA8] bg-white px-2 py-1 text-sm text-center" onChange={(e) => setItem({ tam: Math.max(4, Math.min(600, Number(e.target.value) || 4)) })} /> pt
                   <button type="button" className="px-2 py-1 rounded-lg border border-[#D8CBA8] bg-white" onClick={() => setItem({ tam: Math.max(4, item.tam - 2) })}>A−</button>
                   <button type="button" className="px-2 py-1 rounded-lg border border-[#D8CBA8] bg-white" onClick={() => setItem({ tam: Math.min(600, item.tam + 2) })}>A+</button>
                 </div>
@@ -348,9 +349,9 @@ export default function CapasPage() {
             </div>
             <label className="flex items-center gap-2 text-xs text-[#24344D]"><input type="checkbox" checked={c.moldeFrente} onChange={(e) => set({ moldeFrente: e.target.checked })} /> Imprimir o molde também na frente (por cima da arte)</label>
             <div className="grid grid-cols-3 gap-2">
-              <Campo rotulo="Placa largura (mm)"><input type="number" className={entrada} value={c.placaW} onChange={(e) => set({ placaW: Math.max(40, Number(e.target.value) || 0) })} /></Campo>
-              <Campo rotulo="Placa altura (mm)"><input type="number" className={entrada} value={c.placaH} onChange={(e) => set({ placaH: Math.max(40, Number(e.target.value) || 0) })} /></Campo>
-              <Campo rotulo="Dobra (mm)"><input type="number" step="0.5" className={entrada} value={c.dobra} onChange={(e) => set({ dobra: Math.max(5, Number(e.target.value) || 0) })} /></Campo>
+              <Campo rotulo="Placa largura (mm)"><NumInput className={entrada} value={c.placaW} onChange={(e) => set({ placaW: Math.max(40, Number(e.target.value) || 0) })} /></Campo>
+              <Campo rotulo="Placa altura (mm)"><NumInput className={entrada} value={c.placaH} onChange={(e) => set({ placaH: Math.max(40, Number(e.target.value) || 0) })} /></Campo>
+              <Campo rotulo="Dobra (mm)"><NumInput step="0.5" className={entrada} value={c.dobra} onChange={(e) => set({ dobra: Math.max(5, Number(e.target.value) || 0) })} /></Campo>
             </div>
             <div className="flex items-center gap-3">
               <Campo rotulo="Cor do molde"><input type="color" className="h-8 w-14 rounded" value={c.corMolde} onChange={(e) => set({ corMolde: e.target.value })} /></Campo>

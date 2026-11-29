@@ -1,5 +1,6 @@
 // Cartão de visita: frente e verso alinhados para impressão em duplex.
 // Você digita a quantidade e a página monta as folhas automaticamente.
+import NumInput from "../components/ui/NumInput";
 import { useMemo, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import { MdPrint, MdUploadFile } from "react-icons/md";
@@ -179,7 +180,7 @@ export default function CartaoVisitaPage() {
           <Painel titulo="🖨️ Impressão automática">
             <BotaoPadrao onClick={() => { cartaoCfg.resetar(["tamanho", "sangria", "quantidade", "papel", "margem", "espaco", "marcas", "ajusteX", "ajusteY", "orientacao", "ajusteF", "ajusteV"]); toast.success("Medidas padrão restauradas"); }} />
             <div className="grid gap-3 sm:grid-cols-3">
-              <Campo rotulo="Quantidade de cartões"><input type="number" min={1} max={20000} className={`${entrada} text-lg font-bold`} value={c.quantidade} onChange={(e) => set({ quantidade: Math.max(1, Math.min(20000, Number(e.target.value) || 1)) })} /></Campo>
+              <Campo rotulo="Quantidade de cartões"><NumInput min={1} max={20000} className={`${entrada} text-lg font-bold`} value={c.quantidade} onChange={(e) => set({ quantidade: Math.max(1, Math.min(20000, Number(e.target.value) || 1)) })} /></Campo>
               <Campo rotulo="Tamanho do cartão"><select className={entrada} value={c.tamanho} onChange={(e) => set({ tamanho: e.target.value })}>{Object.entries(TAMANHOS).map(([k, v]) => <option key={k} value={k}>{v.nome}</option>)}</select></Campo>
               <Campo rotulo="Papel"><select className={entrada} value={c.papel} onChange={(e) => set({ papel: e.target.value })}>{Object.entries(PAPEIS).map(([k, v]) => <option key={k} value={k}>{v.nome}</option>)}</select></Campo>
             </div>
@@ -193,8 +194,8 @@ export default function CartaoVisitaPage() {
               ) : <span className="text-red-700">O cartão não cabe nessa folha com essas margens.</span>}
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
-              <Campo rotulo="Margem da folha (mm)"><input type="number" min={0} max={30} className={entrada} value={c.margem} onChange={(e) => set({ margem: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
-              <Campo rotulo="Espaço entre cartões (mm)"><input type="number" min={0} max={20} className={entrada} value={c.espaco} onChange={(e) => set({ espaco: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
+              <Campo rotulo="Margem da folha (mm)"><NumInput min={0} max={30} className={entrada} value={c.margem} onChange={(e) => set({ margem: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
+              <Campo rotulo="Espaço entre cartões (mm)"><NumInput min={0} max={20} className={entrada} value={c.espaco} onChange={(e) => set({ espaco: Math.max(0, Number(e.target.value) || 0) })} /></Campo>
               <Campo rotulo="Sangria (mm)"><select className={entrada} value={c.sangria} onChange={(e) => set({ sangria: Number(e.target.value) })}><option value={0}>Sem sangria</option><option value={1}>1 mm</option><option value={2}>2 mm</option><option value={3}>3 mm</option></select></Campo>
             </div>
             <div className="flex flex-wrap gap-x-6 gap-y-2 items-end">
@@ -204,8 +205,8 @@ export default function CartaoVisitaPage() {
             </div>
             {c.verso && (
               <div className="grid gap-3 sm:grid-cols-2">
-                <Campo rotulo="Ajuste fino do verso — horizontal (mm)" dica="Se o verso sair deslocado, compense aqui (use décimos, ex.: 0.5)."><input type="number" step={0.1} className={entrada} value={c.ajusteX} onChange={(e) => set({ ajusteX: Number(e.target.value) || 0 })} /></Campo>
-                <Campo rotulo="Ajuste fino do verso — vertical (mm)"><input type="number" step={0.1} className={entrada} value={c.ajusteY} onChange={(e) => set({ ajusteY: Number(e.target.value) || 0 })} /></Campo>
+                <Campo rotulo="Ajuste fino do verso — horizontal (mm)" dica="Se o verso sair deslocado, compense aqui (use décimos, ex.: 0.5)."><NumInput step={0.1} className={entrada} value={c.ajusteX} onChange={(e) => set({ ajusteX: Number(e.target.value) || 0 })} /></Campo>
+                <Campo rotulo="Ajuste fino do verso — vertical (mm)"><NumInput step={0.1} className={entrada} value={c.ajusteY} onChange={(e) => set({ ajusteY: Number(e.target.value) || 0 })} /></Campo>
               </div>
             )}
             <p className="text-[11px] text-[#8B6A1F]">Na janela de impressão escolha <b>frente e verso (duplex)</b> e escala <b>100%</b> (sem “ajustar à página”). Sem duplex: imprima as páginas ímpares, vire as folhas e imprima as pares.</p>
