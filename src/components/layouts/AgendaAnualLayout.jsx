@@ -228,13 +228,13 @@ function Contatos({ cfg, props }) {
       </Shell>
     );
   }
-  const cols = "33% 23% 29% 15%";
+  const cols = "31% 24% 28% 17%";
   return (
     <Shell cfg={cfg} props={props}>
       <Titulo cfg={cfg}>Contatos</Titulo>
       <div className="flex-1 min-h-0 flex flex-col" style={{ border: `0.35mm solid ${mix(cfg.cor, 0.3)}`, borderRadius: "2.5mm", overflow: "hidden", marginBottom: "6mm" }}>
         <div style={{ display: "grid", gridTemplateColumns: cols, background: cfg.cor, color: "#fff", fontWeight: 700, fontSize: fs("3mm"), letterSpacing: "0.2mm" }}>
-          {["Nome", "Telefone", "E-mail", "Aniversário"].map((t) => <div key={t} style={{ padding: "2mm 2.4mm" }}>{t}</div>)}
+          {["Nome", "Telefone", "E-mail", "Aniv."].map((t) => <div key={t} style={{ padding: "2mm 2mm", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{t}</div>)}
         </div>
         {Array.from({ length: 16 }).map((_, k) => (
           <div key={k} className="flex-1" style={{ display: "grid", gridTemplateColumns: cols, borderTop: `0.25mm solid ${linha}`, background: k % 2 ? mix(cfg.cor, 0.95) : "transparent" }}>
