@@ -202,49 +202,21 @@ function Anotacoes({ item, cfg, props }) {
   );
 }
 
-const ALFA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-function Contatos({ item, cfg, props }) {
-  const n = Math.max(1, item?.n || 1); const i = item?.i || 0;
-  const por = Math.ceil(26 / n);
-  const grupo = ALFA.slice(i * por, i * por + por);
-  const sub = grupo.length > 1 ? `${grupo[0]} – ${grupo[grupo.length - 1]}` : grupo[0] || "";
+function Contatos({ cfg, props }) {
   const filete = `0.25mm solid ${mix(cfg.cor, 0.6)}`;
-  if (cfg.contatosModelo === "fichas") {
-    return (
-      <Shell cfg={cfg} props={props}>
-        <Titulo cfg={cfg} sub={sub ? `Contatos · ${sub}` : "Pessoas importantes"}>Contatos</Titulo>
-        <div className="grid grid-cols-2 gap-3 flex-1 min-h-0" style={{ gridAutoRows: "1fr", marginBottom: "6mm" }}>
-          {Array.from({ length: 8 }).map((_, k) => (
-            <Caixa key={k} cfg={cfg} flex>
-              {["Nome", "Telefone", "E-mail", "Endereço", "Aniversário"].map((r) => (
-                <div key={r} className="flex-1 flex items-end" style={{ borderBottom: `0.25mm solid ${mix(cfg.cor, 0.6)}`, fontSize: fs("2.4mm"), color: "#9a9aa5" }}>{r}</div>
-              ))}
-            </Caixa>
-          ))}
-        </div>
-      </Shell>
-    );
-  }
+  const cols = "32% 24% 29% 15%";
   return (
     <Shell cfg={cfg} props={props}>
-      <Titulo cfg={cfg} sub={sub ? `Letras ${sub}` : "Agenda telefônica"}>Contatos</Titulo>
-      <div className="flex flex-1 min-h-0" style={{ marginBottom: "6mm", gap: "2mm" }}>
-        <div className="flex-1 min-w-0 flex flex-col" style={{ border: `0.3mm solid ${mix(cfg.cor, 0.35)}`, borderRadius: "2.5mm", overflow: "hidden" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "34% 24% 27% 15%", background: mix(cfg.cor, 0.78), fontWeight: 700, fontSize: fs("3mm") }}>
-            {["Nome", "Telefone", "E-mail", "Aniv."].map((t) => <div key={t} style={{ padding: "1.6mm 2mm" }}>{t}</div>)}
+      <Titulo cfg={cfg}>Contatos</Titulo>
+      <div className="flex-1 min-h-0 flex flex-col" style={{ border: `0.3mm solid ${mix(cfg.cor, 0.35)}`, borderRadius: "2.5mm", overflow: "hidden", marginBottom: "6mm" }}>
+        <div style={{ display: "grid", gridTemplateColumns: cols, background: mix(cfg.cor, 0.78), fontWeight: 700, fontSize: fs("3mm") }}>
+          {["Nome", "Telefone", "E-mail", "Aniversário"].map((t) => <div key={t} style={{ padding: "1.6mm 2mm" }}>{t}</div>)}
+        </div>
+        {Array.from({ length: 16 }).map((_, k) => (
+          <div key={k} className="flex-1" style={{ display: "grid", gridTemplateColumns: cols, borderTop: filete }}>
+            {[0, 1, 2, 3].map((j) => <div key={j} style={{ borderLeft: j ? filete : "none" }} />)}
           </div>
-          {Array.from({ length: 15 }).map((_, k) => (
-            <div key={k} className="flex-1" style={{ display: "grid", gridTemplateColumns: "34% 24% 27% 15%", borderTop: filete, background: k % 2 ? mix(cfg.cor, 0.95) : "transparent" }}>
-              {[0, 1, 2, 3].map((j) => <div key={j} style={{ borderLeft: j ? filete : "none" }} />)}
-            </div>
-          ))}
-        </div>
-        <div className="shrink-0 flex flex-col justify-between" style={{ width: "6mm" }}>
-          {ALFA.map((l) => {
-            const on = grupo.includes(l);
-            return <div key={l} className="flex-1 flex items-center justify-center" style={{ background: on ? cfg.cor : "transparent", color: on ? "#fff" : "#b5b5c0", fontWeight: 700, fontSize: fs("2.6mm"), borderRadius: "1mm", margin: "0.15mm 0" }}>{l}</div>;
-          })}
-        </div>
+        ))}
       </div>
     </Shell>
   );
@@ -691,7 +663,7 @@ export function PaginaAnual({ item, cfg: cfg0, ...props }) {
     case "planAnual": return <PlanAnual item={item} {...c} />;
     case "planAnualLista": return <PlanAnual item={item} lista {...c} />;
     case "anotacoes": return <Anotacoes item={item} {...c} />;
-    case "contatos": return <Contatos item={item} {...c} />;
+    case "contatos": return <Contatos {...c} />;
     case "dia": return <Dia item={item} {...c} />;
     case "diaLinhas": return <DiaLinhas item={item} {...c} />;
     case "mesGrade": return <MesGrade item={item} {...c} />;
