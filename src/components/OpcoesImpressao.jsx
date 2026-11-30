@@ -419,15 +419,10 @@ export function AgendaAnualOpcoes({ fixo = false }) {
       <div className="rounded-lg border border-[#E8DFC8] bg-white p-2.5 flex flex-wrap items-end gap-3">
         <div className="font-semibold basis-full">📇 Páginas de contatos <span className="font-normal text-[#8B6A1F]">(0 = não incluir)</span></div>
         {num("contatosPag", 0, 26, "Quantidade de páginas")}
-        <label className="flex flex-col gap-1">Modelo
-          <select value={c.contatosModelo} onChange={(e) => agendaAnualCfg.set({ contatosModelo: e.target.value })} className={sel}>
-            <option value="lista">Lista A–Z com abas de letras</option><option value="fichas">Fichas (nome, telefone, e-mail, endereço)</option>
-          </select></label>
         <label className="flex flex-col gap-1">Onde
           <select value={c.contatosPos} onChange={(e) => agendaAnualCfg.set({ contatosPos: e.target.value })} className={sel}>
             <option value="fim">No final da agenda</option><option value="inicio">No início (antes dos meses)</option>
           </select></label>
-        {c.contatosModelo === "lista" && c.contatosPag > 0 && <span className="text-[11px] text-[#8B6A1F] basis-full">As letras A–Z são divididas entre as páginas ({Math.ceil(26 / c.contatosPag)} letra(s) por página).</span>}
       </div>
       <div className="flex flex-wrap items-end gap-3">
         <label className="flex flex-col gap-1">Calendários

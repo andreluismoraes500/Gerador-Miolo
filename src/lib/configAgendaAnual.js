@@ -41,7 +41,6 @@ export const agendaAnualCfg = criarStore("agenda-anual-cfg", {
   mbSoMeus: false,
   extrasSel: {}, // páginas extras desmarcadas (id → false); vazio = todas
   contatosPag: 0, // páginas de contatos (0 = nenhuma)
-  contatosModelo: "lista", // lista (A–Z com abas) | fichas
   contatosPos: "fim", // fim | inicio
   anotacoesFim: 2,
 });
@@ -119,7 +118,7 @@ function montarPaginasAnualBase(cfg) {
   }
   for (let i = 0; i < cfg.anotacoesIni; i += 1) p.push({ tipo: "anotacoes" });
 
-  const contatos = () => { for (let i = 0; i < (cfg.contatosPag || 0); i += 1) p.push({ tipo: "contatos", i, n: cfg.contatosPag }); };
+  const contatos = () => { for (let i = 0; i < (cfg.contatosPag || 0); i += 1) p.push({ tipo: "contatos" }); };
   if (cfg.contatosPos === "inicio") contatos();
   if (cfg.extrasPlanner) EXTRAS.forEach((x) => { if (extraAtivo(cfg, x.id)) x.tipos.forEach((t) => p.push({ tipo: t })); });
 
