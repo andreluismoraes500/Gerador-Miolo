@@ -203,18 +203,42 @@ function Anotacoes({ item, cfg, props }) {
 }
 
 function Contatos({ cfg, props }) {
-  const filete = `0.25mm solid ${mix(cfg.cor, 0.6)}`;
-  const cols = "32% 24% 29% 15%";
+  const linha = mix(cfg.cor, 0.6);
+  if (cfg.contatosModelo === "cartoes") {
+    const Campo2 = ({ rotulo, grande }) => (
+      <div className="flex flex-col justify-between flex-1" style={{ borderBottom: `0.25mm solid ${linha}`, minWidth: 0, minHeight: 0 }}>
+        <span style={{ fontSize: fs("2.2mm"), letterSpacing: "0.3mm", textTransform: "uppercase", color: "#9a9aa5", fontWeight: grande ? 700 : 400 }}>{rotulo}</span>
+      </div>
+    );
+    return (
+      <Shell cfg={cfg} props={props}>
+        <Titulo cfg={cfg}>Contatos</Titulo>
+        <div className="grid grid-cols-2 flex-1 min-h-0" style={{ gridAutoRows: "1fr", gap: "3.5mm", marginBottom: "6mm" }}>
+          {Array.from({ length: 12 }).map((_, k) => (
+            <div key={k} className="flex min-h-0" style={{ borderRadius: "2.5mm", overflow: "hidden", border: `0.3mm solid ${mix(cfg.cor, 0.5)}`, background: mix(cfg.cor, 0.96) }}>
+              <div className="shrink-0" style={{ width: "2.4mm", background: cfg.cor }} />
+              <div className="flex-1 min-w-0 flex flex-col" style={{ padding: "1.4mm 3mm 1.6mm", gap: "0.6mm" }}>
+                <Campo2 rotulo="Nome" grande />
+                <div className="grid flex-1" style={{ gridTemplateColumns: "1fr 1fr", gap: "3mm" }}><Campo2 rotulo="Telefone" /><Campo2 rotulo="Aniversário" /></div>
+                <Campo2 rotulo="E-mail" />
+              </div>
+            </div>
+          ))}
+        </div>
+      </Shell>
+    );
+  }
+  const cols = "33% 23% 29% 15%";
   return (
     <Shell cfg={cfg} props={props}>
       <Titulo cfg={cfg}>Contatos</Titulo>
-      <div className="flex-1 min-h-0 flex flex-col" style={{ border: `0.3mm solid ${mix(cfg.cor, 0.35)}`, borderRadius: "2.5mm", overflow: "hidden", marginBottom: "6mm" }}>
-        <div style={{ display: "grid", gridTemplateColumns: cols, background: mix(cfg.cor, 0.78), fontWeight: 700, fontSize: fs("3mm") }}>
-          {["Nome", "Telefone", "E-mail", "Aniversário"].map((t) => <div key={t} style={{ padding: "1.6mm 2mm" }}>{t}</div>)}
+      <div className="flex-1 min-h-0 flex flex-col" style={{ border: `0.35mm solid ${mix(cfg.cor, 0.3)}`, borderRadius: "2.5mm", overflow: "hidden", marginBottom: "6mm" }}>
+        <div style={{ display: "grid", gridTemplateColumns: cols, background: cfg.cor, color: "#fff", fontWeight: 700, fontSize: fs("3mm"), letterSpacing: "0.2mm" }}>
+          {["Nome", "Telefone", "E-mail", "Aniversário"].map((t) => <div key={t} style={{ padding: "2mm 2.4mm" }}>{t}</div>)}
         </div>
         {Array.from({ length: 16 }).map((_, k) => (
-          <div key={k} className="flex-1" style={{ display: "grid", gridTemplateColumns: cols, borderTop: filete }}>
-            {[0, 1, 2, 3].map((j) => <div key={j} style={{ borderLeft: j ? filete : "none" }} />)}
+          <div key={k} className="flex-1" style={{ display: "grid", gridTemplateColumns: cols, borderTop: `0.25mm solid ${linha}`, background: k % 2 ? mix(cfg.cor, 0.95) : "transparent" }}>
+            {[0, 1, 2, 3].map((j) => <div key={j} style={{ borderLeft: j ? `0.25mm solid ${mix(cfg.cor, 0.72)}` : "none" }} />)}
           </div>
         ))}
       </div>

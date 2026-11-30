@@ -41,6 +41,7 @@ export const agendaAnualCfg = criarStore("agenda-anual-cfg", {
   mbSoMeus: false,
   extrasSel: {}, // páginas extras desmarcadas (id → false); vazio = todas
   contatosPag: 0, // páginas de contatos (0 = nenhuma)
+  contatosModelo: "lista", // lista | cartoes
   contatosPos: "fim", // fim | inicio
   anotacoesFim: 2,
 });
