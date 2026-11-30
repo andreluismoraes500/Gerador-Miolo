@@ -35,13 +35,14 @@ export const agendaAnualCfg = criarStore("agenda-anual-cfg", {
   mensagensBiblicas: false, // uma mensagem bíblica por página
   mbEscopo: "dias", // "dias" = só páginas dos dias/semanas · "todas" = todas as páginas internas
   mbPosicao: "rodape", // rodape | topo
-  mbEstilo: "elegante", // elegante | moldura
   mbOrdem: "embaralhar", // embaralhar | sequencia
   mbTemas: {}, // temas desmarcados (id → false)
   mbMeus: "", // versículos do usuário, um por linha: texto (Livro 1:1)
   mbSoMeus: false,
   extrasSel: {}, // páginas extras desmarcadas (id → false); vazio = todas
-  contatos: 3,
+  contatosPag: 0, // páginas de contatos (0 = nenhuma)
+  contatosModelo: "lista", // lista (A–Z com abas) | fichas
+  contatosPos: "fim", // fim | inicio
   anotacoesFim: 2,
 });
 
@@ -118,6 +119,8 @@ function montarPaginasAnualBase(cfg) {
   }
   for (let i = 0; i < cfg.anotacoesIni; i += 1) p.push({ tipo: "anotacoes" });
 
+  const contatos = () => { for (let i = 0; i < (cfg.contatosPag || 0); i += 1) p.push({ tipo: "contatos", i, n: cfg.contatosPag }); };
+  if (cfg.contatosPos === "inicio") contatos();
   if (cfg.extrasPlanner) EXTRAS.forEach((x) => { if (extraAtivo(cfg, x.id)) x.tipos.forEach((t) => p.push({ tipo: t })); });
 
   if (estilo === "planner") {
@@ -176,8 +179,8 @@ function montarPaginasAnualBase(cfg) {
     }
     fecha();
   }
-  if (estilo === "pop") for (let i = 0; i < cfg.contatos; i += 1) p.push({ tipo: "contatos" });
   for (let i = 0; i < cfg.anotacoesFim; i += 1) p.push({ tipo: "anotacoes" });
+  if (cfg.contatosPos !== "inicio") contatos();
   return p;
 }
 
