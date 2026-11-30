@@ -1,5 +1,6 @@
 import NumInput from "./ui/NumInput";
-import { agendaAnualCfg, montarPaginasAnual, ESTILOS } from "../lib/configAgendaAnual";
+import { TEMAS_MB, listaMensagens } from "../lib/mensagensBiblicas";
+import { agendaAnualCfg, montarPaginasAnual, ESTILOS, EXTRAS, extraAtivo } from "../lib/configAgendaAnual";
 import { devocionalCfg, montarPaginas, PALETAS, FONTES_TITULO } from "../lib/configDevocional";
 import { horarioCfg } from "../lib/configHorario";
 import { FORMATOS, LADOS, LADOS_WIRE, DICAS_LADOS, impressao } from "../lib/configImpressao";
@@ -361,7 +362,63 @@ export function AgendaAnualOpcoes({ fixo = false }) {
         {(dia || linhas) && chk("anotacoesMes", "Anotações a cada mês")}
         {chk("dados", "Página de dados")}
         {chk("planejamentoAnual", "Planejamento anual")}
-        {!dia && chk("extrasPlanner", "Páginas extras (roda da vida, logins…)")}
+        {chk("extrasPlanner", "Páginas extras (roda da vida, logins…)")}
+      </div>
+      {c.extrasPlanner && (
+        <div className="rounded-lg border border-[#E8DFC8] bg-white p-2.5">
+          <div className="font-semibold mb-1.5">Quais páginas extras entram? <span className="font-normal text-[#8B6A1F]">(ficam antes dos meses)</span></div>
+          <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+            {EXTRAS.map((x) => (
+              <label key={x.id} className="flex items-center gap-1">
+                <input type="checkbox" checked={extraAtivo(c, x.id)} onChange={(e) => agendaAnualCfg.set({ extrasSel: { ...(base.extrasSel || {}), [x.id]: e.target.checked } })} />{x.nome}
+                <span className="text-[#8B6A1F]">({x.tipos.length})</span>
+              </label>
+            ))}
+          </div>
+        </div>
+      )}
+      <div className="rounded-lg border border-[#E8DFC8] bg-white p-2.5 flex flex-col gap-2">
+        <label className="flex items-center gap-1.5 font-semibold">
+          <input type="checkbox" checked={!!c.mensagensBiblicas} onChange={(e) => agendaAnualCfg.set({ mensagensBiblicas: e.target.checked })} />
+          ✝ Mensagem bíblica em cada página <span className="font-normal text-[#8B6A1F]">(uma por página, sem repetir em sequência)</span>
+        </label>
+        {c.mensagensBiblicas && (
+          <>
+            <div className="flex flex-wrap gap-3 items-end">
+              <label className="flex flex-col gap-1">Em quais páginas
+                <select value={c.mbEscopo} onChange={(e) => agendaAnualCfg.set({ mbEscopo: e.target.value })} className={sel}>
+                  <option value="dias">Só nos dias / semanas</option><option value="todas">Em todas as páginas</option>
+                </select></label>
+              <label className="flex flex-col gap-1">Posição
+                <select value={c.mbPosicao} onChange={(e) => agendaAnualCfg.set({ mbPosicao: e.target.value })} className={sel}>
+                  <option value="rodape">Embaixo da página</option><option value="topo">No topo da página</option>
+                </select></label>
+              <label className="flex flex-col gap-1">Estilo
+                <select value={c.mbEstilo} onChange={(e) => agendaAnualCfg.set({ mbEstilo: e.target.value })} className={sel}>
+                  <option value="elegante">Elegante (filete e cruz)</option><option value="moldura">Moldura suave</option>
+                </select></label>
+              <label className="flex flex-col gap-1">Ordem
+                <select value={c.mbOrdem} onChange={(e) => agendaAnualCfg.set({ mbOrdem: e.target.value })} className={sel}>
+                  <option value="embaralhar">Variada (sorteio fixo)</option><option value="sequencia">Em sequência por tema</option>
+                </select></label>
+            </div>
+            <div>
+              <div className="font-semibold mb-1">Temas <span className="font-normal text-[#8B6A1F]">(desmarque os que não quiser)</span></div>
+              <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+                {TEMAS_MB.map((t) => (
+                  <label key={t.id} className="flex items-center gap-1">
+                    <input type="checkbox" disabled={c.mbSoMeus} checked={(c.mbTemas || {})[t.id] !== false} onChange={(e) => agendaAnualCfg.set({ mbTemas: { ...(base.mbTemas || {}), [t.id]: e.target.checked } })} />{t.nome}
+                  </label>
+                ))}
+              </div>
+            </div>
+            <label className="flex flex-col gap-1">Meus versículos <span className="font-normal text-[#8B6A1F]">(opcional · um por linha, no formato: texto (Livro 1:1) — use a tradução que preferir)</span>
+              <textarea rows={3} value={c.mbMeus} onChange={(e) => agendaAnualCfg.set({ mbMeus: e.target.value })} className="border rounded px-2 py-1 bg-white text-xs" placeholder="O Senhor é o meu pastor; nada me faltará. (Salmos 23:1)" />
+            </label>
+            <label className="flex items-center gap-1"><input type="checkbox" checked={!!c.mbSoMeus} onChange={(e) => agendaAnualCfg.set({ mbSoMeus: e.target.checked })} /> Usar só os meus versículos</label>
+            <p className="text-[11px] text-[#8B6A1F]">{listaMensagens(c).length} mensagens disponíveis · {montarPaginasAnual(c).filter((x) => x.vers != null).length} páginas com mensagem{listaMensagens(c).length && montarPaginasAnual(c).filter((x) => x.vers != null).length > listaMensagens(c).length ? " (as mensagens se repetem depois de acabar a lista)" : ""}.</p>
+          </>
+        )}
       </div>
       <div className="flex flex-wrap items-end gap-3">
         <label className="flex flex-col gap-1">Calendários

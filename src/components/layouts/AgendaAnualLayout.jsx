@@ -6,6 +6,7 @@ import { agendaAnualCfg } from "../../lib/configAgendaAnual";
 import { capaCfg } from "../../lib/capaCfg";
 import Watermark from "../Watermark";
 import Background from "../Background";
+import { mensagemDaPagina } from "../../lib/mensagensBiblicas";
 import {
   DIAS_PT, DIAS_EN, DIAS_ES, MESES_PT, MESES_EN, MESES_ES, dois, mix,
   semanaDoAno, celulasMes, cabecalhoSemana, mapaFeriados,
@@ -18,6 +19,27 @@ const fs = (v) => {
   return `${+(parseFloat(v) * k).toFixed(2)}mm`;
 };
 
+// Mensagem bíblica da página (opcional): elegante (filete + itálico) ou em moldura suave.
+function MensagemBiblica({ cfg }) {
+  const m = mensagemDaPagina(cfg, cfg._vers);
+  if (!m) return null;
+  const ornamento = <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "2.2mm", color: mix(cfg.cor, 0.15) }}>
+    <span style={{ height: "0.25mm", width: "14mm", background: mix(cfg.cor, 0.45) }} />
+    <svg width="3.4mm" height="3.4mm" viewBox="0 0 10 10"><path d="M5 0.5v9M2.2 3.2h5.6" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" fill="none" /></svg>
+    <span style={{ height: "0.25mm", width: "14mm", background: mix(cfg.cor, 0.45) }} />
+  </div>;
+  const moldura = cfg.mbEstilo === "moldura";
+  const len = m.texto.length;
+  const tam = len > 150 ? 3.1 : len > 95 ? 3.5 : 4;
+  return (
+    <div className="shrink-0 text-center" style={{ padding: moldura ? "2.2mm 6mm" : "1.2mm 12mm", margin: cfg.mbPosicao === "topo" ? "0 10mm 3mm" : "1mm 10mm 2mm", border: moldura ? `0.3mm solid ${mix(cfg.cor, 0.45)}` : "none", borderRadius: "3mm", background: moldura ? mix(cfg.cor, 0.93) : "transparent" }}>
+      {!moldura && ornamento}
+      <div style={{ fontFamily: cfg.fonteTitulo, fontStyle: "italic", fontSize: fs(`${tam}mm`), lineHeight: 1.35, color: "#4a4a55", margin: "1.2mm 0 0.8mm" }}>“{m.texto}”</div>
+      {m.ref && <div style={{ fontSize: fs("2.6mm"), letterSpacing: "0.35mm", textTransform: "uppercase", color: cfg.cor, fontWeight: 700 }}>{m.ref}</div>}
+    </div>
+  );
+}
+
 function Shell({ children, cfg, props, pad = "10mm", fundo }) {
   const { fontFamily, watermarkSrc, watermarkOpacity, backgroundSrc, backgroundOpacity, footerName, footerType, colorTheme, customColors = {}, footerHidden } = props;
   return (
@@ -25,7 +47,9 @@ function Shell({ children, cfg, props, pad = "10mm", fundo }) {
       style={{ backgroundColor: fundo || customColors.background || "#fff", fontFamily, color: TXT }}>
       {backgroundSrc && <Background src={backgroundSrc} opacity={backgroundOpacity} />}
       {watermarkSrc && <Watermark src={watermarkSrc} opacity={watermarkOpacity} />}
-      <div className="relative z-10 flex flex-col flex-1 min-h-0" style={{ padding: `${pad} ${pad} 0` }}>{children}</div>
+      {cfg._vers != null && cfg.mbPosicao === "topo" && <div className="relative z-10 shrink-0" style={{ paddingTop: "6mm" }}><MensagemBiblica cfg={cfg} /></div>}
+      <div className="relative z-10 flex flex-col flex-1 min-h-0" style={{ padding: `${cfg._vers != null && cfg.mbPosicao === "topo" ? "4mm" : pad} ${pad} 0` }}>{children}</div>
+      {cfg._vers != null && cfg.mbPosicao !== "topo" && <div className="relative z-10 shrink-0"><MensagemBiblica cfg={cfg} /></div>}
       <div className="relative z-10 shrink-0">
         <Footer name={footerName} type={footerType} colorTheme={colorTheme} customColors={customColors} fontFamily={fontFamily} hidden={footerHidden} />
       </div>
@@ -402,6 +426,43 @@ function Registros({ cfg, props }) {
   );
 }
 
+function Aniversarios({ cfg, props }) {
+  return (
+    <Shell cfg={cfg} props={props}>
+      <Titulo cfg={cfg} sub="Nunca mais esqueça uma data">Aniversários</Titulo>
+      <div className="grid grid-cols-3 gap-2 flex-1 min-h-0" style={{ gridAutoRows: "1fr", marginBottom: "6mm" }}>
+        {MESES_PT.map((m) => (
+          <div key={m} className="flex flex-col min-h-0" style={{ border: `0.3mm solid ${mix(cfg.cor, 0.35)}`, borderRadius: "2mm", overflow: "hidden" }}>
+            <div style={{ background: mix(cfg.cor, 0.78), fontWeight: 700, fontSize: fs("3mm"), padding: "1mm 2mm", textAlign: "center" }}>{m}</div>
+            {Array.from({ length: 5 }).map((_, i) => <div key={i} className="flex-1" style={{ borderTop: i ? `0.25mm solid ${mix(cfg.cor, 0.6)}` : "none" }} />)}
+          </div>
+        ))}
+      </div>
+    </Shell>
+  );
+}
+
+function Habitos({ cfg, props }) {
+  const dias = Array.from({ length: 31 }, (_, i) => i + 1);
+  return (
+    <Shell cfg={cfg} props={props}>
+      <Titulo cfg={cfg} sub="Marque a cada dia do mês">Rastreador de hábitos</Titulo>
+      <div className="flex-1 min-h-0 flex flex-col" style={{ border: `0.3mm solid ${mix(cfg.cor, 0.35)}`, borderRadius: "2.5mm", overflow: "hidden", marginBottom: "6mm" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "26mm repeat(31, 1fr)", background: mix(cfg.cor, 0.78), fontWeight: 700, fontSize: fs("2.2mm") }}>
+          <div style={{ padding: "1.4mm 2mm", fontSize: fs("3mm") }}>Hábito</div>
+          {dias.map((d) => <div key={d} style={{ textAlign: "center", padding: "1.6mm 0" }}>{d}</div>)}
+        </div>
+        {Array.from({ length: 16 }).map((_, i) => (
+          <div key={i} className="flex-1" style={{ display: "grid", gridTemplateColumns: "26mm repeat(31, 1fr)", borderTop: `0.25mm solid ${mix(cfg.cor, 0.6)}` }}>
+            <div />
+            {dias.map((d) => <div key={d} style={{ borderLeft: `0.25mm solid ${mix(cfg.cor, 0.6)}` }} />)}
+          </div>
+        ))}
+      </div>
+    </Shell>
+  );
+}
+
 function MesObjetivos({ item, cfg, props }) {
   return (
     <Shell cfg={cfg} props={props}>
@@ -592,7 +653,8 @@ function MesReflexaoRef({ item, cfg, props }) {
 }
 
 /* ---------- Despachante ---------- */
-export function PaginaAnual({ item, cfg, ...props }) {
+export function PaginaAnual({ item, cfg: cfg0, ...props }) {
+  const cfg = item.vers != null ? { ...cfg0, _vers: item.vers } : cfg0;
   const c = { cfg, props };
   switch (item.tipo) {
     case "capa": return <Capa {...c} />;
@@ -617,6 +679,8 @@ export function PaginaAnual({ item, cfg, ...props }) {
       return <ListaGrade {...c} titulo="Viagens" sub="Planejamento" colunas={[["Destino", "30%"], ["Data", "20%"], ["Orçamento", "20%"], ["Notas", "30%"]]} linhas={12} />;
     case "consultas": return <ListaGrade {...c} titulo="Consultas e exames" colunas={[["Data", "16%"], ["Profissional/Exame", "34%"], ["Local", "26%"], ["Resultado", "24%"]]} />;
     case "registros": return <Registros {...c} />;
+    case "aniversarios": return <Aniversarios {...c} />;
+    case "habitos": return <Habitos {...c} />;
     case "mesObjetivos": return <MesObjetivos item={item} {...c} />;
     case "mesPlanejamento": return <MesPlanejamento item={item} {...c} />;
     case "mesFinanceiro": return <MesFinanceiro item={item} {...c} />;
