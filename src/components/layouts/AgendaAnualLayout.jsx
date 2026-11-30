@@ -19,20 +19,14 @@ const fs = (v) => {
   return `${+(parseFloat(v) * k).toFixed(2)}mm`;
 };
 
-// Mensagem bíblica da página (opcional): elegante (filete + itálico) ou em moldura suave.
+// Mensagem bíblica da página (opcional): só o texto em itálico e a referência.
 function MensagemBiblica({ cfg }) {
   const m = mensagemDaPagina(cfg, cfg._vers);
   if (!m) return null;
-  const ornamento = <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "2.2mm", color: mix(cfg.cor, 0.15) }}>
-    <span style={{ height: "0.25mm", width: "14mm", background: mix(cfg.cor, 0.45) }} />
-    <svg width="3.4mm" height="3.4mm" viewBox="0 0 10 10"><path d="M5 0.5v9M2.2 3.2h5.6" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" fill="none" /></svg>
-    <span style={{ height: "0.25mm", width: "14mm", background: mix(cfg.cor, 0.45) }} />
-  </div>;
   const len = m.texto.length;
   const tam = len > 150 ? 3.1 : len > 95 ? 3.5 : 4;
   return (
-    <div className="shrink-0 text-center" style={{ padding: "1.2mm 12mm", margin: cfg.mbPosicao === "topo" ? "0 10mm 3mm" : "1mm 10mm 2mm" }}>
-      {ornamento}
+    <div className="shrink-0 text-center" style={{ padding: "1.2mm 12mm", margin: cfg.mbPosicao === "topo" ? "0 10mm 3mm" : "3mm 10mm 2mm" }}>
       <div style={{ fontFamily: cfg.fonteTitulo, fontStyle: "italic", fontSize: fs(`${tam}mm`), lineHeight: 1.35, color: "#4a4a55", margin: "1.2mm 0 0.8mm" }}>“{m.texto}”</div>
       {m.ref && <div style={{ fontSize: fs("2.6mm"), letterSpacing: "0.35mm", textTransform: "uppercase", color: cfg.cor, fontWeight: 700 }}>{m.ref}</div>}
     </div>
