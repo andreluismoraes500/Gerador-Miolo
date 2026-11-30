@@ -32,9 +32,34 @@ export const agendaAnualCfg = criarStore("agenda-anual-cfg", {
   planejamentoAnual: true,
   anotacoesIni: 1,
   extrasPlanner: true,
+  mensagensBiblicas: false, // uma mensagem bíblica por página
+  mbEscopo: "dias", // "dias" = só páginas dos dias/semanas · "todas" = todas as páginas internas
+  mbPosicao: "rodape", // rodape | topo
+  mbEstilo: "elegante", // elegante | moldura
+  mbOrdem: "embaralhar", // embaralhar | sequencia
+  mbTemas: {}, // temas desmarcados (id → false)
+  mbMeus: "", // versículos do usuário, um por linha: texto (Livro 1:1)
+  mbSoMeus: false,
+  extrasSel: {}, // páginas extras desmarcadas (id → false); vazio = todas
   contatos: 3,
   anotacoesFim: 2,
 });
+
+// Páginas extras que o usuário pode incluir (todas, por padrão) em qualquer estilo de agenda.
+export const EXTRAS = [
+  { id: "roda", nome: "Roda da vida", tipos: ["roda"] },
+  { id: "desejos", nome: "Meus desejos", tipos: ["desejos"] },
+  { id: "objetivos", nome: "Objetivos e metas", tipos: ["objetivos1", "objetivos2", "objetivos3"] },
+  { id: "habitos", nome: "Rastreador de hábitos", tipos: ["habitos"] },
+  { id: "aniversarios", nome: "Aniversários", tipos: ["aniversarios"] },
+  { id: "logins", nome: "Logins e senhas", tipos: ["logins1", "logins2"] },
+  { id: "livros", nome: "Livros e cursos", tipos: ["livros"] },
+  { id: "filmes", nome: "Filmes e séries", tipos: ["filmes"] },
+  { id: "viagens", nome: "Viagens", tipos: ["viagens1", "viagens2"] },
+  { id: "consultas", nome: "Consultas e exames", tipos: ["consultas"] },
+  { id: "registros", nome: "Registros especiais", tipos: ["registros"] },
+];
+export const extraAtivo = (cfg, id) => (cfg.extrasSel || {})[id] !== false;
 
 /* ---------- nomes ---------- */
 export const DIAS_PT = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
@@ -82,7 +107,7 @@ export function mapaFeriados(ano) {
 /* ---------- lista de páginas ---------- */
 const diasDoMes = (ano, mes) => new Date(ano, mes + 1, 0).getDate();
 
-export function montarPaginasAnual(cfg) {
+function montarPaginasAnualBase(cfg) {
   const { ano, estilo } = cfg;
   const p = [{ tipo: "capa" }];
   if (cfg.dados) p.push({ tipo: "dados" });
@@ -93,10 +118,9 @@ export function montarPaginasAnual(cfg) {
   }
   for (let i = 0; i < cfg.anotacoesIni; i += 1) p.push({ tipo: "anotacoes" });
 
+  if (cfg.extrasPlanner) EXTRAS.forEach((x) => { if (extraAtivo(cfg, x.id)) x.tipos.forEach((t) => p.push({ tipo: t })); });
+
   if (estilo === "planner") {
-    if (cfg.extrasPlanner) {
-      ["roda", "desejos", "objetivos1", "objetivos2", "objetivos3", "logins1", "logins2", "livros", "filmes", "viagens1", "viagens2", "consultas", "registros"].forEach((t) => p.push({ tipo: t }));
-    }
     if (cfg.ref) p.splice(p.findIndex((x) => x.tipo === "dados"), 1, { tipo: "dadosRef" }); // modelo "Planner Datado"
     for (let m = 0; m < 12; m += 1) {
       p.push({ tipo: cfg.ref ? "mesObjetivosRef" : "mesObjetivos", mes: m });
@@ -154,5 +178,16 @@ export function montarPaginasAnual(cfg) {
   }
   if (estilo === "pop") for (let i = 0; i < cfg.contatos; i += 1) p.push({ tipo: "contatos" });
   for (let i = 0; i < cfg.anotacoesFim; i += 1) p.push({ tipo: "anotacoes" });
+  return p;
+}
+
+const TIPOS_DIA = new Set(["dia", "diaLinhas", "semanaA", "semanaB"]);
+// Lista de páginas + (opcional) o número da mensagem bíblica de cada página.
+export function montarPaginasAnual(cfg) {
+  const p = montarPaginasAnualBase(cfg);
+  if (cfg.mensagensBiblicas) {
+    let n = 0;
+    p.forEach((it) => { if (it.tipo !== "capa" && (cfg.mbEscopo === "todas" || TIPOS_DIA.has(it.tipo))) { it.vers = n; n += 1; } });
+  }
   return p;
 }
