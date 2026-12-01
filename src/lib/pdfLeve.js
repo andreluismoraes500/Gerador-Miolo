@@ -54,18 +54,21 @@ export async function gerarPdfLeve({ paginas, formato = "a4", lados = "ambos", a
   const imp = { ...impressao.get(), ...(imp0 || {}) };
   if (f0.livro) imp.wire = false;
   const f = paisagem ? { ...f0, folha: [f0.folha[1], f0.folha[0]], cols: f0.rows, rows: f0.cols } : f0;
-  const lista = indices.filter((i) => paginas[i]);
+  // Repetir cada página N vezes seguidas (1,1,2,2,3,3… / 1,1,1,1,2,2,2,2…). Não vale para brochura (a ordem da imposição é fixa).
+  const rep = f0.livro ? 1 : Math.max(1, Math.min(20, Math.round(Number(imp.repetir) || 1)));
+  const lista = indices.filter((i) => paginas[i]).flatMap((i) => Array(rep).fill(i));
   const folhas = folhasDoLado(lista.length, f0, lados);
 
   const doc = await PDFDocument.create();
   doc.setTitle("Miolo para impressão");
   const embutidas = new Map();
-  const embutir = async (k) => {
-    if (!embutidas.has(k)) {
-      const buf = await (await fetch(paginas[lista[k]].url)).arrayBuffer();
-      embutidas.set(k, await doc.embedJpg(buf));
+  const embutir = async (k) => { // a mesma imagem é embutida uma vez só, mesmo repetida várias vezes
+    const src = lista[k];
+    if (!embutidas.has(src)) {
+      const buf = await (await fetch(paginas[src].url)).arrayBuffer();
+      embutidas.set(src, await doc.embedJpg(buf));
     }
-    return embutidas.get(k);
+    return embutidas.get(src);
   };
 
   // Extras: fundo (cor/imagem), marca d'água e stickers

@@ -52,7 +52,7 @@ export const DICAS_TAL = {
 };
 export const talImpressao = criarStore("talonario-impressao", { formato: "a4", copias: 1 });
 
-export const impressao = criarStore("impressao-lados", { lados: "ambos", formato: "a4", compensar: true, wire: false, wireMm: 12, wireLado: "auto", wireEspelhar: true });
+export const impressao = criarStore("impressao-lados", { lados: "ambos", formato: "a4", compensar: true, wire: false, wireMm: 12, wireLado: "auto", wireEspelhar: true, repetir: 1 });
 
 export const LADOS_WIRE = [
   { id: "auto", nome: "Automático (lado maior da página)" },

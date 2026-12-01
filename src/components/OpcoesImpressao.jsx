@@ -12,7 +12,7 @@ import { lerImagem } from "../lib/lerImagem";
 
 // Escolha de quais lados imprimir (para quem não tem impressora frente e verso).
 export function LadosImpressao({ compacto = false }) {
-  const { lados, formato, compensar, wire, wireMm, wireLado, wireEspelhar } = impressao.useStore();
+  const { lados, formato, compensar, wire, wireMm, wireLado, wireEspelhar, repetir } = impressao.useStore();
   const f = FORMATOS.find((x) => x.id === formato) || FORMATOS[0];
   const sel = "border border-[#D8CBA8] rounded-lg px-2.5 py-2 text-xs bg-[#FBF8F1] font-medium text-[#24344D] focus:outline-none focus:ring-2 focus:ring-[#B8933D]/40";
   return (
@@ -63,6 +63,17 @@ export function LadosImpressao({ compacto = false }) {
               )}
             </>
           )}
+        </div>
+      )}
+      {!f.livro && (
+        <div className={`flex flex-wrap items-center gap-x-3 gap-y-1 ${compacto ? "" : "rounded-lg border border-[#D8CBA8] bg-[#FBF8F1] px-3 py-2"}`}>
+          <label className="flex items-center gap-1.5 text-[11px] font-semibold text-[#24344D]">
+            Repetir cada página
+            <select value={repetir || 1} onChange={(e) => impressao.set({ repetir: Number(e.target.value) })} aria-label="Repetir cada página" className={sel}>
+              {[1, 2, 3, 4, 5, 6, 8, 10].map((n) => <option key={n} value={n}>{n === 1 ? "Não repetir" : `${n} vezes seguidas`}</option>)}
+            </select>
+          </label>
+          {(repetir || 1) > 1 && <span className="text-[11px] text-[#8B6A1F]">Ordem: {Array.from({ length: 3 }, (_, i) => Array(repetir).fill(i + 1).join(", ")).join(", ")}… (vale no PDF leve)</span>}
         </div>
       )}
       {!compacto && wire && !f.livro && <p className="text-[11px] text-[#8B6A1F] max-w-md">Wire-o: a página é reduzida um pouco para deixar a faixa de {wireMm} mm livre para os furos. {wireLado === "topo" ? "Em cima: vire a folha pela borda de cima (como calendário)." : "Com “inverter o lado no verso”, a faixa fica no mesmo lado físico da folha nos dois lados (use virar pela borda LONGA)."}</p>}
