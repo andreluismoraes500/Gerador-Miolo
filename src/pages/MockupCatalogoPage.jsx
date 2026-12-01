@@ -7,6 +7,7 @@ import MockupCatalogo from "../components/mockup/MockupCatalogo";
 import { COR_ELASTICO, COR_LIGA, LIGACOES, MODELOS_CAT } from "../lib/mockupCatalogo";
 import { lerImagem } from "../lib/lerImagem";
 
+const FUNDOS = [["Creme", "#fffdf8"], ["Branco", "#ffffff"], ["Rosa", "#fde8ee"], ["Azul bebê", "#e3f3fb"], ["Menta", "#e4f6ec"], ["Lavanda", "#eeeaf9"], ["Bege", "#f3e9db"], ["Cinza", "#eceef0"], ["Grafite", "#2b2d33"]];
 const Bloco = ({ n, titulo, children }) => (
   <section className="rounded-xl border border-[#E8DFC8] bg-white p-3.5 flex flex-col gap-2.5">
     <h3 className="text-sm font-bold text-[#24344D] flex items-center gap-2"><span className="w-6 h-6 rounded-full bg-[#24344D] text-white text-xs grid place-items-center">{n}</span>{titulo}</h3>
@@ -34,7 +35,9 @@ export default function MockupCatalogoPage() {
   const [elastico, setElastico] = useState(true);
   const [corEl, setCorEl] = useState(1);
   const [capa, setCapa] = useState("");
-  const [fundo, setFundo] = useState("grade");
+  const [corFundo, setCorFundo] = useState("#fffdf8");
+  const [grade, setGrade] = useState(true);
+  const [fundoUrl, setFundoUrl] = useState("");
   const [gerando, setGerando] = useState(false);
   const ref = useRef(null);
 
@@ -79,7 +82,7 @@ export default function MockupCatalogoPage() {
               {elastico && <Cores lista={COR_ELASTICO} sel={corEl} onSel={setCorEl} />}
             </Bloco>
           )}
-          <Bloco n={semElastico ? "3" : "4"} titulo="Sua capa e fundo">
+          <Bloco n={semElastico ? "3" : "4"} titulo="Sua capa">
             <div className="flex flex-wrap gap-2 items-center">
               <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#8B1D2C] text-white text-xs font-semibold cursor-pointer">
                 <MdUploadFile /> Enviar capa (imagem)
@@ -87,12 +90,30 @@ export default function MockupCatalogoPage() {
               </label>
               {capa && <button type="button" onClick={() => setCapa("")} className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B1D2C]"><MdDeleteOutline /> Usar capa de exemplo</button>}
             </div>
-            <div className="flex gap-1.5"><Chip ativo={fundo === "grade"} onClick={() => setFundo("grade")}>Fundo quadriculado</Chip><Chip ativo={fundo === "liso"} onClick={() => setFundo("liso")}>Fundo liso</Chip></div>
+          </Bloco>
+          <Bloco n={semElastico ? "4" : "5"} titulo="Fundo">
+            <div className="flex flex-wrap gap-2 items-center">
+              {FUNDOS.map(([nome, c]) => (
+                <button key={c} type="button" title={nome} aria-label={nome} onClick={() => { setCorFundo(c); setFundoUrl(""); }} className="flex flex-col items-center gap-1 w-[54px]">
+                  <span className={`w-8 h-8 rounded-full border ${corFundo === c && !fundoUrl ? "ring-2 ring-offset-2 ring-[#24344D]" : "border-[#D8CBA8]"}`} style={{ background: c }} />
+                  <span className="text-[9.5px] text-[#6B6458]">{nome}</span>
+                </button>
+              ))}
+              <label className="flex flex-col items-center gap-1 w-[54px] cursor-pointer"><input type="color" value={corFundo} onChange={(e) => { setCorFundo(e.target.value); setFundoUrl(""); }} className="w-8 h-8 p-0 border border-[#D8CBA8] rounded-full cursor-pointer" /><span className="text-[9.5px] text-[#6B6458]">Outra cor</span></label>
+            </div>
+            <label className="flex items-center gap-2 text-xs font-semibold text-[#24344D]"><input type="checkbox" checked={grade} onChange={(e) => setGrade(e.target.checked)} /> Mostrar quadriculado</label>
+            <div className="flex flex-wrap gap-2 items-center">
+              <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#D8CBA8] bg-white text-[#24344D] text-xs font-semibold cursor-pointer">
+                <MdUploadFile /> Usar uma foto de fundo
+                <input type="file" accept="image/*" className="hidden" onChange={async (e) => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; try { setFundoUrl(await lerImagem(f, 2000)); } catch { toast.error("Não consegui ler a imagem."); } }} />
+              </label>
+              {fundoUrl && <button type="button" onClick={() => setFundoUrl("")} className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B1D2C]"><MdDeleteOutline /> Tirar a foto</button>}
+            </div>
           </Bloco>
         </div>
         <div className="order-1 lg:order-2 flex flex-col gap-3 lg:sticky lg:top-[calc(var(--cab-h,64px)+8px)]">
           <div ref={ref} className="rounded-xl overflow-hidden border border-[#E8DFC8] shadow-sm bg-white">
-            <MockupCatalogo modelo={modelo} liga={m.id === "bloco" || m.id === "horizontal" || m.id === "aberto" ? "wireo" : liga} corLiga={COR_LIGA[cor][1]} elastico={!semElastico && elastico} corElastico={COR_ELASTICO[corEl][1]} capaUrl={capa} fundo={fundo} />
+            <MockupCatalogo modelo={modelo} liga={m.id === "bloco" || m.id === "horizontal" || m.id === "aberto" ? "wireo" : liga} corLiga={COR_LIGA[cor][1]} elastico={!semElastico && elastico} corElastico={COR_ELASTICO[corEl][1]} capaUrl={capa} corFundo={corFundo} grade={grade} fundoUrl={fundoUrl} />
           </div>
           <button type="button" onClick={baixar} disabled={gerando} className="inline-flex items-center justify-center gap-2 bg-[#8B1D2C] disabled:opacity-60 text-white font-semibold text-sm py-3 px-6 rounded-xl self-start">
             <MdDownload className="text-lg" /> {gerando ? "Gerando…" : "Baixar PNG"}
