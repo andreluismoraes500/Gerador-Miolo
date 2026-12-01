@@ -217,9 +217,33 @@ export function renderCarimbo(c, texto, ppp) {
 }
 
 // ---------- gravação no PDF ----------
-export async function gerarPdfNumerado({ bytes, carimbos, onProgresso }) {
+export const SAIDA_PADRAO = { modo: "original", total: 365, base: 1 };
+export const totalFinal = (saida, nSrc) => (saida.modo === "original" ? nSrc : Math.max(1, Math.min(5000, Math.round(Number(saida.total)) || nSrc)));
+export const paginaOrigem = (saida, pag, nSrc) => (saida.modo === "original" ? pag : saida.modo === "repetir" ? Math.min(nSrc, Math.max(1, Math.round(Number(saida.base)) || 1)) : ((pag - 1) % nSrc) + 1);
+export function diasDoAno(ano, semFds = false) {
+  let n = 0;
+  for (let d = new Date(ano, 0, 1, 12); d.getFullYear() === ano; d.setDate(d.getDate() + 1)) if (!semFds || (d.getDay() !== 0 && d.getDay() !== 6)) n++;
+  return n;
+}
+
+export async function gerarPdfNumerado({ bytes, carimbos, saida = SAIDA_PADRAO, onProgresso }) {
   const { PDFDocument, degrees } = await import("pdf-lib");
-  const pdf = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  let pdf = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  if (saida.modo !== "original") {
+    // monta um PDF novo com N páginas; o conteúdo de origem é embutido uma vez só e reaproveitado (arquivo continua leve)
+    const nSrc = pdf.getPageCount(), n = totalFinal(saida, nSrc);
+    const usados = [...new Set(Array.from({ length: n }, (_, i) => paginaOrigem(saida, i + 1, nSrc) - 1))];
+    const emb = await (async () => { const o = await PDFDocument.create(); const e = await o.embedPdf(pdf, usados); return { o, e }; })();
+    const rots = usados.map((i) => pdf.getPage(i).getRotation().angle);
+    for (let i = 0; i < n; i++) {
+      const j = usados.indexOf(paginaOrigem(saida, i + 1, nSrc) - 1), e = emb.e[j];
+      const pg = emb.o.addPage([e.width, e.height]);
+      pg.drawPage(e, { x: 0, y: 0, width: e.width, height: e.height });
+      if (rots[j]) pg.setRotation(degrees(rots[j]));
+      if (i % 25 === 0) { onProgresso?.(0.2 * (i / n)); await new Promise((r) => setTimeout(r)); }
+    }
+    pdf = emb.o;
+  }
   const pgs = pdf.getPages(), total = pgs.length;
   const ativos = carimbos.filter((c) => c.ativo);
   await Promise.all(ativos.map(carregarFonte));

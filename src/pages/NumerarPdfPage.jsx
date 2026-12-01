@@ -8,9 +8,10 @@ import NumInput from "../components/ui/NumInput";
 import { criarStore } from "../lib/storeSimples";
 import { FONTES_TODAS } from "../lib/fontes";
 import { abrirPdf } from "../lib/pdfPagina";
-import { CARIMBO_BASE, FORMATOS_DATA, MESES, MODELOS_RAPIDOS, SEMANA, TIPOS_SEQ, carregarFonte, criarCarimbo, gerarPdfNumerado, renderCarimbo, textoDaPagina, indiceNaSequencia } from "../lib/numerarPdf";
+import { lerCsv } from "../lib/capas";
+import { CARIMBO_BASE, SAIDA_PADRAO, diasDoAno, paginaOrigem, totalFinal, FORMATOS_DATA, MESES, MODELOS_RAPIDOS, SEMANA, TIPOS_SEQ, carregarFonte, criarCarimbo, gerarPdfNumerado, renderCarimbo, textoDaPagina, indiceNaSequencia } from "../lib/numerarPdf";
 
-const store = criarStore("numerarPdf.v1", { carimbos: [], sel: "" });
+const store = criarStore("numerarPdf.v1", { carimbos: [], sel: "", saida: SAIDA_PADRAO });
 const PT_MM = 25.4 / 72;
 const CORES = ["#e8636a", "#b8566b", "#8f1d2c", "#c9a24b", "#24344D", "#2f6f5e", "#6b5b4b", "#111111", "#ffffff"];
 const entrada = "w-full rounded-lg border border-[#D8CBA8] bg-white px-2.5 py-2 text-sm text-[#24344D]";
@@ -31,11 +32,12 @@ const Chips = ({ valor, opcoes, onChange }) => (
 );
 
 export default function NumerarPdfPage() {
-  const { carimbos, sel } = store.useStore();
+  const { carimbos, sel, saida } = store.useStore();
   const [arq, setArq] = useState(null);
   const [doc, setDoc] = useState(null);
-  const [total, setTotal] = useState(0);
-  const [pag, setPag] = useState(1);
+  const [nSrc, setNSrc] = useState(0);
+  const [anoAtalho, setAnoAtalho] = useState(new Date().getFullYear() + 1);
+  const [pagBruta, setPag] = useState(1);
   const [fundo, setFundo] = useState(null); // { url, w, h } (w,h em pontos)
   const [imgs, setImgs] = useState({});
   const [larg, setLarg] = useState(520);
@@ -44,6 +46,10 @@ export default function NumerarPdfPage() {
   const areaRef = useRef(null);
   const inputRef = useRef(null);
 
+  const total = totalFinal(saida, nSrc);
+  const pag = Math.max(1, Math.min(pagBruta, total || 1));
+  const srcPag = paginaOrigem(saida, pag, nSrc || 1);
+  const mudarSaida = (parc) => store.set({ saida: { ...store.get().saida, ...parc } });
   const c = carimbos.find((x) => x.id === sel) || null;
   const mudar = useCallback((parc) => store.set({ carimbos: store.get().carimbos.map((x) => (x.id === store.get().sel ? { ...x, ...parc } : x)) }), []);
 
@@ -52,7 +58,7 @@ export default function NumerarPdfPage() {
     if (!f) return;
     try {
       const d = await abrirPdf(f);
-      setArq(f); setDoc(d); setTotal(d.numPages); setPag(1);
+      setArq(f); setDoc(d); setNSrc(d.numPages); setPag(1);
       if (!store.get().carimbos.length) { const n = criarCarimbo(MODELOS_RAPIDOS[0].c); store.set({ carimbos: [n], sel: n.id }); }
     } catch { toast.error("Não consegui abrir esse PDF."); }
   };
@@ -62,13 +68,13 @@ export default function NumerarPdfPage() {
     if (!doc) return undefined;
     let vivo = true;
     (async () => {
-      const pg = await doc.getPage(pag), v0 = pg.getViewport({ scale: 1 }), v = pg.getViewport({ scale: 1100 / v0.width });
+      const pg = await doc.getPage(Math.min(srcPag, doc.numPages)), v0 = pg.getViewport({ scale: 1 }), v = pg.getViewport({ scale: 1100 / v0.width });
       const cv = document.createElement("canvas"); cv.width = Math.round(v.width); cv.height = Math.round(v.height);
       await pg.render({ canvasContext: cv.getContext("2d"), viewport: v }).promise;
       if (vivo) setFundo({ url: cv.toDataURL("image/jpeg", 0.88), w: v0.width, h: v0.height });
     })();
     return () => { vivo = false; };
-  }, [doc, pag]);
+  }, [doc, srcPag]);
 
   // largura da área de visualização
   useEffect(() => {
@@ -120,12 +126,12 @@ export default function NumerarPdfPage() {
     alvo.addEventListener("pointermove", mv); alvo.addEventListener("pointerup", fim);
   };
 
-  const amostra = useMemo(() => {
-    if (!c || !total) return "";
+  let amostra = "";
+  if (c && total) {
     const v = [];
     for (let p = 1; p <= total && v.length < 14; p++) { const t = textoDaPagina(c, p, total); if (t) v.push(t); }
-    return v.join("  ·  ") + (v.length >= 14 ? "  …" : "");
-  }, [c, total]);
+    amostra = v.join("  ·  ") + (v.length >= 14 ? "  …" : "");
+  }
 
   const adicionar = (m) => {
     const n = criarCarimbo(m ? m.c : {});
@@ -140,7 +146,7 @@ export default function NumerarPdfPage() {
     try {
       setGerando(0);
       const bytes = new Uint8Array(await arq.arrayBuffer());
-      const out = await gerarPdfNumerado({ bytes, carimbos, onProgresso: setGerando });
+      const out = await gerarPdfNumerado({ bytes, carimbos, saida, onProgresso: setGerando });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([out], { type: "application/pdf" }));
       a.download = `${arq.name.replace(/\.pdf$/i, "")}-numerado.pdf`; a.click();
@@ -253,9 +259,30 @@ export default function NumerarPdfPage() {
                   <label className={rot}>Formato
                     <select className={entrada} value={c.dataFmt} onChange={(e) => mudar({ dataFmt: e.target.value })}>{FORMATOS_DATA.map(([f, ex]) => <option key={f} value={f}>{ex}</option>)}</select>
                   </label>
-                  {c.anoInteiro && <p className="text-[11px] text-[#6B6458]">Dica: o ano tem 365/366 páginas ({c.dataSemFds ? "≈ 260 dias úteis" : "uma por dia"}). Depois do último dia, as páginas que sobrarem ficam sem data.</p>}
+                  {c.anoInteiro && (() => { const n = diasDoAno(Number(c.ano) || anoAtalho, c.dataSemFds); return total < n ? (
+                    <div className="rounded-lg bg-[#FFF3E0] border border-[#F0C98A] px-2.5 py-2 text-xs text-[#6b4a12] flex flex-col gap-1.5">
+                      O PDF final tem {total} página(s), mas o ano {c.ano} precisa de {n}.
+                      <button type="button" onClick={() => { setAnoAtalho(Number(c.ano)); mudarSaida({ modo: nSrc === 1 ? "ciclar" : "repetir", total: n, base: srcPag }); }} className="self-start bg-[#8B1D2C] text-white font-semibold rounded-lg px-3 py-1.5">Gerar {n} páginas</button>
+                    </div>) : <p className="text-[11px] text-[#6B6458]">{n} datas ({total} páginas). Páginas que sobrarem ficam sem data.</p>; })()}
                 </>)}
-                {tipo === "lista" && <label className={rot}>Um item por linha (repete do começo quando acabar)<textarea rows={5} className={entrada} value={c.lista} onChange={(e) => mudar({ lista: e.target.value })} /></label>}
+                {tipo === "lista" && (<>
+                  <label className={rot}>Um item por linha (repete do começo quando acabar)<textarea rows={6} className={`${entrada} font-mono text-xs`} value={c.lista} placeholder={"Maria Souza\nJoão Pereira"} onChange={(e) => mudar({ lista: e.target.value })} /></label>
+                  <div className="flex flex-wrap gap-2 items-center">
+                    <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D8CBA8] bg-white text-xs font-semibold cursor-pointer text-[#24344D]">
+                      <MdUploadFile /> Enviar arquivo .csv / .txt
+                      <input type="file" accept=".csv,.txt,text/csv,text/plain" className="hidden" onChange={async (e) => {
+                        const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+                        const { rows, cols } = lerCsv(await f.text());
+                        const itens = rows.map((r) => r[cols[0]]).filter(Boolean);
+                        if (!itens.length) { toast.error("Não encontrei itens nesse arquivo."); return; }
+                        mudar({ lista: itens.join("\n") }); toast.success(`${itens.length} itens importados`);
+                      }} />
+                    </label>
+                    <button type="button" onClick={() => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\uFEFFnome\nMaria Souza\nJoão Pereira\nAna Lima\n"], { type: "text/csv" })); a.download = "modelo-lista.csv"; a.click(); }} className="text-xs text-[#8B6A1F] underline">Baixar modelo .csv</button>
+                    <button type="button" onClick={() => mudar({ lista: "" })} className="text-xs text-[#8B1D2C] underline">Limpar</button>
+                  </div>
+                  <p className="text-[11px] text-[#6B6458]">Cole do Excel/Planilhas ou envie um arquivo (a primeira coluna vira a lista). <b>{String(c.lista || "").split("\n").filter((l) => l.trim()).length} item(ns)</b>.</p>
+                </>)}
                 {tipo === "fixo" && <label className={rot}>Texto<input className={entrada} value={c.texto} onChange={(e) => mudar({ texto: e.target.value })} /></label>}
                 {!["fixo", "lista"].includes(tipo) && (
                   <label className={rot}>Pular de quanto em quanto?<NumInput className={entrada} value={c.passo} min={-50} max={50} onChange={(e) => mudar({ passo: Number(e.target.value) || 1 })} /></label>
@@ -329,11 +356,31 @@ export default function NumerarPdfPage() {
               </Bloco>
             </>)}
 
-            <Bloco n="6" titulo="Gerar">
+            <Bloco n="6" titulo="Quantas páginas terá o PDF final?">
+              <Chips valor={saida.modo} onChange={(v) => mudarSaida({ modo: v })} opcoes={[["original", `Só as do PDF (${nSrc})`], ["repetir", "Repetir uma página"], ["ciclar", "Repetir todas em ordem"]]} />
+              {saida.modo !== "original" && (<>
+                <div className="grid grid-cols-2 gap-2">
+                  <label className={rot}>Total de páginas<NumInput className={entrada} value={saida.total} min={1} max={5000} onChange={(e) => mudarSaida({ total: Number(e.target.value) })} /></label>
+                  {saida.modo === "repetir" && <label className={rot}>Repetir a página<NumInput className={entrada} value={saida.base} min={1} max={Math.max(1, nSrc)} onChange={(e) => mudarSaida({ base: Number(e.target.value) })} /></label>}
+                </div>
+                <div className={rot}>Atalhos para o ano
+                  <div className="flex flex-wrap gap-1.5 items-center">
+                    <NumInput className="w-20 rounded-md border border-[#D8CBA8] px-1.5 py-1 text-sm text-center" value={anoAtalho} min={1900} max={2200} onChange={(e) => setAnoAtalho(Number(e.target.value))} />
+                    <button type="button" onClick={() => mudarSaida({ total: diasDoAno(anoAtalho) })} className="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[#D8CBA8] bg-white text-[#24344D]">{diasDoAno(anoAtalho)} dias</button>
+                    <button type="button" onClick={() => mudarSaida({ total: diasDoAno(anoAtalho, true) })} className="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[#D8CBA8] bg-white text-[#24344D]">{diasDoAno(anoAtalho, true)} dias úteis</button>
+                    <button type="button" onClick={() => mudarSaida({ total: 52 })} className="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[#D8CBA8] bg-white text-[#24344D]">52 semanas</button>
+                    <button type="button" onClick={() => mudarSaida({ total: 12 })} className="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[#D8CBA8] bg-white text-[#24344D]">12 meses</button>
+                  </div>
+                </div>
+              </>)}
+              <p className="text-[11px] text-[#6B6458]">{saida.modo === "original" ? "Mantém exatamente as páginas do PDF." : saida.modo === "repetir" ? `A página ${saida.base} é copiada ${total} vezes (o arquivo continua leve).` : `As ${nSrc} página(s) se repetem em ordem até chegar a ${total}.`}</p>
+            </Bloco>
+
+            <Bloco n="7" titulo="Gerar">
               <button type="button" onClick={gerar} disabled={gerando !== null || !carimbos.some((k) => k.ativo)} className="inline-flex items-center justify-center gap-2 bg-[#8B1D2C] disabled:opacity-50 text-white font-semibold text-sm py-3 px-6 rounded-xl">
                 <MdDownload className="text-lg" /> {gerando !== null ? `Gerando… ${Math.round(gerando * 100)}%` : `Baixar PDF numerado (${total} páginas)`}
               </button>
-              <button type="button" onClick={() => { setArq(null); setDoc(null); setFundo(null); setImgs({}); }} className="text-xs font-semibold text-[#6B6458] underline self-start">Trocar PDF</button>
+              <button type="button" onClick={() => { setArq(null); setDoc(null); setNSrc(0); setFundo(null); setImgs({}); }} className="text-xs font-semibold text-[#6B6458] underline self-start">Trocar PDF</button>
               <p className="text-[11px] text-[#6B6458]">As páginas originais ficam intactas (continuam nítidas); o texto é gravado por cima em alta resolução. Seus carimbos ficam salvos neste navegador.</p>
             </Bloco>
           </div>
