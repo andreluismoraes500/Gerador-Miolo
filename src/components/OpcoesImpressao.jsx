@@ -73,7 +73,7 @@ export function LadosImpressao({ compacto = false }) {
               {[1, 2, 3, 4, 5, 6, 8, 10].map((n) => <option key={n} value={n}>{n === 1 ? "Não repetir" : `${n} vezes seguidas`}</option>)}
             </select>
           </label>
-          {(repetir || 1) > 1 && <span className="text-[11px] text-[#8B6A1F]">Ordem: {Array.from({ length: 3 }, (_, i) => Array(repetir).fill(i + 1).join(", ")).join(", ")}… (vale no PDF leve)</span>}
+          {(repetir || 1) > 1 && <span className="text-[11px] text-[#8B6A1F]">Ordem: {Array.from({ length: 3 }, (_, i) => Array(repetir).fill(i + 1).join(", ")).join(", ")}… (vale no PDF leve, na visualização e na impressão do navegador)</span>}
         </div>
       )}
       {!compacto && wire && !f.livro && <p className="text-[11px] text-[#8B6A1F] max-w-md">Wire-o: a página é reduzida um pouco para deixar a faixa de {wireMm} mm livre para os furos. {wireLado === "topo" ? "Em cima: vire a folha pela borda de cima (como calendário)." : "Com “inverter o lado no verso”, a faixa fica no mesmo lado físico da folha nos dois lados (use virar pela borda LONGA)."}</p>}

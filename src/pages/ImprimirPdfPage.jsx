@@ -83,7 +83,9 @@ export default function ImprimirPdfPage() {
   const f = FORMATOS.find((x) => x.id === formato) || FORMATOS[0];
   const porFolha = f.cols * f.rows;
   const deitado = !girar && !!paginas[escolhidas[0]] && paginas[escolhidas[0]].larg > paginas[escolhidas[0]].alt;
-  const folhas = Math.ceil((escolhidas.length * (f.livro ? 1 : repetirImp || 1)) / porFolha);
+  const rep = f.livro ? 1 : repetirImp || 1;
+  const sequencia = escolhidas.flatMap((i) => Array.from({ length: rep }, (_, n) => ({ i, n }))); // 1,1,2,2… igual ao PDF leve
+  const folhas = Math.ceil(sequencia.length / porFolha);
 
   const [gerando, setGerando] = useState("");
   const baixarLeve = async () => {
@@ -193,7 +195,7 @@ export default function ImprimirPdfPage() {
               <PainelStickers prefixo="pdf-" />
             </div>
             <p className="text-[11px] text-[#8B6A1F]">
-              {escolhidas.length} página(s) → {folhas} folha(s) {f.id === "a4" ? "A4" : f.nome.toLowerCase()}.
+              {escolhidas.length} página(s){rep > 1 ? ` × ${rep} cópias seguidas = ${sequencia.length} páginas` : ""} → {folhas} folha(s) {f.id === "a4" ? "A4" : f.nome.toLowerCase()}.
               Na caixa de impressão do navegador, deixe <b>escala 100%</b> e <b>margens: nenhuma</b>.
             </p>
             <button type="button" onClick={baixarLeve} disabled={lendo || !!gerando} className="self-start bg-[#8B1D2C] disabled:opacity-50 text-white font-semibold text-sm py-2.5 px-6 rounded-xl">
@@ -216,6 +218,7 @@ export default function ImprimirPdfPage() {
                   {p ? <div style={{ zoom: (deitado ? 184 : 130) / (deitado ? 1123 : 794) }} className={deitado ? "pdf-deitada" : ""}><PdfFolha p={p} cfg={cfg} bgImg={bgImg} marcaImg={marcaImg} ajuste={ajuste} girar={girar} inverter={inv[i]} /></div> : <span className="text-[10px] text-gray-400">…</span>}
                   <button type="button" title="Girar esta página 90°" aria-label={`Girar página ${i + 1}`} onClick={() => setInv((o) => ({ ...o, [i]: !o[i] }))} className={`absolute top-0.5 left-0.5 w-6 h-6 rounded-full text-xs shadow ${inv[i] ? "bg-[#8B1D2C] text-white" : "bg-white/90 text-[#24344D] border border-[#D8CBA8]"}`}>⟳</button>
                   <span className="absolute bottom-0 right-0 bg-[#24344D]/80 text-white text-[9px] px-1.5 rounded-tl">{i + 1}</span>
+                  {!fora && rep > 1 && <span className="absolute top-0 right-0 bg-[#8f1d2c] text-white text-[10px] font-bold px-1.5 rounded-bl">×{rep}</span>}
                 </div>
               );
             })}
@@ -226,10 +229,10 @@ export default function ImprimirPdfPage() {
       <StickerPortais ativo={escolhidas.length > 0 && (editando || stItens.length > 0)} />
       {escolhidas.length > 0 && (
         <div className="print-container hidden print:block">
-          {escolhidas.map((i) => {
+          {sequencia.map(({ i, n }) => {
             const p = paginas[i];
             return (
-              <div key={i} className="page-break" data-stkey={`pdf-${i}`}>
+              <div key={`${i}-${n}`} className="page-break" data-stkey={`pdf-${i}`}>
                 <PdfFolha p={p} cfg={cfg} bgImg={bgImg} marcaImg={marcaImg} ajuste={ajuste} girar={girar} inverter={inv[i]} />
               </div>
             );
