@@ -2,31 +2,44 @@
 // nas páginas de um PDF, arrastando para a posição desejada.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
-import { MdUploadFile, MdContentCopy, MdDeleteOutline, MdVisibility, MdVisibilityOff, MdDownload, MdChevronLeft, MdChevronRight, MdCenterFocusStrong } from "react-icons/md";
+import { MdUploadFile, MdContentCopy, MdDeleteOutline, MdVisibility, MdVisibilityOff, MdDownload, MdPrint, MdChevronLeft, MdChevronRight, MdCenterFocusStrong } from "react-icons/md";
 import Etapa, { Passos, NavEtapas } from "../components/ui/Etapa";
+import { extrairPaleta, houveTroca, paginaParaCanvas, recolorirCanvas } from "../lib/recolorPdf";
 import Faixa from "../components/ui/Faixa";
 import NumInput from "../components/ui/NumInput";
 import { criarStore } from "../lib/storeSimples";
 import { FONTES_TODAS } from "../lib/fontes";
 import { abrirPdf } from "../lib/pdfPagina";
+import { analisarTransbordo } from "../lib/numerarPdf";
 import { lerCsv } from "../lib/capas";
 import { CARIMBO_BASE, SAIDA_PADRAO, diasDoAno, paginaOrigem, totalFinal, FORMATOS_DATA, MESES, MODELOS_RAPIDOS, SEMANA, TIPOS_SEQ, carregarFonte, criarCarimbo, gerarPdfNumerado, renderCarimbo, textoDaPagina, indiceNaSequencia } from "../lib/numerarPdf";
 
 const store = criarStore("numerarPdf.v1", { carimbos: [], sel: "", saida: SAIDA_PADRAO });
+function girarHex(h, graus) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  let H = 0, S = 0;
+  if (d) { S = d / (1 - Math.abs(2 * l - 1)); H = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; H *= 60; }
+  H = (((H + graus) % 360) + 360) % 360;
+  const C = (1 - Math.abs(2 * l - 1)) * S, X = C * (1 - Math.abs(((H / 60) % 2) - 1)), m = l - C / 2;
+  const [a, bb, cc] = H < 60 ? [C, X, 0] : H < 120 ? [X, C, 0] : H < 180 ? [0, C, X] : H < 240 ? [0, X, C] : H < 300 ? [X, 0, C] : [C, 0, X];
+  return `#${[a, bb, cc].map((v) => Math.round((v + m) * 255).toString(16).padStart(2, "0")).join("")}`;
+}
 const PT_MM = 25.4 / 72;
 const CORES = ["#e8636a", "#b8566b", "#8f1d2c", "#c9a24b", "#24344D", "#2f6f5e", "#6b5b4b", "#111111", "#ffffff"];
 const entrada = "w-full rounded-lg border border-[#D8CBA8] bg-white px-2.5 py-2 text-sm text-[#24344D]";
 const rot = "flex flex-col gap-1 text-[11px] font-semibold text-[#6B6458]";
 
-const PASSOS = ["Carimbos", "Texto", "Páginas", "Aparência", "Posição", "Total", "Gerar"];
+const PASSOS = ["Carimbos", "Texto", "Páginas", "Aparência", "Posição", "Cores", "Total", "Gerar"];
 const INFO = {
   1: ["🔖 1. Seus carimbos", "Cada carimbo é um texto que muda de página em página (letras, números, datas…). Escolha um modelo para começar; pode ter vários."],
   2: ["✍️ 2. O que escrever", "Escolha o tipo de sequência e como ela começa."],
   3: ["📄 3. Em quais páginas", "Defina de onde até onde o carimbo aparece e se repete."],
   4: ["🎨 4. Aparência", "Fonte, tamanho, cor, fundo, contorno e sombra."],
   5: ["📍 5. Posição", "Arraste o texto na página ao lado ou digite a medida em mm."],
-  6: ["🗂️ 6. Quantas páginas terá o PDF final?", "Para ano inteiro ou numerações longas, repita uma página até chegar ao total."],
-  7: ["⬇️ 7. Gerar", "Confira a prévia e baixe o PDF numerado."],
+  6: ["🌈 6. Cores do PDF", "Extraia as cores do seu PDF e troque cada uma pela que quiser (opcional)."],
+  7: ["🗂️ 7. Quantas páginas terá o PDF final?", "Para ano inteiro ou numerações longas, repita uma página até chegar ao total."],
+  8: ["⬇️ 8. Gerar", "Confira a prévia e baixe ou imprima o PDF numerado."],
 };
 const Bloco = ({ n, atual, children }) => <Etapa n={n - 1} atual={atual} titulo={INFO[n][0]} dica={INFO[n][1]}>{children}</Etapa>;
 const Chips = ({ valor, opcoes, onChange }) => (
@@ -42,6 +55,9 @@ export default function NumerarPdfPage() {
   const [arq, setArq] = useState(null);
   const [doc, setDoc] = useState(null);
   const [etapa, setEtapa] = useState(0);
+  const [cores, setCores] = useState({ lista: [], sigma: 32, k: 8, ativo: true });
+  const [matiz, setMatiz] = useState(0);
+  const [aviso, setAviso] = useState(null);
   const [nSrc, setNSrc] = useState(0);
   const [anoAtalho, setAnoAtalho] = useState(new Date().getFullYear() + 1);
   const [pagBruta, setPag] = useState(1);
@@ -70,6 +86,7 @@ export default function NumerarPdfPage() {
     } catch { toast.error("Não consegui abrir esse PDF."); }
   };
 
+  const chaveCores = cores.ativo ? JSON.stringify([cores.lista.map((x) => [x.de, x.para]), cores.sigma]) : "";
   // página de fundo
   useEffect(() => {
     if (!doc) return undefined;
@@ -78,10 +95,32 @@ export default function NumerarPdfPage() {
       const pg = await doc.getPage(Math.min(srcPag, doc.numPages)), v0 = pg.getViewport({ scale: 1 }), v = pg.getViewport({ scale: 1100 / v0.width });
       const cv = document.createElement("canvas"); cv.width = Math.round(v.width); cv.height = Math.round(v.height);
       await pg.render({ canvasContext: cv.getContext("2d"), viewport: v }).promise;
+      if (cores.ativo && houveTroca(cores.lista)) recolorirCanvas(cv, cores.lista, cores.sigma);
       if (vivo) setFundo({ url: cv.toDataURL("image/jpeg", 0.88), w: v0.width, h: v0.height });
     })();
     return () => { vivo = false; };
-  }, [doc, srcPag]);
+  }, [doc, srcPag, chaveCores]);
+
+  // avisa se o texto mais longo da sequência passa da borda
+  const chaveAviso = JSON.stringify([c, total, fundo?.w]);
+  useEffect(() => {
+    let vivo = true;
+    Promise.resolve(c && fundo ? analisarTransbordo(c, total, fundo.w, fundo.h) : null).then((r) => { if (vivo) setAviso(r); });
+    return () => { vivo = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chaveAviso]);
+
+  const extrairCores = async () => {
+    if (!doc) return;
+    const r = await paginaParaCanvas(doc, Math.min(srcPag, doc.numPages), 260);
+    const im = r.canvas.getContext("2d").getImageData(0, 0, r.canvas.width, r.canvas.height);
+    setCores((o) => ({ ...o, lista: extrairPaleta(im, o.k) })); setMatiz(0);
+  };
+  const trocaCor = (i, para) => setCores((o) => ({ ...o, lista: o.lista.map((x, j) => (j === i ? { ...x, para } : x)) }));
+  const girarMatiz = (graus) => {
+    setMatiz(graus);
+    setCores((o) => ({ ...o, lista: o.lista.map((x) => ({ ...x, para: girarHex(x.de, graus) })) }));
+  };
 
   // largura da área de visualização
   useEffect(() => {
@@ -148,17 +187,38 @@ export default function NumerarPdfPage() {
   const duplicar = () => { if (!c) return; const n = { ...c, id: criarCarimbo().id, nome: `${c.nome || "Carimbo"} (cópia)`, fy: Math.min(1, c.fy + 0.05) }; store.set({ carimbos: [...carimbos, n], sel: n.id }); };
   const apagar = () => { if (!c) return; const r = carimbos.filter((x) => x.id !== c.id); store.set({ carimbos: r, sel: r[0]?.id || "" }); };
 
+  const montar = async () => {
+    const bytes = new Uint8Array(await arq.arrayBuffer());
+    const recolor = cores.ativo && houveTroca(cores.lista) ? { doc, lista: cores.lista, sigma: cores.sigma } : null;
+    return gerarPdfNumerado({ bytes, carimbos, saida, recolor, onProgresso: setGerando });
+  };
   const gerar = async () => {
     if (!arq) return;
     try {
       setGerando(0);
-      const bytes = new Uint8Array(await arq.arrayBuffer());
-      const out = await gerarPdfNumerado({ bytes, carimbos, saida, onProgresso: setGerando });
+      const out = await montar();
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([out], { type: "application/pdf" }));
       a.download = `${arq.name.replace(/\.pdf$/i, "")}-numerado.pdf`; a.click();
       toast.success("PDF gerado!");
     } catch (e) { console.error(e); toast.error("Não consegui gerar o PDF."); }
+    setGerando(null);
+  };
+  const imprimirNav = async () => {
+    if (!arq) return;
+    try {
+      setGerando(0);
+      const out = await montar();
+      const url = URL.createObjectURL(new Blob([out], { type: "application/pdf" }));
+      const ifr = document.createElement("iframe");
+      ifr.style.cssText = "position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0";
+      ifr.onload = () => setTimeout(() => {
+        try { ifr.contentWindow.focus(); ifr.contentWindow.print(); } catch { window.open(url, "_blank"); }
+      }, 600);
+      ifr.src = url; document.body.appendChild(ifr);
+      setTimeout(() => ifr.remove(), 10 * 60 * 1000);
+      toast("Abrindo a impressão do navegador…");
+    } catch (e) { console.error(e); toast.error("Não consegui preparar a impressão."); }
     setGerando(null);
   };
 
@@ -357,6 +417,20 @@ export default function NumerarPdfPage() {
                 <div className={rot}>O ponto indica o texto…
                   <Chips valor={c.align} onChange={(v) => mudar({ align: v })} opcoes={[["left", "Início"], ["center", "Centro"], ["right", "Fim"]]} />
                 </div>
+                <label className={rot}>Largura máxima do texto (mm) — 0 = sem limite; textos mais longos encolhem sozinhos
+                  <NumInput className={entrada} value={Math.round(c.larguraMax * PT_MM)} min={0} max={Math.round(wMm)} onChange={(e) => mudar({ larguraMax: Number(e.target.value) / PT_MM })} />
+                </label>
+                {aviso?.ruins > 0 && (
+                  <div className="rounded-lg bg-[#FDECEC] border border-[#E9A7A7] px-2.5 py-2 text-xs text-[#7a1f1f] flex flex-col gap-1.5">
+                    <b>⚠ Em {aviso.ruins} página(s) o texto passa da borda e fica cortado/torto.</b>
+                    <span>O mais longo está na página {aviso.pagPior} ({Math.round(aviso.pior * PT_MM)} mm de largura). Dica: com dois textos lado a lado, use "Fim" no da esquerda e "Início" no da direita.</span>
+                    <div className="flex flex-wrap gap-1.5">
+                      <button type="button" onClick={() => mudar({ tam: aviso.tamQueCabe })} className="bg-[#8B1D2C] text-white font-semibold rounded-lg px-3 py-1.5">Reduzir fonte para {aviso.tamQueCabe} pt</button>
+                      <button type="button" onClick={() => setPag(aviso.pagPior)} className="border border-[#E9A7A7] bg-white font-semibold rounded-lg px-3 py-1.5">Ver a página {aviso.pagPior}</button>
+                    </div>
+                  </div>
+                )}
+                {aviso && aviso.ruins === 0 && <p className="text-[11px] text-[#2f6f5e] font-semibold">✓ Todos os textos cabem na página.</p>}
                 <div className="flex gap-2">
                   <button type="button" onClick={() => mudar({ fx: 0.5 })} className="flex-1 inline-flex items-center justify-center gap-1 text-xs font-semibold border border-[#D8CBA8] rounded-lg py-1.5"><MdCenterFocusStrong /> Centralizar na horizontal</button>
                   <button type="button" onClick={() => mudar({ fy: 0.5 })} className="flex-1 inline-flex items-center justify-center gap-1 text-xs font-semibold border border-[#D8CBA8] rounded-lg py-1.5"><MdCenterFocusStrong /> Centralizar na vertical</button>
@@ -365,6 +439,30 @@ export default function NumerarPdfPage() {
             </>)}
 
             <Bloco n="6" atual={etapa}>
+              <button type="button" onClick={extrairCores} className="inline-flex items-center justify-center gap-2 bg-[#8B1D2C] text-white font-semibold text-sm py-2.5 px-5 rounded-xl">🎨 Extrair as cores {cores.lista.length ? "de novo" : "desta página"}</button>
+              <Faixa rotulo="Quantidade de cores" valor={cores.k} min={3} max={14} onChange={(v) => setCores((o) => ({ ...o, k: v }))} />
+              {cores.lista.length > 0 && (<>
+                <label className="flex items-center gap-2 text-xs font-semibold text-[#24344D]"><input type="checkbox" checked={cores.ativo} onChange={(e) => setCores((o) => ({ ...o, ativo: e.target.checked }))} /> Aplicar as trocas no PDF final</label>
+                <div className="grid gap-1.5">
+                  {cores.lista.map((x, i) => (
+                    <div key={i} className="flex items-center gap-2 rounded-lg border border-[#E8DFC8] bg-white px-2 py-1.5">
+                      <span className="w-7 h-7 rounded-full border border-[#D8CBA8]" style={{ background: x.de }} title={x.de} />
+                      <span className="text-[#6B6458]">→</span>
+                      <input type="color" value={x.para} onChange={(e) => trocaCor(i, e.target.value)} className="w-9 h-8 p-0 border border-[#D8CBA8] rounded cursor-pointer" aria-label={`nova cor ${i + 1}`} />
+                      <span className="text-[11px] font-mono text-[#6B6458] flex-1">{x.de} → {x.para}</span>
+                      <span className="text-[11px] font-semibold text-[#24344D]">{x.pct.toFixed(0)}%</span>
+                      {x.de !== x.para && <button type="button" onClick={() => trocaCor(i, x.de)} className="text-xs text-[#8B1D2C]" aria-label="voltar à cor original">↺</button>}
+                    </div>
+                  ))}
+                </div>
+                <Faixa rotulo="Girar todas as cores (matiz)" valor={matiz} min={-180} max={180} un="°" onChange={girarMatiz} />
+                <Faixa rotulo="Suavidade da troca (maior = mistura mais)" valor={cores.sigma} min={12} max={90} onChange={(v) => setCores((o) => ({ ...o, sigma: v }))} />
+                <button type="button" onClick={() => { setMatiz(0); setCores((o) => ({ ...o, lista: o.lista.map((x) => ({ ...x, para: x.de })) })); }} className="self-start text-xs font-semibold text-[#8B1D2C] underline">Voltar todas às cores originais</button>
+              </>)}
+              <p className="text-[11px] text-[#6B6458]">A prévia ao lado já mostra as trocas. Ao recolorir, as páginas do PDF viram imagem de alta qualidade (o texto original deixa de ser selecionável). Os degradês e sombras são mantidos. Recolorir muitas páginas diferentes deixa o arquivo grande; para o ano inteiro, use um modelo de 1 página.</p>
+            </Bloco>
+
+            <Bloco n="7" atual={etapa}>
               <Chips valor={saida.modo} onChange={(v) => mudarSaida({ modo: v })} opcoes={[["original", `Só as do PDF (${nSrc})`], ["repetir", "Repetir uma página"], ["ciclar", "Repetir todas em ordem"]]} />
               {saida.modo !== "original" && (<>
                 <div className="grid grid-cols-2 gap-2">
@@ -384,10 +482,14 @@ export default function NumerarPdfPage() {
               <p className="text-[11px] text-[#6B6458]">{saida.modo === "original" ? "Mantém exatamente as páginas do PDF." : saida.modo === "repetir" ? `A página ${saida.base} é copiada ${total} vezes (o arquivo continua leve).` : `As ${nSrc} página(s) se repetem em ordem até chegar a ${total}.`}</p>
             </Bloco>
 
-            <Bloco n="7" atual={etapa}>
+            <Bloco n="8" atual={etapa}>
               <button type="button" onClick={gerar} disabled={gerando !== null || !carimbos.some((k) => k.ativo)} className="inline-flex items-center justify-center gap-2 bg-[#8B1D2C] disabled:opacity-50 text-white font-semibold text-sm py-3 px-6 rounded-xl">
                 <MdDownload className="text-lg" /> {gerando !== null ? `Gerando… ${Math.round(gerando * 100)}%` : `Baixar PDF numerado (${total} páginas)`}
               </button>
+              <button type="button" onClick={imprimirNav} disabled={gerando !== null || !carimbos.some((k) => k.ativo)} className="inline-flex items-center justify-center gap-2 bg-[#24344D] disabled:opacity-50 text-white font-semibold text-sm py-3 px-6 rounded-xl">
+                <MdPrint className="text-lg" /> Imprimir pelo navegador
+              </button>
+              <p className="text-[11px] text-[#6B6458]">Gera o mesmo PDF e abre a janela de impressão do navegador. Se ela não abrir, o PDF abre numa aba: use Ctrl+P (⌘+P no Mac).</p>
               <button type="button" onClick={() => { setArq(null); setDoc(null); setNSrc(0); setFundo(null); setImgs({}); }} className="text-xs font-semibold text-[#6B6458] underline self-start">Trocar PDF</button>
               <p className="text-[11px] text-[#6B6458]">As páginas originais ficam intactas (continuam nítidas); o texto é gravado por cima em alta resolução. Seus carimbos ficam salvos neste navegador.</p>
             </Bloco>
@@ -403,6 +505,7 @@ export default function NumerarPdfPage() {
               <button type="button" onClick={() => setPag((p) => Math.min(total, p + 1))} className="p-1.5 rounded-lg border border-[#D8CBA8] bg-white" aria-label="próxima página"><MdChevronRight /></button>
             </div>
             <input type="range" min={1} max={Math.max(1, total)} value={pag} onChange={(e) => setPag(Number(e.target.value))} aria-label="página" />
+            {aviso?.ruins > 0 && <button type="button" onClick={() => setEtapa(4)} className="text-xs font-semibold rounded-lg bg-[#FDECEC] border border-[#E9A7A7] text-[#7a1f1f] px-3 py-1.5">⚠ O texto passa da borda em {aviso.ruins} página(s) — clique para corrigir</button>}
             <div ref={areaRef} className="w-full flex justify-center bg-[#EDE6D3] rounded-xl p-2 sm:p-3">
               {fundo ? (
                 <div data-pagina className="relative bg-white shadow-lg select-none touch-none overflow-hidden" style={{ width: larg - 0, height: altura }}>

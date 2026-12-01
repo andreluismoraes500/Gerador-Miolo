@@ -38,6 +38,7 @@ export const CARIMBO_BASE = {
   fonte: "'Playfair Display', serif", peso: 700, italico: false, tam: 36, cor: "#e8636a", rot: 0, opac: 100,
   contorno: 0, corContorno: "#ffffff", sombra: false,
   fundo: "nenhum", corFundo: "#ffffff", pad: 6,
+  larguraMax: 0,
   de: 1, ate: 0, quais: "todas", repetir: 1,
 };
 
@@ -188,6 +189,7 @@ export function renderCarimbo(c, texto, ppp) {
   const fonte = `${c.italico ? "italic " : ""}${c.peso} ${px}px ${c.fonte}`;
   m0.font = fonte;
   const w = Math.max(m0.measureText(texto).width, px * 0.2), h = px * 1.2;
+  if (c.larguraMax > 0 && w > c.larguraMax * ppp) return renderCarimbo({ ...c, tam: c.tam * ((c.larguraMax * ppp) / w), larguraMax: 0 }, texto, ppp);
   const pad = c.fundo !== "nenhum" ? c.pad * ppp : 0;
   const x0 = c.align === "left" ? 0 : c.align === "right" ? -w : -w / 2;
   let bx = x0 - pad, by = -h / 2 - pad, bw = w + pad * 2, bh = h + pad * 2;
@@ -216,6 +218,27 @@ export function renderCarimbo(c, texto, ppp) {
   return { canvas: cv, w: cv.width, h: cv.height, ox: minx, oy: miny };
 }
 
+// confere se o texto mais longo da sequência passa da borda da página (ou da largura máxima)
+export async function analisarTransbordo(c, total, W, H, margem = 8) {
+  if (!c.ativo || !total || c.rot % 360 !== 0) return null;
+  await carregarFonte(c);
+  const ctx = document.createElement("canvas").getContext("2d");
+  ctx.font = `${c.italico ? "italic " : ""}${c.peso} ${c.tam}px ${c.fonte}`;
+  const pad = c.fundo !== "nenhum" ? c.pad : 0, ax = c.fx * W;
+  let pior = 0, pagPior = 0, ruins = 0, ratio = Infinity;
+  for (let p = 1; p <= total; p++) {
+    const t = textoDaPagina(c, p, total); if (!t) continue;
+    let w = ctx.measureText(t).width; if (c.larguraMax > 0) w = Math.min(w, c.larguraMax);
+    if (w > pior) { pior = w; pagPior = p; }
+    const esq = (c.align === "left" ? ax : c.align === "right" ? ax - w : ax - w / 2) - pad, dir = esq + w + 2 * pad;
+    if (esq < margem - 0.5 || dir > W - margem + 0.5) ruins++;
+    const disp = c.align === "left" ? W - margem - ax : c.align === "right" ? ax - margem : 2 * Math.min(ax, W - ax) - 2 * margem;
+    ratio = Math.min(ratio, Math.max(1, disp - 2 * pad) / Math.max(w, 1));
+  }
+  void H;
+  return { ruins, pagPior, pior, tamQueCabe: Math.max(4, Math.floor(c.tam * Math.min(1, ratio) * 10) / 10) };
+}
+
 // ---------- gravação no PDF ----------
 export const SAIDA_PADRAO = { modo: "original", total: 365, base: 1 };
 export const totalFinal = (saida, nSrc) => (saida.modo === "original" ? nSrc : Math.max(1, Math.min(5000, Math.round(Number(saida.total)) || nSrc)));
@@ -226,19 +249,36 @@ export function diasDoAno(ano, semFds = false) {
   return n;
 }
 
-export async function gerarPdfNumerado({ bytes, carimbos, saida = SAIDA_PADRAO, onProgresso }) {
+export async function gerarPdfNumerado({ bytes, carimbos, saida: saida0 = SAIDA_PADRAO, recolor = null, onProgresso }) {
   const { PDFDocument, degrees } = await import("pdf-lib");
   let pdf = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const saida = saida0.modo === "original" && recolor ? { modo: "ciclar", total: pdf.getPageCount(), base: 1 } : saida0;
   if (saida.modo !== "original") {
     // monta um PDF novo com N páginas; o conteúdo de origem é embutido uma vez só e reaproveitado (arquivo continua leve)
     const nSrc = pdf.getPageCount(), n = totalFinal(saida, nSrc);
     const usados = [...new Set(Array.from({ length: n }, (_, i) => paginaOrigem(saida, i + 1, nSrc) - 1))];
-    const emb = await (async () => { const o = await PDFDocument.create(); const e = await o.embedPdf(pdf, usados); return { o, e }; })();
-    const rots = usados.map((i) => pdf.getPage(i).getRotation().angle);
+    const emb = { o: await PDFDocument.create(), e: [] };
+    let rots;
+    if (recolor) {
+      // páginas recoloridas: desenhadas em imagem (JPEG) de alta qualidade, uma vez por página de origem
+      const { paginaParaCanvas, recolorirCanvas } = await import("./recolorPdf");
+      for (let u = 0; u < usados.length; u++) {
+        const r = await paginaParaCanvas(recolor.doc, usados[u] + 1, usados.length > 60 ? 1500 : usados.length > 20 ? 2000 : 2600);
+        recolorirCanvas(r.canvas, recolor.lista, recolor.sigma);
+        const blob = await new Promise((res) => r.canvas.toBlob(res, "image/jpeg", usados.length > 20 ? 0.86 : 0.92));
+        emb.e.push({ img: await emb.o.embedJpg(new Uint8Array(await blob.arrayBuffer())), width: r.w, height: r.h });
+        onProgresso?.(0.2 * ((u + 1) / usados.length)); await new Promise((r2) => setTimeout(r2));
+      }
+      rots = usados.map(() => 0);
+    } else {
+      emb.e = await emb.o.embedPdf(pdf, usados);
+      rots = usados.map((i) => pdf.getPage(i).getRotation().angle);
+    }
     for (let i = 0; i < n; i++) {
       const j = usados.indexOf(paginaOrigem(saida, i + 1, nSrc) - 1), e = emb.e[j];
       const pg = emb.o.addPage([e.width, e.height]);
-      pg.drawPage(e, { x: 0, y: 0, width: e.width, height: e.height });
+      if (e.img) pg.drawImage(e.img, { x: 0, y: 0, width: e.width, height: e.height });
+      else pg.drawPage(e, { x: 0, y: 0, width: e.width, height: e.height });
       if (rots[j]) pg.setRotation(degrees(rots[j]));
       if (i % 25 === 0) { onProgresso?.(0.2 * (i / n)); await new Promise((r) => setTimeout(r)); }
     }
