@@ -24,6 +24,7 @@ export default function ImprimirPdfPage() {
   const [bgImg, setBgImg] = useState(null);
   const [marcaImg, setMarcaImg] = useState(null);
   const cfg = pdfCfg.useStore();
+  const repetirImp = impressao.useStore().repetir;
   const stItens = stickersDados.useStore().itens;
   const { editando } = stickersUi.useStore();
   const token = useRef(0);
@@ -82,7 +83,7 @@ export default function ImprimirPdfPage() {
   const f = FORMATOS.find((x) => x.id === formato) || FORMATOS[0];
   const porFolha = f.cols * f.rows;
   const deitado = !girar && !!paginas[escolhidas[0]] && paginas[escolhidas[0]].larg > paginas[escolhidas[0]].alt;
-  const folhas = Math.ceil(escolhidas.length / porFolha);
+  const folhas = Math.ceil((escolhidas.length * (f.livro ? 1 : repetirImp || 1)) / porFolha);
 
   const [gerando, setGerando] = useState("");
   const baixarLeve = async () => {
