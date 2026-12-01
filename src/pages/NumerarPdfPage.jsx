@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import { MdUploadFile, MdContentCopy, MdDeleteOutline, MdVisibility, MdVisibilityOff, MdDownload, MdChevronLeft, MdChevronRight, MdCenterFocusStrong } from "react-icons/md";
+import Etapa, { Passos, NavEtapas } from "../components/ui/Etapa";
 import Faixa from "../components/ui/Faixa";
 import NumInput from "../components/ui/NumInput";
 import { criarStore } from "../lib/storeSimples";
@@ -17,12 +18,17 @@ const CORES = ["#e8636a", "#b8566b", "#8f1d2c", "#c9a24b", "#24344D", "#2f6f5e",
 const entrada = "w-full rounded-lg border border-[#D8CBA8] bg-white px-2.5 py-2 text-sm text-[#24344D]";
 const rot = "flex flex-col gap-1 text-[11px] font-semibold text-[#6B6458]";
 
-const Bloco = ({ n, titulo, children }) => (
-  <section className="rounded-xl border border-[#E8DFC8] bg-white p-3.5 flex flex-col gap-3">
-    <h3 className="text-sm font-bold text-[#24344D] flex items-center gap-2"><span className="w-6 h-6 rounded-full bg-[#24344D] text-white text-xs grid place-items-center">{n}</span>{titulo}</h3>
-    {children}
-  </section>
-);
+const PASSOS = ["Carimbos", "Texto", "Páginas", "Aparência", "Posição", "Total", "Gerar"];
+const INFO = {
+  1: ["🔖 1. Seus carimbos", "Cada carimbo é um texto que muda de página em página (letras, números, datas…). Escolha um modelo para começar; pode ter vários."],
+  2: ["✍️ 2. O que escrever", "Escolha o tipo de sequência e como ela começa."],
+  3: ["📄 3. Em quais páginas", "Defina de onde até onde o carimbo aparece e se repete."],
+  4: ["🎨 4. Aparência", "Fonte, tamanho, cor, fundo, contorno e sombra."],
+  5: ["📍 5. Posição", "Arraste o texto na página ao lado ou digite a medida em mm."],
+  6: ["🗂️ 6. Quantas páginas terá o PDF final?", "Para ano inteiro ou numerações longas, repita uma página até chegar ao total."],
+  7: ["⬇️ 7. Gerar", "Confira a prévia e baixe o PDF numerado."],
+};
+const Bloco = ({ n, atual, children }) => <Etapa n={n - 1} atual={atual} titulo={INFO[n][0]} dica={INFO[n][1]}>{children}</Etapa>;
 const Chips = ({ valor, opcoes, onChange }) => (
   <div className="flex flex-wrap gap-1.5">
     {opcoes.map(([v, t]) => (
@@ -35,6 +41,7 @@ export default function NumerarPdfPage() {
   const { carimbos, sel, saida } = store.useStore();
   const [arq, setArq] = useState(null);
   const [doc, setDoc] = useState(null);
+  const [etapa, setEtapa] = useState(0);
   const [nSrc, setNSrc] = useState(0);
   const [anoAtalho, setAnoAtalho] = useState(new Date().getFullYear() + 1);
   const [pagBruta, setPag] = useState(1);
@@ -179,7 +186,8 @@ export default function NumerarPdfPage() {
       {arq && (
         <div className="grid lg:grid-cols-[400px_1fr] gap-4 items-start">
           <div className="flex flex-col gap-3 order-2 lg:order-1">
-            <Bloco n="1" titulo="Seus carimbos">
+            <Passos etapa={etapa} setEtapa={setEtapa} passos={PASSOS} />
+            <Bloco n="1" atual={etapa}>
               <div className="flex flex-wrap gap-1.5">
                 {carimbos.map((k) => (
                   <div key={k.id} className={`flex items-center rounded-lg border text-xs font-semibold ${k.id === sel ? "border-[#24344D] bg-[#24344D] text-white" : "border-[#D8CBA8] bg-white text-[#24344D]"}`}>
@@ -203,7 +211,7 @@ export default function NumerarPdfPage() {
             </Bloco>
 
             {c && (<>
-              <Bloco n="2" titulo="O que escrever">
+              <Bloco n="2" atual={etapa}>
                 <label className={rot}>Nome deste carimbo<input className={entrada} value={c.nome} onChange={(e) => mudar({ nome: e.target.value })} /></label>
                 <label className={rot}>Tipo de sequência
                   <select className={entrada} value={c.tipo} onChange={(e) => mudar({ tipo: e.target.value })}>{TIPOS_SEQ.map((t) => <option key={t.id} value={t.id}>{t.nome}</option>)}</select>
@@ -294,7 +302,7 @@ export default function NumerarPdfPage() {
                 <div className="rounded-lg bg-[#FFF8E6] border border-[#EAD9A8] px-2.5 py-2 text-xs text-[#5a4a1c]"><b>Sequência:</b> {amostra || "—"}</div>
               </Bloco>
 
-              <Bloco n="3" titulo="Em quais páginas">
+              <Bloco n="3" atual={etapa}>
                 <div className="grid grid-cols-2 gap-2">
                   <label className={rot}>Da página<NumInput className={entrada} value={c.de} min={1} max={Math.max(1, total)} onChange={(e) => mudar({ de: Number(e.target.value) })} /></label>
                   <label className={rot}>Até a página (0 = última)<NumInput className={entrada} value={c.ate} min={0} max={Math.max(1, total)} onChange={(e) => mudar({ ate: Number(e.target.value) })} /></label>
@@ -303,7 +311,7 @@ export default function NumerarPdfPage() {
                 <label className={rot}>Repetir cada item em quantas páginas seguidas? (ex.: 2 → A,A,B,B)<NumInput className={entrada} value={c.repetir} min={1} max={200} onChange={(e) => mudar({ repetir: Number(e.target.value) })} /></label>
               </Bloco>
 
-              <Bloco n="4" titulo="Aparência">
+              <Bloco n="4" atual={etapa}>
                 <label className={rot}>Fonte
                   <select className={entrada} value={c.fonte} style={{ fontFamily: c.fonte }} onChange={(e) => { const f = FONTES_TODAS.find((x) => x[0] === e.target.value); mudar({ fonte: e.target.value, peso: f?.[2] ?? c.peso }); }}>
                     {Object.entries(fontesPorGrupo).map(([g, l]) => <optgroup key={g} label={g}>{l.map((f) => <option key={f[0]} value={f[0]}>{f[1]}</option>)}</optgroup>)}
@@ -341,7 +349,7 @@ export default function NumerarPdfPage() {
                 {c.contorno > 0 && <label className={`${rot} flex-row items-center gap-2`}>Cor do contorno<input type="color" value={c.corContorno} onChange={(e) => mudar({ corContorno: e.target.value })} className="w-8 h-7 p-0 border border-[#D8CBA8] rounded" /></label>}
               </Bloco>
 
-              <Bloco n="5" titulo="Posição (ou arraste na página)">
+              <Bloco n="5" atual={etapa}>
                 <div className="grid grid-cols-2 gap-2">
                   <label className={rot}>Da esquerda (mm)<NumInput className={entrada} step={0.5} value={+(c.fx * wMm).toFixed(1)} min={0} max={Math.round(wMm)} onChange={(e) => mudar({ fx: Math.min(1, Math.max(0, Number(e.target.value) / wMm)) })} /></label>
                   <label className={rot}>Do topo (mm)<NumInput className={entrada} step={0.5} value={+(c.fy * hMm).toFixed(1)} min={0} max={Math.round(hMm)} onChange={(e) => mudar({ fy: Math.min(1, Math.max(0, Number(e.target.value) / hMm)) })} /></label>
@@ -356,7 +364,7 @@ export default function NumerarPdfPage() {
               </Bloco>
             </>)}
 
-            <Bloco n="6" titulo="Quantas páginas terá o PDF final?">
+            <Bloco n="6" atual={etapa}>
               <Chips valor={saida.modo} onChange={(v) => mudarSaida({ modo: v })} opcoes={[["original", `Só as do PDF (${nSrc})`], ["repetir", "Repetir uma página"], ["ciclar", "Repetir todas em ordem"]]} />
               {saida.modo !== "original" && (<>
                 <div className="grid grid-cols-2 gap-2">
@@ -376,13 +384,14 @@ export default function NumerarPdfPage() {
               <p className="text-[11px] text-[#6B6458]">{saida.modo === "original" ? "Mantém exatamente as páginas do PDF." : saida.modo === "repetir" ? `A página ${saida.base} é copiada ${total} vezes (o arquivo continua leve).` : `As ${nSrc} página(s) se repetem em ordem até chegar a ${total}.`}</p>
             </Bloco>
 
-            <Bloco n="7" titulo="Gerar">
+            <Bloco n="7" atual={etapa}>
               <button type="button" onClick={gerar} disabled={gerando !== null || !carimbos.some((k) => k.ativo)} className="inline-flex items-center justify-center gap-2 bg-[#8B1D2C] disabled:opacity-50 text-white font-semibold text-sm py-3 px-6 rounded-xl">
                 <MdDownload className="text-lg" /> {gerando !== null ? `Gerando… ${Math.round(gerando * 100)}%` : `Baixar PDF numerado (${total} páginas)`}
               </button>
               <button type="button" onClick={() => { setArq(null); setDoc(null); setNSrc(0); setFundo(null); setImgs({}); }} className="text-xs font-semibold text-[#6B6458] underline self-start">Trocar PDF</button>
               <p className="text-[11px] text-[#6B6458]">As páginas originais ficam intactas (continuam nítidas); o texto é gravado por cima em alta resolução. Seus carimbos ficam salvos neste navegador.</p>
             </Bloco>
+            <NavEtapas etapa={etapa} setEtapa={setEtapa} total={PASSOS.length} />
           </div>
 
           <div className="order-1 lg:order-2 lg:sticky lg:top-[calc(var(--cab-h,64px)+8px)] flex flex-col gap-2">
