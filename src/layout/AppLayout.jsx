@@ -32,6 +32,7 @@ const NAV_ITEMS = [
   { to: "/bottons", label: "Bottons", icon: MdRadioButtonChecked },
   { to: "/calendarios", label: "Calendários", icon: MdCalendarMonth },
   { to: "/mockup-cenas", label: "Mockup da agenda", icon: MdAutoStories },
+  { to: "/mockup-catalogo", label: "Mockup catálogo", icon: MdAutoStories },
   { to: "/qr-code", label: "QR Code", icon: MdQrCode2 },
   { to: "/cartazes", label: "Cartazes", icon: MdLocalOffer },
   { to: "/encarte", label: "Encarte", icon: MdViewModule },
@@ -43,7 +44,7 @@ const NAV_ITEMS = [
 
 // Menu agrupado por assunto: cada grupo abre uma lista com as ferramentas dele.
 const GRUPOS = [
-  { id: "agenda", nome: "Agenda", icon: MdAutoStories, itens: ["/templates", "/config", "/preview", "/calendarios", "/mockup-cenas"] },
+  { id: "agenda", nome: "Agenda", icon: MdAutoStories, itens: ["/templates", "/config", "/preview", "/calendarios", "/mockup-cenas", "/mockup-catalogo"] },
   { id: "papelaria", nome: "Papelaria", icon: MdMenuBook, itens: ["/capas", "/cartao-de-visita", "/qr-code", "/bottons", "/adesivos", "/embalagens"] },
   { id: "comercio", nome: "Comércio", icon: MdLocalOffer, itens: ["/talonario", "/cartazes", "/encarte"] },
   { id: "imprimir", nome: "Imprimir PDF", curto: "PDF", icon: MdPictureAsPdf, itens: ["/imprimir-pdf", "/numerar-pdf"] },
@@ -119,7 +120,7 @@ export default function AppLayout() {
     return () => st.remove();
   }, [escalaFonte]);
 
-  const rotaPropria = ["/talonario", "/sobre", "/imprimir-pdf", "/numerar-pdf", "/cartao-de-visita", "/bottons", "/calendarios", "/mockup-cenas", "/qr-code", "/cartazes", "/encarte", "/adesivos", "/capas", "/embalagens"].includes(location.pathname);
+  const rotaPropria = ["/talonario", "/sobre", "/imprimir-pdf", "/numerar-pdf", "/cartao-de-visita", "/bottons", "/calendarios", "/mockup-cenas", "/mockup-catalogo", "/qr-code", "/cartazes", "/encarte", "/adesivos", "/capas", "/embalagens"].includes(location.pathname);
   const headerRef = useRef(null);
   const mainRef = useRef(null);
 
