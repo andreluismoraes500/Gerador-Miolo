@@ -1,0 +1,261 @@
+// Carimbos sequenciais sobre um PDF: letras, números, dias da semana, meses, datas, listas…
+// Cada "carimbo" escreve um texto que muda de página em página, na posição/tamanho/cor escolhidos.
+
+export const SEMANA = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
+export const MESES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+
+export const TIPOS_SEQ = [
+  { id: "letras", nome: "Letras (A, B, C…)" },
+  { id: "letrasMin", nome: "Letras minúsculas (a, b, c…)" },
+  { id: "numeros", nome: "Números (1, 2, 3…)" },
+  { id: "romanos", nome: "Números romanos (I, II, III…)" },
+  { id: "semana", nome: "Dias da semana" },
+  { id: "meses", nome: "Meses do ano" },
+  { id: "datas", nome: "Datas (dia a dia, semana…)" },
+  { id: "lista", nome: "Minha lista (um item por linha)" },
+  { id: "fixo", nome: "Texto fixo (igual em todas)" },
+];
+
+export const FORMATOS_DATA = [
+  ["dd/mm/aaaa", "05/01/2027"],
+  ["dd/mm", "05/01"],
+  ["dd.mm.aa", "05.01.27"],
+  ["ddd dd/mm", "Ter 05/01"],
+  ["dddd, dd 'de' mmmm", "Terça-feira, 05 de Janeiro"],
+  ["dd 'de' mmmm", "05 de Janeiro"],
+  ["dd mmm", "05 Jan"],
+  ["mmmm 'de' aaaa", "Janeiro de 2027"],
+  ["dd", "05"],
+];
+
+export const CARIMBO_BASE = {
+  id: "", nome: "", ativo: true,
+  tipo: "letras", inicio: 1, passo: 1, zeros: 0, continua: false,
+  diaIni: 1, soUteis: false, forma: "completo",
+  dataIni: "", anoInteiro: false, ano: new Date().getFullYear() + 1, dataSemFds: false, dataPasso: 1, dataUn: "dia", dataFmt: "dd/mm/aaaa",
+  lista: "", texto: "", prefixo: "", sufixo: "",
+  fx: 0.12, fy: 0.95, align: "center",
+  fonte: "'Playfair Display', serif", peso: 700, italico: false, tam: 36, cor: "#e8636a", rot: 0, opac: 100,
+  contorno: 0, corContorno: "#ffffff", sombra: false,
+  fundo: "nenhum", corFundo: "#ffffff", pad: 6,
+  de: 1, ate: 0, quais: "todas", repetir: 1,
+};
+
+const hojeISO = () => { const d = new Date(); return `${d.getFullYear() + (d.getMonth() > 8 ? 1 : 0)}-01-01`; };
+let contador = 0;
+export const novoId = () => `c${Date.now().toString(36)}${(contador++).toString(36)}`;
+
+export const MODELOS_RAPIDOS = [
+  { nome: "Alfabeto A–Z", c: { tipo: "letras", nome: "Alfabeto", fx: 0.14, fy: 0.945 } },
+  { nome: "Números 1, 2, 3…", c: { tipo: "numeros", nome: "Números", fx: 0.5, fy: 0.96, fonte: "'Montserrat', sans-serif", peso: 600, tam: 18, cor: "#6b5b4b" } },
+  { nome: "Dias da semana", c: { tipo: "semana", nome: "Dia da semana", fx: 0.5, fy: 0.07, tam: 28, soUteis: false } },
+  { nome: "Meses do ano", c: { tipo: "meses", nome: "Mês", fx: 0.5, fy: 0.07, tam: 30 } },
+  { nome: "Ano inteiro (todas as datas)", c: { tipo: "datas", nome: "Ano inteiro", anoInteiro: true, fx: 0.5, fy: 0.07, tam: 22, fonte: "'Montserrat', sans-serif", peso: 600, dataFmt: "dddd, dd 'de' mmmm" } },
+  { nome: "Datas", c: { tipo: "datas", nome: "Data", fx: 0.5, fy: 0.07, tam: 22, fonte: "'Montserrat', sans-serif", peso: 600, dataFmt: "dddd, dd 'de' mmmm" } },
+  { nome: "Minha lista", c: { tipo: "lista", nome: "Lista", lista: "Pessoal\nTrabalho\nEstudos\nCasa", fx: 0.5, fy: 0.07, tam: 26 } },
+  { nome: "Texto fixo", c: { tipo: "fixo", nome: "Texto", texto: "Meu texto", fx: 0.5, fy: 0.5, tam: 40, opac: 40 } },
+];
+
+export function criarCarimbo(parc = {}) {
+  return { ...CARIMBO_BASE, dataIni: hojeISO(), ...parc, id: novoId() };
+}
+
+const mod = (n, m) => ((n % m) + m) % m;
+
+function letras(n, continua) {
+  if (!continua) return String.fromCharCode(65 + mod(n, 26));
+  if (n < 0) return String.fromCharCode(65 + mod(n, 26));
+  let s = "", x = n;
+  do { s = String.fromCharCode(65 + (x % 26)) + s; x = Math.floor(x / 26) - 1; } while (x >= 0);
+  return s;
+}
+function romano(n) {
+  if (n < 1 || n > 3999) return String(n);
+  const t = [[1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
+  let r = "", x = n;
+  t.forEach(([v, s]) => { while (x >= v) { r += s; x -= v; } });
+  return r;
+}
+function forma(nome, f) {
+  if (f === "curto") return nome.slice(0, 3);
+  if (f === "inicial") return nome.slice(0, 1);
+  if (f === "simples") return nome.replace(/-feira$/, "");
+  return nome;
+}
+function lerData(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+  return m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : new Date(new Date().getFullYear() + 1, 0, 1, 12);
+}
+function somaData(d0, k, passo, un) {
+  const n = k * passo, d = new Date(d0);
+  if (un === "mes") {
+    const dia = d.getDate();
+    d.setDate(1); d.setMonth(d.getMonth() + n);
+    const ult = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+    d.setDate(Math.min(dia, ult));
+  } else d.setDate(d.getDate() + n * (un === "semana" ? 7 : 1));
+  return d;
+}
+// data do k-ésimo item; no modo "ano inteiro" para no último dia do ano (devolve null)
+function dataDaSequencia(c, k) {
+  const ano = Math.round(Number(c.ano)) || new Date().getFullYear();
+  let d0 = c.anoInteiro ? new Date(ano, 0, 1, 12) : lerData(c.dataIni);
+  const passo = Number(c.anoInteiro ? 1 : c.dataPasso) || 1, un = c.anoInteiro ? "dia" : c.dataUn;
+  const fds = (d) => d.getDay() === 0 || d.getDay() === 6;
+  let d;
+  if (c.dataSemFds && un === "dia") {
+    d = new Date(d0);
+    while (fds(d)) d.setDate(d.getDate() + 1);
+    for (let i = 0; i < k * passo; i++) { do d.setDate(d.getDate() + 1); while (fds(d)); }
+  } else d = somaData(d0, k, passo, un);
+  if (c.anoInteiro && d.getFullYear() !== ano) return null;
+  return d;
+}
+const p2 = (n) => String(n).padStart(2, "0");
+export function formatarData(d, fmt) {
+  let out = "";
+  for (let i = 0; i < fmt.length;) {
+    if (fmt[i] === "'") { const j = fmt.indexOf("'", i + 1); const fim = j < 0 ? fmt.length : j; out += fmt.slice(i + 1, fim); i = fim + 1; continue; }
+    const r = fmt.slice(i);
+    const t = ["aaaa", "dddd", "mmmm", "ddd", "mmm", "dd", "mm", "aa"].find((x) => r.startsWith(x));
+    if (!t) { out += fmt[i]; i++; continue; }
+    out += t === "aaaa" ? d.getFullYear() : t === "aa" ? String(d.getFullYear()).slice(-2) : t === "dd" ? p2(d.getDate()) : t === "mm" ? p2(d.getMonth() + 1)
+      : t === "dddd" ? SEMANA[d.getDay()] : t === "ddd" ? SEMANA[d.getDay()].slice(0, 3) : t === "mmmm" ? MESES[d.getMonth()] : MESES[d.getMonth()].slice(0, 3);
+    i += t.length;
+  }
+  return out;
+}
+
+// valor do carimbo para o k-ésimo item da sequência (0, 1, 2…)
+export function valorCarimbo(c, k) {
+  const passo = Number(c.passo) || 1;
+  let v;
+  switch (c.tipo) {
+    case "letras": v = letras(Number(c.inicio) - 1 + k * passo, c.continua); break;
+    case "letrasMin": v = letras(Number(c.inicio) - 1 + k * passo, c.continua).toLowerCase(); break;
+    case "numeros": v = String(Number(c.inicio) + k * passo).padStart(Math.max(0, Number(c.zeros) || 0), "0"); break;
+    case "romanos": v = romano(Number(c.inicio) + k * passo); break;
+    case "semana": {
+      if (c.soUteis) {
+        const ini = Math.min(4, Math.max(0, Number(c.diaIni) - 1));
+        v = forma(SEMANA[1 + mod(ini + k * passo, 5)], c.forma);
+      } else v = forma(SEMANA[mod(Number(c.diaIni) + k * passo, 7)], c.forma);
+      break;
+    }
+    case "meses": v = forma(MESES[mod(Number(c.diaIni) + k * passo, 12)], c.forma); break;
+    case "datas": {
+      const d = dataDaSequencia(c, k);
+      v = d ? formatarData(d, c.dataFmt || "dd/mm/aaaa") : "";
+      break;
+    }
+    case "lista": { const l = String(c.lista || "").split("\n").map((s) => s.trim()).filter(Boolean); v = l.length ? l[mod(k, l.length)] : ""; break; }
+    default: v = c.texto || "";
+  }
+  v ??= "";
+  return v === "" ? "" : `${c.prefixo || ""}${v}${c.sufixo || ""}`;
+}
+
+// posição da página (1-based) dentro da sequência do carimbo; -1 = não aparece nesta página
+export function indiceNaSequencia(c, pagina, total) {
+  const ate = Number(c.ate) > 0 ? Math.min(Number(c.ate), total) : total;
+  const de = Math.max(1, Number(c.de) || 1);
+  if (pagina < de || pagina > ate) return -1;
+  const par = (p) => p % 2 === 0;
+  if (c.quais === "impares" && par(pagina)) return -1;
+  if (c.quais === "pares" && !par(pagina)) return -1;
+  let ord = pagina - de;
+  if (c.quais !== "todas") {
+    ord = 0;
+    for (let p = de; p < pagina; p++) if ((c.quais === "pares") === par(p)) ord++;
+  }
+  return Math.floor(ord / Math.max(1, Number(c.repetir) || 1));
+}
+
+export function textoDaPagina(c, pagina, total) {
+  const k = indiceNaSequencia(c, pagina, total);
+  return k < 0 ? null : valorCarimbo(c, k);
+}
+
+// ---------- desenho do carimbo em canvas (usado na tela e no PDF: o que você vê é o que sai) ----------
+export async function carregarFonte(c) {
+  try { await document.fonts.load(`${c.italico ? "italic " : ""}${c.peso} 40px ${c.fonte}`, "AaBb0123"); } catch { /* usa a fonte reserva */ }
+}
+
+export function renderCarimbo(c, texto, ppp) {
+  const px = c.tam * ppp;
+  const cv = document.createElement("canvas");
+  const m0 = cv.getContext("2d");
+  const fonte = `${c.italico ? "italic " : ""}${c.peso} ${px}px ${c.fonte}`;
+  m0.font = fonte;
+  const w = Math.max(m0.measureText(texto).width, px * 0.2), h = px * 1.2;
+  const pad = c.fundo !== "nenhum" ? c.pad * ppp : 0;
+  const x0 = c.align === "left" ? 0 : c.align === "right" ? -w : -w / 2;
+  let bx = x0 - pad, by = -h / 2 - pad, bw = w + pad * 2, bh = h + pad * 2;
+  if (c.fundo === "circulo") { const s = Math.max(bw, bh); bx -= (s - bw) / 2; by -= (s - bh) / 2; bw = s; bh = s; }
+  const marg = (c.contorno || 0) * ppp + (c.sombra ? 9 * ppp : 2 * ppp);
+  const ex = [[bx - marg, by - marg], [bx + bw + marg, by - marg], [bx + bw + marg, by + bh + marg], [bx - marg, by + bh + marg]];
+  const a = (c.rot * Math.PI) / 180, cs = Math.cos(a), sn = Math.sin(a);
+  const rp = ex.map(([x, y]) => [x * cs - y * sn, x * sn + y * cs]);
+  const minx = Math.min(...rp.map((p) => p[0])), maxx = Math.max(...rp.map((p) => p[0]));
+  const miny = Math.min(...rp.map((p) => p[1])), maxy = Math.max(...rp.map((p) => p[1]));
+  cv.width = Math.max(2, Math.ceil(maxx - minx)); cv.height = Math.max(2, Math.ceil(maxy - miny));
+  const ctx = cv.getContext("2d");
+  ctx.translate(-minx, -miny); ctx.rotate(a);
+  if (c.fundo !== "nenhum") {
+    ctx.save();
+    if (c.sombra) { ctx.shadowColor = "rgba(0,0,0,.28)"; ctx.shadowBlur = 5 * ppp; ctx.shadowOffsetY = 2 * ppp; }
+    ctx.fillStyle = c.corFundo; ctx.beginPath();
+    if (c.fundo === "circulo") ctx.arc(bx + bw / 2, by + bh / 2, bw / 2, 0, Math.PI * 2);
+    else ctx.roundRect(bx, by, bw, bh, c.fundo === "pilula" ? bh / 2 : c.fundo === "arredondado" ? bh * 0.22 : 0);
+    ctx.fill(); ctx.restore();
+  }
+  ctx.font = fonte; ctx.textAlign = c.align; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+  if (c.contorno > 0) { ctx.lineWidth = c.contorno * ppp * 2; ctx.strokeStyle = c.corContorno; ctx.strokeText(texto, 0, 0); }
+  if (c.sombra && c.fundo === "nenhum") { ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 4 * ppp; ctx.shadowOffsetY = 1.6 * ppp; }
+  ctx.fillStyle = c.cor; ctx.fillText(texto, 0, 0);
+  return { canvas: cv, w: cv.width, h: cv.height, ox: minx, oy: miny };
+}
+
+// ---------- gravação no PDF ----------
+export async function gerarPdfNumerado({ bytes, carimbos, onProgresso }) {
+  const { PDFDocument, degrees } = await import("pdf-lib");
+  const pdf = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const pgs = pdf.getPages(), total = pgs.length;
+  const ativos = carimbos.filter((c) => c.ativo);
+  await Promise.all(ativos.map(carregarFonte));
+  const cache = new Map();
+  const PPP = 4; // 4 px por ponto = ~288 dpi
+  const embutir = async (c, texto) => {
+    const k = `${c.id}\u0000${texto}`;
+    if (cache.has(k)) return cache.get(k);
+    const ppp = PPP;
+    const r = renderCarimbo(c, texto, ppp);
+    const blob = await new Promise((res) => r.canvas.toBlob(res, "image/png"));
+    const img = await pdf.embedPng(new Uint8Array(await blob.arrayBuffer()));
+    const o = { img, ox: r.ox / ppp, oy: r.oy / ppp, w: r.w / ppp, h: r.h / ppp };
+    cache.set(k, o);
+    return o;
+  };
+  let feitas = 0;
+  for (let i = 0; i < total; i++) {
+    const page = pgs[i];
+    const R = ((page.getRotation().angle % 360) + 360) % 360;
+    const { width: W, height: H } = page.getSize();
+    const Wv = R % 180 ? H : W, Hv = R % 180 ? W : H;
+    for (const c of ativos) {
+      const texto = textoDaPagina(c, i + 1, total);
+      if (!texto) continue;
+      const o = await embutir(c, texto);
+      const vx = c.fx * Wv + o.ox + o.w / 2, vy = c.fy * Hv + o.oy + o.h / 2; // centro da imagem na página como se vê
+      const ux = R === 0 ? vx : R === 90 ? vy : R === 180 ? W - vx : Hv - vy;
+      const uy = R === 0 ? H - vy : R === 90 ? vx : R === 180 ? vy : Wv - vx;
+      const t = (R * Math.PI) / 180;
+      const x = ux - ((o.w / 2) * Math.cos(t) - (o.h / 2) * Math.sin(t));
+      const y = uy - ((o.w / 2) * Math.sin(t) + (o.h / 2) * Math.cos(t));
+      page.drawImage(o.img, { x, y, width: o.w, height: o.h, rotate: degrees(R), opacity: Math.max(0, Math.min(1, (c.opac ?? 100) / 100)) });
+    }
+    if (++feitas % 4 === 0) { onProgresso?.(feitas / total); await new Promise((r) => setTimeout(r)); }
+  }
+  onProgresso?.(1);
+  return pdf.save();
+}

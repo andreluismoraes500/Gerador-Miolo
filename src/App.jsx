@@ -6,6 +6,7 @@
 
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import AppLayout from "./layout/AppLayout";
+import NumerarPdfPage from "./pages/NumerarPdfPage";
 import ImprimirPdfPage from "./pages/ImprimirPdfPage";
 import CartaoVisitaPage from "./pages/CartaoVisitaPage";
 import BottonsPage from "./pages/BottonsPage";
@@ -45,6 +46,7 @@ export default function App() {
                     impressão nenhum. */}
                 <Route path="talonario" element={<TalonarioPage />} />
                 <Route path="imprimir-pdf" element={<ImprimirPdfPage />} />
+                <Route path="numerar-pdf" element={<NumerarPdfPage />} />
                 <Route path="cartao-de-visita" element={<CartaoVisitaPage />} />
                 <Route path="bottons" element={<BottonsPage />} />
                 <Route path="calendarios" element={<CalendarioPage />} />

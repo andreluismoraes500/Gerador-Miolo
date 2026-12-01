@@ -9,7 +9,7 @@
 import { cssFonte, fonteCfg } from "../lib/configFonte";
 import { useEffect, useRef, useState } from "react";
 import { Outlet, NavLink, useNavigate, useLocation } from "react-router-dom";
-import { MdPrint, MdGridView, MdTune, MdVisibility, MdReceiptLong, MdFavorite, MdPictureAsPdf, MdBadge, MdRadioButtonChecked, MdCalendarMonth, MdAutoStories, MdLocalOffer, MdSell, MdMenuBook, MdInventory2, MdViewModule, MdExpandMore, MdQrCode2 } from "react-icons/md";
+import { MdPrint, MdGridView, MdTune, MdVisibility, MdReceiptLong, MdFavorite, MdPictureAsPdf, MdBadge, MdRadioButtonChecked, MdCalendarMonth, MdAutoStories, MdLocalOffer, MdSell, MdMenuBook, MdInventory2, MdViewModule, MdExpandMore, MdQrCode2, MdPin } from "react-icons/md";
 import { Toaster } from "react-hot-toast";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -27,6 +27,7 @@ const NAV_ITEMS = [
   { to: "/preview", label: "Visualização", icon: MdVisibility },
   { to: "/talonario", label: "Talonário", icon: MdReceiptLong },
   { to: "/imprimir-pdf", label: "Imprimir PDF", icon: MdPictureAsPdf },
+  { to: "/numerar-pdf", label: "Numerar PDF", icon: MdPin },
   { to: "/cartao-de-visita", label: "Cartão de visita", icon: MdBadge },
   { to: "/bottons", label: "Bottons", icon: MdRadioButtonChecked },
   { to: "/calendarios", label: "Calendários", icon: MdCalendarMonth },
@@ -45,7 +46,7 @@ const GRUPOS = [
   { id: "agenda", nome: "Agenda", icon: MdAutoStories, itens: ["/templates", "/config", "/preview", "/calendarios", "/mockup-cenas"] },
   { id: "papelaria", nome: "Papelaria", icon: MdMenuBook, itens: ["/capas", "/cartao-de-visita", "/qr-code", "/bottons", "/adesivos", "/embalagens"] },
   { id: "comercio", nome: "Comércio", icon: MdLocalOffer, itens: ["/talonario", "/cartazes", "/encarte"] },
-  { id: "imprimir", nome: "Imprimir PDF", curto: "PDF", icon: MdPictureAsPdf, itens: ["/imprimir-pdf"] },
+  { id: "imprimir", nome: "Imprimir PDF", curto: "PDF", icon: MdPictureAsPdf, itens: ["/imprimir-pdf", "/numerar-pdf"] },
   { id: "sobre", nome: "Sobre", icon: MdFavorite, itens: ["/sobre"] },
 ];
 const ITEM = Object.fromEntries(NAV_ITEMS.map((n) => [n.to, n]));
@@ -118,7 +119,7 @@ export default function AppLayout() {
     return () => st.remove();
   }, [escalaFonte]);
 
-  const rotaPropria = ["/talonario", "/sobre", "/imprimir-pdf", "/cartao-de-visita", "/bottons", "/calendarios", "/mockup-cenas", "/qr-code", "/cartazes", "/encarte", "/adesivos", "/capas", "/embalagens"].includes(location.pathname);
+  const rotaPropria = ["/talonario", "/sobre", "/imprimir-pdf", "/numerar-pdf", "/cartao-de-visita", "/bottons", "/calendarios", "/mockup-cenas", "/qr-code", "/cartazes", "/encarte", "/adesivos", "/capas", "/embalagens"].includes(location.pathname);
   const headerRef = useRef(null);
   const mainRef = useRef(null);
 
