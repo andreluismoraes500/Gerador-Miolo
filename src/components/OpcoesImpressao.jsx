@@ -1,6 +1,6 @@
 import NumInput from "./ui/NumInput";
 import { TEMAS_MB, listaMensagens } from "../lib/mensagensBiblicas";
-import { agendaAnualCfg, montarPaginasAnual, ESTILOS, EXTRAS, extraAtivo } from "../lib/configAgendaAnual";
+import { agendaAnualCfg, montarPaginasAnual, ESTILOS, EXTRAS, extraAtivo, MODELOS_PRONTOS } from "../lib/configAgendaAnual";
 import { devocionalCfg, montarPaginas, PALETAS, FONTES_TITULO } from "../lib/configDevocional";
 import { horarioCfg } from "../lib/configHorario";
 import { FORMATOS, LADOS, LADOS_WIRE, DICAS_LADOS, impressao } from "../lib/configImpressao";
@@ -320,6 +320,7 @@ export function AgendaAnualOpcoes({ fixo = false }) {
     <label className="flex items-center gap-1"><input type="checkbox" checked={c[k]} onChange={(e) => agendaAnualCfg.set({ [k]: e.target.checked })} />{rotulo}</label>
   );
   const dia = c.estilo === "classica" || c.estilo === "pop";
+  const joy = c.estilo === "joy";
   const linhas = c.estilo === "linhas";
   return (
     <div className="bg-[#FBF8F1] border border-[#D8CBA8] rounded-xl p-4 flex flex-col gap-3 print:hidden text-xs text-[#24344D]">
@@ -327,9 +328,22 @@ export function AgendaAnualOpcoes({ fixo = false }) {
         <h3 className="text-sm font-bold">📅 {fixo ? "Planner Datado" : "Agenda Anual Completa"} — {c.ano}</h3>
         <p className="text-[11px] text-[#8B6A1F]">{total} páginas. Dias da semana, semanas e feriados seguem o ano escolhido. Para A5, escolha o formato A5 acima.</p>
       </div>
+      {!fixo && (
+        <div className="flex flex-col gap-1.5">
+          <span className="font-semibold">Modelos prontos</span>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+            {MODELOS_PRONTOS.map((m) => (
+              <button key={m.id} type="button" onClick={() => agendaAnualCfg.set({ ...m.cfg, modelo: m.id })} className={`text-left rounded-lg border px-2.5 py-2 ${c.modelo === m.id ? "border-[#24344D] bg-white ring-2 ring-[#24344D]/30" : "border-[#D8CBA8] bg-white"}`}>
+                <span className="flex items-center gap-1.5 font-bold text-[12px]"><span className="w-3 h-3 rounded-full" style={{ background: m.cfg.cor }} />{m.nome}</span>
+                <span className="block text-[10.5px] leading-snug text-[#6B6458] mt-0.5">{m.desc}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       <div className="flex flex-wrap items-end gap-3">
         {!fixo && <label className="flex flex-col gap-1">Estilo
-          <select value={c.estilo} className={sel} onChange={(e) => { const k = e.target.value; agendaAnualCfg.set({ estilo: k, cor: ESTILOS[k].cor, semanaComeca: ESTILOS[k].semana }); }}>
+          <select value={c.estilo} className={sel} onChange={(e) => { const k = e.target.value; agendaAnualCfg.set({ estilo: k, cor: ESTILOS[k].cor, semanaComeca: ESTILOS[k].semana, modelo: "", ...(k === "joy" ? { diasPorPagina: 1 } : {}) }); }}>
             {Object.entries(ESTILOS).map(([k, v]) => <option key={k} value={k}>{v.nome}</option>)}
           </select>
         </label>}
@@ -354,8 +368,9 @@ export function AgendaAnualOpcoes({ fixo = false }) {
             </select>
           </label>
         )}
-        {dia && num("horaIni", 0, 12, "Hora inicial")}
-        {dia && num("horaFim", 12, 23, "Hora final")}
+        {(dia || joy) && num("horaIni", 0, 12, "Hora inicial")}
+        {(dia || joy) && num("horaFim", 12, 23, "Hora final")}
+        {joy && chk("financeiro", "Controle financeiro do mês")}
       </div>
       <div className="flex flex-wrap items-end gap-6">
         <label className="flex flex-col gap-1 min-w-48">
