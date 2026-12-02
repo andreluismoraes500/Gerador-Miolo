@@ -8,7 +8,31 @@ export const ESTILOS = {
   pop: { nome: "Pop Color", cor: "#ff5d8f", semana: 0 },
   planner: { nome: "Planner semanal e mensal", cor: "#6f86b5", semana: 1 },
   linhas: { nome: "Dia com linhas (A5) — sáb. e dom. juntos", cor: "#4a4a55", semana: 1 },
+  joy: { nome: "Joy (gratidão, prioridades e lateral)", cor: "#e8638b", semana: 0 },
 };
+
+// Modelos prontos: um clique ajusta estilo, dias por página, horários e páginas especiais.
+export const MODELOS_PRONTOS = [
+  { id: "classica1", nome: "Clássica 1dpp", desc: "Amarela, 1 dia por página, com horário (7h–19h)", cfg: { estilo: "classica", cor: "#e0a800", semanaComeca: 0, diasPorPagina: 1, horaIni: 7, horaFim: 19, mesesContinuos: false, anotacoesMes: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
+  { id: "classica2", nome: "Clássica 2dpp", desc: "Amarela, 2 dias por página, com horário (7h–12h)", cfg: { estilo: "classica", cor: "#e0a800", semanaComeca: 0, diasPorPagina: 2, horaIni: 7, horaFim: 12, mesesContinuos: false, anotacoesMes: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
+  { id: "joy", nome: "Joy 1dpp", desc: "Domingo, gratidão do dia, lateral, mês e controle financeiro", cfg: { estilo: "joy", cor: "#e8638b", semanaComeca: 0, diasPorPagina: 1, horaIni: 7, horaFim: 19, financeiro: true, mesesContinuos: false, anotacoesMes: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 0, anotacoesFim: 1 } },
+  { id: "popcont", nome: "Pop Color 2dpp", desc: "Meses contínuos, 2 dias por página, horário 7h–13h, contatos", cfg: { estilo: "pop", cor: "#ff5d8f", semanaComeca: 0, diasPorPagina: 2, horaIni: 7, horaFim: 13, mesesContinuos: true, anotacoesMes: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 3, contatosModelo: "lista", contatosPos: "fim", anotacoesIni: 1, anotacoesFim: 2 } },
+];
+
+const UN = ["", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze", "treze", "catorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"];
+const DZ = ["", "", "vinte", "trinta", "quarenta", "cinquenta", "sessenta", "setenta", "oitenta", "noventa"];
+// 2025 → "Dois mil e vinte e cinco"
+export function anoPorExtenso(n) {
+  const mil = Math.floor(n / 1000), r = n % 1000;
+  const cen = ["", "cento", "duzentos", "trezentos", "quatrocentos", "quinhentos", "seiscentos", "setecentos", "oitocentos", "novecentos"];
+  const resto = (x) => (x < 20 ? UN[x] : `${DZ[Math.floor(x / 10)]}${x % 10 ? ` e ${UN[x % 10]}` : ""}`);
+  const partes = [`${UN[mil]} mil`];
+  if (r === 100) partes.push("e cem");
+  else if (r >= 100) { partes.push(cen[Math.floor(r / 100)]); if (r % 100) partes.push(`e ${resto(r % 100)}`); }
+  else if (r > 0) partes.push(`e ${resto(r)}`);
+  const t = partes.join(" ");
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
 
 const ANO = new Date().getFullYear();
 
@@ -40,6 +64,8 @@ export const agendaAnualCfg = criarStore("agenda-anual-cfg", {
   mbMeus: "", // versículos do usuário, um por linha: texto (Livro 1:1)
   mbSoMeus: false,
   extrasSel: {}, // páginas extras desmarcadas (id → false); vazio = todas
+  modelo: "", // modelo pronto escolhido
+  financeiro: true, // estilo Joy: controle financeiro do mês
   contatosPag: 0, // páginas de contatos (0 = nenhuma)
   contatosModelo: "lista", // lista | cartoes
   contatosPos: "fim", // fim | inicio
@@ -161,6 +187,13 @@ function montarPaginasAnualBase(cfg) {
       }
       if (cfg.anotacoesMes && m < 11) p.push({ tipo: "anotacoes" });
     }
+  } else if (estilo === "joy") {
+    for (let m = 0; m < 12; m += 1) {
+      p.push({ tipo: "mesJoy", mes: m });
+      if (cfg.financeiro) p.push({ tipo: "joyFin", mes: m });
+      for (let d = 1; d <= diasDoMes(ano, m); d += 1) p.push({ tipo: "diaJoy", dia: new Date(ano, m, d).getTime() });
+      if (cfg.anotacoesMes) p.push({ tipo: "anotacoes" });
+    }
   } else {
     const porPag = cfg.diasPorPagina === 2 ? 2 : 1;
     let pendente = [];
@@ -184,7 +217,7 @@ function montarPaginasAnualBase(cfg) {
   return p;
 }
 
-const TIPOS_DIA = new Set(["dia", "diaLinhas", "semanaA", "semanaB"]);
+const TIPOS_DIA = new Set(["dia", "diaJoy", "diaLinhas", "semanaA", "semanaB"]);
 // Lista de páginas + (opcional) o número da mensagem bíblica de cada página.
 export function montarPaginasAnual(cfg) {
   const p = montarPaginasAnualBase(cfg);
