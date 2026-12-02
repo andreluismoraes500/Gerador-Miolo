@@ -30,6 +30,18 @@ function CapaPadrao({ w, h }) {
 const lum = (h) => { const s = String(h).replace("#", ""); const v = [0, 2, 4].map((i) => parseInt(s.slice(i, i + 2), 16) || 0); return (0.299 * v[0] + 0.587 * v[1] + 0.114 * v[2]) / 255; };
 
 
+// folha de miolo de exemplo (pautada), usada no caderno aberto quando não há páginas enviadas
+function PaginaPadrao({ w, h, lado }) {
+  const linhas = Array.from({ length: 17 }, (_, i) => 92 + i * ((h - 120) / 16));
+  return (
+    <g>
+      <rect width={w} height={h} fill="#fffefb" />
+      <rect x={lado === "e" ? w - 16 : 0} width="16" height={h} fill="#000" opacity=".05" />
+      <text x={w / 2} y="52" textAnchor="middle" fontSize="22" fontFamily="Georgia,serif" fill="#8a7f6a" opacity=".8">{lado === "e" ? "Segunda-feira" : "Terça-feira"}</text>
+      {linhas.map((y, i) => <line key={i} x1="34" x2={w - 34} y1={y} y2={y} stroke="#c9c2b0" strokeWidth="1.1" />)}
+    </g>
+  );
+}
 const RINGS = 16, PASSO_NAT = 1244 / 16; // 16 anéis por coluna de wire-o (altura nativa 1244)
 
 // coluna real de wire-o: `n` anéis a partir do topo, passo `passo`, borda direita em `xDir`
@@ -48,7 +60,7 @@ function WireImg({ img, n, passo, y, xDir, k }) {
   );
 }
 
-export default function MockupCatalogo({ modelo = "agenda", liga = "wireo", corLiga = "#f6f6f6", elastico = false, corElastico = "#7a5043", capaUrl = "", corFundo = "#fffdf8", grade = true, fundoUrl = "", svgRef }) {
+export default function MockupCatalogo({ modelo = "agenda", liga = "wireo", corLiga = "#f6f6f6", elastico = false, corElastico = "#7a5043", capaUrl = "", corFundo = "#fffdf8", grade = true, fundoUrl = "", paginaE = "", paginaD = "", svgRef }) {
   const m = MODELOS_CAT.find((x) => x.id === modelo) || MODELOS_CAT[0];
   const [x, y, w, h] = m.cover;
   const aberto = m.id === "aberto";
@@ -57,6 +69,13 @@ export default function MockupCatalogo({ modelo = "agenda", liga = "wireo", corL
       <clipPath id={`clip-${k}`}><rect x={cx} y={cy} width={cw} height={ch} /></clipPath>
       {capaUrl ? <image href={capaUrl} x={cx} y={cy} width={cw} height={ch} preserveAspectRatio="xMidYMid slice" /> : <g transform={`translate(${cx} ${cy})`}><CapaPadrao w={cw} h={ch} /></g>}
       <rect x={cx} y={cy} width={cw} height={ch} fill="url(#brilho)" />
+    </g>
+  );
+  const pagina = (cx, cy, cw, ch, k, url) => (
+    <g key={k} clipPath={`url(#clip-${k})`}>
+      <clipPath id={`clip-${k}`}><rect x={cx} y={cy} width={cw} height={ch} /></clipPath>
+      {url ? <image href={url} x={cx} y={cy} width={cw} height={ch} preserveAspectRatio="xMidYMid slice" /> : <g transform={`translate(${cx} ${cy})`}><PaginaPadrao w={cw} h={ch} lado={k} /></g>}
+      <rect x={cx} y={cy} width={cw} height={ch} fill="url(#brilho)" transform={k === "d" ? `translate(${2 * cx + cw} 0) scale(-1 1)` : undefined} />
     </g>
   );
   const wire = liga === "wireo";
@@ -84,10 +103,17 @@ export default function MockupCatalogo({ modelo = "agenda", liga = "wireo", corL
         : <rect x={x + 22} y={y + 30} width={w} height={h} fill="#000" opacity=".26" filter="url(#sombra)" />}
       {aberto ? (<>
         <rect x={x - 6} y={y - 4} width={w * 2 + 52} height={h + 8} fill="#f1f1f1" />
-        {capa(x, y, w, h, "e")}{capa(x + w + 50, y, w, h, "d")}
+        {pagina(x, y, w, h, "e", paginaE)}{pagina(x + w + 50, y, w, h, "d", paginaD)}
         <rect x={x + w} y={y - 4} width="50" height={h + 8} fill="url(#espinha)" />
         <linearGradient id="espinha" x1="0" x2="1"><stop offset="0" stopColor="#d4d4d6" /><stop offset=".5" stopColor="#f4f4f5" /><stop offset="1" stopColor="#cfcfd2" /></linearGradient>
-        {(() => { const img = assetImg("miolo", nomeCor), passo = h / RINGS, w2 = img ? img.w * (passo / PASSO_NAT) : 0; return <WireImg k="a" img={img} n={RINGS} passo={passo} y={y} xDir={x + w + 25 + w2 / 2} />; })()}
+        {!wire ? (() => { const img = assetImg(liga === "espiralGrosso" ? "esp-grosso" : "esp-fino", nomeCor); if (!img) return null; const H = h + 30, W = img.w * (H / img.h), Y = y - 6, bordeE = x + w + 2, bordeD = x + w + 48; return (
+        <g>
+          {[[bordeE, 1], [bordeD, -1]].map(([bx, d]) => (
+            <g key={d} transform={`translate(${bx} 0) scale(${d} 1)`}>
+              <image href={img.href} x={-W + 3} y={Y + 4} width={W} height={H} opacity=".32" filter="url(#sombraImg)" />
+              <image href={img.href} x={-W} y={Y} width={W} height={H} />
+            </g>))}
+        </g>); })() : (() => { const img = assetImg("miolo", nomeCor), passo = h / RINGS, w2 = img ? img.w * (passo / PASSO_NAT) : 0; return <WireImg k="a" img={img} n={RINGS} passo={passo} y={y} xDir={x + w + 25 + w2 / 2} />; })()}
       </>) : (<>
         <rect x={x + 5} y={y + 5} width={w} height={h} fill="#dcd9d4" />
         <rect x={x + 2.5} y={y + 2.5} width={w} height={h} fill="#eeece8" />
