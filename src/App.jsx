@@ -11,7 +11,6 @@ import ImprimirPdfPage from "./pages/ImprimirPdfPage";
 import CartaoVisitaPage from "./pages/CartaoVisitaPage";
 import BottonsPage from "./pages/BottonsPage";
 import CalendarioPage from "./pages/CalendarioPage";
-import MockupCenasPage from "./pages/MockupCenasPage";
 import MockupCatalogoPage from "./pages/MockupCatalogoPage";
 import QrCodePage from "./pages/QrCodePage";
 import CartazesPage from "./pages/CartazesPage";
@@ -51,8 +50,8 @@ export default function App() {
                 <Route path="cartao-de-visita" element={<CartaoVisitaPage />} />
                 <Route path="bottons" element={<BottonsPage />} />
                 <Route path="calendarios" element={<CalendarioPage />} />
-                <Route path="mockup-agenda" element={<Navigate to="/mockup-cenas" replace />} />
-                <Route path="mockup-cenas" element={<MockupCenasPage />} />
+                <Route path="mockup-agenda" element={<Navigate to="/mockup-catalogo" replace />} />
+                <Route path="mockup-cenas" element={<Navigate to="/mockup-catalogo" replace />} />
                 <Route path="mockup-catalogo" element={<MockupCatalogoPage />} />
                 <Route path="qr-code" element={<QrCodePage />} />
                 <Route path="cartazes" element={<CartazesPage />} />
