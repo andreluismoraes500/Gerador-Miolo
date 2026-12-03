@@ -53,12 +53,11 @@ export default function MockupCatalogoPage() {
   const m = MODELOS_CAT.find((x) => x.id === modelo);
   const aberto = modelo === "aberto";
   const semElastico = modelo === "horizontal" || modelo === "bloco" || aberto;
-  const semEspiral = modelo === "horizontal" || modelo === "bloco";
-  const ligaEf = semEspiral ? "wireo" : liga;
+  const ligaEf = liga;
   const trocarModelo = (id) => {
     const n = MODELOS_CAT.find((x) => x.id === id);
     setModelo(id); setElastico(n.padrao.elastico);
-    if (id === "horizontal" || id === "bloco") setLiga("wireo"); else setLiga(n.padrao.liga);
+    setLiga(n.padrao.liga);
     if (id === "agenda") setCor(6);
   };
 
@@ -116,7 +115,7 @@ export default function MockupCatalogoPage() {
           </Etapa>
           <Etapa n={1} atual={et} titulo="2 · Encadernação" dica={`${COR_LIGA.length} cores disponíveis.`}>
             <div className="flex flex-wrap gap-1.5">
-              {LIGACOES.filter(([v]) => v === "wireo" || !semEspiral).map(([v, nome]) => <Chip key={v} ativo={ligaEf === v} onClick={() => setLiga(v)}>{nome}</Chip>)}
+              {LIGACOES.map(([v, nome]) => <Chip key={v} ativo={ligaEf === v} onClick={() => setLiga(v)}>{nome}</Chip>)}
             </div>
             <Cores lista={COR_LIGA} sel={cor} onSel={setCor} />
           </Etapa>

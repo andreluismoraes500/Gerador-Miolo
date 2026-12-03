@@ -3,6 +3,20 @@ import { claro, escuro } from "../../lib/cores";
 import { MODELOS_CAT, COR_LIGA } from "../../lib/mockupCatalogo";
 import { assetImg } from "../../lib/mockupAssets";
 
+// Espiral real recortado dos mockups de referência. No quadro local a borda do papel é a linha x=0 (y de 0 a len);
+// as voltas ficam à esquerda e as pontas com os furinhos pretos entram `entra` unidades sobre o papel.
+function EspiralImg({ liga, nomeCor, len, entra = 34 }) {
+  const img = assetImg(liga === "espiralFino" ? "esp-fino" : "esp-grosso", nomeCor);
+  if (!img) return null;
+  const W = img.w * (len / img.h), X = entra - W;
+  return (
+    <g>
+      <image href={img.href} x={X + 3} y={4} width={W} height={len} opacity=".32" filter="url(#sombraImg)" />
+      <image href={img.href} x={X} y={0} width={W} height={len} />
+    </g>
+  );
+}
+
 const Metal = ({ id, cor }) => (
   <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stopColor={claro(cor, 0.45)} /><stop offset="0.45" stopColor={cor} /><stop offset="1" stopColor={escuro(cor, 0.35)} />
@@ -106,14 +120,11 @@ export default function MockupCatalogo({ modelo = "agenda", liga = "wireo", corL
         {pagina(x, y, w, h, "e", paginaE)}{pagina(x + w + 50, y, w, h, "d", paginaD)}
         <rect x={x + w} y={y - 4} width="50" height={h + 8} fill="url(#espinha)" />
         <linearGradient id="espinha" x1="0" x2="1"><stop offset="0" stopColor="#d4d4d6" /><stop offset=".5" stopColor="#f4f4f5" /><stop offset="1" stopColor="#cfcfd2" /></linearGradient>
-        {!wire ? (() => { const img = assetImg(liga === "espiralGrosso" ? "esp-grosso" : "esp-fino", nomeCor); if (!img) return null; const H = h + 30, W = img.w * (H / img.h), Y = y - 6, bordeE = x + w + 2, bordeD = x + w + 48; return (
-        <g>
-          {[[bordeE, 1], [bordeD, -1]].map(([bx, d]) => (
-            <g key={d} transform={`translate(${bx} 0) scale(${d} 1)`}>
-              <image href={img.href} x={-W + 3} y={Y + 4} width={W} height={H} opacity=".32" filter="url(#sombraImg)" />
-              <image href={img.href} x={-W} y={Y} width={W} height={H} />
-            </g>))}
-        </g>); })() : (() => { const img = assetImg("miolo", nomeCor), passo = h / RINGS, w2 = img ? img.w * (passo / PASSO_NAT) : 0; return <WireImg k="a" img={img} n={RINGS} passo={passo} y={y} xDir={x + w + 25 + w2 / 2} />; })()}
+        {!wire ? (() => { const len = h + 24; return (
+          <g>
+            <g transform={`translate(${x + w + 1} ${y - 12}) scale(-1 1)`}><EspiralImg liga={liga} nomeCor={nomeCor} len={len} entra={0} /></g>
+            <g transform={`translate(${x + w + 49} ${y - 12})`}><EspiralImg liga={liga} nomeCor={nomeCor} len={len} entra={0} /></g>
+          </g>); })() : (() => { const img = assetImg("miolo", nomeCor), passo = h / RINGS, w2 = img ? img.w * (passo / PASSO_NAT) : 0; return <WireImg k="a" img={img} n={RINGS} passo={passo} y={y} xDir={x + w + 25 + w2 / 2} />; })()}
       </>) : (<>
         <rect x={x + 5} y={y + 5} width={w} height={h} fill="#dcd9d4" />
         <rect x={x + 2.5} y={y + 2.5} width={w} height={h} fill="#eeece8" />
@@ -131,11 +142,8 @@ export default function MockupCatalogo({ modelo = "agenda", liga = "wireo", corL
             <image href={img.href} x={x + (w - bw) / 2 + 3} y={y + 30 - bh + 4} width={bw} height={bh} preserveAspectRatio="none" opacity=".3" filter="url(#sombraImg)" />
             <image href={img.href} x={x + (w - bw) / 2} y={y + 30 - bh} width={bw} height={bh} preserveAspectRatio="none" />
           </g>); })()}
-        {!wire && (() => { const img = assetImg(liga === "espiralGrosso" ? "esp-grosso" : "esp-fino", nomeCor); if (!img) return null; const H = h + 36, W = img.w * (H / img.h), X = x + 34 - W, Y = y - 8; return (
-          <g>
-            <image href={img.href} x={X + 3} y={Y + 4} width={W} height={H} opacity=".32" filter="url(#sombraImg)" />
-            <image href={img.href} x={X} y={Y} width={W} height={H} />
-          </g>); })()}
+        {!wire && m.lado === "esq" && <g transform={`translate(${x + 1} ${y - 14})`}><EspiralImg liga={liga} nomeCor={nomeCor} len={h + 28} /></g>}
+        {!wire && m.lado === "topo" && <g transform={`translate(${x + w + 14} ${y + 1}) rotate(90)`}><EspiralImg liga={liga} nomeCor={nomeCor} len={w + 28} /></g>}
       </>)}
     </svg>
   );
