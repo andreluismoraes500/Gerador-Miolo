@@ -20,4 +20,4 @@ export const MODELOS_CAT = [
   { id: "bloco", nome: "A5 bloco (topo)", cover: [278, 205, 445, 625], lado: "topo", padrao: { liga: "wireo", cor: 10, elastico: false, corEl: 1 } },
   { id: "aberto", nome: "A5 aberto", cover: [130, 240, 360, 500], lado: "centro", padrao: { liga: "wireo", cor: 10, elastico: false, corEl: 1 } },
 ];
-export const LIGACOES = [["wireo", "Wire-o"], ["espiralFino", "Espiral fino"], ["espiralGrosso", "Espiral grosso"]];
+export const LIGACOES = [["wireo", "Wire-o"], ["espiralGrosso", "Espiral grosso"], ["espiralFino", "Espiral fino"]];
