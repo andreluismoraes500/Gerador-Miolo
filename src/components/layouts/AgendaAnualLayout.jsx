@@ -123,8 +123,8 @@ function Capa({ cfg, props }) {
         <div style={{ position: "absolute", left: "12mm", right: "12mm", top: "98mm", textAlign: alin, transform: `translate(${cc.x}mm, ${cc.y}mm)` }}>
           {logo && <div style={{ display: "flex", justifyContent: alin === "left" ? "flex-start" : alin === "right" ? "flex-end" : "center", marginBottom: "6mm" }}><Logo src={logo} /></div>}
           <div style={{ fontFamily: fam || cfg.fonteTitulo, fontSize: fs("30mm"), lineHeight: 1, color: "#2a2a35", zoom: cc.tamAno / 100 }}>{cfg.ano}</div>
-          <div style={{ fontFamily: fam, fontSize: fs("7mm"), letterSpacing: "2.5mm", color: cc.corNome || "#2a2a35", marginTop: "5mm", zoom: cc.tamNome / 100 }}>{(capaNome || (cfg.estilo === "planner" ? "PLANNER" : "AGENDA")).toUpperCase()}</div>
-          <div style={{ fontFamily: fam, fontSize: fs("3.4mm"), color: "#555", marginTop: `${3 + cc.espaco}mm`, letterSpacing: "0.6mm", zoom: cc.tamFrase / 100 }}>{capaFrase || (cfg.estilo === "joy" ? anoPorExtenso(cfg.ano) : cfg.estilo === "classica" ? "COM HORÁRIO" : cfg.estilo === "pop" ? "POP COLOR" : "DATADO · SEMANAL E MENSAL")}</div>
+          <div style={{ fontFamily: fam, fontSize: fs("7mm"), letterSpacing: "2.5mm", color: cc.corNome || "#2a2a35", marginTop: "5mm", zoom: cc.tamNome / 100 }}>{(capaNome || (cfg.estilo === "planner" ? "PLANNER" : cfg.estilo === "agendamento" ? "AGENDAMENTOS" : "AGENDA")).toUpperCase()}</div>
+          <div style={{ fontFamily: fam, fontSize: fs("3.4mm"), color: "#555", marginTop: `${3 + cc.espaco}mm`, letterSpacing: "0.6mm", zoom: cc.tamFrase / 100 }}>{capaFrase || (cfg.estilo === "joy" || cfg.estilo === "agendamento" ? anoPorExtenso(cfg.ano) : cfg.estilo === "classica" ? "COM HORÁRIO" : cfg.estilo === "pop" ? "POP COLOR" : "DATADO · SEMANAL E MENSAL")}</div>
         </div>
         <div style={{ position: "absolute", left: "30mm", right: "30mm", bottom: "30mm", textAlign: "center" }}>
           <div style={{ borderBottom: "0.3mm solid #2a2a35", height: "9mm" }} />
@@ -314,6 +314,143 @@ function Dia({ item, cfg, props }) {
   );
 }
 
+
+/* ---------- Estilo Agendamento (azul) ---------- */
+const AG_FRASES = ["O que você faz hoje pode melhorar todos os amanhãs.", "Pequenos passos todos os dias levam longe.", "Organização é o primeiro passo para o sucesso.", "Cuide de cada cliente como se fosse único.", "Foque no que importa e o resto se ajeita.", "Disciplina transforma planos em resultados.", "Cada atendimento é uma nova oportunidade.", "Quem planeja, conquista.", "Gratidão abre portas.", "Faça o seu melhor, sempre.", "Constância vence o talento.", "Termine o ano com orgulho do caminho."];
+const nomeDia = (dow) => `${DIAS_PT[dow]}${dow > 0 && dow < 6 ? "-feira" : ""}`;
+function AgFeriados({ item, cfg, props }) {
+  const a = item.ano;
+  const f = Object.entries(mapaFeriados(a)).map(([k, v]) => { const [m, d] = k.split("-").map(Number); return [m, d, typeof v === "string" ? v : v.nome]; });
+  const extras = [[3, 8, "Dia Inter. da Mulher"], [6, 12, "Dia dos Namorados"]];
+  const nth = (m, n) => { const d1 = new Date(a, m - 1, 1).getDay(); return 1 + ((7 - d1) % 7) + (n - 1) * 7; };
+  extras.push([5, nth(5, 2), "Dia das Mães"], [8, nth(8, 2), "Dia dos Pais"]);
+  const todos = [...f, ...extras].sort((x, y) => x[0] - y[0] || x[1] - y[1]);
+  return (
+    <Shell cfg={cfg} props={props} pad="9mm">
+      <Titulo cfg={cfg} sub="Feriados nacionais e datas comemorativas" tam="9mm">Calendário {a}</Titulo>
+      <div className="flex flex-col flex-1 min-h-0" style={{ gap: "4mm", paddingBottom: "4mm" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "3mm 4mm" }}>
+          {Array.from({ length: 12 }, (_, m) => <MiniMes key={m} ano={a} mes={m} cfg={cfg} tam="2.4mm" feriados={mapaFeriados(a)} />)}
+        </div>
+        <Caixa cfg={cfg} titulo={`Feriados e datas comemorativas ${a}`} flex>
+          <div style={{ columnCount: 2, columnGap: "5mm", fontSize: fs("2.8mm"), lineHeight: 1.7 }}>
+            {todos.map(([m, d, n], i) => <div key={i} style={{ breakInside: "avoid" }}><b style={{ color: cfg.cor }}>{dois(d)}.{dois(m)}</b> · {n}</div>)}
+          </div>
+        </Caixa>
+      </div>
+    </Shell>
+  );
+}
+function AgMes({ item, cfg, props }) {
+  const m = item.mes, ano = cfg.ano;
+  const cel = celulasMes(ano, m, 1);
+  const fer = mapaFeriados(ano);
+  const feriadosMes = Object.entries(fer).filter(([k]) => Number(k.split("-")[0]) === m + 1).map(([k, v]) => [Number(k.split("-")[1]), typeof v === "string" ? v : v.nome]).sort((a, b) => a[0] - b[0]);
+  return (
+    <Shell cfg={cfg} props={props} pad="9mm" fundo={mix(cfg.cor, 0.94)}>
+      <div className="flex flex-col flex-1 min-h-0" style={{ gap: "4mm", paddingBottom: "4mm" }}>
+        <div className="shrink-0 text-center" style={{ background: cfg.cor, color: "#fff", borderRadius: "4mm", padding: "7mm 4mm" }}>
+          <div style={{ fontFamily: cfg.fonteTitulo, fontSize: fs("17mm"), lineHeight: 1 }}>{MESES_PT[m]}</div>
+          <div style={{ fontSize: fs("3.4mm"), letterSpacing: "1mm", marginTop: "2mm" }}>{ano}</div>
+        </div>
+        <div className="shrink-0 text-center" style={{ fontStyle: "italic", fontSize: fs("3.4mm"), color: cfg.cor }}>{AG_FRASES[m]}</div>
+        <Caixa cfg={cfg} titulo="Calendário do mês">
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", textAlign: "center", fontSize: fs("3.2mm"), gap: "1mm" }}>
+            {["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"].map((c) => <b key={c} style={{ color: cfg.cor }}>{c}</b>)}
+            {cel.map((d, i) => { const f = d && fer[`${m + 1}-${d}`]; return <span key={i} style={{ padding: "1mm 0", color: f || i % 7 === 6 ? "#d6455d" : TXT, fontWeight: f ? 700 : 400 }}>{d || ""}</span>; })}
+          </div>
+          {feriadosMes.map(([d, n]) => <div key={d} style={{ fontSize: fs("2.8mm"), color: "#d6455d", marginTop: "1mm" }}>{dois(d)} · {n}</div>)}
+        </Caixa>
+        <Caixa cfg={cfg} titulo="Ações / promoções / pacotes" flex style={{ minHeight: "60mm" }}><Linhas n={8} flex alt="6mm" /></Caixa>
+      </div>
+    </Shell>
+  );
+}
+function AgTabela({ cfg, cols, n, flex, minRow = "5.5mm" }) {
+  const g = cols.map((c) => c[1]).join(" ");
+  const bd = `0.2mm solid ${mix(cfg.cor, 0.5)}`;
+  return (
+    <div style={{ border: `0.3mm solid ${mix(cfg.cor, 0.35)}`, borderRadius: "2mm", overflow: "hidden", display: "flex", flexDirection: "column", flex: flex ? 1 : "none", minHeight: 0 }}>
+      <div style={{ display: "grid", gridTemplateColumns: g, background: cfg.cor, color: "#fff", fontWeight: 700, fontSize: fs("2.8mm") }}>{cols.map((c) => <div key={c[0]} style={{ padding: "1mm 2mm" }}>{c[0]}</div>)}</div>
+      {Array.from({ length: n }).map((_, i) => (
+        <div key={i} style={{ flex: 1, minHeight: minRow, display: "grid", gridTemplateColumns: g, borderTop: bd }}>
+          {cols.map((c, j) => <div key={j} style={{ borderLeft: j ? bd : "none" }} />)}
+        </div>
+      ))}
+    </div>
+  );
+}
+function AgFin({ item, cfg, props }) {
+  const n = diasNoMes(cfg.ano, item.mes);
+  const quad = (t) => <div key={t} style={{ border: `0.3mm solid ${mix(cfg.cor, 0.35)}`, background: mix(cfg.cor, 0.92), borderRadius: "2mm", padding: "1.5mm 2mm", height: "11mm", fontWeight: 700, color: cfg.cor, fontSize: fs("2.8mm") }}>{t}</div>;
+  return (
+    <Shell cfg={cfg} props={props} pad="9mm">
+      <Titulo cfg={cfg} sub={`${MESES_PT[item.mes]} · ${cfg.ano} — entradas e saídas diárias`} tam="8mm">Financeiro mensal</Titulo>
+      <div className="flex flex-col flex-1 min-h-0" style={{ gap: "3mm", paddingBottom: "4mm" }}>
+        <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "3mm" }}>{["Saldo anterior", "Entradas", "Saídas", "Saldo do mês"].map(quad)}</div>
+        <AgTabela cfg={cfg} flex n={n} cols={[["Data", "11%"], ["Dinheiro", "20%"], ["Cartão", "20%"], ["Pix", "20%"], ["Saídas", "20%"], ["Total", "9%"]]} />
+        <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3mm" }}>
+          <Caixa cfg={cfg} titulo="Gastos fixos"><Linhas n={2} alt="5mm" /></Caixa>
+          <Caixa cfg={cfg} titulo="Gastos variáveis"><Linhas n={2} alt="5mm" /></Caixa>
+        </div>
+      </div>
+    </Shell>
+  );
+}
+function diasNoMes(a, m) { return new Date(a, m + 1, 0).getDate(); }
+function AgDia({ item, cfg, props }) {
+  const d = new Date(item.dia), dow = d.getDay();
+  const fer = mapaFeriados(d.getFullYear())[`${d.getMonth() + 1}-${d.getDate()}`];
+  const dom = dow === 0 || fer;
+  const horas = [7, 9, 11, 13, 15, 17, 19, 21];
+  return (
+    <Shell cfg={cfg} props={props} pad="9mm">
+      <div className="flex flex-col flex-1 min-h-0" style={{ gap: "3mm", paddingBottom: "4mm" }}>
+        <div className="shrink-0" style={{ display: "flex", alignItems: "center", gap: "3mm", background: cfg.cor, color: "#fff", borderRadius: "3mm", padding: "2.5mm 4mm" }}>
+          <div style={{ fontFamily: cfg.fonteTitulo, fontSize: fs("13mm"), lineHeight: 1, color: dom ? "#ffd3da" : "#fff" }}>{dois(d.getDate())}</div>
+          <div style={{ flex: 1 }}>
+            <div style={{ fontWeight: 700, fontSize: fs("4.6mm") }}>{nomeDia(dow)}</div>
+            {fer && <div style={{ fontSize: fs("2.8mm"), color: "#ffd3da" }}>★ {typeof fer === "string" ? fer : fer.nome}</div>}
+          </div>
+          <div style={{ fontSize: fs("3.2mm"), letterSpacing: "0.4mm", textAlign: "right" }}>{MESES_PT[d.getMonth()].toUpperCase()}</div>
+        </div>
+        <div className="flex flex-1 min-h-0" style={{ gap: "3mm" }}>
+          <div className="flex flex-col" style={{ flex: "0 0 30%" }}>
+            {horas.map((h) => (
+              <div key={h} style={{ flex: 1, minHeight: "15mm", borderBottom: `0.25mm solid ${mix(cfg.cor, 0.55)}`, display: "flex", alignItems: "flex-end" }}>
+                <span style={{ fontSize: fs("2.8mm"), color: cfg.cor, fontWeight: 700 }}>{dois(h)}:00</span>
+              </div>
+            ))}
+          </div>
+          <div className="flex flex-col flex-1 min-w-0" style={{ gap: "3mm" }}>
+            <AgTabela cfg={cfg} flex n={8} minRow="12mm" cols={[["Cliente / Contato", "64%"], ["Valor", "36%"]]} />
+            <Caixa cfg={cfg} titulo="Financeiro diário">
+              <div style={{ fontSize: fs("2.8mm"), lineHeight: 2.2 }}>
+                {["Total entradas", "Total saídas", "Total do dia"].map((t) => <div key={t} style={{ borderBottom: `0.25mm solid ${mix(cfg.cor, 0.5)}`, fontWeight: t === "Total do dia" ? 700 : 400 }}>{t}</div>)}
+              </div>
+            </Caixa>
+          </div>
+        </div>
+      </div>
+    </Shell>
+  );
+}
+function AgAnalise({ item, cfg, props }) {
+  return (
+    <Shell cfg={cfg} props={props} pad="9mm">
+      <Titulo cfg={cfg} sub={`${MESES_PT[item.mes]} · ${cfg.ano} — analise os atendimentos e planeje o próximo mês`} tam="8mm">Análise mensal</Titulo>
+      <div className="flex flex-col flex-1 min-h-0" style={{ gap: "4mm", paddingBottom: "4mm" }}>
+        <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "3mm" }}>
+          {["Clientes atendidos", "Novos clientes", "Cancelamentos", "Retornos"].map((t) => (
+            <div key={t} style={{ border: `0.3mm solid ${mix(cfg.cor, 0.35)}`, background: mix(cfg.cor, 0.92), borderRadius: "2.5mm", padding: "2mm", height: "20mm", textAlign: "center", fontWeight: 700, color: cfg.cor, fontSize: fs("2.8mm") }}>{t}</div>
+          ))}
+        </div>
+        <Caixa cfg={cfg} titulo="Pontos positivos do mês" flex style={{ minHeight: "60mm" }}><Linhas n={6} flex alt="6mm" /></Caixa>
+        <Caixa cfg={cfg} titulo="Adequações para o próximo mês" flex style={{ minHeight: "60mm" }}><Linhas n={6} flex alt="6mm" /></Caixa>
+      </div>
+    </Shell>
+  );
+}
 
 /* ---------- Estilo Joy ---------- */
 function DiaJoy({ item, cfg, props }) {
@@ -814,6 +951,11 @@ export function PaginaAnual({ item, cfg: cfg0, ...props }) {
     case "anotacoes": return <Anotacoes item={item} {...c} />;
     case "contatos": return <Contatos {...c} />;
     case "dia": return <Dia item={item} {...c} />;
+    case "agFeriados": return <AgFeriados item={item} {...c} />;
+    case "agMes": return <AgMes item={item} {...c} />;
+    case "agFin": return <AgFin item={item} {...c} />;
+    case "agDia": return <AgDia item={item} {...c} />;
+    case "agAnalise": return <AgAnalise item={item} {...c} />;
     case "diaJoy": return <DiaJoy item={item} {...c} />;
     case "mesJoy": return <MesJoy item={item} {...c} />;
     case "joyFin": return <JoyFin item={item} {...c} />;

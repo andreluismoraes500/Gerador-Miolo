@@ -306,6 +306,19 @@ export function DevocionalOpcoes() {
   );
 }
 
+function Sec({ icone, titulo, dica, children, aberto }) {
+return (
+  <details open={aberto} className="group rounded-xl border border-[#E8DFC8] bg-white">
+    <summary className="cursor-pointer select-none list-none flex items-center gap-2 px-3 py-2.5 font-bold text-[12.5px]">
+      <span className="text-base">{icone}</span><span>{titulo}</span>
+      {dica && <span className="font-normal text-[11px] text-[#8B6A1F] truncate">{dica}</span>}
+      <span className="ml-auto text-[#8B6A1F] transition-transform group-open:rotate-180">▾</span>
+    </summary>
+    <div className="px-3 pb-3 pt-1 flex flex-col gap-3 border-t border-[#F0E8D2]">{children}</div>
+  </details>
+);
+}
+
 export function AgendaAnualOpcoes({ fixo = false }) {
   const base = agendaAnualCfg.useStore();
   const c = fixo ? { ...base, estilo: "planner", ref: true, cor: base.corRef || ESTILOS.planner.cor } : base;
@@ -322,74 +335,69 @@ export function AgendaAnualOpcoes({ fixo = false }) {
   const dia = c.estilo === "classica" || c.estilo === "pop";
   const joy = c.estilo === "joy";
   const linhas = c.estilo === "linhas";
+  const modeloAtual = MODELOS_PRONTOS.find((m) => m.id === c.modelo);
   return (
-    <div className="bg-[#FBF8F1] border border-[#D8CBA8] rounded-xl p-4 flex flex-col gap-3 print:hidden text-xs text-[#24344D]">
-      <div>
-        <h3 className="text-sm font-bold">📅 {fixo ? "Planner Datado" : "Agenda Anual Completa"} — {c.ano}</h3>
-        <p className="text-[11px] text-[#8B6A1F]">{total} páginas. Dias da semana, semanas e feriados seguem o ano escolhido. Para A5, escolha o formato A5 acima.</p>
+    <div className="bg-[#FBF8F1] border border-[#D8CBA8] rounded-2xl p-4 flex flex-col gap-3 print:hidden text-xs text-[#24344D]">
+      <div className="flex items-center gap-3">
+        <div className="flex-1 min-w-0">
+          <h3 className="text-base font-bold">📅 {fixo ? "Planner Datado" : "Agenda Anual Completa"}</h3>
+          <p className="text-[11px] text-[#8B6A1F]">Escolha o modelo, o ano e a cor. O resto já vem pronto — as datas e feriados se ajustam sozinhos.</p>
+        </div>
+        <div className="shrink-0 text-center rounded-xl bg-[#24344D] text-white px-3 py-1.5"><div className="text-lg font-bold leading-none">{total}</div><div className="text-[10px] opacity-80">páginas</div></div>
       </div>
       {!fixo && (
         <div className="flex flex-col gap-1.5">
-          <span className="font-semibold">Modelos prontos</span>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
-            {MODELOS_PRONTOS.map((m) => (
-              <button key={m.id} type="button" onClick={() => agendaAnualCfg.set({ ...m.cfg, modelo: m.id })} className={`text-left rounded-lg border px-2.5 py-2 ${c.modelo === m.id ? "border-[#24344D] bg-white ring-2 ring-[#24344D]/30" : "border-[#D8CBA8] bg-white"}`}>
-                <span className="flex items-center gap-1.5 font-bold text-[12px]"><span className="w-3 h-3 rounded-full" style={{ background: m.cfg.cor }} />{m.nome}</span>
-                <span className="block text-[10.5px] leading-snug text-[#6B6458] mt-0.5">{m.desc}</span>
-              </button>
-            ))}
+          <span className="font-semibold text-[12.5px]">1 · Escolha um modelo</span>
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
+            {MODELOS_PRONTOS.map((m) => {
+              const ativo = c.modelo === m.id;
+              return (
+                <button key={m.id} type="button" onClick={() => agendaAnualCfg.set({ ...m.cfg, modelo: m.id })} className={`relative text-left rounded-xl border-2 px-2.5 py-2 transition ${ativo ? "border-[#24344D] bg-white shadow-md" : "border-[#E3D8BA] bg-white hover:border-[#B9A972]"}`}>
+                  <span className="block h-1.5 rounded-full mb-1.5" style={{ background: m.cfg.cor }} />
+                  <span className="block font-bold text-[12px]">{m.nome}</span>
+                  <span className="block text-[10.5px] leading-snug text-[#6B6458] mt-0.5">{m.desc}</span>
+                  {ativo && <span className="absolute top-1.5 right-2 text-[#24344D] font-bold">✓</span>}
+                </button>
+              );
+            })}
           </div>
         </div>
       )}
-      <div className="flex flex-wrap items-end gap-3">
-        {!fixo && <label className="flex flex-col gap-1">Estilo
-          <select value={c.estilo} className={sel} onChange={(e) => { const k = e.target.value; agendaAnualCfg.set({ estilo: k, cor: ESTILOS[k].cor, semanaComeca: ESTILOS[k].semana, modelo: "", ...(k === "joy" ? { diasPorPagina: 1 } : {}) }); }}>
-            {Object.entries(ESTILOS).map(([k, v]) => <option key={k} value={k}>{v.nome}</option>)}
-          </select>
-        </label>}
-        {num("ano", 2000, 2100, "Ano")}
-        <label className="flex flex-col gap-1">Cor
-          <input type="color" value={c.cor} onChange={(e) => agendaAnualCfg.set(fixo ? { corRef: e.target.value } : { cor: e.target.value })} className="h-7 w-10 border rounded" />
-        </label>
-        <label className="flex flex-col gap-1">Fonte dos títulos
-          <select value={c.fonteTitulo} onChange={(e) => agendaAnualCfg.set({ fonteTitulo: e.target.value })} className={sel}>
-            <OpcoesFonte lista={FONTES_TITULO.map((f) => [f.v, f.n])} />
-          </select>
-        </label>
-        <label className="flex flex-col gap-1">Semana começa
-          <select value={c.semanaComeca} onChange={(e) => agendaAnualCfg.set({ semanaComeca: Number(e.target.value) })} className={sel}>
-            <option value={0}>Domingo</option><option value={1}>Segunda</option>
-          </select>
-        </label>
-        {(dia || linhas) && (
-          <label className="flex flex-col gap-1">Dias por página
-            <select value={c.diasPorPagina} onChange={(e) => agendaAnualCfg.set({ diasPorPagina: Number(e.target.value) })} className={sel}>
-              <option value={1}>1 dia (1dpp)</option><option value={2}>2 dias (2dpp)</option>
+      <div className="flex flex-col gap-1.5">
+        <span className="font-semibold text-[12.5px]">{fixo ? "Ajustes" : "2 · Ajustes principais"}</span>
+        <div className="flex flex-wrap items-end gap-3 rounded-xl border border-[#E8DFC8] bg-white p-3">
+          {num("ano", 2000, 2100, "Ano")}
+          <label className="flex flex-col gap-1">Cor principal
+            <input type="color" value={c.cor} onChange={(e) => agendaAnualCfg.set(fixo ? { corRef: e.target.value } : { cor: e.target.value })} className="h-7 w-12 border rounded" />
+          </label>
+          {(dia || linhas) && (
+            <label className="flex flex-col gap-1">Dias por página
+              <select value={c.diasPorPagina} onChange={(e) => agendaAnualCfg.set({ diasPorPagina: Number(e.target.value) })} className={sel}>
+                <option value={1}>1 dia</option><option value={2}>2 dias</option>
+              </select>
+            </label>
+          )}
+          <label className="flex flex-col gap-1">A semana começa na
+            <select value={c.semanaComeca} onChange={(e) => agendaAnualCfg.set({ semanaComeca: Number(e.target.value) })} className={sel}>
+              <option value={0}>Domingo</option><option value={1}>Segunda</option>
             </select>
           </label>
-        )}
-        {(dia || joy) && num("horaIni", 0, 12, "Hora inicial")}
-        {(dia || joy) && num("horaFim", 12, 23, "Hora final")}
-        {joy && chk("financeiro", "Controle financeiro do mês")}
+          {(dia || joy) && num("horaIni", 0, 12, "Começa às (h)")}
+          {(dia || joy) && num("horaFim", 12, 23, "Termina às (h)")}
+          {modeloAtual && <span className="text-[11px] text-[#8B6A1F] pb-1.5">Modelo: <b>{modeloAtual.nome}</b></span>}
+        </div>
       </div>
-      <div className="flex flex-wrap items-end gap-6">
-        <label className="flex flex-col gap-1 min-w-48">
-          <span className="flex justify-between"><span>Tamanho das letras</span><b>{c.escalaTexto}%</b></span>
-          <input type="range" min={70} max={160} step={5} value={c.escalaTexto} onChange={(e) => agendaAnualCfg.set({ escalaTexto: Number(e.target.value) })} />
-        </label>
-        <label className="flex flex-col gap-1 min-w-48">
-          <span className="flex justify-between"><span>Tamanho dos calendários do ano</span><b>{c.escalaCal}%</b></span>
-          <input type="range" min={80} max={130} step={5} value={c.escalaCal} onChange={(e) => agendaAnualCfg.set({ escalaCal: Number(e.target.value) })} />
-        </label>
-        <button type="button" onClick={() => agendaAnualCfg.set({ escalaTexto: 100, escalaCal: 115 })} className="text-xs text-[#8B6A1F] underline pb-1">↺ Restaurar</button>
-      </div>
-      <div className="flex flex-wrap items-center gap-4">
-        {dia && chk("mesesContinuos", "Meses contínuos")}
-        {(dia || linhas) && chk("anotacoesMes", "Anotações a cada mês")}
-        {chk("dados", "Página de dados")}
-        {chk("planejamentoAnual", "Planejamento anual")}
-        {chk("extrasPlanner", "Páginas extras (roda da vida, logins…)")}
-      </div>
+      <Sec icone="📄" titulo="Páginas que entram" dica="dados, calendários, anotações, extras, contatos">
+        <div className="flex flex-wrap items-center gap-4">
+          {dia && chk("mesesContinuos", "Meses contínuos")}
+          {(dia || linhas) && chk("anotacoesMes", "Anotações a cada mês")}
+          {joy && chk("financeiro", "Controle financeiro do mês")}
+          {chk("dados", "Página de dados")}
+          {chk("planejamentoAnual", "Planejamento anual")}
+          {chk("extrasPlanner", "Páginas extras (roda da vida, logins…)")}
+          {linhas && chk("fimSemanaJunto", "Sábado e domingo juntos")}
+          {linhas && chk("gradeMensal", "Planejamento do mês")}
+        </div>
       {c.extrasPlanner && (
         <div className="rounded-lg border border-[#E8DFC8] bg-white p-2.5">
           <div className="font-semibold mb-1.5">Quais páginas extras entram? <span className="font-normal text-[#8B6A1F]">(ficam antes dos meses)</span></div>
@@ -403,7 +411,50 @@ export function AgendaAnualOpcoes({ fixo = false }) {
           </div>
         </div>
       )}
-      <div className="rounded-lg border border-[#E8DFC8] bg-white p-2.5 flex flex-col gap-2">
+        <div className="flex flex-wrap items-end gap-3">
+          <label className="flex flex-col gap-1">Calendários do ano
+            <select value={c.calendarios} onChange={(e) => agendaAnualCfg.set({ calendarios: Number(e.target.value) })} className={sel}>
+              <option value={0}>Nenhum</option><option value={1}>Só o ano</option><option value={2}>Ano e seguinte</option>
+            </select>
+          </label>
+          {num("anotacoesIni", 0, 10, "Anotações no início")}
+          {num("anotacoesFim", 0, 10, "Anotações no fim")}
+          {num("contatosPag", 0, 26, "Páginas de contatos")}
+          {c.contatosPag > 0 && <label className="flex flex-col gap-1">Modelo dos contatos
+            <select value={c.contatosModelo} onChange={(e) => agendaAnualCfg.set({ contatosModelo: e.target.value })} className={sel}>
+              <option value="lista">Lista (tabela)</option><option value="cartoes">Cartões</option>
+            </select></label>}
+          {c.contatosPag > 0 && <label className="flex flex-col gap-1">Contatos ficam
+            <select value={c.contatosPos} onChange={(e) => agendaAnualCfg.set({ contatosPos: e.target.value })} className={sel}>
+              <option value="fim">No final</option><option value="inicio">No início</option>
+            </select></label>}
+        </div>
+      </Sec>
+      <Sec icone="🎨" titulo="Letras e aparência" dica="fonte, tamanhos">
+        <div className="flex flex-wrap items-end gap-6">
+          <label className="flex flex-col gap-1">Fonte dos títulos
+            <select value={c.fonteTitulo} onChange={(e) => agendaAnualCfg.set({ fonteTitulo: e.target.value })} className={sel}>
+              <OpcoesFonte lista={FONTES_TITULO.map((f) => [f.v, f.n])} />
+            </select>
+          </label>
+          <label className="flex flex-col gap-1 min-w-48">
+            <span className="flex justify-between"><span>Tamanho das letras</span><b>{c.escalaTexto}%</b></span>
+            <input type="range" min={70} max={160} step={5} value={c.escalaTexto} onChange={(e) => agendaAnualCfg.set({ escalaTexto: Number(e.target.value) })} />
+          </label>
+          <label className="flex flex-col gap-1 min-w-48">
+            <span className="flex justify-between"><span>Tamanho dos calendários</span><b>{c.escalaCal}%</b></span>
+            <input type="range" min={80} max={130} step={5} value={c.escalaCal} onChange={(e) => agendaAnualCfg.set({ escalaCal: Number(e.target.value) })} />
+          </label>
+          <button type="button" onClick={() => agendaAnualCfg.set({ escalaTexto: 100, escalaCal: 115 })} className="text-xs text-[#8B6A1F] underline pb-1">↺ Restaurar</button>
+        </div>
+        {!fixo && <label className="flex flex-col gap-1 w-fit">Tipo de agenda <span className="font-normal text-[#8B6A1F]">(avançado — trocar limpa o modelo escolhido)</span>
+          <select value={c.estilo} className={sel} onChange={(e) => { const k = e.target.value; agendaAnualCfg.set({ estilo: k, cor: ESTILOS[k].cor, semanaComeca: ESTILOS[k].semana, modelo: "", ...(k === "joy" || k === "agendamento" ? { diasPorPagina: 1 } : {}) }); }}>
+            {Object.entries(ESTILOS).map(([k, v]) => <option key={k} value={k}>{v.nome}</option>)}
+          </select>
+        </label>}
+      </Sec>
+      <Sec icone="✝" titulo="Mensagem bíblica" dica={c.mensagensBiblicas ? "ativada" : "desativada"}>
+      <div className="flex flex-col gap-2">
         <label className="flex items-center gap-1.5 font-semibold">
           <input type="checkbox" checked={!!c.mensagensBiblicas} onChange={(e) => agendaAnualCfg.set({ mensagensBiblicas: e.target.checked })} />
           ✝ Mensagem bíblica em cada página <span className="font-normal text-[#8B6A1F]">(uma por página, sem repetir em sequência)</span>
@@ -442,29 +493,7 @@ export function AgendaAnualOpcoes({ fixo = false }) {
           </>
         )}
       </div>
-      <div className="rounded-lg border border-[#E8DFC8] bg-white p-2.5 flex flex-wrap items-end gap-3">
-        <div className="font-semibold basis-full">📇 Páginas de contatos <span className="font-normal text-[#8B6A1F]">(0 = não incluir)</span></div>
-        {num("contatosPag", 0, 26, "Quantidade de páginas")}
-        <label className="flex flex-col gap-1">Modelo
-          <select value={c.contatosModelo} onChange={(e) => agendaAnualCfg.set({ contatosModelo: e.target.value })} className={sel}>
-            <option value="lista">Lista (tabela)</option><option value="cartoes">Cartões</option>
-          </select></label>
-        <label className="flex flex-col gap-1">Onde
-          <select value={c.contatosPos} onChange={(e) => agendaAnualCfg.set({ contatosPos: e.target.value })} className={sel}>
-            <option value="fim">No final da agenda</option><option value="inicio">No início (antes dos meses)</option>
-          </select></label>
-      </div>
-      <div className="flex flex-wrap items-end gap-3">
-        <label className="flex flex-col gap-1">Calendários
-          <select value={c.calendarios} onChange={(e) => agendaAnualCfg.set({ calendarios: Number(e.target.value) })} className={sel}>
-            <option value={0}>Nenhum</option><option value={1}>Só o ano</option><option value={2}>Ano e seguinte</option>
-          </select>
-        </label>
-        {num("anotacoesIni", 0, 10, "Anotações (início)")}
-        {num("anotacoesFim", 0, 10, "Anotações (fim)")}
-        {linhas && chk("fimSemanaJunto", "Sábado e domingo na mesma página")}
-        {linhas && chk("gradeMensal", "Página de planejamento do mês")}
-      </div>
+      </Sec>
     </div>
   );
 }

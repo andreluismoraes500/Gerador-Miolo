@@ -9,6 +9,7 @@ export const ESTILOS = {
   planner: { nome: "Planner semanal e mensal", cor: "#6f86b5", semana: 1 },
   linhas: { nome: "Dia com linhas (A5) — sáb. e dom. juntos", cor: "#4a4a55", semana: 1 },
   joy: { nome: "Joy (gratidão, prioridades e lateral)", cor: "#e8638b", semana: 0 },
+  agendamento: { nome: "Agendamento datado A5 (azul)", cor: "#2f6fb5", semana: 1 },
 };
 
 // Modelos prontos: um clique ajusta estilo, dias por página, horários e páginas especiais.
@@ -17,6 +18,7 @@ export const MODELOS_PRONTOS = [
   { id: "classica2", nome: "Clássica 2dpp", desc: "Amarela, 2 dias por página, com horário (7h–12h)", cfg: { estilo: "classica", cor: "#e0a800", semanaComeca: 0, diasPorPagina: 2, horaIni: 7, horaFim: 12, mesesContinuos: false, anotacoesMes: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
   { id: "joy", nome: "Joy 1dpp", desc: "Domingo, gratidão do dia, lateral, mês e controle financeiro", cfg: { estilo: "joy", cor: "#e8638b", semanaComeca: 0, diasPorPagina: 1, horaIni: 7, horaFim: 19, financeiro: true, mesesContinuos: false, anotacoesMes: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 0, anotacoesFim: 1 } },
   { id: "popcont", nome: "Pop Color 2dpp", desc: "Meses contínuos, 2 dias por página, horário 7h–13h, contatos", cfg: { estilo: "pop", cor: "#ff5d8f", semanaComeca: 0, diasPorPagina: 2, horaIni: 7, horaFim: 13, mesesContinuos: true, anotacoesMes: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 3, contatosModelo: "lista", contatosPos: "fim", anotacoesIni: 1, anotacoesFim: 2 } },
+  { id: "agendamento", nome: "Agendamento datado A5 – azul", desc: "Segunda a domingo, horários, clientes, financeiro do dia e do mês, análise mensal", cfg: { estilo: "agendamento", cor: "#2f6fb5", semanaComeca: 1, diasPorPagina: 1, extrasPlanner: false, mesesContinuos: false, anotacoesMes: false, calendarios: 0, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
 ];
 
 const UN = ["", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze", "treze", "catorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"];
@@ -187,6 +189,15 @@ function montarPaginasAnualBase(cfg) {
       }
       if (cfg.anotacoesMes && m < 11) p.push({ tipo: "anotacoes" });
     }
+  } else if (estilo === "agendamento") {
+    p.push({ tipo: "agFeriados", ano });
+    p.push({ tipo: "agFeriados", ano: ano + 1 });
+    for (let m = 0; m < 12; m += 1) {
+      p.push({ tipo: "agMes", mes: m });
+      p.push({ tipo: "agFin", mes: m });
+      for (let d = 1; d <= diasDoMes(ano, m); d += 1) p.push({ tipo: "agDia", dia: new Date(ano, m, d).getTime() });
+      p.push({ tipo: "agAnalise", mes: m });
+    }
   } else if (estilo === "joy") {
     for (let m = 0; m < 12; m += 1) {
       p.push({ tipo: "mesJoy", mes: m });
@@ -217,7 +228,7 @@ function montarPaginasAnualBase(cfg) {
   return p;
 }
 
-const TIPOS_DIA = new Set(["dia", "diaJoy", "diaLinhas", "semanaA", "semanaB"]);
+const TIPOS_DIA = new Set(["dia", "diaJoy", "agDia", "diaLinhas", "semanaA", "semanaB"]);
 // Lista de páginas + (opcional) o número da mensagem bíblica de cada página.
 export function montarPaginasAnual(cfg) {
   const p = montarPaginasAnualBase(cfg);
