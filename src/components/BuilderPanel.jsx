@@ -35,6 +35,8 @@ const MULTI_PAGE_TEMPLATES = new Set([
   "cadernoUniversitario",
   "pautado",
   "caligrafia",
+  "silabas",
+  "numerosTracados",
   "noivas",
   "partituras",
   "devocional",
