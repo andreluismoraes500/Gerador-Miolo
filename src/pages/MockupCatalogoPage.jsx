@@ -1,7 +1,7 @@
 // Mockup de catálogo: agenda/caderno A5 com wire-o, espiral e elástico (vista de cima, fundo quadriculado).
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
-import { toPng } from "html-to-image";
+import { svgParaCanvas } from "../lib/exportarSvg";
 import { MdDownload, MdUploadFile, MdDeleteOutline } from "react-icons/md";
 import MockupCatalogo from "../components/mockup/MockupCatalogo";
 import { COR_ELASTICO, COR_LIGA, LIGACOES, MODELOS_CAT } from "../lib/mockupCatalogo";
@@ -82,17 +82,17 @@ export default function MockupCatalogoPage() {
   const baixar = async (parte = "inteira") => {
     setGerando(true);
     try {
-      const url = await toPng(ref.current, { pixelRatio: 2000 / ref.current.clientWidth, cacheBust: true });
-      let saida = url;
+      const cv0 = await svgParaCanvas(ref.current.querySelector("svg"), 2000);
+      let cv = cv0;
       if (aberto && parte !== "inteira") {
-        const img = new Image(); img.src = url; await img.decode();
-        const k = img.width / 1000, [x, y, w, h] = m.cover, meio = x + w + 25;
+        const k = cv0.width / 1000, [x, y, w, h] = m.cover, meio = x + w + 25;
         const x0 = parte === "esquerda" ? x - 50 : meio, larg = w + 75, y0 = y - 50, alt = h + 110;
-        const cv = document.createElement("canvas"); cv.width = Math.round(larg * k); cv.height = Math.round(alt * k);
-        cv.getContext("2d").drawImage(img, x0 * k, y0 * k, larg * k, alt * k, 0, 0, cv.width, cv.height);
-        saida = cv.toDataURL("image/png");
+        cv = document.createElement("canvas"); cv.width = Math.round(larg * k); cv.height = Math.round(alt * k);
+        cv.getContext("2d").drawImage(cv0, x0 * k, y0 * k, larg * k, alt * k, 0, 0, cv.width, cv.height);
       }
-      const a = document.createElement("a"); a.href = saida; a.download = `mockup-${modelo}${aberto && parte !== "inteira" ? `-${parte}` : ""}.png`; a.click();
+      const blob = await new Promise((ok) => cv.toBlob(ok, "image/png"));
+      const saida = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = saida; a.download = `mockup-${modelo}${aberto && parte !== "inteira" ? `-${parte}` : ""}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(saida), 4000);
     } catch { toast.error("Não consegui gerar a imagem."); }
     setGerando(false);
   };
