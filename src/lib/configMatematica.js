@@ -5,7 +5,7 @@ import { criarStore } from "./storeSimples";
 import { registrar } from "./niveisMat";
 
 export const matCfg = criarStore("matematica-cfg", {
-  operacao: "adicao", de: 1, ate: 3, folhas: 4, explicar: true, capa: true, gabarito: true, seed: 1,
+  operacao: "n1", de: 1, ate: 3, folhas: 4, explicar: true, capa: true, gabarito: true, seed: 1,
 });
 
 // ───── sorteio com semente (mesma configuração = mesmas folhas) ─────

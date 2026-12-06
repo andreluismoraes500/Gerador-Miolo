@@ -1,5 +1,5 @@
 // Painel "Matemática por níveis": escolha a operação, o intervalo de níveis e quantas folhas por nível.
-import { matCfg, OPERACOES, ORDEM_OPERACOES, ORDEM_NIVEIS, montarFolhas } from "../lib/configMatematica";
+import { matCfg, OPERACOES, ORDEM_NIVEIS, montarFolhas } from "../lib/configMatematica";
 
 const sel = "border border-[#D8CBA8] rounded-lg px-2 py-1.5 bg-white text-xs";
 
@@ -33,19 +33,6 @@ export default function MatematicaOpcoes() {
           })}
         </div>
         {OPERACOES[c.operacao].desc && <p className="text-[11px] text-[#6B6458] rounded-lg bg-white border border-[#E8DFC8] px-3 py-2">{OPERACOES[c.operacao].desc}</p>}
-        <span className="font-semibold text-[12px] mt-1">ou treine uma operação específica</span>
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
-          {ORDEM_OPERACOES.map((id) => {
-            const o = OPERACOES[id], ativo = c.operacao === id;
-            return (
-              <button key={id} type="button" onClick={() => escolher(id)} className={`rounded-xl border-2 px-2 py-2 text-center transition ${ativo ? "bg-white shadow-md" : "bg-white/70 hover:bg-white"}`} style={{ borderColor: ativo ? o.cor : "#E3D8BA" }}>
-                <span className="mx-auto flex items-center justify-center rounded-xl text-white font-bold" style={{ background: o.cor, width: 34, height: 34, fontSize: o.sim.length > 2 ? 12 : 18 }}>{o.sim}</span>
-                <span className="block font-bold text-[11.5px] mt-1" style={{ color: ativo ? o.cor : undefined }}>{o.nome}</span>
-                <span className="block text-[10px] text-[#6B6458]">{o.niveis.length} etapas</span>
-              </button>
-            );
-          })}
-        </div>
       </div>
       <div className="flex flex-col gap-1.5">
         <span className="font-semibold text-[12.5px]">2 · Quais tópicos?</span>
@@ -63,7 +50,7 @@ export default function MatematicaOpcoes() {
           <label className="flex flex-col gap-1">Folhas de treino por tópico
             <input type="number" min={1} max={20} value={c.folhas} onChange={(e) => matCfg.set({ folhas: Math.min(20, Math.max(1, Number(e.target.value) || 1)) })} className={`${sel} w-24`} />
           </label>
-          <button type="button" onClick={() => matCfg.set({ seed: c.seed + 1 })} className="rounded-lg bg-[#24344D] text-white font-semibold px-3 py-2">🎲 Sortear novas contas</button>
+          <button type="button" onClick={() => matCfg.set({ seed: c.seed + 1 })} className="rounded-lg bg-[#24344D] text-white font-semibold px-3 py-2">🎲 Sortear novas contas (sorteio nº {c.seed})</button>
         </div>
         <div className="flex flex-wrap gap-1.5">
           {niveis.map((n, i) => { const dentro = i + 1 >= c.de && i + 1 <= c.ate; return <span key={i} className="rounded-full px-2 py-0.5 text-[10.5px] font-semibold" style={{ background: dentro ? O.cor : "#fff", color: dentro ? "#fff" : "#8a8272", border: `1px solid ${dentro ? O.cor : "#E3D8BA"}` }}>{i + 1} · {n.nome}</span>; })}
