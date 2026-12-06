@@ -15,7 +15,7 @@ function Digitos({ s, cor = "#111827", tam = "7.5mm", cinza }) {
   );
 }
 const Caixa = ({ w = "9mm", h = "9mm", cor = "#94a3b8", children, fill }) => (
-  <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: w, height: h, border: `0.45mm dashed ${cor}`, borderRadius: "1.6mm", background: fill || "#fff", verticalAlign: "middle", fontWeight: 700 }}>{children}</span>
+  <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: w, height: h, border: "none", borderBottom: `0.4mm solid ${cor}`, borderRadius: 0, background: fill || "transparent", verticalAlign: "middle", fontWeight: 700 }}>{children}</span>
 );
 function Fr({ n, d, cor = "#111827", tam = "7mm", brancoN, brancoD, corN }) {
   const bx = <Caixa w="0.95em" h="0.95em" cor={cor} />;

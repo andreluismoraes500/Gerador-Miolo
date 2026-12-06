@@ -117,7 +117,7 @@ function seqP(r, min, max, passo, vazios, comecaMultiplo) {
 }
 
 export const ORDEM_OPERACOES = ["adicao", "subtracao", "multiplicacao", "divisao", "fracoes", "numeros", "mista"];
-export const ORDEM_NIVEIS = registrar(OPERACOES, { ri, pick, tent, base: { ...OPERACOES }, somaC, subC, mult, multT, divT, problema, NOMES });
+export const ORDEM_NIVEIS = registrar(OPERACOES, { ri, pick, tent, base: { ...OPERACOES }, somaC, subC, mult, multT, divT, divG, problema, NOMES });
 
 export function gerarProblemas(op, nivel, seed, n) {
   const def = OPERACOES[op].niveis[nivel - 1], r = rng(seed * 7919 + nivel * 104729 + op.length * 31);
