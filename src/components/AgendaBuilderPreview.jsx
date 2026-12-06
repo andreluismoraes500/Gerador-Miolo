@@ -12,6 +12,7 @@ import { partiturasCfg } from "../lib/configPartituras";
 import { pautadoCfg } from "../lib/configPautado";
 import { devocionalCfg } from "../lib/configDevocional";
 import { agendaAnualCfg } from "../lib/configAgendaAnual";
+import { matCfg } from "../lib/configMatematica";
 import { paginasAmostra } from "../lib/amostraPaginas";
 import React, { useEffect, useState, useRef } from "react";
 import { TEMPLATE_MANIFEST } from "../templates/manifest";
@@ -74,6 +75,7 @@ const AgendaBuilderPreview = React.memo(function AgendaBuilderPreview({
   pautadoCfg.useStore();
   devocionalCfg.useStore();
   agendaAnualCfg.useStore();
+  matCfg.useStore();
 
   const baseLayoutProps = {
     footerName: customName,
