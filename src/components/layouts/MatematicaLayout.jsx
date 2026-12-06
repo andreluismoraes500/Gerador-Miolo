@@ -287,7 +287,7 @@ function Visual({ ex, cor, bg, op }) {
 
 export function MatExplica({ cfg, item, ...rest }) {
   const O = OPERACOES[cfg.operacao], N = O.niveis[item.nivel - 1];
-  const prat = gerarProblemas(cfg.operacao, item.nivel, 0, 3).map((p) => p);
+  const prat = gerarProblemas(cfg.operacao, item.nivel, (cfg.seed || 1) * 31 + 5, 3).map((p) => p);
   const colPrat = Math.min(3, COLS[N.fmt] || 3);
   return (
     <PageShell {...rest}>
