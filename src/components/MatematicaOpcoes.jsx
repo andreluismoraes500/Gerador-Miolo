@@ -50,7 +50,7 @@ export default function MatematicaOpcoes() {
           <label className="flex flex-col gap-1">Folhas de treino por tópico
             <input type="number" min={1} max={20} value={c.folhas} onChange={(e) => matCfg.set({ folhas: Math.min(20, Math.max(1, Number(e.target.value) || 1)) })} className={`${sel} w-24`} />
           </label>
-          <button type="button" onClick={() => matCfg.set({ seed: c.seed + 1 })} className="rounded-lg bg-[#24344D] text-white font-semibold px-3 py-2">🎲 Sortear novas contas (sorteio nº {c.seed})</button>
+          <button type="button" onClick={() => matCfg.set({ seed: c.seed + 1 })} className="rounded-lg bg-[#24344D] text-white font-semibold px-3 py-2">🎲 Sortear novas contas</button>
         </div>
         <div className="flex flex-wrap gap-1.5">
           {niveis.map((n, i) => { const dentro = i + 1 >= c.de && i + 1 <= c.ate; return <span key={i} className="rounded-full px-2 py-0.5 text-[10.5px] font-semibold" style={{ background: dentro ? O.cor : "#fff", color: dentro ? "#fff" : "#8a8272", border: `1px solid ${dentro ? O.cor : "#E3D8BA"}` }}>{i + 1} · {n.nome}</span>; })}
