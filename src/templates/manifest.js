@@ -65,6 +65,7 @@ export const TEMPLATE_MANIFEST = {
   boletim: { nome: "Boletim Escolar", categoria: "escolar" },
   planoAula: { nome: "Plano de Aula", categoria: "escolar" },
   caligrafia: { nome: "Guia de Caligrafia", categoria: "criativos" },
+  matematica: { nome: "Matemática por Níveis (treino)", categoria: "escolar" },
   silabas: { nome: "Sílabas e Palavras (caligrafia)", categoria: "criativos" },
   numerosTracados: { nome: "Números e Traçados (caligrafia)", categoria: "criativos" },
   noivas: { nome: "Planner de Noivas", categoria: "criativos" },

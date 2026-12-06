@@ -36,6 +36,7 @@ const MULTI_PAGE_TEMPLATES = new Set([
   "pautado",
   "caligrafia",
   "silabas",
+  "matematica",
   "numerosTracados",
   "noivas",
   "partituras",

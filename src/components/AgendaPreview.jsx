@@ -7,6 +7,7 @@ import { partiturasCfg } from "../lib/configPartituras";
 import { pautadoCfg } from "../lib/configPautado";
 import { devocionalCfg } from "../lib/configDevocional";
 import { agendaAnualCfg } from "../lib/configAgendaAnual";
+import { matCfg } from "../lib/configMatematica";
 import React, { useEffect, useState, useRef } from "react";
 import { loadTemplate, getCachedTemplate } from "../templates";
 import { useAgendaConfig } from "../context/AgendaConfigContext";
@@ -45,6 +46,7 @@ const AgendaPreview = React.memo(function AgendaPreview({
   const stickersItens = stickersDados.useStore().itens;
   devocionalCfg.useStore();
   agendaAnualCfg.useStore();
+  matCfg.useStore();
 
   const [currentTemplate, setCurrentTemplate] = useState(() =>
     getCachedTemplate(template),
