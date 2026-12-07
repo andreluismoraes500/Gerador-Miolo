@@ -5,7 +5,7 @@ import { getFontEmbedCSS, toJpeg } from "html-to-image";
 import { PDFDocument } from "pdf-lib";
 import { gerarPdfLeve } from "./pdfLeve";
 import { aguardarImagens } from "./configImpressao";
-import { fotografarRapido, prepararCaptura } from "./capturaRapida";
+import { fotografarRapido, prepararCaptura, fontesEmUso } from "./capturaRapida";
 
 const PX_MM = 96 / 25.4;
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -84,18 +84,26 @@ async function comRegrasDePagina(fn, escopo, padrao) {
 let fontesCache = null; // CSS das fontes embutido uma vez só (evita baixar as fontes a cada página)
 let preparoCache = null; // CSS + fontes prontos para o modo rápido (uma vez por lote)
 async function fotografar(el, { pixelRatio = 2.5, mm, raiz }) {
-  if (fontesCache === null) fontesCache = await getFontEmbedCSS(el).catch(() => "");
   const guarda = el.getAttribute("style");
   if (mm) { el.style.width = `${mm.w}mm`; el.style.height = `${mm.h}mm`; }
   try {
     const larg = el.offsetWidth, alt = el.offsetHeight;
     if (raiz && !window.__capturaLenta) {
       try {
-        if (!preparoCache) preparoCache = await prepararCaptura(fontesCache, raiz.textContent);
+        if (!preparoCache) {
+          const f = await fontesEmUso();
+          let css = f.css, completo = f.completo;
+          if (!completo) { // alguma fonte não pôde ser embutida só com as faces em uso: usa o embutidor completo (lento, uma vez)
+            if (fontesCache === null) fontesCache = await getFontEmbedCSS(el).catch(() => "");
+            css = fontesCache; completo = true;
+          }
+          preparoCache = await prepararCaptura(css, raiz.textContent, { completo });
+        }
         const r = await fotografarRapido(el, { raiz, preparo: preparoCache, pixelRatio });
         return { ...r, larg: r.larg, alt: r.alt, wmm: larg / PX_MM, hmm: alt / PX_MM };
       } catch (e) { console.warn("captura rápida falhou, usando a lenta", e); }
     }
+    if (fontesCache === null) fontesCache = await getFontEmbedCSS(el).catch(() => "");
     const url = await toJpeg(el, { pixelRatio, fontEmbedCSS: fontesCache, quality: 0.92, backgroundColor: "#ffffff", width: larg, height: alt, style: { margin: "0", transform: "none" } });
     return { url, larg: larg * pixelRatio, alt: alt * pixelRatio, wmm: larg / PX_MM, hmm: alt / PX_MM };
   } finally { if (guarda === null) el.removeAttribute("style"); else el.setAttribute("style", guarda); }
