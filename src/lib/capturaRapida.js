@@ -15,14 +15,13 @@ async function paraDataUrl(url) {
 }
 const externo = (u) => u && !/^(data:|#|about:)/i.test(u.trim());
 
-// CSS da página (sem @font-face, que vem embutido à parte, e sem @media print).
+// CSS da página (sem @media print). As fontes locais vão junto, com as urls embutidas.
 export function cssDaPagina() {
   let css = "";
   for (const sh of document.styleSheets) {
     let regras;
     try { regras = sh.cssRules; } catch { continue; }
     for (const r of regras) {
-      if (r instanceof CSSFontFaceRule) continue;
       if (r instanceof CSSMediaRule && /print/.test(r.media.mediaText) && !/screen|all/.test(r.media.mediaText)) continue;
       css += `${r.cssText}\n`;
     }
@@ -35,6 +34,77 @@ async function embutirUrlsCss(css) {
   if (!urls.size) return css;
   const mapa = new Map(await Promise.all([...urls].map(async (u) => [u, await paraDataUrl(u).catch(() => u)])));
   return css.replace(URL_RE, (t, q, u) => (mapa.has(u) ? `url("${mapa.get(u)}")` : t));
+}
+
+
+// ───────── Fontes remotas (Google Fonts) ─────────
+// O html-to-image baixa TODAS as fontes dos @import (dezenas de arquivos) a cada clique. Aqui baixamos só as
+// faces que o navegador realmente carregou (document.fonts) e guardamos tudo na memória para os próximos cliques.
+const norm = (v) => String(v ?? "").replace(/["']/g, "").trim().toLowerCase();
+const normFaixa = (v) => norm(v).replace(/\s+/g, "");
+const normPeso = (v) => norm(v).replace(/\s+/g, " ") || "400";
+
+export function lerFontFaces(css) {
+  const out = [];
+  for (const m of String(css).matchAll(/@font-face\s*\{([^}]*)\}/g)) {
+    const b = m[1], pega = (p) => { const r = new RegExp(`${p}\\s*:\\s*([^;]+)`, "i").exec(b); return r ? r[1].trim() : ""; };
+    const src = pega("src");
+    const url = /url\((['"]?)([^)'"]+)\1\)/.exec(src);
+    out.push({ family: norm(pega("font-family")), weight: normPeso(pega("font-weight")), style: norm(pega("font-style")) || "normal", faixa: normFaixa(pega("unicode-range")), url: url ? url[2] : "", bruto: b });
+  }
+  return out;
+}
+export function casarFace(face, regras) {
+  const f = { family: norm(face.family), weight: normPeso(face.weight), style: norm(face.style) || "normal", faixa: normFaixa(face.unicodeRange) };
+  const ok = (r) => r.family === f.family && r.weight === f.weight && r.style === f.style;
+  const exata = regras.find((r) => ok(r) && (r.faixa === f.faixa || (!r.faixa && (!f.faixa || f.faixa === "u+0-10ffff"))));
+  return exata || null;
+}
+
+let regrasRemotasP = null;
+function urlsCssRemotos() {
+  const urls = new Set();
+  const visita = (sh, base) => {
+    let regras; try { regras = sh.cssRules; } catch { return; }
+    for (const r of regras) if (r instanceof CSSImportRule && r.href) { try { urls.add(new URL(r.href, base).href); } catch { /* ignora */ } try { if (r.styleSheet) visita(r.styleSheet, r.href); } catch { /* ignora */ } }
+  };
+  for (const sh of document.styleSheets) {
+    if (sh.href && new URL(sh.href, location.href).origin !== location.origin) urls.add(sh.href);
+    visita(sh, sh.href || location.href);
+  }
+  return [...urls];
+}
+function regrasRemotas() {
+  if (!regrasRemotasP) {
+    regrasRemotasP = Promise.all(urlsCssRemotos().map((u) => fetch(u).then((r) => (r.ok ? r.text() : "")).catch(() => ""))).then((t) => lerFontFaces(t.join("\n"))).catch(() => []);
+  }
+  return regrasRemotasP;
+}
+function familiasLocais() {
+  const fam = new Set();
+  for (const sh of document.styleSheets) {
+    let regras; try { regras = sh.cssRules; } catch { continue; }
+    for (const r of regras) if (r instanceof CSSFontFaceRule) fam.add(norm(r.style.getPropertyValue("font-family")));
+  }
+  return fam;
+}
+// → { css, completo }: css das faces remotas em uso; completo=false se alguma fonte carregada não pôde ser coberta
+export async function fontesEmUso() {
+  try { await document.fonts.ready; } catch { /* ignora */ }
+  const carregadas = [...document.fonts].filter((f) => f.status === "loaded");
+  const remotas = await regrasRemotas();
+  const locais = familiasLocais();
+  const usadas = new Map();
+  let completo = true;
+  for (const f of carregadas) {
+    const r = casarFace(f, remotas);
+    if (r && r.url) usadas.set(r.url, r);
+    else if (!locais.has(norm(f.family))) completo = false;
+  }
+  const partes = await Promise.all([...usadas.values()].map(async (r) => {
+    try { const d = await paraDataUrl(r.url); return `@font-face{${r.bruto.replace(/src\s*:[^;]+;?/i, `src:url("${d}") format("woff2");`)}}`; } catch { completo = false; return ""; }
+  }));
+  return { css: partes.join("\n"), completo };
 }
 
 // Tira das fontes embutidas os subconjuntos (unicode-range) que nenhum caractere do texto usa: SVG bem menor por página.
@@ -54,9 +124,9 @@ export function podarFontes(css, texto) {
 }
 
 // Prepara (uma vez por lote) o CSS final que vai dentro de cada foto.
-export async function prepararCaptura(fontesCss = "", texto = "") {
+export async function prepararCaptura(fontesCss = "", texto = "", { completo = true } = {}) {
   const css = await embutirUrlsCss(cssDaPagina());
-  return { css: `${podarFontes(fontesCss, texto)}\n${css}`.replace(/&/g, "&amp;").replace(/</g, "&lt;") };
+  return { completo, css: `${podarFontes(fontesCss, texto)}\n${css}`.replace(/&/g, "&amp;").replace(/</g, "&lt;") };
 }
 
 // Cadeia de ancestrais, de fora para dentro: só as variáveis CSS inline (--x) e os data-*, para o tema continuar valendo.
