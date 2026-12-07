@@ -5,9 +5,41 @@ import { getFontEmbedCSS, toJpeg } from "html-to-image";
 import { PDFDocument } from "pdf-lib";
 import { gerarPdfLeve } from "./pdfLeve";
 import { aguardarImagens } from "./configImpressao";
+import { fotografarRapido, prepararCaptura } from "./capturaRapida";
 
 const PX_MM = 96 / 25.4;
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Roda `fn` sobre os itens com até `n` tarefas ao mesmo tempo, mantendo a ordem do resultado.
+async function emParalelo(itens, n, fn, aoFeito) {
+  const out = new Array(itens.length);
+  let prox = 0, feitos = 0;
+  const trabalhador = async () => {
+    while (prox < itens.length) {
+      const i = prox; prox += 1;
+      out[i] = await fn(itens[i], i);
+      feitos += 1; aoFeito && aoFeito(feitos, itens.length);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(n, itens.length) }, trabalhador));
+  return out;
+}
+const PARALELO = 4;
+
+// Espera as páginas aparecerem (e a quantidade parar de mudar) em vez de uma pausa fixa e longa.
+export async function esperarPaginas(raiz = ".print-container", filho = ":scope > .page-break", maxMs = 6000) {
+  const ini = performance.now();
+  let ultimo = -1, estavel = 0;
+  while (performance.now() - ini < maxMs) {
+    const r = document.querySelector(raiz);
+    const n = r ? r.querySelectorAll(filho).length : 0;
+    if (n > 0 && n === ultimo) estavel += 1; else estavel = 0;
+    ultimo = n;
+    if (estavel >= 2) return n;
+    await espera(60);
+  }
+  return ultimo;
+}
 
 // Deixa a área de impressão (normalmente escondida na tela) visível fora da tela, só durante a captura.
 async function comVisivel(raiz, fn) {
@@ -50,12 +82,20 @@ async function comRegrasDePagina(fn, escopo, padrao) {
 }
 
 let fontesCache = null; // CSS das fontes embutido uma vez só (evita baixar as fontes a cada página)
-async function fotografar(el, { pixelRatio = 2.5, mm }) {
+let preparoCache = null; // CSS + fontes prontos para o modo rápido (uma vez por lote)
+async function fotografar(el, { pixelRatio = 2.5, mm, raiz }) {
   if (fontesCache === null) fontesCache = await getFontEmbedCSS(el).catch(() => "");
   const guarda = el.getAttribute("style");
   if (mm) { el.style.width = `${mm.w}mm`; el.style.height = `${mm.h}mm`; }
   try {
     const larg = el.offsetWidth, alt = el.offsetHeight;
+    if (raiz && !window.__capturaLenta) {
+      try {
+        if (!preparoCache) preparoCache = await prepararCaptura(fontesCache, raiz.textContent);
+        const r = await fotografarRapido(el, { raiz, preparo: preparoCache, pixelRatio });
+        return { ...r, larg: r.larg, alt: r.alt, wmm: larg / PX_MM, hmm: alt / PX_MM };
+      } catch (e) { console.warn("captura rápida falhou, usando a lenta", e); }
+    }
     const url = await toJpeg(el, { pixelRatio, fontEmbedCSS: fontesCache, quality: 0.92, backgroundColor: "#ffffff", width: larg, height: alt, style: { margin: "0", transform: "none" } });
     return { url, larg: larg * pixelRatio, alt: alt * pixelRatio, wmm: larg / PX_MM, hmm: alt / PX_MM };
   } finally { if (guarda === null) el.removeAttribute("style"); else el.setAttribute("style", guarda); }
@@ -69,22 +109,18 @@ function baixar(bytes, nome) {
 }
 
 // Modelos cuja "folha" já é a folha final (adesivos, cartazes, capas, embalagens…): 1 imagem = 1 página do PDF.
-export function limparCacheFontes() { fontesCache = null; }
+export function limparCacheFontes() { fontesCache = null; preparoCache = null; }
 
 export async function baixarPdfLeveFolhas({ raiz, folhas, nome = "impressao", mm, pixelRatio, aoProgresso, regras }) {
-  fontesCache = null;
+  fontesCache = null; preparoCache = null;
   const r = document.querySelector(raiz);
   if (!r) throw new Error("Área de impressão não encontrada");
   await aguardarImagens(r).catch(() => {});
   const fotos = await comRegrasDePagina(() => comVisivel(r, async () => {
-    await espera(150);
+    await espera(80);
     const els = [...r.querySelectorAll(folhas)];
-    const out = [];
-    for (let i = 0; i < els.length; i += 1) {
-      out.push(await fotografar(els[i], { pixelRatio, mm }));
-      aoProgresso && aoProgresso(i + 1, els.length);
-    }
-    return out;
+    await fotografar(els[0], { pixelRatio, mm, raiz: r }).catch(() => {}); // aquece cache de fontes/CSS antes do paralelo
+    return emParalelo(els, PARALELO, (el) => fotografar(el, { pixelRatio, mm, raiz: r }), aoProgresso);
   }), regras ? raiz : ".nada", regras || /^$/);
   if (!fotos.length) throw new Error("Nenhuma folha para gerar");
   const doc = await PDFDocument.create();
@@ -103,19 +139,15 @@ export async function baixarPdfLeveFolhas({ raiz, folhas, nome = "impressao", mm
 // Modelos em páginas soltas (miolos de agenda): fotografa cada página e usa o mesmo montador do PDF leve
 // (frente/verso, 2 por folha, brochura, wire-o…).
 export async function baixarPdfLeveMiolo({ raiz = ".print-container", paginas = ".page-break", nome = "miolo", pixelRatio = 2.2, aoProgresso }) {
-  fontesCache = null;
+  fontesCache = null; preparoCache = null;
   const r = document.querySelector(raiz);
   if (!r) throw new Error("Páginas não encontradas");
   await aguardarImagens(r).catch(() => {});
   const fotos = await comRegrasDePagina(() => comVisivel(r, async () => {
-    await espera(300);
+    await espera(80);
     const els = [...r.querySelectorAll(`:scope > ${paginas}`)];
-    const out = [];
-    for (let i = 0; i < els.length; i += 1) {
-      out.push(await fotografar(els[i], { pixelRatio }));
-      aoProgresso && aoProgresso(i + 1, els.length);
-    }
-    return out;
+    await fotografar(els[0], { pixelRatio, raiz: r }).catch(() => {}); // aquece cache de fontes/CSS antes do paralelo
+    return emParalelo(els, PARALELO, (el) => fotografar(el, { pixelRatio, raiz: r }), aoProgresso);
   }), ".print-container");
   if (!fotos.length) throw new Error("Nenhuma página para gerar");
   const { impressao } = await import("./configImpressao");

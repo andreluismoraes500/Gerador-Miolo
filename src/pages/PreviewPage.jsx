@@ -6,7 +6,7 @@ import { LadosImpressao, PartiturasOpcoes, PautadoOpcoes, HorarioOpcoes, Devocio
 import MatematicaOpcoes from "../components/MatematicaOpcoes";
 import { PainelStickers, StickerPortais } from "../components/StickersEditor";
 import { stickersDados, stickersUi } from "../lib/stickers";
-import { baixarPdfLeveMiolo, comAviso } from "../lib/pdfDaTela";
+import { baixarPdfLeveMiolo, comAviso, esperarPaginas } from "../lib/pdfDaTela";
 import AgendaPreview from "../components/AgendaPreview";
 import AgendaBuilderPreview from "../components/AgendaBuilderPreview";
 
@@ -58,7 +58,8 @@ export default function PreviewPage() {
   const baixarLeve = comAviso(async () => {
     setLeve("0%");
     setPrinting(true);
-    await new Promise((r) => setTimeout(r, 900));
+    await new Promise((r) => setTimeout(r, 120));
+    await esperarPaginas();
     try { await baixarPdfLeveMiolo({ nome: "miolo-agenda", aoProgresso: (a, t) => setLeve(`${Math.round((a / t) * 100)}%`) }); } finally { setPrinting(false); setLeve(""); }
   });
 
