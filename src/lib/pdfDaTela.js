@@ -92,18 +92,15 @@ async function fotografar(el, { pixelRatio = 2.5, mm, raiz }) {
       try {
         if (!preparoCache) {
           const f = await fontesEmUso();
-          let css = f.css, completo = f.completo;
-          if (!completo) { // alguma fonte não pôde ser embutida só com as faces em uso: usa o embutidor completo (lento, uma vez)
-            if (fontesCache === null) fontesCache = await getFontEmbedCSS(el).catch(() => "");
-            css = fontesCache; completo = true;
-          }
-          preparoCache = await prepararCaptura(css, raiz.textContent, { completo });
+          if (!f.completo) console.warn("Algumas fontes não puderam ser incorporadas ao PDF.");
+          fontesCache = `${f.css}\n${f.locais}`;
+          preparoCache = await prepararCaptura(f.css, raiz.textContent, { completo: f.completo });
         }
         const r = await fotografarRapido(el, { raiz, preparo: preparoCache, pixelRatio });
         return { ...r, larg: r.larg, alt: r.alt, wmm: larg / PX_MM, hmm: alt / PX_MM };
       } catch (e) { console.warn("captura rápida falhou, usando a lenta", e); }
     }
-    if (fontesCache === null) fontesCache = await getFontEmbedCSS(el).catch(() => "");
+    if (fontesCache === null) { const f = await fontesEmUso().catch(() => null); fontesCache = f ? `${f.css}\n${f.locais}` : await getFontEmbedCSS(el).catch(() => ""); }
     const url = await toJpeg(el, { pixelRatio, fontEmbedCSS: fontesCache, quality: 0.92, backgroundColor: "#ffffff", width: larg, height: alt, style: { margin: "0", transform: "none" } });
     return { url, larg: larg * pixelRatio, alt: alt * pixelRatio, wmm: larg / PX_MM, hmm: alt / PX_MM };
   } finally { if (guarda === null) el.removeAttribute("style"); else el.setAttribute("style", guarda); }

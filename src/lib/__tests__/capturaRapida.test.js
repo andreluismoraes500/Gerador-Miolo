@@ -21,7 +21,7 @@ describe("podarFontes", () => {
   });
 });
 
-import { lerFontFaces, casarFace } from "../capturaRapida";
+import { lerFontFaces, casarFace, casarFaces } from "../capturaRapida";
 
 describe("fontes remotas", () => {
   const css = `@font-face{font-family:'Inter';font-style:normal;font-weight:400;src:url(https://x/a.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131}
@@ -31,6 +31,8 @@ describe("fontes remotas", () => {
     expect(regras).toHaveLength(2);
     const r = casarFace({ family: '"Inter"', weight: "400", style: "normal", unicodeRange: "U+0000-00FF, U+0131" }, regras);
     expect(r.url).toBe("https://x/a.woff2");
-    expect(casarFace({ family: "Inter", weight: "700", style: "normal", unicodeRange: "U+0000-00FF" }, regras)).toBeNull();
+    // peso diferente: cai para as faces da mesma família (o podarFontes tira o excesso); família desconhecida: nada
+    expect(casarFaces({ family: "Inter", weight: "700", style: "normal", unicodeRange: "U+0000-00FF" }, regras)).toHaveLength(2);
+    expect(casarFace({ family: "Outra", weight: "400", style: "normal", unicodeRange: "" }, regras)).toBeNull();
   });
 });

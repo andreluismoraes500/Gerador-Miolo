@@ -22,6 +22,7 @@ export function cssDaPagina() {
     let regras;
     try { regras = sh.cssRules; } catch { continue; }
     for (const r of regras) {
+      if (r instanceof CSSFontFaceRule && /url\((?!['"]?data:)/.test(r.cssText)) continue; // fontes com url externa: só as EM USO entram (fontesEmUso)
       if (r instanceof CSSMediaRule && /print/.test(r.media.mediaText) && !/screen|all/.test(r.media.mediaText)) continue;
       css += `${r.cssText}\n`;
     }
@@ -54,12 +55,16 @@ export function lerFontFaces(css) {
   }
   return out;
 }
-export function casarFace(face, regras) {
+export function casarFaces(face, regras) {
   const f = { family: norm(face.family), weight: normPeso(face.weight), style: norm(face.style) || "normal", faixa: normFaixa(face.unicodeRange) };
-  const ok = (r) => r.family === f.family && r.weight === f.weight && r.style === f.style;
-  const exata = regras.find((r) => ok(r) && (r.faixa === f.faixa || (!r.faixa && (!f.faixa || f.faixa === "u+0-10ffff"))));
-  return exata || null;
+  const dafamilia = regras.filter((r) => r.family === f.family);
+  const mesmoEstilo = dafamilia.filter((r) => r.weight === f.weight && r.style === f.style);
+  const exata = mesmoEstilo.filter((r) => r.faixa === f.faixa || (!r.faixa && (!f.faixa || f.faixa === "u+0-10ffff")));
+  if (exata.length) return exata;
+  if (mesmoEstilo.length) return mesmoEstilo; // mesma família/peso, outra faixa: o podarFontes tira o que não for usado
+  return dafamilia;
 }
+export const casarFace = (face, regras) => casarFaces(face, regras)[0] || null;
 
 let regrasRemotasP = null;
 function urlsCssRemotos() {
@@ -76,7 +81,8 @@ function urlsCssRemotos() {
 }
 function regrasRemotas() {
   if (!regrasRemotasP) {
-    regrasRemotasP = Promise.all(urlsCssRemotos().map((u) => fetch(u).then((r) => (r.ok ? r.text() : "")).catch(() => ""))).then((t) => lerFontFaces(t.join("\n"))).catch(() => []);
+    const baixa = async (u) => { for (let t = 0; t < 2; t += 1) { try { const r = await fetch(u); if (r.ok) return await r.text(); } catch { /* tenta de novo */ } await new Promise((ok) => setTimeout(ok, 150)); } return ""; };
+    regrasRemotasP = (async () => { const t = await Promise.all(urlsCssRemotos().map(baixa)); const regras = lerFontFaces(t.join("\n")); if (!regras.length) regrasRemotasP = null; return regras; })();
   }
   return regrasRemotasP;
 }
@@ -88,7 +94,15 @@ function familiasLocais() {
   }
   return fam;
 }
-// → { css, completo }: css das faces remotas em uso; completo=false se alguma fonte carregada não pôde ser coberta
+function cssLocais() {
+  let css = "";
+  for (const sh of document.styleSheets) {
+    let regras; try { regras = sh.cssRules; } catch { continue; }
+    for (const r of regras) if (r instanceof CSSFontFaceRule && !/url\((?!['"]?data:)/.test(r.cssText)) css += `${r.cssText}\n`;
+  }
+  return css;
+}
+// → { css, locais, completo }: css das faces remotas EM USO (as demais nunca são baixadas) + @font-face locais
 export async function fontesEmUso() {
   try { await document.fonts.ready; } catch { /* ignora */ }
   const carregadas = [...document.fonts].filter((f) => f.status === "loaded");
@@ -97,14 +111,17 @@ export async function fontesEmUso() {
   const usadas = new Map();
   let completo = true;
   for (const f of carregadas) {
-    const r = casarFace(f, remotas);
-    if (r && r.url) usadas.set(r.url, r);
+    const rs = casarFaces(f, remotas).filter((r) => r.url);
+    if (rs.length) rs.forEach((r) => usadas.set(r.url, r));
     else if (!locais.has(norm(f.family))) completo = false;
   }
-  const partes = await Promise.all([...usadas.values()].map(async (r) => {
-    try { const d = await paraDataUrl(r.url); return `@font-face{${r.bruto.replace(/src\s*:[^;]+;?/i, `src:url("${d}") format("woff2");`)}}`; } catch { completo = false; return ""; }
-  }));
-  return { css: partes.join("\n"), completo };
+  const lista = [...usadas.values()], partes = [];
+  for (let i = 0; i < lista.length; i += 6) { // poucas requisições por vez: nada de estourar os recursos do navegador
+    partes.push(...await Promise.all(lista.slice(i, i + 6).map(async (r) => {
+      try { const d = await paraDataUrl(r.url); return `@font-face{${r.bruto.replace(/src\s*:[^;]+;?/i, `src:url("${d}") format("woff2");`)}}`; } catch { completo = false; return ""; }
+    })));
+  }
+  return { css: partes.join("\n"), locais: cssLocais(), completo };
 }
 
 // Tira das fontes embutidas os subconjuntos (unicode-range) que nenhum caractere do texto usa: SVG bem menor por página.
