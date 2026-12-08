@@ -151,6 +151,9 @@ export async function baixarPdfLeveMiolo({ raiz = ".print-container", paginas = 
   const fotos = await comRegrasDePagina(() => comVisivel(r, async () => {
     await espera(80);
     const els = [...r.querySelectorAll(`:scope > ${paginas}`)];
+    // documentos enormes (agenda anual: 365+ páginas) usam resolução um pouco menor: muito mais rápido e arquivo bem menor
+    if (els.length > 250) pixelRatio = Math.min(pixelRatio, 1.5);
+    else if (els.length > 100) pixelRatio = Math.min(pixelRatio, 1.8);
     await fotografar(els[0], { pixelRatio, raiz: r }).catch(() => {}); // aquece cache de fontes/CSS antes do paralelo
     return emParalelo(els, PARALELO, (el) => fotografar(el, { pixelRatio, raiz: r }), aoProgresso);
   }), ".print-container");
