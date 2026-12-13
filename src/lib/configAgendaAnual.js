@@ -10,6 +10,7 @@ export const ESTILOS = {
   linhas: { nome: "Dia com linhas (A5) — sáb. e dom. juntos", cor: "#4a4a55", semana: 1 },
   joy: { nome: "Joy (gratidão, prioridades e lateral)", cor: "#e8638b", semana: 0 },
   agendamento: { nome: "Agendamento datado A5 (azul)", cor: "#2f6fb5", semana: 1 },
+  executiva: { nome: "Executiva (6h–22h, mini calendário, Notas e Importante)", cor: "#0f4a8f", semana: 1 },
 };
 
 // Modelos prontos: um clique ajusta estilo, dias por página, horários e páginas especiais.
@@ -19,6 +20,7 @@ export const MODELOS_PRONTOS = [
   { id: "joy", nome: "Joy 1dpp", desc: "Domingo, gratidão do dia, lateral, mês e controle financeiro", cfg: { estilo: "joy", cor: "#e8638b", semanaComeca: 0, diasPorPagina: 1, horaIni: 7, horaFim: 19, financeiro: true, mesesContinuos: false, anotacoesMes: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 0, anotacoesFim: 1 } },
   { id: "popcont", nome: "Pop Color 2dpp", desc: "Meses contínuos, 2 dias por página, horário 7h–13h, contatos", cfg: { estilo: "pop", cor: "#ff5d8f", semanaComeca: 0, diasPorPagina: 2, horaIni: 7, horaFim: 13, mesesContinuos: true, anotacoesMes: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 3, contatosModelo: "lista", contatosPos: "fim", anotacoesIni: 1, anotacoesFim: 2 } },
   { id: "agendamento", nome: "Agendamento datado A5 – azul", desc: "Segunda a domingo, horários, clientes, financeiro do dia e do mês, análise mensal", cfg: { estilo: "agendamento", cor: "#2f6fb5", semanaComeca: 1, diasPorPagina: 1, extrasPlanner: false, mesesContinuos: false, anotacoesMes: false, calendarios: 0, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
+  { id: "executiva", nome: "Executiva azul 1dpp", desc: "Segunda a sexta 1 dia por página, sáb. e dom. juntos, 6h–22h, estação, semana, mini calendário, Notas e Importante", cfg: { estilo: "executiva", cor: "#0f4a8f", semanaComeca: 1, diasPorPagina: 1, horaIni: 6, horaFim: 22, fimSemanaJunto: true, gradeMensal: true, mesesContinuos: false, anotacoesMes: false, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
 ];
 
 const UN = ["", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze", "treze", "catorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"];
@@ -117,6 +119,16 @@ export function semanaDoAno(d, inicio = 0) {
   return Math.floor((diaDoAno(d) - 1 + off) / 7) + 1;
 }
 
+// Estação do ano no hemisfério sul (Brasil).
+export function estacaoDoAno(d) {
+  const v = (d.getMonth() + 1) * 100 + d.getDate();
+  if (v >= 1221 || v < 320) return "Verão";
+  if (v < 621) return "Outono";
+  if (v < 923) return "Inverno";
+  return "Primavera";
+}
+export const diasRestantesAno = (d) => (new Date(d.getFullYear(), 11, 31) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 86400000;
+
 // Células do mês (null = vazio), semana começando em `inicio`.
 export function celulasMes(ano, mes, inicio = 0) {
   const prim = (new Date(ano, mes, 1).getDay() - inicio + 7) % 7;
@@ -189,6 +201,18 @@ function montarPaginasAnualBase(cfg) {
       }
       if (cfg.anotacoesMes && m < 11) p.push({ tipo: "anotacoes" });
     }
+  } else if (estilo === "executiva") {
+    for (let m = 0; m < 12; m += 1) {
+      if (cfg.gradeMensal) p.push({ tipo: "exMes", mes: m });
+      const n = diasDoMes(ano, m);
+      for (let d = 1; d <= n; d += 1) {
+        const dt = new Date(ano, m, d);
+        // sábado + domingo dividem a página (como na agenda impressa)
+        if (cfg.fimSemanaJunto && dt.getDay() === 6 && d < n) { p.push({ tipo: "diaExec", dias: [dt.getTime(), new Date(ano, m, d + 1).getTime()] }); d += 1; }
+        else p.push({ tipo: "diaExec", dias: [dt.getTime()] });
+      }
+      if (cfg.anotacoesMes && m < 11) p.push({ tipo: "anotacoes" });
+    }
   } else if (estilo === "agendamento") {
     p.push({ tipo: "agFeriados", ano });
     p.push({ tipo: "agFeriados", ano: ano + 1 });
@@ -228,7 +252,7 @@ function montarPaginasAnualBase(cfg) {
   return p;
 }
 
-const TIPOS_DIA = new Set(["dia", "diaJoy", "agDia", "diaLinhas", "semanaA", "semanaB"]);
+const TIPOS_DIA = new Set(["dia", "diaJoy", "agDia", "diaLinhas", "diaExec", "semanaA", "semanaB"]);
 // Lista de páginas + (opcional) o número da mensagem bíblica de cada página.
 export function montarPaginasAnual(cfg) {
   const p = montarPaginasAnualBase(cfg);
