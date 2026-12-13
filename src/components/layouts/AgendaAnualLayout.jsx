@@ -980,7 +980,7 @@ function CabecalhoExec({ ms, cfg, info, mini, grande, compacto }) {
   const sem = semanaDoAno(d, cfg.semanaComeca);
   const nomeDiaSemana = `${DIAS_PT[dow]}${dow > 0 && dow < 6 ? "-feira" : ""}`;
   return (
-    <div className="shrink-0" style={{ display: "flex", alignItems: "flex-start", gap: compacto ? "2mm" : "3mm", paddingBottom: "2.2mm", height: "24mm" }}>
+    <div className="shrink-0" style={{ display: "flex", alignItems: "flex-start", gap: compacto ? "2mm" : "3mm", paddingBottom: "2.2mm", minHeight: compacto ? "26mm" : "27mm" }}>
       {info && (
         <>
           <div style={{ background: cfg.cor, color: "#fff", width: "5.6mm", borderRadius: "0.6mm", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "space-around", alignSelf: "stretch", fontWeight: 700, fontSize: fs("3.7mm"), lineHeight: 1.05, padding: "0.8mm 0" }}>
@@ -1010,7 +1010,7 @@ function HorasExec({ cfg, compacto }) {
     <div className="flex flex-col flex-1 min-h-0" style={{ borderTop: `0.6mm solid ${cfg.cor}` }}>
       {horas.map((h) => (
         <div key={h} style={{ flex: 1, minHeight: 0, display: "flex", alignItems: "flex-end", gap: "1.5mm" }}>
-          <span style={{ fontSize: fs(compacto ? "2.5mm" : "2.9mm"), color: "#4b5563", width: compacto ? "9mm" : "10.5mm", flexShrink: 0, lineHeight: 1, paddingBottom: "0.5mm" }}>{h}:00h</span>
+          <span style={{ fontSize: fs(compacto ? "2.5mm" : "2.9mm"), color: "#4b5563", minWidth: compacto ? "9mm" : "10.5mm", flexShrink: 0, lineHeight: 1, paddingBottom: "0.5mm" }}>{h}:00h</span>
           <div style={{ flex: 1, borderBottom: `0.25mm solid ${mix(cfg.cor, 0.62)}`, height: 0 }} />
         </div>
       ))}
