@@ -124,7 +124,7 @@ function Capa({ cfg, props }) {
           {logo && <div style={{ display: "flex", justifyContent: alin === "left" ? "flex-start" : alin === "right" ? "flex-end" : "center", marginBottom: "6mm" }}><Logo src={logo} /></div>}
           <div style={{ fontFamily: fam || cfg.fonteTitulo, fontSize: fs("30mm"), lineHeight: 1, color: "#2a2a35", zoom: cc.tamAno / 100 }}>{cfg.ano}</div>
           <div style={{ fontFamily: fam, fontSize: fs("7mm"), letterSpacing: "2.5mm", color: cc.corNome || "#2a2a35", marginTop: "5mm", zoom: cc.tamNome / 100 }}>{(capaNome || (cfg.estilo === "planner" ? "PLANNER" : cfg.estilo === "agendamento" ? "AGENDAMENTOS" : "AGENDA")).toUpperCase()}</div>
-          <div style={{ fontFamily: fam, fontSize: fs("3.4mm"), color: "#555", marginTop: `${3 + cc.espaco}mm`, letterSpacing: "0.6mm", zoom: cc.tamFrase / 100 }}>{capaFrase || (cfg.estilo === "joy" || cfg.estilo === "agendamento" ? anoPorExtenso(cfg.ano) : cfg.estilo === "executiva" ? "EXECUTIVA · 6H ÀS 22H" : cfg.estilo === "classica" ? "COM HORÁRIO" : cfg.estilo === "pop" ? "POP COLOR" : "DATADO · SEMANAL E MENSAL")}</div>
+          <div style={{ fontFamily: fam, fontSize: fs("3.4mm"), color: "#555", marginTop: `${3 + cc.espaco}mm`, letterSpacing: "0.6mm", zoom: cc.tamFrase / 100 }}>{capaFrase || (cfg.estilo === "joy" || cfg.estilo === "agendamento" ? anoPorExtenso(cfg.ano) : cfg.estilo === "aurora" ? "UM DIA DE CADA VEZ" : cfg.estilo === "executiva" ? "EXECUTIVA · 6H ÀS 22H" : cfg.estilo === "classica" ? "COM HORÁRIO" : cfg.estilo === "pop" ? "POP COLOR" : "DATADO · SEMANAL E MENSAL")}</div>
         </div>
         <div style={{ position: "absolute", left: "30mm", right: "30mm", bottom: "30mm", textAlign: "center" }}>
           <div style={{ borderBottom: "0.3mm solid #2a2a35", height: "9mm" }} />
@@ -1100,6 +1100,161 @@ function MesExec({ item, cfg, props }) {
   );
 }
 
+/* ---------- Estilo Aurora (blocos do dia, sálvia + terracota) ---------- */
+const AU_ACENTO = "#d98467";
+function AuGota({ cor, tam = "4mm" }) {
+  return (<svg width={tam} height={tam} viewBox="0 0 24 24" fill="none" stroke={cor} strokeWidth="1.6" strokeLinejoin="round" style={{ display: "block" }}><path d="M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-3-7-6-12z" /></svg>);
+}
+function AuCara({ n, cor, tam = "4.6mm" }) {
+  const boca = ["M8 16c1.5-2 6.500-2 8 0", "M8.500 15.500c2-1 5-1 7 0", "M8.500 15h7", "M8.500 14.500c2 1.200 5 1.200 7 0", "M8 14c1.500 2.500 6.500 2.500 8 0"][n];
+  return (<svg width={tam} height={tam} viewBox="0 0 24 24" fill="none" stroke={cor} strokeWidth="1.5" strokeLinecap="round" style={{ display: "block" }}><circle cx="12" cy="12" r="9.500" /><circle cx="9" cy="10" r=".6" fill={cor} /><circle cx="15" cy="10" r=".6" fill={cor} /><path d={boca} /></svg>);
+}
+function AuRotulo({ children, cor }) {
+  return <div style={{ fontSize: fs("2.4mm"), letterSpacing: "0.55mm", textTransform: "uppercase", fontWeight: 700, color: cor, marginBottom: "1mm" }}>{children}</div>;
+}
+function DiaAurora({ item, cfg, props }) {
+  const d = new Date(item.dia);
+  const dow = d.getDay(), ano = d.getFullYear();
+  const fer = mapaFeriados(ano)[`${d.getMonth() + 1}-${d.getDate()}`];
+  const est = estacaoDoAno(d);
+  const doAno = diaDoAno(d);
+  const total = ano % 4 === 0 && (ano % 100 !== 0 || ano % 400 === 0) ? 366 : 365;
+  const sem = semanaDoAno(d, cfg.semanaComeca);
+  const fundo = mix(cfg.cor, 0.88), suave = mix(cfg.cor, 0.94), linha = mix(cfg.cor, 0.6);
+  const ini = new Date(d); ini.setDate(d.getDate() - ((dow - cfg.semanaComeca + 7) % 7));
+  const semana = Array.from({ length: 7 }, (_, i) => { const x = new Date(ini); x.setDate(ini.getDate() + i); return x; });
+  const bloco = (titulo, n, cor) => (
+    <div className="flex flex-col flex-1 min-h-0" style={{ minHeight: 0 }}>
+      <div className="shrink-0" style={{ display: "flex", alignItems: "center", gap: "1.8mm", marginBottom: "0.4mm" }}>
+        <span style={{ width: "2.2mm", height: "2.2mm", borderRadius: "50%", background: cor }} />
+        <span style={{ fontFamily: cfg.fonteTitulo, fontStyle: "italic", fontSize: fs("3.8mm"), color: cfg.cor }}>{titulo}</span>
+        <span style={{ flex: 1, height: 0, borderBottom: `0.25mm dotted ${linha}` }} />
+      </div>
+      {Array.from({ length: n }).map((_, i) => <div key={i} style={{ flex: 1, minHeight: "5.2mm", borderBottom: `0.25mm solid ${mix(cfg.cor, 0.78)}` }} />)}
+    </div>
+  );
+  return (
+    <Shell cfg={cfg} props={props} pad="9mm">
+      <div className="flex flex-col flex-1 min-h-0" style={{ gap: "3mm", paddingBottom: "3mm" }}>
+        {/* cabeçalho */}
+        <div className="shrink-0" style={{ background: fundo, borderRadius: "5mm 5mm 5mm 1.5mm", padding: "3.5mm 5mm 3mm", position: "relative", overflow: "hidden" }}>
+          <div style={{ position: "absolute", right: "-9mm", top: "-11mm", width: "34mm", height: "34mm", borderRadius: "50%", background: mix(cfg.cor, 0.7), opacity: 0.55 }} />
+          <div style={{ position: "absolute", right: "14mm", top: "13mm", width: "9mm", height: "9mm", borderRadius: "50%", background: AU_ACENTO, opacity: 0.85 }} />
+          <div style={{ position: "relative", display: "flex", alignItems: "center", gap: "4mm" }}>
+            <div style={{ fontFamily: cfg.fonteTitulo, fontSize: fs("21mm"), lineHeight: 0.95, color: cfg.cor }}>{dois(d.getDate())}</div>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ fontSize: fs("3.1mm"), letterSpacing: "0.9mm", textTransform: "uppercase", fontWeight: 700, color: TXT }}>{nomeDia(dow)}</div>
+              <div style={{ fontFamily: cfg.fonteTitulo, fontStyle: "italic", fontSize: fs("6.2mm"), lineHeight: 1.1, color: cfg.cor }}>{MESES_PT[d.getMonth()]} <span style={{ fontStyle: "normal", fontSize: fs("3.4mm"), color: "#6b7280" }}>{ano}</span></div>
+              <div style={{ display: "flex", alignItems: "center", gap: "1.2mm", fontSize: fs("2.6mm"), color: "#5b6270", marginTop: "0.8mm" }}><IconeEstacao nome={est} cor={AU_ACENTO} tam="3.6mm" />{est} · semana {sem}</div>
+              {fer && <div style={{ fontSize: fs("2.6mm"), color: "#c53a52", fontWeight: 700, marginTop: "0.6mm" }}>★ {typeof fer === "string" ? fer : fer.nome}</div>}
+            </div>
+          </div>
+          <div style={{ position: "relative", marginTop: "2.6mm", display: "flex", alignItems: "center", gap: "2mm", fontSize: fs("2mm"), color: "#6b7280" }}>
+            <span>dia {doAno}</span>
+            <div style={{ flex: 1, height: "0.9mm", background: "#fff", borderRadius: "1mm", position: "relative" }}>
+              <div style={{ width: `${(doAno / total) * 100}%`, height: "100%", background: cfg.cor, borderRadius: "1mm" }} />
+              <div style={{ position: "absolute", left: `${(doAno / total) * 100}%`, top: "50%", width: "2.4mm", height: "2.4mm", borderRadius: "50%", background: AU_ACENTO, transform: "translate(-50%,-50%)", border: "0.4mm solid #fff" }} />
+            </div>
+            <span>{total - doAno} restantes</span>
+          </div>
+        </div>
+        {/* tira da semana */}
+        <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: "1mm", textAlign: "center" }}>
+          {semana.map((x, i) => {
+            const hoje = x.getTime() === d.getTime();
+            const fim = x.getDay() === 0 || x.getDay() === 6;
+            return (
+              <div key={i} style={{ padding: "1mm 0", borderRadius: "5mm", background: hoje ? cfg.cor : "transparent", color: hoje ? "#fff" : fim ? AU_ACENTO : "#6b7280" }}>
+                <div style={{ fontSize: fs("1.9mm"), letterSpacing: "0.3mm", textTransform: "uppercase" }}>{DIAS_PT[x.getDay()].slice(0, 3)}</div>
+                <div style={{ fontSize: fs("3mm"), fontWeight: 700 }}>{x.getDate()}</div>
+              </div>
+            );
+          })}
+        </div>
+        {/* foco */}
+        <div className="shrink-0" style={{ background: suave, border: `0.3mm solid ${mix(cfg.cor, 0.6)}`, borderRadius: "3mm", padding: "2.2mm 4mm 1.4mm" }}>
+          <AuRotulo cor={AU_ACENTO}>Foco do dia</AuRotulo>
+          {[1, 2, 3].map((n) => (
+            <div key={n} style={{ display: "flex", alignItems: "flex-end", gap: "2.4mm", height: "6.6mm", borderBottom: n < 3 ? `0.25mm solid ${mix(cfg.cor, 0.7)}` : "none" }}>
+              <span style={{ width: "3.4mm", height: "3.4mm", borderRadius: "50%", border: `0.35mm solid ${cfg.cor}`, marginBottom: "1.2mm", flexShrink: 0 }} />
+            </div>
+          ))}
+        </div>
+        {/* blocos do dia */}
+        <div className="flex flex-col flex-1 min-h-0" style={{ gap: "1.8mm" }}>
+          {bloco("Manhã", 4, "#f2c14e")}
+          {bloco("Tarde", 4, AU_ACENTO)}
+          {bloco("Noite", 3, cfg.cor)}
+        </div>
+        {/* rodapé de bem-estar */}
+        <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3mm" }}>
+          <div style={{ background: suave, borderRadius: "3mm", padding: "1.8mm 3.5mm" }}>
+            <AuRotulo cor={cfg.cor}>Água</AuRotulo>
+            <div style={{ display: "flex", gap: "0.8mm" }}>{Array.from({ length: 8 }).map((_, i) => <AuGota key={i} cor={cfg.cor} tam="4.1mm" />)}</div>
+          </div>
+          <div style={{ background: suave, borderRadius: "3mm", padding: "1.8mm 3.5mm" }}>
+            <AuRotulo cor={cfg.cor}>Humor</AuRotulo>
+            <div style={{ display: "flex", gap: "2.2mm" }}>{[0, 1, 2, 3, 4].map((i) => <AuCara key={i} n={i} cor={cfg.cor} />)}</div>
+          </div>
+        </div>
+        <div className="shrink-0" style={{ borderTop: `0.3mm solid ${mix(cfg.cor, 0.55)}`, paddingTop: "1.6mm" }}>
+          <AuRotulo cor={AU_ACENTO}>Gratidão</AuRotulo>
+          <div style={{ height: "5.6mm", borderBottom: `0.25mm dotted ${linha}` }} />
+        </div>
+      </div>
+    </Shell>
+  );
+}
+function MesAurora({ item, cfg, props }) {
+  const m = item.mes, ano = cfg.ano;
+  const cel = celulasMes(ano, m, cfg.semanaComeca);
+  const fer = mapaFeriados(ano);
+  const est = estacaoDoAno(new Date(ano, m, 15));
+  const fundo = mix(cfg.cor, 0.88), suave = mix(cfg.cor, 0.94);
+  const cab = Array.from({ length: 7 }, (_, i) => DIAS_PT[(i + cfg.semanaComeca) % 7].slice(0, 3));
+  const feriadosMes = Object.entries(fer).filter(([k]) => Number(k.split("-")[0]) === m + 1).map(([k, v]) => [Number(k.split("-")[1]), typeof v === "string" ? v : v.nome]).sort((a, b) => a[0] - b[0]);
+  return (
+    <Shell cfg={cfg} props={props} pad="9mm">
+      <div className="flex flex-col flex-1 min-h-0" style={{ gap: "3.5mm", paddingBottom: "3mm" }}>
+        <div className="shrink-0" style={{ background: fundo, borderRadius: "6mm 6mm 6mm 1.5mm", padding: "7mm 7mm 6mm", position: "relative", overflow: "hidden" }}>
+          <div style={{ position: "absolute", right: "-12mm", top: "-16mm", width: "50mm", height: "50mm", borderRadius: "50%", background: mix(cfg.cor, 0.7), opacity: 0.55 }} />
+          <div style={{ position: "absolute", right: "22mm", top: "20mm", width: "13mm", height: "13mm", borderRadius: "50%", background: AU_ACENTO, opacity: 0.85 }} />
+          <div style={{ position: "absolute", right: "6mm", top: "30mm", width: "6mm", height: "6mm", borderRadius: "50%", background: "#f2c14e" }} />
+          <div style={{ position: "relative" }}>
+            <div style={{ fontSize: fs("3.2mm"), letterSpacing: "1.2mm", fontWeight: 700, color: TXT }}>{ano}</div>
+            <div style={{ fontFamily: cfg.fonteTitulo, fontStyle: "italic", fontSize: fs("20mm"), lineHeight: 1, color: cfg.cor }}>{MESES_PT[m]}</div>
+            <div style={{ display: "flex", alignItems: "center", gap: "1.5mm", fontSize: fs("3.1mm"), color: "#5b6270", marginTop: "1.5mm" }}><IconeEstacao nome={est} cor={AU_ACENTO} tam="4.4mm" />{est}</div>
+          </div>
+        </div>
+        <div className="flex-1 min-h-0 flex flex-col" style={{ gap: "1mm" }}>
+          <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: "1mm", textAlign: "center", fontSize: fs("2.4mm"), letterSpacing: "0.4mm", textTransform: "uppercase", fontWeight: 700, color: cfg.cor }}>{cab.map((c) => <div key={c}>{c}</div>)}</div>
+          <div className="flex-1 min-h-0" style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gridTemplateRows: `repeat(${cel.length / 7}, 1fr)`, gap: "1mm" }}>
+            {cel.map((d, i) => {
+              const dow = (i % 7 + cfg.semanaComeca) % 7;
+              const f = d && fer[`${m + 1}-${d}`];
+              return (
+                <div key={i} style={{ borderRadius: "2.2mm", background: d ? (f ? mix(AU_ACENTO, 0.8) : suave) : "transparent", border: d ? `0.25mm solid ${mix(cfg.cor, 0.7)}` : "none", padding: "1mm 1.5mm", fontSize: fs("3.2mm"), fontWeight: 700, color: f || dow === 0 ? AU_ACENTO : cfg.cor, overflow: "hidden" }}>
+                  {d || ""}
+                  {f && <div style={{ fontSize: fs("1.7mm"), fontWeight: 400, color: TXT, lineHeight: 1.15 }}>{typeof f === "string" ? f : f.nome}</div>}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3mm", height: "40mm" }}>
+          {[["Intenção do mês", cfg.cor], ["Para celebrar", AU_ACENTO]].map(([t, c]) => (
+            <div key={t} style={{ background: suave, border: `0.3mm solid ${mix(cfg.cor, 0.6)}`, borderRadius: "3mm", padding: "2.2mm 3.5mm", display: "flex", flexDirection: "column" }}>
+              <AuRotulo cor={c}>{t}</AuRotulo>
+              {Array.from({ length: 5 }).map((_, i) => <div key={i} style={{ flex: 1, borderBottom: `0.25mm dotted ${mix(cfg.cor, 0.45)}` }} />)}
+            </div>
+          ))}
+        </div>
+        {feriadosMes.length > 0 && <div className="shrink-0" style={{ fontSize: fs("2.4mm"), color: "#6b7280", textAlign: "center" }}>{feriadosMes.map(([d, n]) => `${dois(d)} ${n}`).join("  ·  ")}</div>}
+      </div>
+    </Shell>
+  );
+}
+
 export function PaginaAnual({ item, cfg: cfg0, ...props }) {
   const cfg = item.vers != null ? { ...cfg0, _vers: item.vers } : cfg0;
   const c = { cfg, props };
@@ -1113,6 +1268,8 @@ export function PaginaAnual({ item, cfg: cfg0, ...props }) {
     case "contatos": return <Contatos {...c} />;
     case "dia": return <Dia item={item} {...c} />;
     case "diaExec": return <DiaExec item={item} {...c} />;
+    case "diaAurora": return <DiaAurora item={item} {...c} />;
+    case "mesAurora": return <MesAurora item={item} {...c} />;
     case "exMes": return <MesExec item={item} {...c} />;
     case "agFeriados": return <AgFeriados item={item} {...c} />;
     case "agMes": return <AgMes item={item} {...c} />;
