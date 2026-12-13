@@ -9,7 +9,7 @@ import Background from "../Background";
 import { mensagemDaPagina } from "../../lib/mensagensBiblicas";
 import {
   DIAS_PT, DIAS_EN, DIAS_ES, MESES_PT, MESES_EN, MESES_ES, dois, mix,
-  semanaDoAno, celulasMes, cabecalhoSemana, mapaFeriados, anoPorExtenso,
+  semanaDoAno, celulasMes, cabecalhoSemana, mapaFeriados, anoPorExtenso, estacaoDoAno, diasRestantesAno,
 } from "../../lib/configAgendaAnual";
 
 const TXT = "#3a3a46";
@@ -124,7 +124,7 @@ function Capa({ cfg, props }) {
           {logo && <div style={{ display: "flex", justifyContent: alin === "left" ? "flex-start" : alin === "right" ? "flex-end" : "center", marginBottom: "6mm" }}><Logo src={logo} /></div>}
           <div style={{ fontFamily: fam || cfg.fonteTitulo, fontSize: fs("30mm"), lineHeight: 1, color: "#2a2a35", zoom: cc.tamAno / 100 }}>{cfg.ano}</div>
           <div style={{ fontFamily: fam, fontSize: fs("7mm"), letterSpacing: "2.5mm", color: cc.corNome || "#2a2a35", marginTop: "5mm", zoom: cc.tamNome / 100 }}>{(capaNome || (cfg.estilo === "planner" ? "PLANNER" : cfg.estilo === "agendamento" ? "AGENDAMENTOS" : "AGENDA")).toUpperCase()}</div>
-          <div style={{ fontFamily: fam, fontSize: fs("3.4mm"), color: "#555", marginTop: `${3 + cc.espaco}mm`, letterSpacing: "0.6mm", zoom: cc.tamFrase / 100 }}>{capaFrase || (cfg.estilo === "joy" || cfg.estilo === "agendamento" ? anoPorExtenso(cfg.ano) : cfg.estilo === "classica" ? "COM HORÁRIO" : cfg.estilo === "pop" ? "POP COLOR" : "DATADO · SEMANAL E MENSAL")}</div>
+          <div style={{ fontFamily: fam, fontSize: fs("3.4mm"), color: "#555", marginTop: `${3 + cc.espaco}mm`, letterSpacing: "0.6mm", zoom: cc.tamFrase / 100 }}>{capaFrase || (cfg.estilo === "joy" || cfg.estilo === "agendamento" ? anoPorExtenso(cfg.ano) : cfg.estilo === "executiva" ? "EXECUTIVA · 6H ÀS 22H" : cfg.estilo === "classica" ? "COM HORÁRIO" : cfg.estilo === "pop" ? "POP COLOR" : "DATADO · SEMANAL E MENSAL")}</div>
         </div>
         <div style={{ position: "absolute", left: "30mm", right: "30mm", bottom: "30mm", textAlign: "center" }}>
           <div style={{ borderBottom: "0.3mm solid #2a2a35", height: "9mm" }} />
@@ -939,6 +939,167 @@ function MesReflexaoRef({ item, cfg, props }) {
 }
 
 /* ---------- Despachante ---------- */
+/* ---------- Estilo Executiva (azul, 6h–22h) ---------- */
+const EX_FUNDO = "#e4eef8";
+function IconeEstacao({ nome, cor, tam = "4.2mm" }) {
+  const p = { width: tam, height: tam, viewBox: "0 0 24 24", fill: "none", stroke: cor, strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", style: { display: "block" } };
+  if (nome === "Inverno") return (<svg {...p}><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5" /></svg>);
+  if (nome === "Verão") return (<svg {...p}><circle cx="12" cy="12" r="4.2" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" /></svg>);
+  if (nome === "Outono") return (<svg {...p}><path d="M5 19C4 11 9 5 20 4c0 11-5 16-13 15zM5 19l8-8" /></svg>);
+  return (<svg {...p}><circle cx="12" cy="12" r="2.2" /><path d="M12 9.8C10 7 10.5 3.5 12 3c1.5.5 2 4 0 6.8zM14.2 12c2.800-2 6.300-1.500 6.800 0-.5 1.500-4 2-6.800 0zM12 14.200c2 2.800 1.500 6.300 0 6.800-1.500-.5-2-4 0-6.800zM9.800 12C7 14 3.500 13.500 3 12c.5-1.500 4-2 6.800 0z" /></svg>);
+}
+function MiniExec({ ano, mes, cfg, destaque, tam = "2.1mm", larg = "36mm" }) {
+  const cel = celulasMes(ano, mes, cfg.semanaComeca);
+  const cab = cabecalhoSemana(cfg.semanaComeca);
+  const fer = mapaFeriados(ano);
+  const cols = "repeat(7, 1fr)";
+  return (
+    <div style={{ width: larg, fontSize: fs(tam), lineHeight: 1.1, flexShrink: 0 }}>
+      <div style={{ display: "grid", gridTemplateColumns: cols, gap: "0.25mm", background: "#fff" }}>
+        {cab.map((c, i) => <span key={`h${i}`} style={{ background: cfg.cor, color: "#fff", fontWeight: 700, textAlign: "center", padding: "0.45mm 0" }}>{c}</span>)}
+        {cel.map((d, i) => {
+          const dow = (i % 7 + cfg.semanaComeca) % 7;
+          const hoje = d && destaque === d;
+          const vermelho = d && (fer[`${mes + 1}-${d}`] || dow === 0);
+          return (
+            <span key={i} style={{ textAlign: "center", padding: "0.6mm 0", background: hoje ? cfg.cor : d ? EX_FUNDO : "transparent", color: hoje ? "#fff" : vermelho ? "#c53a52" : cfg.cor, fontWeight: hoje || vermelho ? 700 : 500 }}>{d || ""}</span>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+function CabecalhoExec({ ms, cfg, info, mini, grande, compacto }) {
+  const d = new Date(ms);
+  const dow = d.getDay();
+  const ano = d.getFullYear();
+  const fer = mapaFeriados(ano)[`${d.getMonth() + 1}-${d.getDate()}`];
+  const est = estacaoDoAno(d);
+  const doAno = diaDoAno(d);
+  const resta = diasRestantesAno(d);
+  const sem = semanaDoAno(d, cfg.semanaComeca);
+  const nomeDiaSemana = `${DIAS_PT[dow]}${dow > 0 && dow < 6 ? "-feira" : ""}`;
+  return (
+    <div className="shrink-0" style={{ display: "flex", alignItems: "flex-start", gap: compacto ? "2mm" : "3mm", paddingBottom: "2.2mm", height: "24mm" }}>
+      {info && (
+        <>
+          <div style={{ background: cfg.cor, color: "#fff", width: "5.6mm", borderRadius: "0.6mm", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "space-around", alignSelf: "stretch", fontWeight: 700, fontSize: fs("3.7mm"), lineHeight: 1.05, padding: "0.8mm 0" }}>
+            {String(ano).split("").map((c, i) => <span key={i}>{c}</span>)}
+          </div>
+          <div style={{ minWidth: 0, color: cfg.cor }}>
+            <div style={{ fontFamily: cfg.fonteTitulo, fontWeight: 700, fontSize: fs(compacto ? "5.6mm" : "6.4mm"), lineHeight: 1.05 }}>{MESES_PT[d.getMonth()]}</div>
+            <div style={{ display: "flex", alignItems: "center", gap: "1.2mm", fontSize: fs("2.9mm"), color: TXT, marginTop: "0.8mm" }}>{est}<IconeEstacao nome={est} cor={cfg.cor} /></div>
+            <div style={{ fontSize: fs("2.2mm"), color: "#555", marginTop: "0.9mm", lineHeight: 1.25 }}>{sem}ª Semana<br />{doAno} | {resta}</div>
+          </div>
+        </>
+      )}
+      <div style={{ flex: 1, textAlign: "center", minWidth: 0, color: cfg.cor }}>
+        <div style={{ fontFamily: cfg.fonteTitulo, fontWeight: 700, fontSize: fs(grande ? "13.5mm" : "12mm"), lineHeight: 1 }}>{d.getDate()}</div>
+        <div style={{ fontSize: fs(compacto ? "3.7mm" : "4.4mm"), color: TXT, marginTop: "0.6mm", fontWeight: 500 }}>{nomeDiaSemana}</div>
+        {!info && <div style={{ fontSize: fs("2.2mm"), color: "#555", lineHeight: 1.25, marginTop: "0.5mm" }}>{sem}ª Semana<br />{doAno} | {resta}</div>}
+        {fer && <div style={{ fontSize: fs("2.4mm"), color: "#c53a52", fontWeight: 700, marginTop: "0.6mm" }}>★ {typeof fer === "string" ? fer : fer.nome}</div>}
+      </div>
+      {mini && <MiniExec ano={ano} mes={d.getMonth()} cfg={cfg} destaque={d.getDate()} larg={compacto ? "27mm" : "38mm"} tam={compacto ? "1.8mm" : "2.1mm"} />}
+    </div>
+  );
+}
+function HorasExec({ cfg, compacto }) {
+  const horas = [];
+  for (let h = cfg.horaIni; h <= cfg.horaFim; h += 1) horas.push(h);
+  return (
+    <div className="flex flex-col flex-1 min-h-0" style={{ borderTop: `0.6mm solid ${cfg.cor}` }}>
+      {horas.map((h) => (
+        <div key={h} style={{ flex: 1, minHeight: 0, display: "flex", alignItems: "flex-end", gap: "1.5mm" }}>
+          <span style={{ fontSize: fs(compacto ? "2.5mm" : "2.9mm"), color: "#4b5563", width: compacto ? "9mm" : "10.5mm", flexShrink: 0, lineHeight: 1, paddingBottom: "0.5mm" }}>{h}:00h</span>
+          <div style={{ flex: 1, borderBottom: `0.25mm solid ${mix(cfg.cor, 0.62)}`, height: 0 }} />
+        </div>
+      ))}
+    </div>
+  );
+}
+function CaixaExec({ titulo, cfg, linhas = 6 }) {
+  return (
+    <div style={{ display: "flex", flex: 1, minWidth: 0, height: "100%", gap: "1.5mm" }}>
+      <div style={{ background: cfg.cor, color: "#fff", width: "5mm", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: fs("2.9mm"), fontWeight: 700, letterSpacing: "0.2mm" }}>
+        <span style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}>{titulo}</span>
+      </div>
+      <div style={{ flex: 1, display: "flex", flexDirection: "column", minWidth: 0 }}>
+        {Array.from({ length: linhas }).map((_, i) => <div key={i} style={{ flex: 1, borderBottom: `0.3mm dotted ${mix(cfg.cor, 0.45)}` }} />)}
+      </div>
+      <div style={{ width: "2.6mm", flexShrink: 0, background: "#e5e7eb" }} />
+    </div>
+  );
+}
+function DiaExec({ item, cfg, props }) {
+  const dois2 = item.dias.length === 2;
+  return (
+    <Shell cfg={cfg} props={props} pad="9mm">
+      <div className="flex flex-col flex-1 min-h-0" style={{ paddingBottom: "3mm", gap: "2.5mm" }}>
+        <div className="flex flex-1 min-h-0" style={{ gap: "3mm" }}>
+          {item.dias.map((ms, i) => (
+            <div key={i} className="flex flex-col flex-1 min-h-0 min-w-0" style={i > 0 ? { borderLeft: `0.3mm solid ${mix(cfg.cor, 0.55)}`, paddingLeft: "3mm" } : {}}>
+              <CabecalhoExec ms={ms} cfg={cfg} info={!dois2 || i === 0} mini={!dois2 || i === 1} grande={!dois2} compacto={dois2} />
+              <HorasExec cfg={cfg} compacto={dois2} />
+            </div>
+          ))}
+        </div>
+        <div className="shrink-0" style={{ display: "flex", gap: "3mm", height: "31mm", borderTop: `0.3mm solid ${mix(cfg.cor, 0.7)}`, paddingTop: "2mm" }}>
+          <CaixaExec titulo="Notas" cfg={cfg} />
+          <CaixaExec titulo="Importante" cfg={cfg} />
+        </div>
+      </div>
+    </Shell>
+  );
+}
+function MesExec({ item, cfg, props }) {
+  const m = item.mes, ano = cfg.ano;
+  const cel = celulasMes(ano, m, cfg.semanaComeca);
+  const fer = mapaFeriados(ano);
+  const dt = new Date(ano, m, 1);
+  const est = estacaoDoAno(dt);
+  const feriadosMes = Object.entries(fer).filter(([k]) => Number(k.split("-")[0]) === m + 1).map(([k, v]) => [Number(k.split("-")[1]), typeof v === "string" ? v : v.nome]).sort((a, b) => a[0] - b[0]);
+  const cab = Array.from({ length: 7 }, (_, i) => DIAS_PT[(i + cfg.semanaComeca) % 7]);
+  const linhasCal = cel.length / 7;
+  return (
+    <Shell cfg={cfg} props={props} pad="9mm">
+      <div className="flex flex-col flex-1 min-h-0" style={{ gap: "3.5mm", paddingBottom: "3mm" }}>
+        <div className="shrink-0" style={{ display: "flex", alignItems: "stretch", gap: "3mm" }}>
+          <div style={{ background: cfg.cor, color: "#fff", width: "7.5mm", borderRadius: "0.8mm", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "space-around", fontWeight: 700, fontSize: fs("5mm"), lineHeight: 1.1, padding: "1.2mm 0" }}>
+            {String(ano).split("").map((c, i) => <span key={i}>{c}</span>)}
+          </div>
+          <div style={{ flex: 1, color: cfg.cor }}>
+            <div style={{ fontFamily: cfg.fonteTitulo, fontWeight: 700, fontSize: fs("17mm"), lineHeight: 1 }}>{MESES_PT[m]}</div>
+            <div style={{ display: "flex", alignItems: "center", gap: "1.5mm", fontSize: fs("3.2mm"), color: TXT, marginTop: "1.5mm" }}>{est}<IconeEstacao nome={est} cor={cfg.cor} tam="4.6mm" /></div>
+          </div>
+        </div>
+        <div style={{ height: "0.6mm", background: cfg.cor, flexShrink: 0 }} />
+        <div className="flex-1 min-h-0 flex flex-col" style={{ border: `0.3mm solid ${mix(cfg.cor, 0.45)}` }}>
+          <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", background: cfg.cor, color: "#fff", textAlign: "center", fontSize: fs("2.7mm"), fontWeight: 700 }}>
+            {cab.map((c) => <div key={c} style={{ padding: "1.2mm 0" }}>{c.slice(0, 3)}</div>)}
+          </div>
+          <div className="flex-1 min-h-0" style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gridTemplateRows: `repeat(${linhasCal}, 1fr)` }}>
+            {cel.map((d, i) => {
+              const dow = (i % 7 + cfg.semanaComeca) % 7;
+              const f = d && fer[`${m + 1}-${d}`];
+              const verm = d && (f || dow === 0);
+              return (
+                <div key={i} style={{ borderRight: i % 7 < 6 ? `0.2mm solid ${mix(cfg.cor, 0.6)}` : "none", borderTop: i >= 7 ? `0.2mm solid ${mix(cfg.cor, 0.6)}` : "none", padding: "1mm 1.4mm", background: d ? "transparent" : EX_FUNDO, fontSize: fs("3.2mm"), fontWeight: 700, color: verm ? "#c53a52" : cfg.cor, overflow: "hidden" }}>
+                  {d || ""}
+                  {f && <div style={{ fontSize: fs("1.8mm"), fontWeight: 400, lineHeight: 1.15, marginTop: "0.5mm" }}>{typeof f === "string" ? f : f.nome}</div>}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <div className="shrink-0" style={{ display: "flex", gap: "3mm", height: "46mm" }}>
+          <CaixaExec titulo="Metas do mês" cfg={cfg} linhas={7} />
+          <CaixaExec titulo="Importante" cfg={cfg} linhas={7} />
+        </div>
+      </div>
+    </Shell>
+  );
+}
+
 export function PaginaAnual({ item, cfg: cfg0, ...props }) {
   const cfg = item.vers != null ? { ...cfg0, _vers: item.vers } : cfg0;
   const c = { cfg, props };
@@ -951,6 +1112,8 @@ export function PaginaAnual({ item, cfg: cfg0, ...props }) {
     case "anotacoes": return <Anotacoes item={item} {...c} />;
     case "contatos": return <Contatos {...c} />;
     case "dia": return <Dia item={item} {...c} />;
+    case "diaExec": return <DiaExec item={item} {...c} />;
+    case "exMes": return <MesExec item={item} {...c} />;
     case "agFeriados": return <AgFeriados item={item} {...c} />;
     case "agMes": return <AgMes item={item} {...c} />;
     case "agFin": return <AgFin item={item} {...c} />;
