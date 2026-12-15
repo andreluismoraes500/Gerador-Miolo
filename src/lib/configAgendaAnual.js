@@ -17,15 +17,13 @@ export const ESTILOS = {
 
 // Modelos prontos: um clique ajusta estilo, dias por página, horários e páginas especiais.
 export const MODELOS_PRONTOS = [
-  { id: "classica1", nome: "Clássica 1dpp", desc: "Amarela, 1 dia por página, com horário (7h–19h)", cfg: { estilo: "classica", cor: "#e0a800", semanaComeca: 0, diasPorPagina: 1, horaIni: 7, horaFim: 19, mesesContinuos: false, anotacoesMes: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
-  { id: "classica2", nome: "Clássica 2dpp", desc: "Amarela, 2 dias por página, com horário (7h–12h)", cfg: { estilo: "classica", cor: "#e0a800", semanaComeca: 0, diasPorPagina: 2, horaIni: 7, horaFim: 12, mesesContinuos: false, anotacoesMes: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
+  { id: "classica1", nome: "Clássica", desc: "Amarela, com horário (7h–19h). Escolha 1 ou 2 dias por página nos ajustes", cfg: { estilo: "classica", cor: "#e0a800", semanaComeca: 0, diasPorPagina: 1, horaIni: 7, horaFim: 19, mesesContinuos: false, anotacoesMes: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
   { id: "joy", nome: "Joy 1dpp", desc: "Domingo, gratidão do dia, lateral, mês e controle financeiro", cfg: { estilo: "joy", cor: "#e8638b", semanaComeca: 0, diasPorPagina: 1, horaIni: 7, horaFim: 19, financeiro: true, mesesContinuos: false, anotacoesMes: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 0, anotacoesFim: 1 } },
   { id: "popcont", nome: "Pop Color 2dpp", desc: "Meses contínuos, 2 dias por página, horário 7h–13h, contatos", cfg: { estilo: "pop", cor: "#ff5d8f", semanaComeca: 0, diasPorPagina: 2, horaIni: 7, horaFim: 13, mesesContinuos: true, anotacoesMes: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 3, contatosModelo: "lista", contatosPos: "fim", anotacoesIni: 1, anotacoesFim: 2 } },
   { id: "agendamento", nome: "Agendamento datado A5 – azul", desc: "Segunda a domingo, horários, clientes, financeiro do dia e do mês, análise mensal", cfg: { estilo: "agendamento", cor: "#2f6fb5", semanaComeca: 1, diasPorPagina: 1, extrasPlanner: false, mesesContinuos: false, anotacoesMes: false, calendarios: 0, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
   { id: "executiva", nome: "Executiva azul 1dpp", desc: "Segunda a sexta 1 dia por página, sáb. e dom. juntos, 6h–22h, estação, semana, mini calendário, Notas e Importante", cfg: { estilo: "executiva", cor: "#0f4a8f", semanaComeca: 1, diasPorPagina: 1, horaIni: 6, horaFim: 22, fimSemanaJunto: true, gradeMensal: true, mesesContinuos: false, anotacoesMes: false, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
-  { id: "aurora", nome: "Aurora sálvia 1dpp", desc: "Foco do dia, manhã/tarde/noite, semana em tira, água, humor e gratidão", cfg: { estilo: "aurora", cor: "#5f8f7e", semanaComeca: 1, diasPorPagina: 1, mesesContinuos: false, anotacoesMes: false, gradeMensal: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
-  { id: "aurora2", nome: "Aurora sálvia 2dpp", desc: "Dois dias por página: foco, manhã/tarde/noite, água, humor e gratidão", cfg: { estilo: "aurora", cor: "#5f8f7e", semanaComeca: 1, diasPorPagina: 2, mesesContinuos: false, anotacoesMes: false, gradeMensal: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
-  { id: "professor", nome: "Professor maçã 2dpp", desc: "Dois dias por página: aulas, turma, conteúdo, lembretes, correções, horário e dias letivos", cfg: { estilo: "professor", cor: "#c4493f", semanaComeca: 1, diasPorPagina: 2, incluirSabado: false, gradeMensal: true, extrasPlanner: false, anotacoesMes: false, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
+  { id: "aurora", nome: "Aurora sálvia", desc: "Foco do dia, manhã/tarde/noite, água, humor e gratidão. 1 ou 2 dias por página nos ajustes", cfg: { estilo: "aurora", cor: "#5f8f7e", semanaComeca: 1, diasPorPagina: 1, mesesContinuos: false, anotacoesMes: false, gradeMensal: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
+  { id: "professor", nome: "Professor maçã", desc: "Aulas, lembretes, correções, presença, notas, horário e dias letivos. 1 ou 2 dias por página nos ajustes", cfg: { estilo: "professor", cor: "#c4493f", semanaComeca: 1, diasPorPagina: 2, incluirSabado: false, presencaPorMes: 1, notasPorBim: 1, gradeMensal: true, extrasPlanner: false, anotacoesMes: false, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
 ];
 
 const UN = ["", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze", "treze", "catorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"];
@@ -53,6 +51,8 @@ export const agendaAnualCfg = criarStore("agenda-anual-cfg", {
   semanaComeca: 0, // 0 = domingo, 1 = segunda
   diasPorPagina: 1, // 1 ou 2 (clássica / pop)
   fimSemanaJunto: true, // estilo "linhas": sábado e domingo dividem a página
+  presencaPorMes: 1, // estilo professor: listas de presença por mês
+  notasPorBim: 1, // estilo professor: páginas de notas por bimestre
   incluirSabado: false, // estilo professor: inclui sábados
   gradeMensal: true, // estilo "linhas": página de planejamento do mês
   horaIni: 7,
@@ -221,6 +221,7 @@ function montarPaginasAnualBase(cfg) {
     p.push({ tipo: "profTurmas" }, { tipo: "profHorario" });
     for (let m = 0; m < 12; m += 1) {
       if (cfg.gradeMensal) p.push({ tipo: "mesProf", mes: m });
+      for (let k = 0; k < (cfg.presencaPorMes ?? 1); k += 1) p.push({ tipo: "profPresenca", mes: m, n: k });
       const dias = [];
       for (let d = 1; d <= diasDoMes(ano, m); d += 1) {
         const dt = new Date(ano, m, d);
@@ -228,6 +229,8 @@ function montarPaginasAnualBase(cfg) {
         dias.push(dt.getTime());
       }
       for (let k = 0; k < dias.length; k += porPag) p.push({ tipo: "diaProf", dias: dias.slice(k, k + porPag) });
+      const bim = [3, 6, 9, 11].indexOf(m);
+      if (bim >= 0) for (let k = 0; k < (cfg.notasPorBim ?? 1); k += 1) p.push({ tipo: "profNotas", bim, n: k });
       if (cfg.anotacoesMes && m < 11) p.push({ tipo: "anotacoes" });
     }
   } else if (estilo === "executiva") {

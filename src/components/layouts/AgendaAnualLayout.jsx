@@ -9,7 +9,7 @@ import Background from "../Background";
 import { mensagemDaPagina } from "../../lib/mensagensBiblicas";
 import {
   DIAS_PT, DIAS_EN, DIAS_ES, MESES_PT, MESES_EN, MESES_ES, dois, mix,
-  semanaDoAno, celulasMes, cabecalhoSemana, mapaFeriados, anoPorExtenso, estacaoDoAno, diasRestantesAno,
+  semanaDoAno, celulasMes, cabecalhoSemana, mapaFeriados, anoPorExtenso, INICIAIS, estacaoDoAno, diasRestantesAno,
 } from "../../lib/configAgendaAnual";
 
 const TXT = "#3a3a46";
@@ -1444,9 +1444,9 @@ function MesProf({ item, cfg, props }) {
             <div style={{ fontFamily: cfg.fonteTitulo, fontStyle: "italic", fontSize: fs("18mm"), lineHeight: 1, color: cfg.cor }}>{MESES_PT[m]}</div>
             <div style={{ marginTop: "2mm" }}><Lapis cor={cfg.cor} w="26mm" /></div>
           </div>
-          <div style={{ position: "relative", width: "25mm", height: "25mm", borderRadius: "50%", background: PR_VERDE, color: "#fff", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", border: "1mm solid #fff", boxShadow: `0 0 0 0.5mm ${PR_VERDE}` }}>
-            <div style={{ fontFamily: cfg.fonteTitulo, fontSize: fs("10mm"), lineHeight: 1 }}>{letivos}</div>
-            <div style={{ fontSize: fs("2.2mm"), letterSpacing: "0.3mm", textTransform: "uppercase", fontWeight: 700 }}>dias letivos</div>
+          <div style={{ position: "relative", width: "28mm", height: "28mm", flexShrink: 0, borderRadius: "50%", background: PR_VERDE, color: "#fff", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", border: "1mm solid #fff", boxShadow: `0 0 0 0.5mm ${PR_VERDE}`, zIndex: 2 }}>
+            <div style={{ fontFamily: cfg.fonteTitulo, fontSize: fs("10.5mm"), lineHeight: 0.95 }}>{letivos}</div>
+            <div style={{ fontSize: fs("2mm"), letterSpacing: "0.25mm", textTransform: "uppercase", fontWeight: 700, lineHeight: 1.15, textAlign: "center", marginTop: "0.6mm", whiteSpace: "nowrap" }}>dias<br />letivos</div>
           </div>
         </div>
         <div className="flex-1 min-h-0 flex flex-col" style={{ gap: "1mm" }}>
@@ -1473,6 +1473,84 @@ function MesProf({ item, cfg, props }) {
           {caixa("Reuniões e eventos", PR_VERDE, mix(PR_VERDE, 0.93), 4, "27mm")}
         </div>
         {feriadosMes.length > 0 && <div className="shrink-0" style={{ fontSize: fs("2.3mm"), color: "#6b7280", textAlign: "center" }}>{feriadosMes.map(([d, nm]) => `${dois(d)} ${nm}`).join("  ·  ")}</div>}
+      </div>
+    </Shell>
+  );
+}
+function ProfCabPag({ cfg, titulo, sub }) {
+  const campo = (t, w) => (<span style={{ display: "inline-flex", alignItems: "flex-end", gap: "1.2mm", flex: w || "none" }}>{t}<i style={{ flex: 1, minWidth: "14mm", borderBottom: `0.25mm solid ${mix(cfg.cor, 0.4)}`, height: "3.6mm" }} /></span>);
+  return (
+    <div className="shrink-0" style={{ marginBottom: "3mm" }}>
+      <div style={{ background: mix(cfg.cor, 0.9), borderRadius: "5mm 5mm 5mm 1.2mm", padding: "3.5mm 6mm", position: "relative", overflow: "hidden", display: "flex", alignItems: "center", gap: "4mm" }}>
+        <div style={{ position: "absolute", right: "-8mm", top: "-12mm", width: "34mm", height: "34mm", borderRadius: "50%", background: mix(cfg.cor, 0.72), opacity: 0.5 }} />
+        <div style={{ position: "relative", flex: 1 }}>
+          <div style={{ fontSize: fs("2.6mm"), letterSpacing: "1mm", fontWeight: 700, color: TXT, textTransform: "uppercase" }}>{sub}</div>
+          <div style={{ fontFamily: cfg.fonteTitulo, fontStyle: "italic", fontSize: fs("10mm"), lineHeight: 1.05, color: cfg.cor }}>{titulo}</div>
+        </div>
+        <div style={{ position: "relative" }}><Lapis cor={cfg.cor} w="22mm" /></div>
+      </div>
+      <div style={{ display: "flex", gap: "4mm", fontSize: fs("2.8mm"), color: "#555", marginTop: "2.4mm" }}>
+        {campo("Turma:", 1)}{campo("Disciplina:", 1.4)}{campo("Professor(a):", 1.4)}
+      </div>
+    </div>
+  );
+}
+function ProfPresenca({ item, cfg, props }) {
+  const m = item.mes, ano = cfg.ano, fer = mapaFeriados(ano);
+  const dias = [];
+  for (let d = 1; d <= new Date(ano, m + 1, 0).getDate(); d += 1) { const w = new Date(ano, m, d).getDay(); if (w !== 0 && (w !== 6 || cfg.incluirSabado) && !fer[`${m + 1}-${d}`]) dias.push([d, w]); }
+  const g = `5mm 31% repeat(${dias.length}, minmax(0, 1fr)) 7mm`;
+  const linha = mix(cfg.cor, 0.65);
+  const N = 30;
+  return (
+    <Shell cfg={cfg} props={props} pad="9mm">
+      <ProfCabPag cfg={cfg} titulo={`Presença · ${MESES_PT[m]}`} sub={`${ano} · Lista de frequência`} />
+      <div className="flex-1 min-h-0 flex flex-col" style={{ border: `0.3mm solid ${mix(cfg.cor, 0.45)}`, borderRadius: "2.5mm", overflow: "hidden", marginBottom: "2mm" }}>
+        <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: g, background: cfg.cor, color: "#fff", fontWeight: 700, fontSize: fs("2.2mm"), alignItems: "center" }}>
+          <div style={{ padding: "1.2mm 0", textAlign: "center" }}>Nº</div>
+          <div style={{ padding: "1.2mm 2mm" }}>Nome do aluno</div>
+          {dias.map(([d, w]) => <div key={d} style={{ textAlign: "center", lineHeight: 1.05, overflow: "hidden", padding: "0.6mm 0" }}>{d}<div style={{ fontWeight: 400, fontSize: fs("1.6mm"), opacity: 0.85 }}>{INICIAIS[w]}</div></div>)}
+          <div style={{ textAlign: "center" }}>F</div>
+        </div>
+        {Array.from({ length: N }).map((_, i) => (
+          <div key={i} className="flex-1" style={{ minHeight: "3.6mm", display: "grid", gridTemplateColumns: g, borderTop: `0.2mm solid ${linha}`, background: i % 2 ? mix(cfg.cor, 0.96) : "transparent" }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", fontSize: fs("2mm"), color: cfg.cor, fontWeight: 700 }}>{i + 1}</div>
+            <div style={{ borderLeft: `0.2mm solid ${linha}` }} />
+            {dias.map(([d]) => <div key={d} style={{ borderLeft: `0.2mm solid ${mix(cfg.cor, 0.75)}` }} />)}
+            <div style={{ borderLeft: `0.2mm solid ${linha}` }} />
+          </div>
+        ))}
+      </div>
+      <div className="shrink-0" style={{ display: "flex", gap: "6mm", justifyContent: "center", fontSize: fs("2.2mm"), color: "#6b7280", paddingBottom: "1mm" }}>
+        <span><b style={{ color: cfg.cor }}>•</b> presente</span><span><b style={{ color: cfg.cor }}>F</b> falta</span><span><b style={{ color: cfg.cor }}>J</b> falta justificada</span><span><b style={{ color: cfg.cor }}>F</b> (última coluna) total de faltas</span>
+      </div>
+    </Shell>
+  );
+}
+function ProfNotas({ item, cfg, props }) {
+  const cab = ["Prova 1", "Prova 2", "Trabalho", "Ativ.", "Média", "Rec.", "Faltas"];
+  const g = `5mm 29% repeat(${cab.length}, minmax(0, 1fr))`;
+  const linha = mix(cfg.cor, 0.65);
+  return (
+    <Shell cfg={cfg} props={props} pad="9mm">
+      <ProfCabPag cfg={cfg} titulo={`Notas · ${item.bim + 1}º Bimestre`} sub={`${cfg.ano} · Registro de avaliações`} />
+      <div className="flex-1 min-h-0 flex flex-col" style={{ border: `0.3mm solid ${mix(cfg.cor, 0.45)}`, borderRadius: "2.5mm", overflow: "hidden", marginBottom: "3mm" }}>
+        <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: g, background: cfg.cor, color: "#fff", fontWeight: 700, fontSize: fs("2.5mm"), alignItems: "center" }}>
+          <div style={{ padding: "1.4mm 0", textAlign: "center" }}>Nº</div>
+          <div style={{ padding: "1.4mm 2mm" }}>Nome do aluno</div>
+          {cab.map((c, i) => <div key={c} style={{ textAlign: "center", background: c === "Média" ? PR_VERDE : "transparent", alignSelf: "stretch", display: "flex", alignItems: "center", justifyContent: "center" }}>{c}</div>)}
+        </div>
+        {Array.from({ length: 30 }).map((_, i) => (
+          <div key={i} className="flex-1" style={{ minHeight: "3.8mm", display: "grid", gridTemplateColumns: g, borderTop: `0.2mm solid ${linha}`, background: i % 2 ? mix(cfg.cor, 0.96) : "transparent" }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", fontSize: fs("2.2mm"), color: cfg.cor, fontWeight: 700 }}>{i + 1}</div>
+            <div style={{ borderLeft: `0.2mm solid ${linha}` }} />
+            {cab.map((c) => <div key={c} style={{ borderLeft: `0.2mm solid ${linha}`, background: c === "Média" ? mix(PR_VERDE, 0.9) : "transparent" }} />)}
+          </div>
+        ))}
+      </div>
+      <div className="shrink-0" style={{ background: PR_NOTA, borderTop: `1.1mm solid ${PR_AMARELO}`, borderRadius: "1.5mm 1.5mm 3mm 1.5mm", padding: "1.4mm 3.5mm", height: "19mm", display: "flex", flexDirection: "column", marginBottom: "2mm" }}>
+        <AuRotulo cor="#a77a06">Observações / peso das avaliações</AuRotulo>
+        {[0, 1, 2].map((i) => <div key={i} style={{ flex: 1, borderBottom: `0.25mm dotted ${mix(PR_AMARELO, 0.2)}` }} />)}
       </div>
     </Shell>
   );
@@ -1516,6 +1594,8 @@ export function PaginaAnual({ item, cfg: cfg0, ...props }) {
     case "mesAurora": return <MesAurora item={item} {...c} />;
     case "diaProf": return <DiaProf item={item} {...c} />;
     case "mesProf": return <MesProf item={item} {...c} />;
+    case "profPresenca": return <ProfPresenca item={item} {...c} />;
+    case "profNotas": return <ProfNotas item={item} {...c} />;
     case "profHorario": return <ProfHorario {...c} />;
     case "profTurmas": return <ListaGrade {...c} titulo="Minhas turmas" sub="Disciplinas, salas e observações" colunas={[["Turma", "16%"], ["Disciplina", "28%"], ["Sala", "12%"], ["Alunos", "12%"], ["Observações", "32%"]]} linhas={14} />;
     case "exMes": return <MesExec item={item} {...c} />;
