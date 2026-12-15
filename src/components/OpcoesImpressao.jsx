@@ -383,6 +383,7 @@ export function AgendaAnualOpcoes({ fixo = false }) {
               <option value={0}>Domingo</option><option value={1}>Segunda</option>
             </select>
           </label>
+          {c.estilo === "professor" && <div className="pb-1.5">{chk("incluirSabado", "Incluir sábados")}</div>}
           {c.estilo === "professor" && num("presencaPorMes", 0, 4, "Presenças por mês")}
           {c.estilo === "professor" && num("notasPorBim", 0, 4, "Notas por bimestre")}
           {(dia || joy) && num("horaIni", 0, 12, "Começa às (h)")}
@@ -400,7 +401,6 @@ export function AgendaAnualOpcoes({ fixo = false }) {
           {chk("extrasPlanner", "Páginas extras (roda da vida, logins…)")}
           {linhas && chk("fimSemanaJunto", "Sábado e domingo juntos")}
           {(linhas || doisDpp || c.estilo === "executiva") && chk("gradeMensal", "Planejamento do mês")}
-          {c.estilo === "professor" && chk("incluirSabado", "Incluir sábados")}
         </div>
       {c.extrasPlanner && (
         <div className="rounded-lg border border-[#E8DFC8] bg-white p-2.5">
