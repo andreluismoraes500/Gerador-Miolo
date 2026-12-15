@@ -335,6 +335,7 @@ export function AgendaAnualOpcoes({ fixo = false }) {
   const dia = c.estilo === "classica" || c.estilo === "pop";
   const joy = c.estilo === "joy";
   const linhas = c.estilo === "linhas";
+  const doisDpp = c.estilo === "aurora" || c.estilo === "professor";
   const modeloAtual = MODELOS_PRONTOS.find((m) => m.id === c.modelo);
   return (
     <div className="bg-[#FBF8F1] border border-[#D8CBA8] rounded-2xl p-4 flex flex-col gap-3 print:hidden text-xs text-[#24344D]">
@@ -370,7 +371,7 @@ export function AgendaAnualOpcoes({ fixo = false }) {
           <label className="flex flex-col gap-1">Cor principal
             <input type="color" value={c.cor} onChange={(e) => agendaAnualCfg.set(fixo ? { corRef: e.target.value } : { cor: e.target.value })} className="h-7 w-12 border rounded" />
           </label>
-          {(dia || linhas) && (
+          {(dia || linhas || doisDpp) && (
             <label className="flex flex-col gap-1">Dias por página
               <select value={c.diasPorPagina} onChange={(e) => agendaAnualCfg.set({ diasPorPagina: Number(e.target.value) })} className={sel}>
                 <option value={1}>1 dia</option><option value={2}>2 dias</option>
@@ -396,7 +397,8 @@ export function AgendaAnualOpcoes({ fixo = false }) {
           {chk("planejamentoAnual", "Planejamento anual")}
           {chk("extrasPlanner", "Páginas extras (roda da vida, logins…)")}
           {linhas && chk("fimSemanaJunto", "Sábado e domingo juntos")}
-          {linhas && chk("gradeMensal", "Planejamento do mês")}
+          {(linhas || doisDpp || c.estilo === "executiva") && chk("gradeMensal", "Planejamento do mês")}
+          {c.estilo === "professor" && chk("incluirSabado", "Incluir sábados")}
         </div>
       {c.extrasPlanner && (
         <div className="rounded-lg border border-[#E8DFC8] bg-white p-2.5">
