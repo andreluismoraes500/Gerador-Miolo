@@ -373,7 +373,7 @@ export function AgendaAnualOpcoes({ fixo = false }) {
           </label>
           {(dia || linhas || doisDpp) && (
             <label className="flex flex-col gap-1">Dias por página
-              <select value={c.diasPorPagina} onChange={(e) => agendaAnualCfg.set({ diasPorPagina: Number(e.target.value) })} className={sel}>
+              <select value={c.diasPorPagina} onChange={(e) => { const v = Number(e.target.value); agendaAnualCfg.set({ diasPorPagina: v, ...(c.estilo === "classica" ? { horaFim: v === 2 ? 12 : 19 } : {}) }); }} className={sel}>
                 <option value={1}>1 dia</option><option value={2}>2 dias</option>
               </select>
             </label>
@@ -383,6 +383,8 @@ export function AgendaAnualOpcoes({ fixo = false }) {
               <option value={0}>Domingo</option><option value={1}>Segunda</option>
             </select>
           </label>
+          {c.estilo === "professor" && num("presencaPorMes", 0, 4, "Presenças por mês")}
+          {c.estilo === "professor" && num("notasPorBim", 0, 4, "Notas por bimestre")}
           {(dia || joy) && num("horaIni", 0, 12, "Começa às (h)")}
           {(dia || joy) && num("horaFim", 12, 23, "Termina às (h)")}
           {modeloAtual && <span className="text-[11px] text-[#8B6A1F] pb-1.5">Modelo: <b>{modeloAtual.nome}</b></span>}
