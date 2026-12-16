@@ -8,8 +8,8 @@
 
 import { cssFonte, fonteCfg } from "../lib/configFonte";
 import { useEffect, useRef, useState } from "react";
-import { Outlet, NavLink, useNavigate, useLocation } from "react-router-dom";
-import { MdPrint, MdGridView, MdTune, MdVisibility, MdReceiptLong, MdFavorite, MdPictureAsPdf, MdBadge, MdRadioButtonChecked, MdCalendarMonth, MdAutoStories, MdLocalOffer, MdSell, MdMenuBook, MdInventory2, MdViewModule, MdExpandMore, MdQrCode2, MdPin } from "react-icons/md";
+import { Outlet, NavLink, Link, useNavigate, useLocation } from "react-router-dom";
+import { MdHome, MdPrint, MdGridView, MdTune, MdVisibility, MdReceiptLong, MdFavorite, MdPictureAsPdf, MdBadge, MdRadioButtonChecked, MdCalendarMonth, MdAutoStories, MdLocalOffer, MdSell, MdMenuBook, MdInventory2, MdViewModule, MdExpandMore, MdQrCode2, MdPin } from "react-icons/md";
 import { Toaster } from "react-hot-toast";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -17,11 +17,13 @@ import { useAgendaSettings } from "../hooks/useAgendaSettings";
 import { useAgendaBuilder } from "../hooks/useAgendaBuilder";
 import { animateHeaderIn, animatePageIn } from "../utils/gsapAnimations";
 import ErrorBoundary from "../components/ErrorBoundary";
+import EtapasAgenda from "../components/EtapasAgenda";
 import "../styles/print.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const NAV_ITEMS = [
+  { to: "/", label: "Início", icon: MdHome },
   { to: "/templates", label: "Modelos", icon: MdGridView },
   { to: "/config", label: "Configurações", icon: MdTune },
   { to: "/preview", label: "Visualização", icon: MdVisibility },
@@ -43,6 +45,7 @@ const NAV_ITEMS = [
 
 // Menu agrupado por assunto: cada grupo abre uma lista com as ferramentas dele.
 const GRUPOS = [
+  { id: "inicio", nome: "Início", icon: MdHome, itens: ["/"] },
   { id: "agenda", nome: "Agenda", icon: MdAutoStories, itens: ["/templates", "/config", "/preview", "/calendarios", "/mockup-catalogo"] },
   { id: "papelaria", nome: "Papelaria", icon: MdMenuBook, itens: ["/capas", "/cartao-de-visita", "/qr-code", "/bottons", "/adesivos", "/embalagens"] },
   { id: "comercio", nome: "Comércio", icon: MdLocalOffer, itens: ["/talonario", "/cartazes", "/encarte"] },
@@ -119,7 +122,7 @@ export default function AppLayout() {
     return () => st.remove();
   }, [escalaFonte]);
 
-  const rotaPropria = ["/talonario", "/sobre", "/imprimir-pdf", "/numerar-pdf", "/cartao-de-visita", "/bottons", "/calendarios", "/mockup-catalogo", "/qr-code", "/cartazes", "/encarte", "/adesivos", "/capas", "/embalagens"].includes(location.pathname);
+  const rotaPropria = ["/", "/talonario", "/sobre", "/imprimir-pdf", "/numerar-pdf", "/cartao-de-visita", "/bottons", "/calendarios", "/mockup-catalogo", "/qr-code", "/cartazes", "/encarte", "/adesivos", "/capas", "/embalagens"].includes(location.pathname);
   const headerRef = useRef(null);
   const mainRef = useRef(null);
 
@@ -187,7 +190,7 @@ export default function AppLayout() {
       >
         <div className="max-w-7xl 2xl:max-w-[2100px] mx-auto px-4 sm:px-6 py-2 md:py-3 flex flex-wrap xl:flex-nowrap items-center justify-center gap-x-6 gap-y-2">
           {/* Marca */}
-          <div className="flex items-center justify-center gap-3 shrink-0">
+          <Link to="/" aria-label="Ir para o início" className="flex items-center justify-center gap-3 shrink-0">
             <div className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-[#24344D] shadow-[2px_2px_0_0_#B8933D]">
               <span
                 className="text-[#F6F1E7] text-base leading-none"
@@ -207,7 +210,7 @@ export default function AppLayout() {
                 Beta
               </span>
             </div>
-          </div>
+          </Link>
 
           {/* Navegação entre páginas (agrupada) */}
           <MenuGrupos />
@@ -228,6 +231,7 @@ export default function AppLayout() {
       </header>
 
       <main ref={mainRef} className="flex-1 print:p-0 print:overflow-visible">
+        <EtapasAgenda />
         <ErrorBoundary key={location.pathname}>
           <Outlet context={{ settings, builder }} />
         </ErrorBoundary>

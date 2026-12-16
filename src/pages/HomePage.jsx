@@ -1,0 +1,205 @@
+// src/pages/HomePage.jsx
+//
+// Página inicial: apresenta o app, explica o fluxo em 3 passos e lista todas as
+// ferramentas agrupadas por assunto, com busca. Quem só quer a agenda vai direto
+// pelo botão principal; quem procura outra coisa acha pelo grupo ou digitando.
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import {
+  MdArrowForward, MdSearch, MdAutoStories, MdCalendarMonth, MdViewInAr, MdMenuBook, MdBadge, MdQrCode2,
+  MdRadioButtonChecked, MdSell, MdInventory2, MdReceiptLong, MdLocalOffer, MdViewModule, MdPictureAsPdf, MdPin,
+  MdTouchApp, MdTune, MdDownload, MdLockOutline,
+} from "react-icons/md";
+import { staggerIn } from "../utils/gsapAnimations";
+
+const GRUPOS = [
+  {
+    id: "agenda", nome: "Agenda", cor: "#24344D", desc: "Miolos para agendas e cadernos",
+    itens: [
+      { to: "/templates", label: "Miolo de agenda", desc: "Diário, semanal, mensal, anual e dezenas de modelos prontos.", icon: MdAutoStories, destaque: true },
+      { to: "/calendarios", label: "Calendários", desc: "Parede, pôster anual, mesa triangular, ímã e planner de mesa.", icon: MdCalendarMonth },
+      { to: "/mockup-catalogo", label: "Mockup de catálogo", desc: "Veja sua agenda A5 com wire-o, espiral ou elástico.", icon: MdViewInAr },
+    ],
+  },
+  {
+    id: "papelaria", nome: "Papelaria", cor: "#8B2E3F", desc: "Capas, cartões e brindes",
+    itens: [
+      { to: "/capas", label: "Capas", desc: "Edite direto na tela, mala direta por CSV e molde de corte.", icon: MdMenuBook },
+      { to: "/cartao-de-visita", label: "Cartão de visita", desc: "Frente e verso alinhados, com as folhas montadas para duplex.", icon: MdBadge },
+      { to: "/qr-code", label: "QR Code", desc: "Escolha o tipo, personalize e baixe em PNG ou SVG.", icon: MdQrCode2 },
+      { to: "/bottons", label: "Bottons", desc: "Várias imagens por folha, com guia circular de corte.", icon: MdRadioButtonChecked },
+      { to: "/adesivos", label: "Adesivos", desc: "Redondo, quadrado, oval, selo e coração, vários por página.", icon: MdSell },
+      { to: "/embalagens", label: "Embalagens", desc: "Moldes de sacola, caixas, cone e pirâmide com arte por peça.", icon: MdInventory2 },
+    ],
+  },
+  {
+    id: "comercio", nome: "Comércio", cor: "#B8933D", desc: "Para a rotina da sua loja",
+    itens: [
+      { to: "/talonario", label: "Talonário", desc: "Pedidos de venda, receituários e receitas com numeração automática.", icon: MdReceiptLong },
+      { to: "/cartazes", label: "Cartazes", desc: "Cartazes de oferta com foto do produto, logo e cores ajustáveis.", icon: MdLocalOffer },
+      { to: "/encarte", label: "Encarte", desc: "Grade de ofertas com foto, nome e preço de cada produto.", icon: MdViewModule },
+    ],
+  },
+  {
+    id: "pdf", nome: "Trabalhar com PDF", cor: "#4B6B5A", desc: "Use um PDF que você já tem",
+    itens: [
+      { to: "/imprimir-pdf", label: "Imprimir PDF", desc: "A4, A5 ou A6, 2 ou 4 por folha, só frente ou só verso.", icon: MdPictureAsPdf },
+      { to: "/numerar-pdf", label: "Numerar PDF", desc: "Carimbe números, datas ou textos em sequência nas páginas.", icon: MdPin },
+    ],
+  },
+];
+
+const PASSOS = [
+  { icon: MdTouchApp, titulo: "Escolha", texto: "Selecione o modelo ou a ferramenta que você precisa." },
+  { icon: MdTune, titulo: "Personalize", texto: "Ajuste cores, fontes, páginas e veja tudo na tela." },
+  { icon: MdDownload, titulo: "Baixe ou imprima", texto: "Gere o PDF pronto para a gráfica ou imprima em casa." },
+];
+
+const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+// Folhas decorativas do hero (só CSS)
+function FolhasHero() {
+  const linhas = Array.from({ length: 7 });
+  const Folha = ({ cls, faixa }) => (
+    <div className={`absolute w-44 h-60 sm:w-52 sm:h-72 rounded-xl bg-[#FBF8F1] border border-[#D8CBA8] shadow-[0_10px_30px_-12px_rgba(36,52,77,.45)] p-4 ${cls}`}>
+      <div className="h-6 rounded-md" style={{ background: faixa }} />
+      <div className="mt-4 flex flex-col gap-3">
+        {linhas.map((_, i) => <div key={i} className="h-px bg-[#D8CBA8]" />)}
+      </div>
+      <div className="absolute left-0 top-1/2 -translate-x-1/2 flex flex-col gap-3">
+        {[0, 1, 2].map((i) => <span key={i} className="block w-3 h-3 rounded-full bg-[#F1EADB] border border-[#D8CBA8]" />)}
+      </div>
+    </div>
+  );
+  return (
+    <div aria-hidden="true" className="relative w-full h-72 sm:h-80 hidden md:block">
+      <Folha cls="left-4 top-6 -rotate-6" faixa="#B8933D" />
+      <Folha cls="left-24 top-2 rotate-3" faixa="#8B2E3F" />
+      <Folha cls="left-44 top-10 rotate-[10deg]" faixa="#24344D" />
+    </div>
+  );
+}
+
+function CartaoFerramenta({ item, cor }) {
+  const Icon = item.icon;
+  return (
+    <Link
+      to={item.to}
+      className="group relative flex items-start gap-3.5 p-4 rounded-2xl bg-[#FBF8F1] border border-[#D8CBA8] shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-[#24344D] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24344D]"
+    >
+      <span className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-[#FBF8F1]" style={{ background: cor }}>
+        <Icon className="w-5 h-5" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="flex items-center gap-2 text-sm font-bold text-[#24344D]">
+          {item.label}
+          {item.destaque && <span className="text-[9px] uppercase tracking-wider bg-[#EFE4C8] text-[#8B6A1F] px-1.5 py-0.5 rounded-full border border-[#DEC98B]">mais usado</span>}
+        </span>
+        <span className="block text-xs text-[#6B6458] mt-1 leading-relaxed">{item.desc}</span>
+      </span>
+      <MdArrowForward className="w-4 h-4 mt-1 shrink-0 text-[#B8933D] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+    </Link>
+  );
+}
+
+export default function HomePage() {
+  const [busca, setBusca] = useState("");
+  const raiz = useRef(null);
+  useEffect(() => {
+    const tween = staggerIn(raiz.current?.children);
+    return () => tween?.kill();
+  }, []);
+
+  const grupos = useMemo(() => {
+    const q = norm(busca.trim());
+    if (!q) return GRUPOS;
+    return GRUPOS.map((g) => ({ ...g, itens: g.itens.filter((i) => norm(`${i.label} ${i.desc} ${g.nome}`).includes(q)) })).filter((g) => g.itens.length);
+  }, [busca]);
+
+  return (
+    <div ref={raiz} className="max-w-6xl mx-auto px-5 sm:px-6 py-8 sm:py-12 flex flex-col gap-12">
+      {/* Hero */}
+      <section className="grid md:grid-cols-[1.15fr_1fr] gap-8 items-center">
+        <div>
+          <span className="inline-block text-[10px] uppercase tracking-[0.2em] font-semibold text-[#8B6A1F] bg-[#EFE4C8] border border-[#DEC98B] px-3 py-1 rounded-full">Gerador de miolos e materiais gráficos</span>
+          <h1 className="mt-4 text-4xl sm:text-5xl leading-[1.05] font-semibold tracking-tight text-[#24344D]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+            O que você quer <em className="text-[#8B2E3F] not-italic">criar</em> hoje?
+          </h1>
+          <p className="mt-4 text-base text-[#6B6458] max-w-xl leading-relaxed">
+            Monte agendas, capas, adesivos, talonários e muito mais em poucos cliques. Você personaliza na tela e baixa um PDF pronto para imprimir.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Link to="/templates" className="bg-[#24344D] hover:bg-[#1B2740] text-[#F6F1E7] font-semibold text-sm py-3.5 px-6 rounded-xl inline-flex items-center gap-2 shadow-[0_2px_0_0_#111B2B] hover:translate-y-px transition-all">
+              Criar minha agenda <MdArrowForward className="w-4 h-4" />
+            </Link>
+            <a href="#ferramentas" className="text-sm font-semibold text-[#24344D] py-3.5 px-5 rounded-xl border border-[#D8CBA8] bg-[#FBF8F1] hover:border-[#24344D] transition-colors">
+              Ver todas as ferramentas
+            </a>
+          </div>
+          <p className="mt-4 flex items-center gap-1.5 text-xs text-[#8B6A1F]"><MdLockOutline className="w-3.5 h-3.5" /> Tudo roda no seu navegador, sem enviar arquivos para servidores.</p>
+        </div>
+        <FolhasHero />
+      </section>
+
+      {/* Como funciona */}
+      <section aria-labelledby="como-funciona">
+        <h2 id="como-funciona" className="text-xs uppercase tracking-[0.18em] font-bold text-[#8B6A1F] mb-4">Como funciona</h2>
+        <ol className="grid sm:grid-cols-3 gap-4">
+          {PASSOS.map((p, i) => {
+            const Icon = p.icon;
+            return (
+              <li key={p.titulo} className="relative flex items-start gap-4 p-5 rounded-2xl bg-[#FBF8F1]/70 border border-dashed border-[#D8CBA8]">
+                <span className="relative w-11 h-11 rounded-full bg-[#EFE4C8] text-[#8B6A1F] flex items-center justify-center shrink-0">
+                  <Icon className="w-5 h-5" />
+                  <span className="absolute -top-1.5 -left-1.5 w-5 h-5 rounded-full bg-[#24344D] text-[#F6F1E7] text-[11px] font-bold flex items-center justify-center">{i + 1}</span>
+                </span>
+                <div>
+                  <div className="text-sm font-bold text-[#24344D]">{p.titulo}</div>
+                  <p className="text-xs text-[#6B6458] mt-1 leading-relaxed">{p.texto}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      {/* Ferramentas */}
+      <section id="ferramentas" className="scroll-mt-28 flex flex-col gap-8">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-semibold text-[#24344D]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>Ferramentas</h2>
+            <p className="text-sm text-[#6B6458] mt-0.5">Escolha por assunto ou procure pelo nome.</p>
+          </div>
+          <label className="relative w-full sm:w-72">
+            <span className="sr-only">Buscar ferramenta</span>
+            <MdSearch className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8B6A1F]" />
+            <input
+              type="search" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Buscar: capa, QR, adesivo…"
+              className="w-full border border-[#D8CBA8] rounded-xl pl-9 pr-3 py-2.5 text-sm bg-[#FBF8F1] focus:ring-2 focus:ring-[#B8933D]/40 focus:border-[#B8933D] focus:outline-none transition"
+            />
+          </label>
+        </div>
+
+        {grupos.length === 0 && (
+          <div className="text-center text-sm text-[#6B6458] py-10 border border-dashed border-[#D8CBA8] rounded-2xl bg-[#FBF8F1]/60">
+            Nenhuma ferramenta encontrada para “{busca}”. Tente outra palavra.
+          </div>
+        )}
+
+        {grupos.map((g) => (
+          <div key={g.id} className="flex flex-col gap-3">
+            <div className="flex items-center gap-3">
+              <span className="w-1.5 h-6 rounded-full" style={{ background: g.cor }} />
+              <h3 className="text-sm font-bold text-[#24344D]">{g.nome}</h3>
+              <span className="text-xs text-[#8B6A1F]">{g.desc}</span>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {g.itens.map((item) => <CartaoFerramenta key={item.to} item={item} cor={g.cor} />)}
+            </div>
+          </div>
+        ))}
+      </section>
+    </div>
+  );
+}

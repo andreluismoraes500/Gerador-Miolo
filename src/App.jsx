@@ -6,6 +6,7 @@
 
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import AppLayout from "./layout/AppLayout";
+import HomePage from "./pages/HomePage";
 import NumerarPdfPage from "./pages/NumerarPdfPage";
 import ImprimirPdfPage from "./pages/ImprimirPdfPage";
 import CartaoVisitaPage from "./pages/CartaoVisitaPage";
@@ -35,7 +36,7 @@ export default function App() {
           <BrowserRouter>
             <Routes>
               <Route element={<AppLayout />}>
-                <Route index element={<Navigate to="/templates" replace />} />
+                <Route index element={<HomePage />} />
                 <Route path="templates" element={<TemplatesPage />} />
                 <Route path="config" element={<ConfigPage />} />
                 <Route path="preview" element={<PreviewPage />} />
@@ -60,7 +61,7 @@ export default function App() {
                 <Route path="capas" element={<CapasPage />} />
                 <Route path="embalagens" element={<EmbalagensPage />} />
                 <Route path="sobre" element={<SobrePage />} />
-                <Route path="*" element={<Navigate to="/templates" replace />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
               </Route>
             </Routes>
           </BrowserRouter>
