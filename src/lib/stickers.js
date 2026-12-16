@@ -16,14 +16,32 @@ export const EMOJIS = [
 
 export const WASHI = ["#f9a8d4", "#fcd34d", "#86efac", "#93c5fd", "#c4b5fd", "#fdba74", "#fca5a5", "#5eead4"];
 
+// Mantém o centro do sticker dentro da página (0–100 %): fora disso ele some sob o corte e não dá mais para pegar.
+export const limitar = (n) => Math.min(100, Math.max(0, Number.isFinite(n) ? n : 50));
+
 export function adicionar(parcial) {
   const item = { id: novoId(), pagina: 0, x: 50, y: 50, tam: 14, rot: 0, tipo: "emoji", v: "⭐", ...parcial };
+  item.x = limitar(item.x);
+  item.y = limitar(item.y);
   stickersDados.set({ itens: [...stickersDados.get().itens, item] });
   return item.id;
 }
 
 export function atualizar(id, parcial) {
-  stickersDados.set({ itens: stickersDados.get().itens.map((i) => (i.id === id ? { ...i, ...parcial } : i)) });
+  const p = { ...parcial };
+  if ("x" in p) p.x = limitar(p.x);
+  if ("y" in p) p.y = limitar(p.y);
+  stickersDados.set({ itens: stickersDados.get().itens.map((i) => (i.id === id ? { ...i, ...p } : i)) });
+}
+
+// Ordem de empilhamento: o último da lista fica por cima.
+export function trazerParaFrente(id) {
+  const l = stickersDados.get().itens, it = l.find((i) => i.id === id);
+  if (it) stickersDados.set({ itens: [...l.filter((i) => i.id !== id), it] });
+}
+export function enviarParaTras(id) {
+  const l = stickersDados.get().itens, it = l.find((i) => i.id === id);
+  if (it) stickersDados.set({ itens: [it, ...l.filter((i) => i.id !== id)] });
 }
 
 export function remover(id) {
