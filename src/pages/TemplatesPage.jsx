@@ -7,6 +7,7 @@ import { useEffect, useRef } from "react";
 import { useNavigate, useOutletContext } from "react-router-dom";
 import { MdDescription, MdAutoStories, MdArrowForward } from "react-icons/md";
 import TemplateSelector from "../components/TemplateSelector";
+import { TEMPLATE_MANIFEST } from "../templates/manifest";
 import BusinessProfileSelector from "../components/BusinessProfileSelector";
 import BuilderPanel from "../components/BuilderPanel";
 import { useDateInput } from "../hooks/useDateInput";
@@ -157,17 +158,21 @@ export default function TemplatesPage() {
         </div>
       )}
 
-      {/* CTA */}
-      <div className="flex justify-end pt-2">
+      {/* Barra de ação fixa: mostra a escolha atual e leva para a próxima etapa sem precisar rolar a galeria */}
+      <div className="sticky bottom-4 z-30 flex items-center justify-between gap-4 bg-[#24344D] text-[#F6F1E7] rounded-2xl pl-5 pr-3 py-3 shadow-[0_12px_30px_-10px_rgba(17,27,43,.6)] print:hidden">
+        <div className="min-w-0">
+          <div className="text-[10px] uppercase tracking-[0.15em] text-[#DEC98B]">{builderMode ? "Modo" : "Modelo selecionado"}</div>
+          <div className="text-sm font-semibold truncate">{builderMode ? "Montagem completa" : TEMPLATE_MANIFEST[template]?.nome || "Escolha um modelo acima"}</div>
+        </div>
         <button
           ref={ctaRef}
           onClick={() => {
             pulse(ctaRef.current);
             navigate("/config");
           }}
-          className="bg-[#24344D] hover:bg-[#1B2740] text-[#F6F1E7] font-semibold text-sm py-3 px-6 rounded-xl flex items-center gap-2 transition-all shadow-[0_2px_0_0_#111B2B] hover:shadow-[0_1px_0_0_#111B2B] hover:translate-y-px active:translate-y-0.5 active:shadow-none"
+          className="shrink-0 bg-[#B8933D] hover:bg-[#C9A44E] text-[#1B2740] font-bold text-sm py-2.5 px-5 rounded-xl flex items-center gap-2 transition-all"
         >
-          Continuar para Configurações
+          Continuar
           <MdArrowForward className="w-4 h-4" />
         </button>
       </div>
