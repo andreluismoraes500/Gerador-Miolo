@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { toast } from "react-hot-toast";
-import { EMOJIS, WASHI, adicionar, atualizar, limparTudo, remover, repetirEmTodas, copiarParaVerso, paginaPar, stickersDados, stickersUi } from "../lib/stickers";
+import { EMOJIS, WASHI, adicionar, atualizar, limitar, limparTudo, remover, repetirEmTodas, copiarParaVerso, paginaPar, trazerParaFrente, enviarParaTras, stickersDados, stickersUi } from "../lib/stickers";
 
 function Visual({ s }) {
   if (s.tipo === "washi")
@@ -56,11 +56,28 @@ function PreviaSticker({ s }) {
 }
 
 // Camada de stickers de UMA página (fica dentro do .page-break).
-export function StickerLayer({ pagina }) {
+// - A posição é guardada em % da página, então vale igual na tela, na impressão e no PDF.
+// - Ao arrastar, o sticker acompanha o ponto onde você o pegou (não "pula" para o cursor) e fica sempre
+//   dentro da página. A posição só é gravada ao soltar, o que deixa o arraste leve mesmo com centenas de páginas.
+// - `relativo` (talonário): o tamanho acompanha a largura da camada em relação à de quando o sticker foi
+//   colocado, para ele manter a proporção quando o talão aparece menor/maior (celular, prévia, impressão).
+export function StickerLayer({ pagina, relativo = false }) {
   const { itens } = stickersDados.useStore();
   const { editando, armado, sel } = stickersUi.useStore();
   const ref = useRef(null);
+  const [arrasto, setArrasto] = useState(null); // posição provisória enquanto arrasta: { id, x, y }
+  const [larg, setLarg] = useState(0);
   const meus = itens.filter((i) => i.pagina === pagina);
+
+  useEffect(() => {
+    if (!relativo || !ref.current) return undefined;
+    const el = ref.current;
+    const medir = () => setLarg(el.offsetWidth); // offsetWidth ignora transform (A5/A6/2 por folha escalam a página inteira)
+    medir();
+    const ro = new ResizeObserver(medir);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [relativo]);
 
   const pct = (e) => {
     const r = ref.current.getBoundingClientRect();
@@ -70,25 +87,42 @@ export function StickerLayer({ pagina }) {
   const clicarFundo = (e) => {
     if (!editando || e.target !== ref.current) return;
     if (armado) {
-      const id = adicionar({ ...armado, pagina, ...pct(e) });
+      const id = adicionar({ ...armado, pagina, ...pct(e), ref: ref.current.offsetWidth });
       stickersUi.set({ sel: id });
     } else stickersUi.set({ sel: null });
   };
 
   const arrastar = (item) => (e) => {
-    if (!editando) return;
+    if (!editando || (e.pointerType === "mouse" && e.button !== 0)) return;
     e.stopPropagation();
     e.preventDefault();
     stickersUi.set({ sel: item.id, armado: null });
     const alvo = e.currentTarget;
-    alvo.setPointerCapture(e.pointerId);
-    const mover = (ev) => atualizar(item.id, pct(ev));
+    const id = e.pointerId;
+    try { alvo.setPointerCapture(id); } catch { /* ignora */ }
+    const p0 = pct(e);
+    const dx = item.x - p0.x, dy = item.y - p0.y; // onde você pegou, em relação ao centro
+    let ultimo = { x: item.x, y: item.y }, quadro = 0, fim = false;
+    const mover = (ev) => {
+      const p = pct(ev);
+      ultimo = { x: limitar(p.x + dx), y: limitar(p.y + dy) };
+      if (!quadro) quadro = requestAnimationFrame(() => { quadro = 0; setArrasto({ id: item.id, ...ultimo }); });
+    };
     const soltar = () => {
+      if (fim) return;
+      fim = true;
+      cancelAnimationFrame(quadro);
       alvo.removeEventListener("pointermove", mover);
       alvo.removeEventListener("pointerup", soltar);
+      alvo.removeEventListener("pointercancel", soltar);
+      alvo.removeEventListener("lostpointercapture", soltar);
+      if (ultimo.x !== item.x || ultimo.y !== item.y) atualizar(item.id, ultimo);
+      setArrasto(null);
     };
     alvo.addEventListener("pointermove", mover);
     alvo.addEventListener("pointerup", soltar);
+    alvo.addEventListener("pointercancel", soltar);
+    alvo.addEventListener("lostpointercapture", soltar);
   };
 
   return (
@@ -97,27 +131,32 @@ export function StickerLayer({ pagina }) {
       onPointerDown={clicarFundo}
       style={{ position: "absolute", inset: 0, pointerEvents: editando ? "auto" : "none", cursor: editando && armado ? "crosshair" : "default" }}
     >
-      {meus.map((s) => (
-        <div
-          key={s.id}
-          onPointerDown={arrastar(s)}
-          style={{
-            position: "absolute",
-            width: "max-content",
-            maxWidth: "none",
-            left: `${s.x}%`,
-            top: `${s.y}%`,
-            transform: `translate(-50%,-50%) rotate(${s.rot}deg)`,
-            pointerEvents: editando ? "auto" : "none",
-            cursor: editando ? "move" : "default",
-            touchAction: "none",
-            outline: editando && sel === s.id ? "0.4mm dashed #b8933d" : "none",
-            outlineOffset: "1mm",
-          }}
-        >
-          <Visual s={s} />
-        </div>
-      ))}
+      {meus.map((s) => {
+        const pos = arrasto && arrasto.id === s.id ? arrasto : s;
+        const k = relativo && s.ref && larg ? Math.min(3, Math.max(0.2, larg / s.ref)) : 1;
+        return (
+          <div
+            key={s.id}
+            onPointerDown={arrastar(s)}
+            style={{
+              position: "absolute",
+              width: "max-content",
+              maxWidth: "none",
+              left: `${pos.x}%`,
+              top: `${pos.y}%`,
+              transform: `translate(-50%,-50%) rotate(${s.rot}deg)${k !== 1 ? ` scale(${k})` : ""}`,
+              pointerEvents: editando ? "auto" : "none",
+              cursor: editando ? "move" : "default",
+              touchAction: "none",
+              userSelect: "none",
+              outline: editando && sel === s.id ? "0.4mm dashed #b8933d" : "none",
+              outlineOffset: "1mm",
+            }}
+          >
+            <Visual s={s} />
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -148,9 +187,16 @@ export function StickerPortais({ ativo }) {
       setHosts((prev) => (prev.length === hs.length && prev.every((x, i) => x === hs[i]) ? prev : hs));
     };
     varre();
-    const mo = new MutationObserver(varre);
+    // Reage só a mudanças de páginas (não às que os próprios stickers causam) e no máximo uma vez por quadro:
+    // com 300+ páginas, varrer a cada alteração do DOM deixava tudo lento.
+    let quadro = 0;
+    const meu = (n) => n.nodeType === 1 && (n.classList?.contains("sticker-host") || n.closest?.(".sticker-host"));
+    const mo = new MutationObserver((recs) => {
+      if (recs.every((r) => meu(r.target) || ([...r.addedNodes, ...r.removedNodes].length > 0 && [...r.addedNodes, ...r.removedNodes].every(meu)))) return;
+      if (!quadro) quadro = requestAnimationFrame(() => { quadro = 0; varre(); });
+    });
     mo.observe(document.body, { childList: true, subtree: true });
-    return () => mo.disconnect();
+    return () => { mo.disconnect(); cancelAnimationFrame(quadro); };
   }, [ativo]);
 
   useEffect(() => {
@@ -180,11 +226,16 @@ export function StickerPortaisTal({ ativo, tab }) {
       setHosts((prev) => (prev.length === hs.length && prev.every((x, i) => x === hs[i]) ? prev : hs));
     };
     varre();
-    const mo = new MutationObserver(varre);
+    let quadro = 0;
+    const meu = (n) => n.nodeType === 1 && (n.classList?.contains("sticker-host") || n.closest?.(".sticker-host"));
+    const mo = new MutationObserver((recs) => {
+      if (recs.every((r) => meu(r.target) || ([...r.addedNodes, ...r.removedNodes].length > 0 && [...r.addedNodes, ...r.removedNodes].every(meu)))) return;
+      if (!quadro) quadro = requestAnimationFrame(() => { quadro = 0; varre(); });
+    });
     mo.observe(document.body, { childList: true, subtree: true });
-    return () => mo.disconnect();
+    return () => { mo.disconnect(); cancelAnimationFrame(quadro); };
   }, [ativo]);
-  return hosts.map((h, i) => createPortal(<StickerLayer pagina={`tal-${tab}`} />, h, `st-${i}`));
+  return hosts.map((h, i) => createPortal(<StickerLayer pagina={`tal-${tab}`} relativo />, h, `st-${i}`));
 }
 
 export function PainelStickers({ talonario = false, prefixo = "", semRepetir = false }) {
@@ -196,9 +247,14 @@ export function PainelStickers({ talonario = false, prefixo = "", semRepetir = f
   useEffect(() => {
     if (!editando) return undefined;
     const tecla = (e) => {
-      if ((e.key === "Delete" || e.key === "Backspace") && stickersUi.get().sel && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName)) {
-        remover(stickersUi.get().sel);
-      }
+      const id = stickersUi.get().sel;
+      if (!id || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
+      if (e.key === "Delete" || e.key === "Backspace") { remover(id); return; }
+      // setas: ajuste fino de posição (Shift = passo maior)
+      const passo = e.shiftKey ? 2.5 : 0.5;
+      const d = { ArrowLeft: [-passo, 0], ArrowRight: [passo, 0], ArrowUp: [0, -passo], ArrowDown: [0, passo] }[e.key];
+      const it = stickersDados.get().itens.find((i) => i.id === id);
+      if (d && it) { e.preventDefault(); atualizar(id, { x: it.x + d[0], y: it.y + d[1] }); }
     };
     window.addEventListener("keydown", tecla);
     return () => window.removeEventListener("keydown", tecla);
@@ -234,7 +290,7 @@ export function PainelStickers({ talonario = false, prefixo = "", semRepetir = f
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="text-sm font-bold text-[#24344D]">🎨 Stickers — escolha um e clique {talonario ? "no talão" : "na página"}</h3>
-          <p className="text-[11px] text-[#8B6A1F]">{talonario ? "Valem para todas as vias desta aba. " : ""}Arraste para mover. Selecione para ajustar tamanho e giro (digite os graus ao lado, ex.: 90 ou 180). Delete remove.</p>
+          <p className="text-[11px] text-[#8B6A1F]">{talonario ? "Valem para todas as vias desta aba. " : ""}Arraste para mover (setas dão ajuste fino). Selecione para ajustar tamanho e giro (digite os graus ao lado, ex.: 90 ou 180). Delete remove.</p>
         </div>
         <button type="button" onClick={() => stickersUi.set({ editando: false, armado: null, sel: null })} className="bg-[#24344D] text-[#F6F1E7] text-xs font-semibold py-2 px-4 rounded-lg">
           Concluir
@@ -315,6 +371,12 @@ export function PainelStickers({ talonario = false, prefixo = "", semRepetir = f
             <div className="flex flex-wrap items-center gap-2">
               <button type="button" className="border border-[#D8CBA8] rounded-lg px-2.5 py-1 bg-white" onClick={() => stickersUi.set({ sel: adicionar({ ...atual, id: undefined, x: Math.min(95, atual.x + 4), y: Math.min(95, atual.y + 4) }) })}>
                 Duplicar
+              </button>
+              <button type="button" className="border border-[#D8CBA8] rounded-lg px-2.5 py-1 bg-white" title="Coloca este sticker por cima dos outros" onClick={() => trazerParaFrente(atual.id)}>
+                Para frente
+              </button>
+              <button type="button" className="border border-[#D8CBA8] rounded-lg px-2.5 py-1 bg-white" title="Coloca este sticker por baixo dos outros" onClick={() => enviarParaTras(atual.id)}>
+                Para trás
               </button>
               {!talonario && paginaPar(atual.pagina) !== null && (
                 <>
