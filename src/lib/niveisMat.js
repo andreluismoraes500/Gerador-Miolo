@@ -207,6 +207,54 @@ export function registrar(REG, H) {
   // — H —
   const sis3 = T("Sistemas com três variáveis", (r) => { const x = ri(r, 1, 6), y = ri(r, 1, 6), z = ri(r, 1, 6); return q(`x + y = ${x + y}\ny + z = ${y + z}\nx + z = ${x + z}`, `(${x}, ${y}, ${z})`, "(x, y, z) ="); }, ["x + y = 5, y + z = 7, x + z = 6", "somando tudo: 2(x+y+z) = 18 → x+y+z = 9"], ["Some as três equações e divida por 2.", "Subtraia cada equação da soma para achar uma variável.", "Confira nas três equações."], "A soma das três equações ajuda muito.", { qtd: 6 });
   const probEq = T("Problemas com enunciado (equações)", (r) => { const a = ri(r, 2, 6), b = ri(r, 1, 12), x = ri(r, 2, 15); return q(`Pensei em um número, multipliquei por ${a} e somei ${b}. Deu ${a * x + b}. Qual era o número?`, x, "x ="); }, ["3x + 5 = 23", "3x = 18 → x = 6"], ["Chame o número de x.", "Monte a equação com o enunciado.", "Resolva e confira."], "Traduza palavras em símbolos.", { qtd: 6 });
+  // — Problemas com enunciado por nível (1–5, 7 e 9): cada tópico sorteia entre 4 modelos de enunciado —
+  const nm = (r) => pick(r, NOMES);
+  const PP = ["Leia o problema com calma.", "Separe os dados e descubra o que é pedido.", "Escolha a operação, faça a conta e responda com a unidade."];
+  const pb = (txt, conta, res) => ({ tipo: "prob", txt, conta, res });
+  const PROB_EX = { fmt: "prob", qtd: 6 };
+  const sorte = (fs) => (r) => pick(r, fs)(r);
+  const probA = T("Problemas com enunciado", sorte([
+    (r) => { const a = ri(r, 3, 12), b = ri(r, 2, 10); return pb(`${nm(r)} tinha ${a} figurinhas e ganhou ${b}. Com quantas figurinhas ficou?`, `${a} + ${b}`, a + b); },
+    (r) => { const a = ri(r, 8, 20), b = ri(r, 2, a - 1); return pb(`Havia ${a} passarinhos na árvore e ${b} voaram. Quantos ficaram?`, `${a} ${M} ${b}`, a - b); },
+    (r) => { const a = ri(r, 4, 12), b = ri(r, 3, 12); return pb(`Na sala há ${a} meninas e ${b} meninos. Quantas crianças há na sala?`, `${a} + ${b}`, a + b); },
+    (r) => { const a = ri(r, 10, 20), b = ri(r, 2, a - 3); return pb(`${nm(r)} tem ${a} anos e seu irmão tem ${b} anos a menos. Qual é a idade do irmão?`, `${a} ${M} ${b}`, a - b); },
+  ]), ["“Ana tinha 8 balas e ganhou 5.”", "8 + 5 = 13 balas"], PP, "Ganhou ou juntou: some. Perdeu ou tirou: subtraia.", PROB_EX);
+  const probB = T("Problemas com enunciado", sorte([
+    (r) => { const a = ri(r, 120, 480), b = ri(r, 115, 390); return pb(`Uma loja vendeu ${a} camisetas de manhã e ${b} à tarde. Quantas camisetas vendeu no dia?`, `${a} + ${b}`, a + b); },
+    (r) => { const a = ri(r, 600, 980), b = ri(r, 120, 580); return pb(`Um ônibus levava ${a} litros de combustível e gastou ${b} na viagem. Quantos litros sobraram?`, `${a} ${M} ${b}`, a - b); },
+    (r) => { const a = ri(r, 250, 640), b = ri(r, 130, 330), c = ri(r, 50, 120); return pb(`Uma escola tem ${a} alunos de manhã e ${b} à tarde. Se ${c} alunos se mudaram, quantos alunos restam?`, `${a} + ${b} ${M} ${c}`, a + b - c); },
+    (r) => { const a = ri(r, 300, 700), b = ri(r, 110, 290); return pb(`${nm(r)} quer comprar um brinquedo de R$ ${a + b} e já juntou R$ ${a}. Quanto ainda falta juntar?`, `${a + b} ${M} ${a}`, b); },
+  ]), ["Tinha 245 e gastou 118", "245 − 118 = 127"], PP, "Palavras como “restam” e “falta” pedem subtração.", PROB_EX);
+  const probC = T("Problemas com enunciado", sorte([
+    (r) => { const a = ri(r, 3, 9), b = ri(r, 3, 9); return pb(`${nm(r)} comprou ${a} pacotes com ${b} biscoitos cada um. Quantos biscoitos comprou?`, `${a} × ${b}`, a * b); },
+    (r) => { const b = ri(r, 3, 9), c = ri(r, 3, 9); return pb(`${b * c} livros foram divididos igualmente em ${b} prateleiras. Quantos livros ficaram em cada prateleira?`, `${b * c} ÷ ${b}`, c); },
+    (r) => { const a = ri(r, 4, 9), b = ri(r, 12, 40); return pb(`Uma caixa de lápis custa R$ ${b}. Quanto se paga por ${a} caixas?`, `${a} × ${b}`, a * b); },
+    (r) => { const b = ri(r, 3, 8), c = ri(r, 4, 9), s = ri(r, 1, b - 1); return pb(`${nm(r)} repartiu ${b * c + s} bombons entre ${b} amigos, dando a mesma quantidade a cada um. Quantos bombons cada amigo recebeu e quantos sobraram?`, `${b * c + s} ÷ ${b}`, `${c} e sobraram ${s}`); },
+  ]), ["4 caixas com 6 ovos", "4 × 6 = 24 ovos"], PP, "“Cada” e “vezes” sugerem multiplicar; “repartir” sugere dividir.", PROB_EX);
+  const probD = T("Problemas com enunciado", sorte([
+    (r) => { const a = ri(r, 12, 48), b = ri(r, 11, 35); return pb(`Um auditório tem ${a} fileiras com ${b} cadeiras cada. Quantas cadeiras há ao todo?`, `${a} × ${b}`, a * b); },
+    (r) => { const b = ri(r, 12, 25), c = ri(r, 12, 60); return pb(`${b * c} figurinhas foram repartidas igualmente entre ${b} crianças. Quantas figurinhas cada criança recebeu?`, `${b * c} ÷ ${b}`, c); },
+    (r) => { const a = ri(r, 12, 30), p = ri(r, 15, 60); return pb(`Um ingresso custa R$ ${p}. Quanto ${nm(r)} pagará por ${a} ingressos?`, `${a} × ${p}`, a * p); },
+    (r) => { const b = ri(r, 12, 30), c = ri(r, 11, 40), d = ri(r, 5, 90); return pb(`Uma fábrica monta ${b} bicicletas por dia. Em ${c} dias, quantas bicicletas monta? (E se fizer ${d} a mais, quantas serão no total?)`, `${b} × ${c} + ${d}`, b * c + d); },
+  ]), ["25 caixas com 14 peças", "25 × 14 = 350"], PP, "Monte a conta antes de resolver e estime o resultado.", PROB_EX);
+  const probE = T("Problemas com enunciado (frações)", sorte([
+    (r) => { const d = pick(r, [4, 5, 6, 8, 10]), a = ri(r, 1, d - 1), k = ri(r, 2, 9); return q(`${nm(r)} tem ${d * k} figurinhas e deu ${fr(a, d)} delas. Quantas figurinhas deu?`, a * k, ""); },
+    (r) => { const d = pick(r, [3, 4, 5, 6, 8]), a = ri(r, 1, d - 2), b = ri(r, 1, d - a - 1); return q(`Uma pizza foi dividida em ${d} fatias iguais. ${nm(r)} comeu ${a} fatias e ${nm(r)} comeu ${b}. Que fração da pizza foi comida?`, frS(a + b, d), ""); },
+    (r) => { const d = pick(r, [4, 5, 6, 8, 10]), a = ri(r, 1, d - 1); return q(`Um tanque tem ${fr(a, d)} de água. Que fração falta para ele ficar cheio?`, frS(d - a, d), ""); },
+    (r) => { const d = pick(r, [3, 4, 5, 6]), k = ri(r, 2, 9), a = ri(r, 1, d - 1); return q(`Numa turma de ${d * k} alunos, ${fr(a, d)} gostam de futebol. Quantos alunos gostam de futebol?`, a * k, ""); },
+  ]), [`${fr(3, 4)} de 20 balas`, "20 ÷ 4 = 5 → 5 × 3 = 15"], ["Divida o total pelo denominador.", "Multiplique pelo numerador.", "Para “juntar” frações de mesmo denominador, some os numeradores."], "“De” significa multiplicar.", { qtd: 6 });
+  const probG = T("Problemas com enunciado (números inteiros)", sorte([
+    (r) => { const a = ri(r, 2, 15), b = ri(r, a + 2, a + 12); return q(`A temperatura era de ${a} °C e caiu ${b} graus. Qual é a nova temperatura?`, `${n(a - b)} °C`, ""); },
+    (r) => { const s = ri(r, 20, 120), d = ri(r, s + 10, s + 90); return q(`${nm(r)} tinha R$ ${s} na conta e fez uma compra de R$ ${d}. Qual ficou o saldo (negativo = dívida)?`, `R$ ${n(s - d)}`, ""); },
+    (r) => { const a = ri(r, 2, 9), b = ri(r, 2, 9), c = ri(r, 1, 9); return q(`Um submarino está a ${a * 10} m abaixo do nível do mar e sobe ${b * 5} m. Em que posição fica? (nível do mar = 0)`, `${n(-a * 10 + b * 5)} m`, ""); },
+    (r) => { const a = ri(r, 2, 8), b = ri(r, 2, 8); return q(`Num jogo, ${nm(r)} perde ${a} pontos por rodada. Depois de ${b} rodadas só perdendo, qual é a variação total de pontos?`, n(-a * b), ""); },
+  ]), ["Temperatura 3 °C cai 7 graus", "3 − 7 = −4 °C"], ["Descubra se a situação é de ganho (+) ou de perda (−).", "Escreva a conta com números inteiros.", "Resolva com a regra dos sinais."], "Abaixo de zero, dívida e queda são números negativos.", { qtd: 6 });
+  const probI = T("Problemas com enunciado (equações do 2º grau)", sorte([
+    (r) => { const l = ri(r, 2, 12); return q(`A área de um quadrado é ${l * l} cm². Qual é a medida do lado?`, `${l} cm`, ""); },
+    (r) => { const x = ri(r, 2, 9), d = ri(r, 1, 6); return q(`Um retângulo tem o comprimento ${d} cm maior que a largura e área de ${x * (x + d)} cm². Qual é a largura?`, `${x} cm`, ""); },
+    (r) => { const x = ri(r, 2, 12); return q(`O produto de dois números inteiros positivos consecutivos é ${x * (x + 1)}. Quais são os números?`, `${x} e ${x + 1}`, ""); },
+    (r) => { const x = ri(r, 2, 10); return q(`A soma de um número positivo com o seu quadrado é ${x * x + x}. Qual é o número?`, x, ""); },
+  ]), ["Quadrado de área 49 cm²", "x² = 49 → x = 7 cm"], ["Dê nome à incógnita (x).", "Monte a equação do 2º grau com o enunciado.", "Resolva e descarte respostas que não fazem sentido (medidas negativas)."], "Medidas não podem ser negativas.", { qtd: 6 });
   const notav = T("Produtos notáveis (fórmulas)", (r) => { const a = ri(r, 1, 9), b = ri(r, 2, 5), t = ri(r, 0, 3); return t === 0 ? q(`(x ${M} ${a})${sup(2)}`, poli([[1, 2], [-2 * a, 1], [a * a, 0]])) : t === 1 ? q(`(x + ${a})${sup(2)}`, poli([[1, 2], [2 * a, 1], [a * a, 0]])) : t === 2 ? q(`(${b}x + ${a})${sup(2)}`, poli([[b * b, 2], [2 * a * b, 1], [a * a, 0]])) : q(`(${b}x + ${a})(${b}x ${M} ${a})`, poli([[b * b, 2], [-a * a, 0]])); }, ["(x + 3)²", "x² + 6x + 9"], ["(a + b)² = a² + 2ab + b².", "(a − b)² = a² − 2ab + b².", "(a + b)(a − b) = a² − b²."], "Quadrado da soma não é a² + b²!", { qtd: 8 });
   // — I —
   const rOp = T("Operações com raízes", (r) => { if (r() < 0.5) { const b = pick(r, [2, 3, 5, 7]), p = ri(r, 1, 6), s = ri(r, 1, 6); return q(`${p}√${b} + ${s}√${b}`, `${p + s}√${b}`); } const k = pick(r, [2, 3, 5]), m = ri(r, 2, 6); return q(`√${k} × √${k * m * m}`, k * m); }, ["3√2 + 5√2", "(3 + 5)√2 = 8√2"], ["Raízes iguais somam como termos semelhantes.", "√a × √b = √(a·b).", "Simplifique no final."], "√2 + √2 = 2√2, e não √4!");
@@ -253,6 +301,7 @@ export function registrar(REG, H) {
       hAdd("Revisão de adição (nível 1)", 10), hAdd("Adição com somas até 15", 15), hAdd("Adição com somas até 16", 16), hAdd("Adição com somas até 18", 18), hAdd("Adição com somas até 20", 20), hAdd("Adição com somas até 24", 24), hAdd("Adição com somas até 28", 28), hAdd("Resumo das adições (revisão geral)", 28),
       hSubK(1), hSubK(2), hSubK(3), hSubK(4), hSubK(5),
       hSubM("Subtração com minuendo até 10", 10), hSubM("Subtração com minuendo até 12", 12), hSubM("Subtração com minuendo até 13", 13), hSubM("Subtração com minuendo até 14", 14), hSubM("Subtração com minuendo até 15", 15), hSubM("Subtração com minuendo até 17", 17), hSubM("Subtração com minuendo até 20", 20),
+      probA,
     ] },
     // ───────── B ─────────
     { nome: "Adição e subtração (contas armadas)", cor: "#0891b2", desc: "Aprenda a armar e resolver contas na vertical, com “vai um” e “empresta um”, até 3 algarismos.", topicos: [
@@ -263,6 +312,7 @@ export function registrar(REG, H) {
       hSubM("Revisão de subtração do nível 1 (1)", 12), hSubM("Revisão de subtração do nível 1 (2)", 20),
       V("subtracao", 5, "Subtração de 2 algarismos (1)", sS(20, 99, 10, 89)), V("subtracao", 6, "Subtração de 2 algarismos (2)", sC(21, 99, 12, 89)), V("subtracao", 6, "Subtração de 2 algarismos (3)", mix(sS(20, 99, 10, 89), sC(21, 99, 12, 89))), V("subtracao", 6, "Subtração de 2 algarismos (4)", mix(sS(30, 99, 10, 89), sC(30, 99, 12, 89))),
       V("subtracao", 7, "Subtração de 3 algarismos (1)", sS(200, 999, 100, 699)), V("subtracao", 8, "Subtração de 3 algarismos (2)", sC(210, 999, 110, 899)), V("subtracao", 8, "Subtração de 3 algarismos (3)", mix(sS(200, 999, 100, 699), sC(210, 999, 110, 899))), V("subtracao", 8, "Subtração de 3 algarismos (4)", mix(sS(300, 999, 100, 899), sC(300, 999, 110, 899))),
+      probB,
     ] },
     // ───────── C ─────────
     { nome: "Multiplicação e divisão", cor: "#16a34a", desc: "Tabuadas do 1 ao 9, multiplicação por 1 algarismo e divisão (com e sem resto) por 1 algarismo.", topicos: [
@@ -274,6 +324,7 @@ export function registrar(REG, H) {
       V("divisao", 6, "Divisão com resto (1)", divG(2, 5, true, 7, 40), 12), V("divisao", 6, "Divisão com resto (2)", divG(3, 7, true, 15, 60)), V("divisao", 6, "Divisão com resto (3)", divG(3, 9, true, 20, 80)), V("divisao", 6, "Divisão com resto (4)", divG(4, 9, true, 30, 99)),
       V("divisao", 5, "Divisão de 2 algarismos por 1 algarismo (1)", divG(2, 5, false, 20, 99)), V("divisao", 5, "Divisão de 2 algarismos por 1 algarismo (2)", divG(4, 9, false, 20, 99)),
       V("divisao", 7, "Divisão de 3 algarismos por 1 algarismo (1)", divG(2, 5, false, 100, 999), 9), V("divisao", 7, "Divisão de 3 algarismos por 1 algarismo (2)", divG(4, 9, false, 100, 999), 9),
+      probC,
     ] },
     // ───────── D ─────────
     { nome: "Multiplicação e divisão longa", cor: "#ea580c", desc: "Multiplicação de 2 por 2 algarismos, divisão longa e a introdução às frações e à simplificação.", topicos: [
@@ -285,6 +336,7 @@ export function registrar(REG, H) {
       V("divisao", 7, "Divisão por 2 ou mais algarismos", divG(21, 99, true, 500, 999), 9),
       { ...B("fracoes", 2), nome: "Introdução às frações" },
       simpF("Simplificação de frações (1)", 6, 3), simpF("Simplificação de frações (2)", 8, 4), simpF("Simplificação de frações (3)", 10, 5), simpF("Simplificação de frações (4)", 12, 6),
+      probD,
     ] },
     // ───────── E ─────────
     { nome: "Frações", cor: "#7c3aed", desc: "As quatro operações com frações e a relação entre frações e números decimais.", topicos: [
@@ -296,6 +348,7 @@ export function registrar(REG, H) {
       opFr("Multiplicação de frações (1)", "×", [2, 3, 4, 5], EX_MUL), opFr("Multiplicação de frações (2)", "×", [4, 5, 6, 7, 8, 9], EX_MUL),
       opFr("Divisão de frações (revisão)", "÷", [3, 4, 5, 6, 8], EX_DIV), opFr("Divisão de frações (revisão 2)", "÷", [4, 5, 6, 7, 8, 9], EX_DIV),
       G("Fração ↔ decimal", "Frações e números decimais (1)"), { ...G("Fração ↔ decimal"), nome: "Frações e números decimais (2)", gen: (r) => { const d = pick(r, [4, 5, 8, 10, 20, 25, 50]), a = ri(r, 1, d - 1); return r() < 0.5 ? q(fr(a, d), dec(a / d)) : q(dec(a / d), frS(a, d)); } },
+      probE,
     ] },
     // ───────── F ─────────
     { nome: "Expressões e decimais", cor: "#db2777", desc: "Revisão de frações, expressões aritméticas (ordem das operações), problemas com enunciado e números decimais.", topicos: [
@@ -306,7 +359,7 @@ export function registrar(REG, H) {
       G("Somar e subtrair decimais", "Números decimais (1)"), G("Multiplicar decimais", "Números decimais (2)"),
     ] },
     // ───────── G ─────────
-    { nome: "Pré-Álgebra", cor: "#0d9488", desc: "Números positivos e negativos, as quatro operações com sinais e as primeiras expressões algébricas.", topicos: [gInt, gAdd, gSub, G("Multiplicar e dividir com negativos"), g4, gExp, gPot, G("Valor numérico de expressões"), G("Reduzir termos semelhantes"), gDist, gSimp, gSubst] },
+    { nome: "Pré-Álgebra", cor: "#0d9488", desc: "Números positivos e negativos, as quatro operações com sinais e as primeiras expressões algébricas.", topicos: [gInt, gAdd, gSub, G("Multiplicar e dividir com negativos"), g4, gExp, gPot, G("Valor numérico de expressões"), G("Reduzir termos semelhantes"), gDist, gSimp, gSubst, probG] },
     // ───────── H ─────────
     { nome: "Equações lineares e fatoração", cor: "#4f46e5", desc: "Equações e sistemas lineares (2 a 3 variáveis), problemas com enunciado, polinômios, produtos notáveis e fatoração.", topicos: [
       G("Equações: x + a = b e ax = b", "Revisão do nível 7: equações simples"), G("Equações do 1º grau (ax + b = c)"), G("Equações com x dos dois lados"),
@@ -316,6 +369,7 @@ export function registrar(REG, H) {
     // ───────── I ─────────
     { nome: "Equações quadráticas e funções", cor: "#b45309", desc: "Raízes quadradas, equações do 2º grau, inequações, funções linear e quadrática e o Teorema de Pitágoras.", topicos: [
       G("Sistemas: soma e subtração", "Revisão do nível 8: sistemas"), G("Raízes quadradas"), rOp, G("Equações do 2º grau incompletas"), porFat, G("Equações do 2º grau (Bhaskara)"), G("Inequações do 1º grau"), G("Função linear: tabela e gráfico"), G("Função quadrática: tabela e parábola"), G("Teorema de Pitágoras"), pitAp,
+      probI,
     ] },
     // ───────── J ─────────
     { nome: "Álgebra avançada", cor: "#9333ea", desc: "Produtos notáveis, números complexos, discriminante, divisão de polinômios e os Teoremas do Resto e do Fator.", topicos: [cubo, G("Fatoração por agrupamento e cubos"), irr, G("Números complexos: i e suas potências"), G("Somar e multiplicar complexos"), disc, sp, sq, G("Divisão de polinômios"), G("Teorema do Resto"), G("Teorema do Fator e demonstrações"), gSup] },
