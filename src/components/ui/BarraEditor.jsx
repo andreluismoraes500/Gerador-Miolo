@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import { MdCopyAll, MdDeleteOutline, MdDownload, MdEdit, MdFolderOpen, MdPrint, MdRedo, MdSave, MdUndo, MdVisibility } from "react-icons/md";
+import { QUALIDADES_PDF, qualidadePdf } from "../../lib/pdfDaTela";
 import { assinatura, abrirProjeto, duplicarProjeto, excluirProjeto, listarProjetos, renomearProjeto, restaurarRascunho, salvarProjeto, salvarRascunho, TIPOS } from "../../lib/projetos";
 
 // Aba ativa em telas estreitas: "editar" | "ver"
@@ -94,6 +95,7 @@ export default function BarraEditor({ tipo, abas, historico, onImprimir, onPdfLe
     try { await onImprimir(); } finally { setImprimindo(false); }
   };
   const [gerandoPdf, setGerandoPdf] = useState("");
+  const { nivel: nivelPdf } = qualidadePdf.useStore();
   const pdfLeve = async () => {
     setGerandoPdf("…");
     try { await onPdfLeve((a, t) => setGerandoPdf(`${Math.round((a / t) * 100)}%`)); } finally { setGerandoPdf(""); }
@@ -113,9 +115,10 @@ export default function BarraEditor({ tipo, abas, historico, onImprimir, onPdfLe
               <button type="button" className={ib} onClick={historico.refazer} disabled={!historico.podeRefazer} title="Refazer (Ctrl+Y)" aria-label="Refazer"><MdRedo /></button>
             </div>)}
           <button type="button" onClick={() => setModal(true)} aria-label="Meus projetos" className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 h-9 rounded-lg border border-[#D8CBA8] bg-white text-xs font-bold text-[#24344D] shrink-0"><MdFolderOpen /> <span className="hidden sm:inline">Meus projetos</span></button>
-          {onPdfLeve && <button type="button" onClick={pdfLeve} disabled={!!gerandoPdf || imprimindo} title="Gera um PDF pequeno, pronto para a impressora" className="ml-auto inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 h-10 rounded-xl border-2 border-[#24344D] bg-white text-[#24344D] text-xs sm:text-sm font-bold disabled:opacity-60 min-w-0"><MdDownload className="shrink-0" /><span className="truncate">{gerandoPdf ? `Gerando ${gerandoPdf}` : <>PDF leve</>}</span></button>}
-          {onImprimir && <button type="button" onClick={imprimir} disabled={imprimindo} className={`${onPdfLeve ? "" : "ml-auto "}inline-flex items-center justify-center gap-2 px-3 sm:px-6 h-10 rounded-xl bg-[#8B1D2C] text-white text-sm font-bold hover:bg-[#741626] disabled:opacity-70 min-w-0`}>
-            {imprimindo ? <span className="w-4 h-4 rounded-full border-2 border-white/40 border-t-white animate-spin shrink-0" /> : <MdPrint className="shrink-0" />}
+          {onPdfLeve && <select aria-label="Qualidade do PDF" title="Qualidade do PDF: Rascunho é mais rápido e leve; Alta é mais nítido" value={nivelPdf} onChange={(e) => qualidadePdf.set({ nivel: e.target.value })} disabled={!!gerandoPdf} className="ml-auto h-10 rounded-xl border border-[#D8CBA8] bg-white px-2 text-xs font-bold text-[#24344D] disabled:opacity-60">{QUALIDADES_PDF.map(([id, nome]) => <option key={id} value={id}>{nome}</option>)}</select>}
+          {onPdfLeve && <button type="button" onClick={pdfLeve} disabled={!!gerandoPdf || imprimindo} title="Gera o PDF e baixa direto, sem abrir a janela de impressão" className="relative overflow-hidden inline-flex items-center justify-center gap-1.5 px-3 sm:px-5 h-10 rounded-xl bg-[#8B1D2C] text-white text-xs sm:text-sm font-bold hover:bg-[#741626] disabled:opacity-90 min-w-0"><span className="absolute inset-y-0 left-0 bg-white/25 transition-[width]" style={{ width: gerandoPdf && gerandoPdf !== "…" ? gerandoPdf : "0%" }} aria-hidden="true" /><MdDownload className="shrink-0 relative" /><span className="truncate relative">{gerandoPdf ? `Gerando ${gerandoPdf}` : "Baixar PDF"}</span></button>}
+          {onImprimir && <button type="button" onClick={imprimir} disabled={imprimindo} className={`${onPdfLeve ? "border-2 border-[#24344D] bg-white text-[#24344D] hover:bg-[#F3EEE0]" : "ml-auto bg-[#8B1D2C] text-white hover:bg-[#741626]"} inline-flex items-center justify-center gap-2 px-3 sm:px-5 h-10 rounded-xl text-sm font-bold disabled:opacity-70 min-w-0`}>
+            {imprimindo ? <span className="w-4 h-4 rounded-full border-2 border-current/40 border-t-current animate-spin shrink-0" /> : <MdPrint className="shrink-0" />}
             <span className="truncate text-xs sm:text-sm">{imprimindo ? "Preparando…" : <>{rotuloImprimir.split(" · ")[0]}<span className="hidden sm:inline">{rotuloImprimir.includes(" · ") ? ` · ${rotuloImprimir.split(" · ").slice(1).join(" · ")}` : ""}</span></>}</span>
           </button>}
         </div>

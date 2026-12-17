@@ -1,6 +1,7 @@
 // "Baixar PDF leve" para qualquer modelo: fotografa cada folha/página da tela (JPEG) e monta o PDF com pdf-lib.
 // Uma imagem por folha, sem o peso do "Imprimir → Salvar como PDF" do navegador.
 import { toast } from "react-hot-toast";
+import { criarStore } from "./storeSimples";
 import { getFontEmbedCSS, toJpeg } from "html-to-image";
 import { PDFDocument } from "pdf-lib";
 import { gerarPdfLeve } from "./pdfLeve";
@@ -24,7 +25,12 @@ async function emParalelo(itens, n, fn, aoFeito) {
   await Promise.all(Array.from({ length: Math.min(n, itens.length) }, trabalhador));
   return out;
 }
-const PARALELO = 4;
+// Qualidade do "Baixar PDF": rascunho (rápido/leve), normal e alta (sem reduzir resolução em documentos grandes).
+export const QUALIDADES_PDF = [["rascunho", "Rascunho", 0.65], ["normal", "Normal", 1], ["alta", "Alta", 1.4]];
+export const qualidadePdf = criarStore("qualidadePdf", { nivel: "normal" });
+const multQualidade = () => (QUALIDADES_PDF.find((q) => q[0] === qualidadePdf.get().nivel) || QUALIDADES_PDF[1])[2];
+// Quantas folhas fotografar ao mesmo tempo: acompanha os núcleos do aparelho (3 a 8).
+const PARALELO = Math.max(3, Math.min(8, Math.floor((typeof navigator !== "undefined" && navigator.hardwareConcurrency) || 4)));
 
 // Espera as páginas aparecerem (e a quantidade parar de mudar) em vez de uma pausa fixa e longa.
 export async function esperarPaginas(raiz = ".print-container", filho = ":scope > .page-break", maxMs = 6000) {
@@ -84,6 +90,7 @@ async function comRegrasDePagina(fn, escopo, padrao) {
 let fontesCache = null; // CSS das fontes embutido uma vez só (evita baixar as fontes a cada página)
 let preparoCache = null; // CSS + fontes prontos para o modo rápido (uma vez por lote)
 async function fotografar(el, { pixelRatio = 2.5, mm, raiz }) {
+  pixelRatio *= multQualidade();
   const guarda = el.getAttribute("style");
   if (mm) { el.style.width = `${mm.w}mm`; el.style.height = `${mm.h}mm`; }
   try {
@@ -137,7 +144,7 @@ export async function baixarPdfLeveFolhas({ raiz, folhas, nome = "impressao", mm
   }
   const bytes = await doc.save();
   baixar(bytes, nome);
-  toast.success(`PDF leve pronto: ${fotos.length} folha(s), ${(bytes.length / 1048576).toFixed(1)} MB.`);
+  toast.success(`PDF baixado: ${fotos.length} folha(s), ${(bytes.length / 1048576).toFixed(1)} MB.`);
   return fotos.length;
 }
 
@@ -152,7 +159,8 @@ export async function baixarPdfLeveMiolo({ raiz = ".print-container", paginas = 
     await espera(80);
     const els = [...r.querySelectorAll(`:scope > ${paginas}`)];
     // documentos enormes (agenda anual: 365+ páginas) usam resolução um pouco menor: muito mais rápido e arquivo bem menor
-    if (els.length > 250) pixelRatio = Math.min(pixelRatio, 1.5);
+    if (qualidadePdf.get().nivel === "alta") { /* qualidade alta: mantém a resolução */ }
+    else if (els.length > 250) pixelRatio = Math.min(pixelRatio, 1.5);
     else if (els.length > 100) pixelRatio = Math.min(pixelRatio, 1.8);
     await fotografar(els[0], { pixelRatio, raiz: r }).catch(() => {}); // aquece cache de fontes/CSS antes do paralelo
     return emParalelo(els, PARALELO, (el) => fotografar(el, { pixelRatio, raiz: r }), aoProgresso);
@@ -162,8 +170,8 @@ export async function baixarPdfLeveMiolo({ raiz = ".print-container", paginas = 
   const imp = impressao.get();
   const bytes = await gerarPdfLeve({ paginas: fotos, indices: fotos.map((_, i) => i), formato: imp.formato, lados: imp.lados, ajuste: "caber", girar: false, imp });
   baixar(bytes, nome);
-  toast.success(`PDF leve pronto: ${fotos.length} página(s), ${(bytes.length / 1048576).toFixed(1)} MB.`);
+  toast.success(`PDF baixado: ${fotos.length} página(s), ${(bytes.length / 1048576).toFixed(1)} MB.`);
   return fotos.length;
 }
 
-export const comAviso = (fn) => async (...a) => { try { await fn(...a); } catch (e) { console.error(e); toast.error("Não consegui gerar o PDF leve. Tente de novo ou use Imprimir."); } };
+export const comAviso = (fn) => async (...a) => { try { await fn(...a); } catch (e) { console.error(e); toast.error("Não consegui gerar o PDF. Tente de novo ou use Imprimir."); } };
