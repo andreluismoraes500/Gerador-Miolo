@@ -257,7 +257,7 @@ export function diasDoAno(ano, semFds = false) {
   return n;
 }
 
-export async function gerarPdfNumerado({ bytes, carimbos, saida: saida0 = SAIDA_PADRAO, recolor = null, onProgresso }) {
+export async function gerarPdfNumerado({ bytes, carimbos, saida: saida0 = SAIDA_PADRAO, recolor = null, opacidadePdf = 100, onProgresso }) {
   const { PDFDocument, degrees } = await import("pdf-lib");
   let pdf = await PDFDocument.load(bytes, { ignoreEncryption: true });
   const saida = saida0.modo === "original" && recolor ? { modo: "ciclar", total: pdf.getPageCount(), base: 1 } : saida0;
@@ -293,6 +293,12 @@ export async function gerarPdfNumerado({ bytes, carimbos, saida: saida0 = SAIDA_
     pdf = emb.o;
   }
   const pgs = pdf.getPages(), total = pgs.length;
+  // Opacidade do PDF de fundo: um véu branco sobre o conteúdo original (antes dos carimbos), sem rasterizar nada.
+  const opPdf = Math.max(0, Math.min(100, Number(opacidadePdf) ?? 100));
+  if (opPdf < 100) {
+    const { rgb } = await import("pdf-lib");
+    pgs.forEach((pg) => { const mb = pg.getMediaBox(); pg.drawRectangle({ x: mb.x, y: mb.y, width: mb.width, height: mb.height, color: rgb(1, 1, 1), opacity: 1 - opPdf / 100, borderWidth: 0 }); });
+  }
   const ativos = carimbos.filter((c) => c.ativo);
   await Promise.all(ativos.map(carregarFonte));
   const cache = new Map();
