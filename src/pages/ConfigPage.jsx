@@ -26,40 +26,14 @@ import { fundoCfg, FUNDO_PADRAO, estiloFundo } from "../lib/fundoCfg";
 import { useAgendaConfig } from "../context/AgendaConfigContext";
 import OpcoesFonte from "../components/ui/OpcoesFonte";
 
-const FONT_OPTIONS = [
+import { FONTES_TODAS, GRUPOS_FONTES } from "../lib/fontes";
+
+// Tipografia da agenda: 4 genéricas + o catálogo completo (lib/fontes.js) agrupado. O valor é o nome da família (compatível com o que já estava salvo).
+const FONT_GENERICAS = [
   { value: "sans-serif", label: "Sans-serif (padrão)" },
   { value: "serif", label: "Serif" },
   { value: "monospace", label: "Monospace" },
   { value: "cursive", label: "Cursive" },
-  { value: "Inter", label: "Inter" },
-  { value: "Cormorant Garamond", label: "Cormorant" },
-  { value: "Playfair Display", label: "Playfair Display" },
-  { value: "Montserrat", label: "Montserrat" },
-  { value: "Dancing Script", label: "Dancing Script" },
-  { value: "Oswald", label: "Oswald" },
-  { value: "Lora", label: "Lora" },
-  { value: "Raleway", label: "Raleway" },
-  { value: "Nunito", label: "Nunito" },
-  { value: "Poppins", label: "Poppins" },
-  { value: "Work Sans", label: "Work Sans" },
-  { value: "Josefin Sans", label: "Josefin Sans" },
-  { value: "Quicksand", label: "Quicksand (arredondada)" },
-  { value: "Comfortaa", label: "Comfortaa (arredondada)" },
-  { value: "Merriweather", label: "Merriweather (serifada)" },
-  { value: "Libre Baskerville", label: "Libre Baskerville (clássica)" },
-  { value: "Crimson Text", label: "Crimson Text (livro)" },
-  { value: "DM Serif Display", label: "DM Serif Display (títulos)" },
-  { value: "Roboto Slab", label: "Roboto Slab" },
-  { value: "Bebas Neue", label: "Bebas Neue (caixa alta)" },
-  { value: "Courier Prime", label: "Courier Prime (máquina de escrever)" },
-  { value: "Caveat", label: "Caveat (manuscrita)" },
-  { value: "Patrick Hand", label: "Patrick Hand (manuscrita)" },
-  { value: "Indie Flower", label: "Indie Flower (manuscrita)" },
-  { value: "Kalam", label: "Kalam (manuscrita)" },
-  { value: "Satisfy", label: "Satisfy (script)" },
-  { value: "Pacifico", label: "Pacifico (script)" },
-  { value: "Great Vibes", label: "Great Vibes (caligrafia)" },
-  { value: "Amatic SC", label: "Amatic SC (traço fino)" },
 ];
 
 const PALETAS_DIAS = [
@@ -726,14 +700,15 @@ export default function ConfigPage() {
             className={`${inputCls} w-full`}
             style={{ fontFamily }}
           >
-            {FONT_OPTIONS.map((opt) => (
-              <option
-                key={opt.value}
-                value={opt.value}
-                style={{ fontFamily: opt.value }}
-              >
-                {opt.label}
-              </option>
+            {FONT_GENERICAS.map((opt) => (
+              <option key={opt.value} value={opt.value} style={{ fontFamily: opt.value }}>{opt.label}</option>
+            ))}
+            {GRUPOS_FONTES.map((g) => (
+              <optgroup key={g} label={g}>
+                {FONTES_TODAS.filter((f) => f[3] === g).map((f) => (
+                  <option key={f[1]} value={f[1]} style={{ fontFamily: f[0] }}>{f[1]}</option>
+                ))}
+              </optgroup>
             ))}
           </select>
 
