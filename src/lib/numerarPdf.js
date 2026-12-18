@@ -195,7 +195,15 @@ export function renderCarimbo(c, texto, ppp) {
   let bx = x0 - pad, by = -h / 2 - pad, bw = w + pad * 2, bh = h + pad * 2;
   if (c.fundo === "circulo") { const s = Math.max(bw, bh); bx -= (s - bw) / 2; by -= (s - bh) / 2; bw = s; bh = s; }
   const marg = (c.contorno || 0) * ppp + (c.sombra ? 9 * ppp : 2 * ppp);
-  const ex = [[bx - marg, by - marg], [bx + bw + marg, by - marg], [bx + bw + marg, by + bh + marg], [bx - marg, by + bh + marg]];
+  // Letras cursivas/decorativas passam da "caixa" de avanço (laços, hastes, descendentes): usa a tinta real medida.
+  m0.textAlign = c.align; m0.textBaseline = "middle";
+  const mt = m0.measureText(texto), folga = px * 0.08;
+  const iL = Number.isFinite(mt.actualBoundingBoxLeft) ? -mt.actualBoundingBoxLeft - folga : bx;
+  const iR = Number.isFinite(mt.actualBoundingBoxRight) ? mt.actualBoundingBoxRight + folga : bx + bw;
+  const iT = Number.isFinite(mt.actualBoundingBoxAscent) ? -mt.actualBoundingBoxAscent - folga : by;
+  const iB = Number.isFinite(mt.actualBoundingBoxDescent) ? mt.actualBoundingBoxDescent + folga : by + bh;
+  const ux0 = Math.min(bx, iL), ux1 = Math.max(bx + bw, iR), uy0 = Math.min(by, iT), uy1 = Math.max(by + bh, iB);
+  const ex = [[ux0 - marg, uy0 - marg], [ux1 + marg, uy0 - marg], [ux1 + marg, uy1 + marg], [ux0 - marg, uy1 + marg]];
   const a = (c.rot * Math.PI) / 180, cs = Math.cos(a), sn = Math.sin(a);
   const rp = ex.map(([x, y]) => [x * cs - y * sn, x * sn + y * cs]);
   const minx = Math.min(...rp.map((p) => p[0])), maxx = Math.max(...rp.map((p) => p[0]));
