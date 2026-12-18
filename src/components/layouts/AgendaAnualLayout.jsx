@@ -641,26 +641,57 @@ function MesGrade({ item, cfg, props }) {
 }
 
 /* ---------- Planner ---------- */
+// Roda da vida completa: 12 áreas em 4 grupos coloridos, 10 anéis numerados (0–10), rótulos em caixinhas e faixa com o nome do grupo.
+const RODA_GRUPOS = [
+  { nome: "PESSOAL", cor: "#d6247f", fundo: "#fbd3e3", areas: ["Saúde\ne disposição", "Desenvolvimento\nintelectual", "Equilíbrio\nemocional"] },
+  { nome: "PROFISSIONAL", cor: "#1f9d55", fundo: "#d3e8d0", areas: ["Realização\ne propósito", "Recursos\nfinanceiros", "Contribuição\nsocial"] },
+  { nome: "RELACIONAMENTOS", cor: "#e8662b", fundo: "#fcd9c4", areas: ["Família", "Relacionamento\namoroso", "Vida\nsocial"] },
+  { nome: "QUALIDADE DE VIDA", cor: "#1f5f99", fundo: "#d5d9ee", areas: ["Hobbies\ne diversão", "Plenitude\ne felicidade", "Espiritualidade"] },
+];
 function Roda({ cfg, props }) {
-  const areas = ["Saúde", "Família", "Espiritual", "Carreira", "Finanças", "Lazer", "Amigos", "Crescimento"];
-  const n = areas.length, R = 78, c = 100;
+  const c = 110, r0 = 9, rAnel = 62, rCx = 80, rBanda1 = 83, rBanda2 = 101;
+  const pt = (r, a) => [c + r * Math.sin((a * Math.PI) / 180), c - r * Math.cos((a * Math.PI) / 180)];
+  const arco = (r, a1, a2) => { const [x1, y1] = pt(r, a1), [x2, y2] = pt(r, a2); return `A ${r} ${r} 0 ${a2 - a1 > 180 ? 1 : 0} 1 ${x2} ${y2}`; };
+  const setor = (ra, rb, a1, a2) => { const [x1, y1] = pt(rb, a1), [x2, y2] = pt(ra, a2); return `M ${x1} ${y1} ${arco(rb, a1, a2)} L ${x2} ${y2} ${arco(ra, a2, a1).replace(" 1 ", " 0 ")} Z`; };
+  const passo = (rAnel - r0) / 10;
   return (
     <Shell cfg={cfg} props={props}>
-      <Titulo cfg={cfg} sub="Pinte de 0 a 10 cada área">Roda da vida</Titulo>
-      <svg viewBox="0 0 200 200" style={{ width: "150mm", height: "150mm", margin: "0 auto" }}>
-        {[0.2, 0.4, 0.6, 0.8, 1].map((f, k) => (
-          <polygon key={k} fill="none" stroke={mix(cfg.cor, 0.4)} strokeWidth="0.4"
-            points={areas.map((_, i) => { const a = (i / n) * Math.PI * 2 - Math.PI / 2; return `${c + Math.cos(a) * R * f},${c + Math.sin(a) * R * f}`; }).join(" ")} />
-        ))}
-        {areas.map((t, i) => {
-          const a = (i / n) * Math.PI * 2 - Math.PI / 2;
+      <Titulo cfg={cfg} sub="Pinte de 0 a 10 cada área e veja onde equilibrar">Roda da vida</Titulo>
+      <svg viewBox="0 0 220 220" style={{ width: "136mm", height: "136mm", margin: "0 auto", maxWidth: "100%" }}>
+        {RODA_GRUPOS.map((g, gi) => {
+          const a0 = gi * 90, topo = gi === 0 || gi === 3; // grupos de cima: texto sai da esquerda p/ direita no sentido horário
+          const rBase = topo ? rBanda1 + 4.2 : rBanda2 - 4.2;
+          const d = topo ? `M ${pt(rBase, a0 + 2).join(" ")} ${arco(rBase, a0 + 2, a0 + 88)}` : `M ${pt(rBase, a0 + 88).join(" ")} ${arco(rBase, a0 + 88, a0 + 2).replace(" 1 ", " 0 ")}`;
           return (
-            <g key={t}>
-              <line x1={c} y1={c} x2={c + Math.cos(a) * R} y2={c + Math.sin(a) * R} stroke={mix(cfg.cor, 0.4)} strokeWidth="0.4" />
-              <text x={c + Math.cos(a) * (R + 10)} y={c + Math.sin(a) * (R + 10)} fontSize="6" textAnchor="middle" dominantBaseline="middle" fill={TXT}>{t}</text>
+            <g key={g.nome}>
+              <path d={setor(rBanda1, rBanda2, a0 + 0.8, a0 + 89.2)} fill={g.fundo} />
+              <path id={`rv-${gi}`} d={d} fill="none" />
+              <text fontSize="5.6" fontWeight="800" letterSpacing="0.5" fill={g.cor} fontFamily="inherit"><textPath href={`#rv-${gi}`} startOffset="50%" textAnchor="middle">{g.nome}</textPath></text>
+              {g.areas.map((t, si) => {
+                const a1 = a0 + si * 30, a2 = a1 + 30, am = a1 + 15, [tx, ty] = pt((rAnel + rCx) / 2 + 3, am);
+                const gira = am > 90 && am < 270, rot = gira ? am + 90 : am - 90 + 0; // texto tangente, sempre "em pé"
+                const rotT = gira ? am - 180 : am;
+                const linhas = t.split("\n");
+                return (
+                  <g key={t}>
+                    <path d={setor(rAnel, rCx, a1 + 0.2, a2 - 0.2)} fill="#fff" stroke={g.cor} strokeWidth="0.55" />
+                    <text transform={`translate(${tx} ${ty}) rotate(${rotT})`} fontSize="3.15" fontWeight="700" fill={g.cor} textAnchor="middle" fontFamily="inherit">
+                      {linhas.map((l, li) => <tspan key={li} x="0" y={(li - (linhas.length - 1) / 2) * 3.5 + 1.1}>{l}</tspan>)}
+                    </text>
+                    {Array.from({ length: 10 }, (_, k) => {
+                      const [nx, ny] = pt(r0 + passo * (k + 0.5), am);
+                      const rr = gira ? am - 90 + 180 : am - 90;
+                      return <text key={k} transform={`translate(${nx} ${ny}) rotate(${rr - 90 + 90})`} fontSize="3.6" fontWeight="800" fill={g.cor} textAnchor="middle" dominantBaseline="central" fontFamily="inherit">{k + 1}</text>;
+                    })}
+                  </g>
+                );
+              })}
             </g>
           );
         })}
+        {Array.from({ length: 11 }, (_, k) => <circle key={k} cx={c} cy={c} r={r0 + passo * k} fill="none" stroke="#b9b9b9" strokeWidth={k === 10 ? 0.5 : 0.3} />)}
+        {Array.from({ length: 12 }, (_, k) => { const [x1, y1] = pt(r0, k * 30), [x2, y2] = pt(rAnel, k * 30); return <line key={k} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#b9b9b9" strokeWidth={k % 3 === 0 ? 0.5 : 0.3} />; })}
+        <circle cx={c} cy={c} r={r0} fill="#fff" stroke="#b9b9b9" strokeWidth="0.4" />
       </svg>
       <div className="flex-1" />
       <Caixa cfg={cfg} titulo="O que posso fazer para equilibrar?" style={{ marginBottom: "6mm" }}><Linhas n={4} /></Caixa>
