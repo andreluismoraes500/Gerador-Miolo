@@ -202,7 +202,17 @@ export function renderCarimbo(c, texto, ppp) {
   const iR = Number.isFinite(mt.actualBoundingBoxRight) ? mt.actualBoundingBoxRight + folga : bx + bw;
   const iT = Number.isFinite(mt.actualBoundingBoxAscent) ? -mt.actualBoundingBoxAscent - folga : by;
   const iB = Number.isFinite(mt.actualBoundingBoxDescent) ? mt.actualBoundingBoxDescent + folga : by + bh;
-  const ux0 = Math.min(bx, iL), ux1 = Math.max(bx + bw, iR), uy0 = Math.min(by, iT), uy1 = Math.max(by + bh, iB);
+  // Centraliza a TINTA (não a caixa de avanço da fonte): letras cursivas têm laços que deslocam o desenho; o quadrado tracejado passa a abraçar a letra.
+  let dx = 0, dy = 0;
+  const curto = String(texto).trim().length <= 3; // letra/número solto: centraliza também na vertical; textos longos mantêm a linha de base estável entre as páginas
+  if (c.align === "center") dx = -(iL + iR) / 2;
+  if (curto) dy = -(iT + iB) / 2;
+  bx += dx; by += dy;
+  const tem = c.fundo !== "nenhum";
+  let ux0 = Math.min(tem ? bx : Infinity, iL + dx), ux1 = Math.max(tem ? bx + bw : -Infinity, iR + dx);
+  let uy0 = Math.min(tem ? by : Infinity, iT + dy), uy1 = Math.max(tem ? by + bh : -Infinity, iB + dy);
+  if (c.align === "center") { const hx = Math.max(Math.abs(ux0), Math.abs(ux1)); ux0 = -hx; ux1 = hx; }
+  if (curto) { const hy = Math.max(Math.abs(uy0), Math.abs(uy1)); uy0 = -hy; uy1 = hy; }
   const ex = [[ux0 - marg, uy0 - marg], [ux1 + marg, uy0 - marg], [ux1 + marg, uy1 + marg], [ux0 - marg, uy1 + marg]];
   const a = (c.rot * Math.PI) / 180, cs = Math.cos(a), sn = Math.sin(a);
   const rp = ex.map(([x, y]) => [x * cs - y * sn, x * sn + y * cs]);
@@ -220,11 +230,11 @@ export function renderCarimbo(c, texto, ppp) {
     ctx.fill(); ctx.restore();
   }
   ctx.font = fonte; ctx.textAlign = c.align; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
-  if (c.contorno > 0) { ctx.lineWidth = c.contorno * ppp * 2; ctx.strokeStyle = c.corContorno; ctx.strokeText(texto, 0, 0); }
+  if (c.contorno > 0) { ctx.lineWidth = c.contorno * ppp * 2; ctx.strokeStyle = c.corContorno; ctx.strokeText(texto, dx, dy); }
   if (c.sombra && c.fundo === "nenhum") { ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 4 * ppp; ctx.shadowOffsetY = 1.6 * ppp; }
-  ctx.fillStyle = c.cor; ctx.fillText(texto, 0, 0);
+  ctx.fillStyle = c.cor; ctx.fillText(texto, dx, dy);
   // Negrito reforçado: funciona também em fontes que só têm o traço normal (cursivas, decorativas), engrossando o desenho.
-  if (c.negrito) { ctx.shadowColor = "transparent"; ctx.lineWidth = px * 0.035; ctx.strokeStyle = c.cor; ctx.strokeText(texto, 0, 0); }
+  if (c.negrito) { ctx.shadowColor = "transparent"; ctx.lineWidth = px * 0.035; ctx.strokeStyle = c.cor; ctx.strokeText(texto, dx, dy); }
   return { canvas: cv, w: cv.width, h: cv.height, ox: minx, oy: miny };
 }
 
