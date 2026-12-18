@@ -57,6 +57,7 @@ export default function NumerarPdfPage() {
   const [etapa, setEtapa] = useState(0);
   const [cores, setCores] = useState({ lista: [], sigma: 32, k: 8, ativo: true });
   const [matiz, setMatiz] = useState(0);
+  const [opPdf, setOpPdf] = useState(100); // opacidade do PDF de fundo (100 = original)
   const [aviso, setAviso] = useState(null);
   const [nSrc, setNSrc] = useState(0);
   const [anoAtalho, setAnoAtalho] = useState(new Date().getFullYear() + 1);
@@ -190,7 +191,7 @@ export default function NumerarPdfPage() {
   const montar = async () => {
     const bytes = new Uint8Array(await arq.arrayBuffer());
     const recolor = cores.ativo && houveTroca(cores.lista) ? { doc, lista: cores.lista, sigma: cores.sigma } : null;
-    return gerarPdfNumerado({ bytes, carimbos, saida, recolor, onProgresso: setGerando });
+    return gerarPdfNumerado({ bytes, carimbos, saida, recolor, opacidadePdf: opPdf, onProgresso: setGerando });
   };
   const gerar = async () => {
     if (!arq) return;
@@ -439,6 +440,7 @@ export default function NumerarPdfPage() {
             </>)}
 
             <Bloco n="6" atual={etapa}>
+              <Faixa rotulo="Opacidade do PDF (100 = original, menos = mais claro)" valor={opPdf} min={0} max={100} un="%" onChange={setOpPdf} />
               <button type="button" onClick={extrairCores} className="inline-flex items-center justify-center gap-2 bg-[#8B1D2C] text-white font-semibold text-sm py-2.5 px-5 rounded-xl">🎨 Extrair as cores {cores.lista.length ? "de novo" : "desta página"}</button>
               <Faixa rotulo="Quantidade de cores" valor={cores.k} min={3} max={14} onChange={(v) => setCores((o) => ({ ...o, k: v }))} />
               {cores.lista.length > 0 && (<>
@@ -509,7 +511,7 @@ export default function NumerarPdfPage() {
             <div ref={areaRef} className="w-full flex justify-center bg-[#EDE6D3] rounded-xl p-2 sm:p-3">
               {fundo ? (
                 <div data-pagina className="relative bg-white shadow-lg select-none touch-none overflow-hidden" style={{ width: larg - 0, height: altura }}>
-                  <img src={fundo.url} alt="" draggable={false} className="absolute inset-0 w-full h-full" />
+                  <img src={fundo.url} alt="" draggable={false} className="absolute inset-0 w-full h-full" style={{ opacity: opPdf / 100 }} />
                   {guias.x && <div className="absolute top-0 bottom-0 left-1/2 w-px bg-[#e11d74]" />}
                   {guias.y && <div className="absolute left-0 right-0 top-1/2 h-px bg-[#e11d74]" />}
                   {carimbos.map((k) => { const im = imgs[k.id]; if (!im) return null; const ativo = k.id === sel;
