@@ -35,7 +35,7 @@ export const CARIMBO_BASE = {
   dataIni: "", anoInteiro: false, ano: new Date().getFullYear() + 1, dataSemFds: false, dataPasso: 1, dataUn: "dia", dataFmt: "dd/mm/aaaa",
   lista: "", texto: "", prefixo: "", sufixo: "",
   fx: 0.12, fy: 0.95, align: "center",
-  fonte: "'Playfair Display', serif", peso: 700, italico: false, tam: 36, cor: "#e8636a", rot: 0, opac: 100,
+  fonte: "'Playfair Display', serif", peso: 700, italico: false, negrito: false, tam: 36, cor: "#e8636a", rot: 0, opac: 100,
   contorno: 0, corContorno: "#ffffff", sombra: false,
   fundo: "nenhum", corFundo: "#ffffff", pad: 6,
   larguraMax: 0,
@@ -194,7 +194,7 @@ export function renderCarimbo(c, texto, ppp) {
   const x0 = c.align === "left" ? 0 : c.align === "right" ? -w : -w / 2;
   let bx = x0 - pad, by = -h / 2 - pad, bw = w + pad * 2, bh = h + pad * 2;
   if (c.fundo === "circulo") { const s = Math.max(bw, bh); bx -= (s - bw) / 2; by -= (s - bh) / 2; bw = s; bh = s; }
-  const marg = (c.contorno || 0) * ppp + (c.sombra ? 9 * ppp : 2 * ppp);
+  const marg = (c.contorno || 0) * ppp + (c.sombra ? 9 * ppp : 2 * ppp) + (c.negrito ? px * 0.03 : 0);
   // Letras cursivas/decorativas passam da "caixa" de avanço (laços, hastes, descendentes): usa a tinta real medida.
   m0.textAlign = c.align; m0.textBaseline = "middle";
   const mt = m0.measureText(texto), folga = px * 0.08;
@@ -223,6 +223,8 @@ export function renderCarimbo(c, texto, ppp) {
   if (c.contorno > 0) { ctx.lineWidth = c.contorno * ppp * 2; ctx.strokeStyle = c.corContorno; ctx.strokeText(texto, 0, 0); }
   if (c.sombra && c.fundo === "nenhum") { ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 4 * ppp; ctx.shadowOffsetY = 1.6 * ppp; }
   ctx.fillStyle = c.cor; ctx.fillText(texto, 0, 0);
+  // Negrito reforçado: funciona também em fontes que só têm o traço normal (cursivas, decorativas), engrossando o desenho.
+  if (c.negrito) { ctx.shadowColor = "transparent"; ctx.lineWidth = px * 0.035; ctx.strokeStyle = c.cor; ctx.strokeText(texto, 0, 0); }
   return { canvas: cv, w: cv.width, h: cv.height, ox: minx, oy: miny };
 }
 

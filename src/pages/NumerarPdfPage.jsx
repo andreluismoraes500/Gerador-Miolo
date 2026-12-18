@@ -391,6 +391,7 @@ export default function NumerarPdfPage() {
                     <select className={entrada} value={c.peso} onChange={(e) => mudar({ peso: Number(e.target.value) })}>{[[300, "Fina"], [400, "Normal"], [500, "Média"], [600, "Semi-negrito"], [700, "Negrito"], [800, "Extra"]].map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select>
                   </label>
                   <label className={rot}>Estilo<Chips valor={c.italico} onChange={(v) => mudar({ italico: v })} opcoes={[[false, "Normal"], [true, "Itálico"]]} /></label>
+                  <label className={rot}>Negrito (bold)<Chips valor={!!c.negrito} onChange={(v) => mudar({ negrito: v, ...(v && c.peso < 700 ? { peso: 700 } : {}) })} opcoes={[[false, "Normal"], [true, "Negrito"]]} /></label>
                 </div>
                 <Faixa rotulo="Girar" valor={c.rot} min={-180} max={180} un="°" onChange={(v) => mudar({ rot: v })} />
                 <Faixa rotulo="Transparência (100 = sólido)" valor={c.opac} min={5} max={100} un="%" onChange={(v) => mudar({ opac: v })} />
