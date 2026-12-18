@@ -478,6 +478,7 @@ export default function NumerarPdfPage() {
                     <button type="button" onClick={() => mudarSaida({ total: diasDoAno(anoAtalho, true) })} className="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[#D8CBA8] bg-white text-[#24344D]">{diasDoAno(anoAtalho, true)} dias úteis</button>
                     <button type="button" onClick={() => mudarSaida({ total: 52 })} className="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[#D8CBA8] bg-white text-[#24344D]">52 semanas</button>
                     <button type="button" onClick={() => mudarSaida({ total: 12 })} className="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[#D8CBA8] bg-white text-[#24344D]">12 meses</button>
+                    <button type="button" onClick={() => mudarSaida({ total: 26 })} title="Uma página para cada letra, de A a Z" className="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[#D8CBA8] bg-white text-[#24344D]">26 letras (alfabeto)</button>
                   </div>
                 </div>
               </>)}
