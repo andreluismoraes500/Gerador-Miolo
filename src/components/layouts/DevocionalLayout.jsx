@@ -108,14 +108,14 @@ function MesCal({ ano, mes, p, fer }) {
   const cel = diasDoMes(ano, mes);
   const set = new Set(fer.filter((f) => f.mes === mes).map((f) => f.dia));
   return (
-    <div className="flex flex-col" style={{ fontSize: "2.9mm" }}>
-      <Banda p={p} className="font-semibold" style={{ fontSize: "3.6mm", padding: "0.4mm 1mm" }}>{MESES[mes]}</Banda>
-      <div className="grid grid-cols-7 text-center font-bold mt-0.5" style={{ color: p.destaque, fontSize: "2.5mm" }}>
+    <div className="flex flex-col">
+      <Banda p={p} className="font-semibold text-[14px]" style={{ fontSize: undefined, padding: "0.4mm 1mm" }}>{MESES[mes]}</Banda>
+      <div className="grid grid-cols-7 text-center font-bold mt-0.5 text-[11px]" style={{ color: p.destaque }}>
         {["D", "S", "T", "Q", "Q", "S", "S"].map((d, i) => <span key={i} style={{ color: i === 0 ? p.destaque : p.linha }}>{d}</span>)}
       </div>
       <div className="grid grid-cols-7 text-center">
         {cel.map((d, i) => (
-          <span key={i} style={{ height: "4.6mm", lineHeight: "4.6mm", color: d && (i % 7 === 0 || set.has(d)) ? p.destaque : p.linha, fontWeight: d && set.has(d) ? 700 : 400 }}>{d || ""}</span>
+          <span key={i} className="text-[13px]" style={{ minHeight: "4.6mm", lineHeight: 1.35, color: d && (i % 7 === 0 || set.has(d)) ? p.destaque : p.linha, fontWeight: d && set.has(d) ? 700 : 400 }}>{d || ""}</span>
         ))}
       </div>
     </div>
@@ -128,7 +128,7 @@ export function Calendario({ cfg, p, ano, ...props }) {
       <div className="grid grid-cols-3 gap-x-4 gap-y-3 shrink-0">
         {MESES.map((_, m) => <MesCal key={m} ano={ano} mes={m} p={p} fer={fer} />)}
       </div>
-      <div className="mt-3 border-t pt-2 columns-2 gap-4 flex-1 min-h-0 overflow-hidden" style={{ borderColor: p.banda, fontSize: "2.6mm", color: p.linha }}>
+      <div className="mt-3 border-t pt-2 columns-2 gap-4 flex-1 min-h-0 overflow-hidden text-[10px]" style={{ borderColor: p.banda, color: p.linha }}>
         {fer.map((f, i) => (
           <p key={i} className="leading-snug break-inside-avoid"><b style={{ color: p.destaque }}>{String(f.dia).padStart(2, "0")}/{String(f.mes + 1).padStart(2, "0")}</b> — {f.nome}</p>
         ))}
