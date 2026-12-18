@@ -7,55 +7,6 @@ import Background from "../Background";
 import EditableField from "../EditableField";
 import { CAP_POR_LINHA, MESES, PALETAS, devocionalCfg, diasDoMes, feriadosDoAno } from "../../lib/configDevocional";
 
-/* ---------- Flores (desenhadas em SVG, cantos da página) ---------- */
-function Flor({ x, y, r, cor, cor2, rot = 0 }) {
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${rot})`}>
-      {Array.from({ length: 7 }).map((_, i) => (
-        <ellipse key={i} cx="0" cy={-r * 0.62} rx={r * 0.42} ry={r * 0.62} fill={cor} opacity="0.92" transform={`rotate(${i * (360 / 7)})`} />
-      ))}
-      {Array.from({ length: 5 }).map((_, i) => (
-        <ellipse key={`b${i}`} cx="0" cy={-r * 0.34} rx={r * 0.24} ry={r * 0.34} fill={cor2} opacity="0.9" transform={`rotate(${i * 72 + 20})`} />
-      ))}
-      <circle r={r * 0.16} fill="#f5c76a" />
-    </g>
-  );
-}
-function Folha({ x, y, w, h, rot, cor }) {
-  return <ellipse cx={x} cy={y} rx={w} ry={h} fill={cor} opacity="0.85" transform={`rotate(${rot} ${x} ${y})`} />;
-}
-function Cluster({ p }) {
-  const [a, b, c] = p.flor;
-  return (
-    <svg viewBox="0 0 170 125" width="100%" height="100%" aria-hidden="true">
-      <path d="M0 70 C 40 60, 70 40, 110 5" stroke={p.folha} strokeWidth="1.6" fill="none" />
-      <path d="M0 30 C 35 38, 80 55, 150 70" stroke={p.folha} strokeWidth="1.4" fill="none" />
-      {[[22, 78, 5, 16, 20], [48, 66, 5, 15, 35], [78, 48, 5, 15, 50], [100, 26, 4.5, 14, 65], [18, 42, 5, 15, -30], [60, 50, 4, 12, 100], [95, 62, 4.5, 13, 110], [128, 70, 4, 12, 100], [120, 10, 4, 12, 20]].map((l, i) => (
-        <Folha key={i} x={l[0]} y={l[1]} w={l[2]} h={l[3]} rot={l[4]} cor={p.folha} />
-      ))}
-      <Flor x={22} y={20} r={21} cor={a} cor2={c} rot={10} />
-      <Flor x={60} y={22} r={15} cor={c} cor2={a} rot={40} />
-      <Flor x={34} y={58} r={13} cor={b} cor2={c} rot={-20} />
-      <Flor x={92} y={8} r={11} cor={b} cor2={a} rot={15} />
-      <Flor x={4} y={90} r={12} cor={a} cor2={b} rot={0} />
-      {[[78, 36], [112, 38], [50, 90], [140, 18], [10, 60]].map(([cx, cy], i) => (
-        <circle key={i} cx={cx} cy={cy} r={i % 2 ? 2.4 : 3} fill={i % 2 ? b : "#f5c76a"} opacity="0.9" />
-      ))}
-    </svg>
-  );
-}
-function Cantos({ p, baixo = true }) {
-  const s = { position: "absolute", pointerEvents: "none", zIndex: 0, width: "46mm", height: "34mm" };
-  return (
-    <>
-      <div style={{ ...s, top: 0, left: 0 }}><Cluster p={p} /></div>
-      <div style={{ ...s, top: 0, right: 0, transform: "scaleX(-1)" }}><Cluster p={p} /></div>
-      {baixo && <div style={{ ...s, bottom: 0, left: 0, transform: "scaleY(-1)" }}><Cluster p={p} /></div>}
-      {baixo && <div style={{ ...s, bottom: 0, right: 0, transform: "scale(-1,-1)" }}><Cluster p={p} /></div>}
-    </>
-  );
-}
-
 /* ---------- Peças ---------- */
 function Shell({ children, p, titulo, fonteTitulo, props, semTitulo }) {
   const { fontFamily, watermarkSrc, watermarkOpacity, backgroundSrc, backgroundOpacity, footerName, footerType, colorTheme, customColors = {}, footerHidden } = props;
@@ -64,7 +15,6 @@ function Shell({ children, p, titulo, fonteTitulo, props, semTitulo }) {
       style={{ backgroundColor: customColors.background || "#fff", fontFamily }}>
       {backgroundSrc && <Background src={backgroundSrc} opacity={backgroundOpacity} />}
       {watermarkSrc && <Watermark src={watermarkSrc} opacity={watermarkOpacity} />}
-      <Cantos p={p} />
       <div className="relative z-10 flex flex-col flex-1 min-h-0" style={{ paddingTop: "3mm", paddingBottom: "20mm" }}>
         {!semTitulo && (
           <h2 className="text-center leading-none shrink-0" style={{ fontFamily: fonteTitulo, color: p.titulo, fontSize: "9mm", marginBottom: "5mm" }}>{titulo}</h2>
