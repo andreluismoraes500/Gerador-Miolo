@@ -335,7 +335,7 @@ export function AgendaAnualOpcoes({ fixo = false }) {
   const dia = c.estilo === "classica" || c.estilo === "pop";
   const joy = c.estilo === "joy";
   const linhas = c.estilo === "linhas";
-  const doisDpp = c.estilo === "aurora" || c.estilo === "professor";
+  const doisDpp = ["aurora", "professor", "estudante", "bemestar", "negocios"].includes(c.estilo);
   const modeloAtual = MODELOS_PRONTOS.find((m) => m.id === c.modelo);
   return (
     <div className="bg-[#FBF8F1] border border-[#D8CBA8] rounded-2xl p-4 flex flex-col gap-3 print:hidden text-xs text-[#24344D]">
@@ -383,7 +383,7 @@ export function AgendaAnualOpcoes({ fixo = false }) {
               <option value={0}>Domingo</option><option value={1}>Segunda</option>
             </select>
           </label>
-          {c.estilo === "professor" && <div className="pb-1.5">{chk("incluirSabado", "Incluir sábados")}</div>}
+          {(c.estilo === "professor" || c.estilo === "negocios") && <div className="pb-1.5">{chk("incluirSabado", "Incluir sábados")}</div>}
           {c.estilo === "professor" && num("presencaPorMes", 0, 4, "Presenças por mês")}
           {c.estilo === "professor" && num("notasPorBim", 0, 4, "Notas por bimestre")}
           {(dia || joy) && num("horaIni", 0, 12, "Começa às (h)")}
