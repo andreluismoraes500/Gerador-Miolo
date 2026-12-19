@@ -12,6 +12,9 @@ export const ESTILOS = {
   agendamento: { nome: "Agendamento datado A5 (azul)", cor: "#2f6fb5", semana: 1 },
   aurora: { nome: "Aurora (foco, manhã/tarde/noite, bem-estar)", cor: "#5f8f7e", semana: 1 },
   professor: { nome: "Professor (aulas, turmas, lembretes e correções)", cor: "#c4493f", semana: 1 },
+  estudante: { nome: "Estudante (metas, matérias, revisão e simulados)", cor: "#5b5bd6", semana: 1 },
+  bemestar: { nome: "Bem-estar (hábitos, humor e autocuidado)", cor: "#8e6bb8", semana: 1 },
+  negocios: { nome: "Negócios (metas, clientes, caixa e conteúdo)", cor: "#0e6b6b", semana: 1 },
   executiva: { nome: "Executiva (6h–22h, mini calendário, Notas e Importante)", cor: "#0f4a8f", semana: 1 },
 };
 
@@ -24,6 +27,9 @@ export const MODELOS_PRONTOS = [
   { id: "executiva", nome: "Executiva azul 1dpp", desc: "Segunda a sexta 1 dia por página, sáb. e dom. juntos, 6h–22h, estação, semana, mini calendário, Notas e Importante", cfg: { estilo: "executiva", cor: "#0f4a8f", semanaComeca: 1, diasPorPagina: 1, horaIni: 6, horaFim: 22, fimSemanaJunto: true, gradeMensal: true, mesesContinuos: false, anotacoesMes: false, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
   { id: "aurora", nome: "Aurora sálvia", desc: "Foco do dia, manhã/tarde/noite, água, humor e gratidão. 1 ou 2 dias por página nos ajustes", cfg: { estilo: "aurora", cor: "#5f8f7e", semanaComeca: 1, diasPorPagina: 1, mesesContinuos: false, anotacoesMes: false, gradeMensal: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
   { id: "professor", nome: "Professor maçã", desc: "Aulas, lembretes, correções, presença, notas, horário e dias letivos. 1 ou 2 dias por página nos ajustes", cfg: { estilo: "professor", cor: "#c4493f", semanaComeca: 1, diasPorPagina: 2, incluirSabado: false, presencaPorMes: 1, notasPorBim: 1, gradeMensal: true, extrasPlanner: false, anotacoesMes: false, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
+  { id: "estudante", nome: "Estudante índigo", desc: "Metas do ano, matérias, provas, dia com blocos de estudo e pomodoros, revisão espaçada e simulados. 1 ou 2 dias por página nos ajustes", cfg: { estilo: "estudante", cor: "#5b5bd6", semanaComeca: 1, diasPorPagina: 1, mesesContinuos: false, anotacoesMes: false, gradeMensal: true, extrasPlanner: false, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
+  { id: "bemestar", nome: "Bem-estar lilás", desc: "Intenções, roda da vida, humor do ano, hábitos do mês e dia com humor, água, sono e gratidão. 1 ou 2 dias por página nos ajustes", cfg: { estilo: "bemestar", cor: "#8e6bb8", semanaComeca: 1, diasPorPagina: 1, mesesContinuos: false, anotacoesMes: false, gradeMensal: true, extrasPlanner: false, calendarios: 2, planejamentoAnual: false, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
+  { id: "negocios", nome: "Negócios petróleo", desc: "Visão do negócio, metas trimestrais, fluxo de caixa, calendário de conteúdo e dia com prioridades e clientes. 1 ou 2 dias por página nos ajustes", cfg: { estilo: "negocios", cor: "#0e6b6b", semanaComeca: 1, diasPorPagina: 1, incluirSabado: true, mesesContinuos: false, anotacoesMes: false, gradeMensal: true, extrasPlanner: false, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
 ];
 
 const UN = ["", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze", "treze", "catorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"];
@@ -233,6 +239,45 @@ function montarPaginasAnualBase(cfg) {
       if (bim >= 0) for (let k = 0; k < (cfg.notasPorBim ?? 1); k += 1) p.push({ tipo: "profNotas", bim, n: k });
       if (cfg.anotacoesMes && m < 11) p.push({ tipo: "anotacoes" });
     }
+  } else if (estilo === "estudante") {
+    const porPag = cfg.diasPorPagina === 2 ? 2 : 1;
+    p.push({ tipo: "estMetas" }, { tipo: "estMaterias" }, { tipo: "estProvas" });
+    for (let m = 0; m < 12; m += 1) {
+      if (cfg.gradeMensal) p.push({ tipo: "mesEst", mes: m });
+      p.push({ tipo: "estRevisao", mes: m });
+      const dias = [];
+      for (let d = 1; d <= diasDoMes(ano, m); d += 1) dias.push(new Date(ano, m, d).getTime());
+      for (let k = 0; k < dias.length; k += porPag) p.push({ tipo: "diaEst", dias: dias.slice(k, k + porPag) });
+      if (m % 3 === 2) p.push({ tipo: "estSimulados", n: m });
+      if (cfg.anotacoesMes && m < 11) p.push({ tipo: "anotacoes" });
+    }
+  } else if (estilo === "bemestar") {
+    const porPag = cfg.diasPorPagina === 2 ? 2 : 1;
+    p.push({ tipo: "bemIntencao" }, { tipo: "roda" }, { tipo: "bemPixels" });
+    for (let m = 0; m < 12; m += 1) {
+      if (cfg.gradeMensal) p.push({ tipo: "mesBem", mes: m });
+      p.push({ tipo: "bemHabitos", mes: m });
+      const dias = [];
+      for (let d = 1; d <= diasDoMes(ano, m); d += 1) dias.push(new Date(ano, m, d).getTime());
+      for (let k = 0; k < dias.length; k += porPag) p.push({ tipo: "diaBem", dias: dias.slice(k, k + porPag) });
+      if (cfg.anotacoesMes && m < 11) p.push({ tipo: "anotacoes" });
+    }
+  } else if (estilo === "negocios") {
+    const porPag = cfg.diasPorPagina === 2 ? 2 : 1;
+    p.push({ tipo: "negVisao" });
+    for (let m = 0; m < 12; m += 1) {
+      if (m % 3 === 0) p.push({ tipo: "negOKR", tri: m / 3 });
+      if (cfg.gradeMensal) p.push({ tipo: "mesNeg", mes: m });
+      p.push({ tipo: "negFluxo", mes: m }, { tipo: "negConteudo", mes: m });
+      const dias = [];
+      for (let d = 1; d <= diasDoMes(ano, m); d += 1) {
+        const dt = new Date(ano, m, d);
+        if (dt.getDay() === 0 || (dt.getDay() === 6 && !cfg.incluirSabado)) continue;
+        dias.push(dt.getTime());
+      }
+      for (let k = 0; k < dias.length; k += porPag) p.push({ tipo: "diaNeg", dias: dias.slice(k, k + porPag) });
+      if (cfg.anotacoesMes && m < 11) p.push({ tipo: "anotacoes" });
+    }
   } else if (estilo === "executiva") {
     for (let m = 0; m < 12; m += 1) {
       if (cfg.gradeMensal) p.push({ tipo: "exMes", mes: m });
@@ -284,7 +329,7 @@ function montarPaginasAnualBase(cfg) {
   return p;
 }
 
-const TIPOS_DIA = new Set(["dia", "diaJoy", "agDia", "diaLinhas", "diaExec", "diaAurora", "diaProf", "semanaA", "semanaB"]);
+const TIPOS_DIA = new Set(["dia", "diaJoy", "agDia", "diaLinhas", "diaExec", "diaAurora", "diaProf", "diaEst", "diaBem", "diaNeg", "semanaA", "semanaB"]);
 // Lista de páginas + (opcional) o número da mensagem bíblica de cada página.
 export function montarPaginasAnual(cfg) {
   const p = montarPaginasAnualBase(cfg);

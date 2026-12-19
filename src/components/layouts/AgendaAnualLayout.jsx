@@ -123,8 +123,8 @@ function Capa({ cfg, props }) {
         <div style={{ position: "absolute", left: "12mm", right: "12mm", top: "98mm", textAlign: alin, transform: `translate(${cc.x}mm, ${cc.y}mm)` }}>
           {logo && <div style={{ display: "flex", justifyContent: alin === "left" ? "flex-start" : alin === "right" ? "flex-end" : "center", marginBottom: "6mm" }}><Logo src={logo} /></div>}
           <div style={{ fontFamily: fam || cfg.fonteTitulo, fontSize: fs("30mm"), lineHeight: 1, color: "#2a2a35", zoom: cc.tamAno / 100 }}>{cfg.ano}</div>
-          <div style={{ fontFamily: fam, fontSize: fs("7mm"), letterSpacing: "2.5mm", color: cc.corNome || "#2a2a35", marginTop: "5mm", zoom: cc.tamNome / 100 }}>{(capaNome || (cfg.estilo === "professor" ? "AGENDA DO PROFESSOR" : cfg.estilo === "planner" ? "PLANNER" : cfg.estilo === "agendamento" ? "AGENDAMENTOS" : "AGENDA")).toUpperCase()}</div>
-          <div style={{ fontFamily: fam, fontSize: fs("3.4mm"), color: "#555", marginTop: `${3 + cc.espaco}mm`, letterSpacing: "0.6mm", zoom: cc.tamFrase / 100 }}>{capaFrase || (cfg.estilo === "joy" || cfg.estilo === "agendamento" ? anoPorExtenso(cfg.ano) : cfg.estilo === "professor" ? "PLANEJAMENTO DO PROFESSOR" : cfg.estilo === "aurora" ? "UM DIA DE CADA VEZ" : cfg.estilo === "executiva" ? "EXECUTIVA · 6H ÀS 22H" : cfg.estilo === "classica" ? "COM HORÁRIO" : cfg.estilo === "pop" ? "POP COLOR" : "DATADO · SEMANAL E MENSAL")}</div>
+          <div style={{ fontFamily: fam, fontSize: fs("7mm"), letterSpacing: "2.5mm", color: cc.corNome || "#2a2a35", marginTop: "5mm", zoom: cc.tamNome / 100 }}>{(capaNome || (cfg.estilo === "professor" ? "AGENDA DO PROFESSOR" : cfg.estilo === "estudante" ? "AGENDA DO ESTUDANTE" : cfg.estilo === "bemestar" ? "DIÁRIO DE BEM-ESTAR" : cfg.estilo === "negocios" ? "PLANNER DE NEGÓCIOS" : cfg.estilo === "planner" ? "PLANNER" : cfg.estilo === "agendamento" ? "AGENDAMENTOS" : "AGENDA")).toUpperCase()}</div>
+          <div style={{ fontFamily: fam, fontSize: fs("3.4mm"), color: "#555", marginTop: `${3 + cc.espaco}mm`, letterSpacing: "0.6mm", zoom: cc.tamFrase / 100 }}>{capaFrase || (cfg.estilo === "joy" || cfg.estilo === "agendamento" ? anoPorExtenso(cfg.ano) : cfg.estilo === "professor" ? "PLANEJAMENTO DO PROFESSOR" : cfg.estilo === "estudante" ? "ESTUDE COM FOCO, CONQUISTE COM CALMA" : cfg.estilo === "bemestar" ? "HÁBITOS · HUMOR · AUTOCUIDADO" : cfg.estilo === "negocios" ? "METAS · CLIENTES · CAIXA · CONTEÚDO" : cfg.estilo === "aurora" ? "UM DIA DE CADA VEZ" : cfg.estilo === "executiva" ? "EXECUTIVA · 6H ÀS 22H" : cfg.estilo === "classica" ? "COM HORÁRIO" : cfg.estilo === "pop" ? "POP COLOR" : "DATADO · SEMANAL E MENSAL")}</div>
         </div>
         <div style={{ position: "absolute", left: "30mm", right: "30mm", bottom: "30mm", textAlign: "center" }}>
           <div style={{ borderBottom: "0.3mm solid #2a2a35", height: "9mm" }} />
@@ -1608,6 +1608,444 @@ function ProfHorario({ cfg, props }) {
   );
 }
 
+/* ====================== Estudante · Bem-estar · Negócios ====================== */
+const EST_AMBAR = "#f2a93b", EST_MENTA = "#3fb68b", BEM_PECHE = "#f4a07a", BEM_VERDE = "#7fb59a", NEG_CORAL = "#ff7a59", NEG_OURO = "#e8b04a";
+const nomeFer = (f) => (typeof f === "string" ? f : f?.nome);
+
+function CabDia({ ms, cfg, compacto, selo, extra }) {
+  const d = new Date(ms), fer = mapaFeriados(d.getFullYear())[`${d.getMonth() + 1}-${d.getDate()}`];
+  const t = compacto ? "14mm" : "19mm";
+  return (
+    <div className="shrink-0" style={{ display: "flex", alignItems: "center", gap: "3.5mm" }}>
+      <div style={{ width: t, height: t, flexShrink: 0, background: cfg.cor, color: "#fff", borderRadius: "3.6mm 3.6mm 3.6mm 0.8mm", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: cfg.fonteTitulo, fontSize: fs(compacto ? "8mm" : "11mm") }}>{dois(d.getDate())}</div>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: fs(compacto ? "3.1mm" : "3.6mm"), letterSpacing: "0.9mm", textTransform: "uppercase", fontWeight: 700 }}>{nomeDia(d.getDay())}</div>
+        <div style={{ fontFamily: cfg.fonteTitulo, fontStyle: "italic", fontSize: fs(compacto ? "5mm" : "6.2mm"), lineHeight: 1.1, color: cfg.cor }}>{MESES_PT[d.getMonth()]} <span style={{ fontStyle: "normal", fontSize: fs("2.9mm"), color: "#6b7280" }}>{d.getFullYear()}</span></div>
+        {fer && <div style={{ fontSize: fs("2.5mm"), color: "#c53a52", fontWeight: 700 }}>★ {nomeFer(fer)}</div>}
+      </div>
+      <div style={{ textAlign: "right", flexShrink: 0 }}>
+        <div style={{ display: "inline-block", background: mix(cfg.cor, 0.85), color: cfg.cor, borderRadius: "5mm", padding: "0.6mm 3mm", fontSize: fs("2.5mm"), fontWeight: 700 }}>{selo || `Semana ${semanaDoAno(d, cfg.semanaComeca)}`}</div>
+        {extra && <div style={{ fontSize: fs("2.3mm"), color: "#6b7280", marginTop: "0.8mm" }}>{extra}</div>}
+      </div>
+    </div>
+  );
+}
+const Fio = ({ cfg }) => <div className="shrink-0" style={{ borderBottom: `0.5mm solid ${cfg.cor}` }} />;
+const Quad = ({ cor, r = "0.7mm", t = "2.6mm" }) => <span style={{ width: t, height: t, borderRadius: r, border: `0.3mm solid ${cor}`, display: "inline-block", flexShrink: 0 }} />;
+// Caixinha com título colorido e linhas pontilhadas (check = bolinha no início da linha)
+function Caixinha({ titulo, cor, fundo, linhas, check, h, flex = true, cfg }) {
+  return (
+    <div className="flex flex-col" style={{ flex: flex ? 1 : "none", minWidth: 0, height: h, background: fundo || mix(cor, 0.93), borderRadius: "1.5mm 1.5mm 3mm 1.5mm", borderTop: `1.1mm solid ${cor}`, padding: "1.2mm 3mm 0.8mm" }}>
+      <AuRotulo cor={cor}>{titulo}</AuRotulo>
+      {Array.from({ length: linhas }).map((_, i) => (
+        <div key={i} style={{ flex: 1, minHeight: "3.6mm", display: "flex", alignItems: "flex-end", gap: "1.8mm", borderBottom: `0.25mm dotted ${mix(cor, 0.35)}` }}>
+          {check && <span style={{ width: "2.6mm", height: "2.6mm", borderRadius: check === "q" ? "0.7mm" : "50%", border: `0.35mm solid ${cor}`, marginBottom: "0.7mm", flexShrink: 0 }} />}
+        </div>
+      ))}
+    </div>
+  );
+}
+// Tabela de preenchimento: cols = [[título, largura%]]; marca = índice da coluna com caixinha de ✓
+function Tabela({ cfg, cols, linhas, marca = -1, min = "5mm", zebra = true, cab, rodape, primeiraNum }) {
+  const g = cols.map((c) => c[1]).join(" "), linha = mix(cfg.cor, 0.62);
+  return (
+    <div className="flex flex-col flex-1 min-h-0" style={{ border: `0.3mm solid ${mix(cfg.cor, 0.4)}`, borderRadius: "2.5mm", overflow: "hidden" }}>
+      <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: g, background: cab || cfg.cor, color: "#fff", fontSize: fs("2.5mm"), fontWeight: 700 }}>
+        {cols.map(([t], i) => <div key={t + i} style={{ padding: "1mm 1.6mm", textAlign: i === marca ? "center" : "left" }}>{t}</div>)}
+      </div>
+      {Array.from({ length: linhas }).map((_, i) => (
+        <div key={i} className="flex-1" style={{ minHeight: min, display: "grid", gridTemplateColumns: g, borderTop: `0.25mm solid ${linha}`, background: zebra && i % 2 ? mix(cfg.cor, 0.95) : "transparent" }}>
+          {cols.map((c, j) => (
+            <div key={j} style={{ borderLeft: j ? `0.25mm solid ${linha}` : "none", display: "flex", alignItems: "center", justifyContent: j === marca ? "center" : "flex-start", padding: j === 0 && primeiraNum ? "0 1.6mm" : 0, fontSize: fs("2.5mm"), fontWeight: 700, color: cfg.cor }}>
+              {j === marca ? <Quad cor={cfg.cor} /> : j === 0 && primeiraNum ? (typeof primeiraNum === "function" ? primeiraNum(i) : `${i + 1}ª`) : null}
+            </div>
+          ))}
+        </div>
+      ))}
+      {rodape}
+    </div>
+  );
+}
+// Mês genérico: faixa com nome do mês + calendário que ocupa o espaço + área de baixo (rodape)
+function MesNovo({ item, cfg, props, sup, direita, rodape, cor2 }) {
+  const m = item.mes, ano = cfg.ano, cel = celulasMes(ano, m, cfg.semanaComeca), fer = mapaFeriados(ano);
+  const fundo = mix(cfg.cor, 0.9), suave = mix(cfg.cor, 0.95);
+  const cab = Array.from({ length: 7 }, (_, i) => DIAS_PT[(i + cfg.semanaComeca) % 7].slice(0, 3));
+  const feriadosMes = Object.entries(fer).filter(([k]) => Number(k.split("-")[0]) === m + 1).map(([k, v]) => [Number(k.split("-")[1]), nomeFer(v)]).sort((a, b) => a[0] - b[0]);
+  return (
+    <Shell cfg={cfg} props={props} pad="9mm">
+      <div className="flex flex-col flex-1 min-h-0" style={{ gap: "3mm", paddingBottom: "3mm" }}>
+        <div className="shrink-0" style={{ background: fundo, borderRadius: "6mm 6mm 6mm 1.5mm", padding: "5mm 7mm 4.5mm", position: "relative", overflow: "hidden", display: "flex", alignItems: "center", gap: "5mm" }}>
+          <div style={{ position: "absolute", right: "-10mm", top: "-14mm", width: "44mm", height: "44mm", borderRadius: "50%", background: mix(cfg.cor, 0.72), opacity: 0.5 }} />
+          <div style={{ position: "relative", flex: 1 }}>
+            <div style={{ fontSize: fs("3mm"), letterSpacing: "1.2mm", fontWeight: 700 }}>{ano} · {sup}</div>
+            <div style={{ fontFamily: cfg.fonteTitulo, fontStyle: "italic", fontSize: fs("17mm"), lineHeight: 1, color: cfg.cor }}>{MESES_PT[m]}</div>
+          </div>
+          {direita && <div style={{ position: "relative", flexShrink: 0 }}>{direita}</div>}
+        </div>
+        <div className="flex-1 min-h-0 flex flex-col" style={{ gap: "1mm" }}>
+          <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: "1mm", textAlign: "center", fontSize: fs("2.4mm"), letterSpacing: "0.4mm", textTransform: "uppercase", fontWeight: 700, color: cfg.cor }}>{cab.map((c, i) => <span key={i}>{c}</span>)}</div>
+          <div className="flex-1 min-h-0" style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gridTemplateRows: `repeat(${cel.length / 7}, 1fr)`, gap: "1mm" }}>
+            {cel.map((d, i) => {
+              const dow = (i % 7 + cfg.semanaComeca) % 7, f = d && fer[`${m + 1}-${d}`];
+              return (
+                <div key={i} style={{ borderRadius: "2mm", background: !d ? "transparent" : f ? mix(cor2, 0.7) : dow === 0 || dow === 6 ? mix(cfg.cor, 0.85) : suave, border: d ? `0.25mm solid ${mix(cfg.cor, 0.65)}` : "none", padding: "1mm 1.5mm", fontSize: fs("3.2mm"), fontWeight: 700, color: cfg.cor, overflow: "hidden" }}>
+                  {d || ""}{f && <div style={{ fontSize: fs("1.7mm"), fontWeight: 400, color: TXT, lineHeight: 1.15 }}>{nomeFer(f)}</div>}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        {rodape}
+        {feriadosMes.length > 0 && <div className="shrink-0" style={{ fontSize: fs("2.3mm"), color: "#6b7280", textAlign: "center" }}>{feriadosMes.map(([d, nm]) => `${dois(d)} ${nm}`).join("  ·  ")}</div>}
+      </div>
+    </Shell>
+  );
+}
+function CabPagina({ cfg, titulo, sub, cor2 }) {
+  return (
+    <div className="shrink-0" style={{ marginBottom: "3mm", background: mix(cfg.cor, 0.9), borderRadius: "5mm 5mm 5mm 1.2mm", padding: "3.5mm 6mm", position: "relative", overflow: "hidden" }}>
+      <div style={{ position: "absolute", right: "-8mm", top: "-12mm", width: "34mm", height: "34mm", borderRadius: "50%", background: mix(cor2 || cfg.cor, 0.7), opacity: 0.55 }} />
+      <div style={{ position: "relative" }}>
+        <div style={{ fontSize: fs("2.6mm"), letterSpacing: "1mm", fontWeight: 700, textTransform: "uppercase" }}>{sub}</div>
+        <div style={{ fontFamily: cfg.fonteTitulo, fontStyle: "italic", fontSize: fs("10mm"), lineHeight: 1.05, color: cfg.cor }}>{titulo}</div>
+      </div>
+    </div>
+  );
+}
+function PaginaDias({ item, cfg, props, Bloco }) {
+  const dois2 = item.dias.length === 2;
+  return (
+    <Shell cfg={cfg} props={props} pad="9mm">
+      <div className="flex flex-col flex-1 min-h-0" style={{ gap: "3mm", paddingBottom: "3mm" }}>
+        {item.dias.map((ms, i) => (
+          <div key={i} className="flex flex-col flex-1 min-h-0" style={i > 0 ? { borderTop: `0.3mm dashed ${mix(cfg.cor, 0.45)}`, paddingTop: "3mm" } : {}}>
+            <Bloco ms={ms} cfg={cfg} compacto={dois2} />
+          </div>
+        ))}
+      </div>
+    </Shell>
+  );
+}
+
+/* ---------- Estudante ---------- */
+function BlocoEst({ ms, cfg, compacto }) {
+  return (
+    <div className="flex flex-col flex-1 min-h-0" style={{ gap: compacto ? "1.6mm" : "3mm" }}>
+      <CabDia ms={ms} cfg={cfg} compacto={compacto} extra="Meta de estudo: ____ h" />
+      <Fio cfg={cfg} />
+      <div className="shrink-0" style={{ display: "flex", alignItems: "flex-end", gap: "2mm", borderBottom: `0.3mm solid ${mix(cfg.cor, 0.4)}`, height: compacto ? "5mm" : "7mm", fontSize: fs("2.8mm"), fontWeight: 700, color: cfg.cor }}>★ Meta do dia:</div>
+      <Tabela cfg={cfg} cols={[["Matéria", "26%"], ["Conteúdo / tarefa", "44%"], ["Tempo", "15%"], ["✓", "15%"]]} marca={3} linhas={compacto ? 5 : 8} min={compacto ? "4.2mm" : "5.6mm"} />
+      <div className="shrink-0" style={{ display: "flex", alignItems: "center", gap: "2mm", fontSize: fs("2.5mm"), fontWeight: 700, color: cfg.cor }}>
+        Pomodoros {Array.from({ length: 8 }).map((_, i) => <span key={i} style={{ width: compacto ? "3.6mm" : "4.6mm", height: compacto ? "3.6mm" : "4.6mm", borderRadius: "50%", border: `0.35mm solid ${EST_AMBAR}` }} />)}
+        <span style={{ flex: 1 }} />
+        {!compacto && <><span style={{ fontWeight: 400, color: "#6b7280" }}>Foco</span>{[0, 2, 4].map((n) => <AuCara key={n} n={n} cor={cfg.cor} tam="4.4mm" />)}</>}
+      </div>
+      <div className="shrink-0" style={{ display: "flex", gap: "3mm", height: compacto ? "17mm" : "30mm" }}>
+        <Caixinha titulo="Revisar amanhã" cor={EST_AMBAR} linhas={compacto ? 2 : 4} cfg={cfg} />
+        <Caixinha titulo="Dúvidas para perguntar" cor={EST_MENTA} linhas={compacto ? 2 : 4} check="q" cfg={cfg} />
+      </div>
+    </div>
+  );
+}
+function MesEst({ item, cfg, props }) {
+  const meta = (
+    <div style={{ width: "34mm", background: "#fff", borderRadius: "3mm", padding: "2mm 3mm", fontSize: fs("2.3mm"), color: TXT, lineHeight: 1.7 }}>
+      <b style={{ color: cfg.cor, letterSpacing: "0.3mm", textTransform: "uppercase", fontSize: fs("2.2mm") }}>Horas de estudo</b><br />Meta: ______ h<br />Feitas: ______ h
+    </div>
+  );
+  const rodape = (
+    <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3mm", height: "30mm" }}>
+      <Caixinha titulo="Provas e entregas" cor={cfg.cor} linhas={4} cfg={cfg} />
+      <Caixinha titulo="Metas do mês" cor={EST_MENTA} linhas={4} check="q" cfg={cfg} />
+    </div>
+  );
+  return <MesNovo item={item} cfg={cfg} props={props} sup="ESTUDOS" direita={meta} rodape={rodape} cor2={EST_AMBAR} />;
+}
+function EstRevisao({ item, cfg, props }) {
+  return (
+    <Shell cfg={cfg} props={props} pad="9mm">
+      <CabPagina cfg={cfg} cor2={EST_AMBAR} titulo={`Revisão · ${MESES_PT[item.mes]}`} sub={`${cfg.ano} · Revisão espaçada (1 · 7 · 30 dias)`} />
+      <div className="flex-1 min-h-0 flex flex-col" style={{ marginBottom: "3mm" }}>
+        <Tabela cfg={cfg} cols={[["Conteúdo estudado", "38%"], ["Matéria", "20%"], ["Data", "10%"], ["1 dia", "10.5%"], ["7 dias", "10.5%"], ["30 dias", "11%"]]} marca={-1} linhas={24} min="4.4mm"
+          rodape={null} />
+      </div>
+      <div className="shrink-0" style={{ fontSize: fs("2.3mm"), color: "#6b7280", textAlign: "center", paddingBottom: "2mm" }}>Marque a data em que cada revisão foi feita · conteúdos revisados 3 vezes ficam na memória por mais tempo</div>
+    </Shell>
+  );
+}
+function EstSimulados({ item, cfg, props }) {
+  return (
+    <Shell cfg={cfg} props={props} pad="9mm">
+      <CabPagina cfg={cfg} cor2={EST_AMBAR} titulo="Simulados e notas" sub={`${cfg.ano} · Acompanhe sua evolução`} />
+      <div className="flex-1 min-h-0 flex flex-col" style={{ marginBottom: "3mm" }}>
+        <Tabela cfg={cfg} cols={[["Data", "11%"], ["Simulado / prova", "25%"], ["Port.", "9%"], ["Mat.", "9%"], ["Hum.", "9%"], ["Nat.", "9%"], ["Total", "12%"], ["%", "8%"], ["Obs.", "8%"]]} linhas={18} min="6mm" />
+      </div>
+      <div className="shrink-0" style={{ display: "flex", gap: "3mm", height: "30mm", marginBottom: "2mm" }}>
+        <Caixinha titulo="Onde mais errei" cor={EST_AMBAR} linhas={4} cfg={cfg} />
+        <Caixinha titulo="Plano para melhorar" cor={EST_MENTA} linhas={4} check="q" cfg={cfg} />
+      </div>
+    </Shell>
+  );
+}
+function EstMetas({ cfg, props }) {
+  return (
+    <Shell cfg={cfg} props={props} pad="9mm">
+      <CabPagina cfg={cfg} cor2={EST_AMBAR} titulo="Minhas metas do ano" sub={`${cfg.ano} · Onde quero chegar`} />
+      <div className="flex flex-col flex-1 min-h-0" style={{ gap: "3mm", paddingBottom: "3mm" }}>
+        <div className="shrink-0" style={{ display: "flex", gap: "3mm", height: "36mm" }}>
+          <Caixinha titulo="Meu grande objetivo" cor={cfg.cor} linhas={4} cfg={cfg} />
+          <Caixinha titulo="Prova / data-alvo" cor={EST_AMBAR} linhas={4} cfg={cfg} />
+        </div>
+        <Caixinha titulo="Por que eu quero isso?" cor={EST_MENTA} linhas={3} flex={false} h="27mm" cfg={cfg} />
+        <div className="flex-1 min-h-0" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gridTemplateRows: "1fr 1fr", gap: "3mm" }}>
+          {["1º trimestre", "2º trimestre", "3º trimestre", "4º trimestre"].map((t, i) => <Caixinha key={t} titulo={`Metas · ${t}`} cor={[cfg.cor, EST_AMBAR, EST_MENTA, cfg.cor][i]} linhas={4} check="q" cfg={cfg} />)}
+        </div>
+        <Caixinha titulo="Minha rotina ideal de estudos" cor={cfg.cor} linhas={2} flex={false} h="20mm" cfg={cfg} />
+      </div>
+    </Shell>
+  );
+}
+
+/* ---------- Bem-estar ---------- */
+function MiniRoda({ cor, t = "26mm" }) {
+  const n = 8, r0 = 3, R = 22;
+  const pt = (r, a) => [25 + r * Math.sin((a * Math.PI) / 180), 25 - r * Math.cos((a * Math.PI) / 180)];
+  return (
+    <svg viewBox="0 0 50 50" width={t} height={t} style={{ display: "block" }}>
+      {Array.from({ length: 5 }).map((_, k) => <circle key={k} cx="25" cy="25" r={r0 + ((R - r0) * (k + 1)) / 5} fill="none" stroke={mix(cor, 0.35)} strokeWidth="0.35" />)}
+      {Array.from({ length: n }).map((_, k) => { const [x, y] = pt(R, (k * 360) / n); return <line key={k} x1="25" y1="25" x2={x} y2={y} stroke={mix(cor, 0.35)} strokeWidth="0.35" />; })}
+    </svg>
+  );
+}
+function BlocoBem({ ms, cfg, compacto }) {
+  const cor = cfg.cor;
+  const lin = (t, n, c, check) => <Caixinha titulo={t} cor={c} linhas={n} check={check} cfg={cfg} />;
+  return (
+    <div className="flex flex-col flex-1 min-h-0" style={{ gap: compacto ? "1.6mm" : "3mm" }}>
+      <CabDia ms={ms} cfg={cfg} compacto={compacto} extra="Energia ☐☐☐☐☐" />
+      <Fio cfg={cfg} />
+      <div className="shrink-0" style={{ display: "flex", alignItems: "flex-end", gap: "2mm", borderBottom: `0.3mm solid ${mix(cor, 0.4)}`, height: compacto ? "5mm" : "7mm", fontSize: fs("2.8mm"), fontWeight: 700, color: cor }}>✦ Minha intenção de hoje:</div>
+      <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: "1.2fr 1.2fr 1fr", gap: "2.5mm" }}>
+        {[["Humor", <div key="h" style={{ display: "flex", gap: "1.4mm" }}>{[0, 1, 2, 3, 4].map((n) => <AuCara key={n} n={n} cor={cor} tam={compacto ? "4.2mm" : "5mm"} />)}</div>],
+          ["Água", <div key="a" style={{ display: "flex", gap: "0.8mm" }}>{Array.from({ length: 8 }).map((_, i) => <AuGota key={i} cor={BEM_VERDE} tam={compacto ? "3.2mm" : "3.8mm"} />)}</div>],
+          ["Sono", <div key="s" style={{ fontSize: fs("2.6mm"), color: "#6b7280" }}>____ h &nbsp;☆☆☆☆☆</div>]].map(([t, c]) => (
+          <div key={t} style={{ background: mix(cor, 0.93), borderRadius: "2mm", padding: "1.2mm 2.5mm" }}><AuRotulo cor={cor}>{t}</AuRotulo>{c}</div>
+        ))}
+      </div>
+      <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2.5mm" }}>
+        <div style={{ background: mix(BEM_PECHE, 0.88), borderRadius: "2mm", padding: "1.2mm 2.5mm", fontSize: fs("2.6mm"), color: "#6b7280" }}><AuRotulo cor="#c8744b">Movimento</AuRotulo>____ min · tipo: __________</div>
+        <div style={{ background: mix(BEM_VERDE, 0.88), borderRadius: "2mm", padding: "1.2mm 2.5mm", fontSize: fs("2.6mm"), color: "#6b7280" }}><AuRotulo cor="#4a8a70">Alimentação</AuRotulo>☐ café &nbsp;☐ almoço &nbsp;☐ jantar &nbsp;☐ lanches</div>
+      </div>
+      <div className="flex flex-col flex-1 min-h-0" style={{ gap: compacto ? "1.6mm" : "3mm" }}>
+        <div style={{ display: "flex", gap: "3mm", flex: 1.2, minHeight: 0 }}>{lin("Hábitos de hoje", compacto ? 3 : 6, cor, "c")}{lin("Gratidão", compacto ? 3 : 6, BEM_PECHE)}</div>
+        {!compacto && <div style={{ display: "flex", gap: "3mm", flex: 0.8, minHeight: 0 }}>{lin("Um gesto de autocuidado", 3, BEM_VERDE)}{lin("Para soltar / deixar ir", 3, mix(cor, 0.2))}</div>}
+      </div>
+    </div>
+  );
+}
+function MesBem({ item, cfg, props }) {
+  const rodape = (
+    <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", gap: "3mm", height: "32mm", alignItems: "stretch" }}>
+      <Caixinha titulo="Intenção do mês" cor={cfg.cor} linhas={4} cfg={cfg} />
+      <div style={{ textAlign: "center" }}><MiniRoda cor={cfg.cor} t="29mm" /><div style={{ fontSize: fs("2mm"), color: "#6b7280" }}>pinte como se sentiu</div></div>
+      <Caixinha titulo="3 vitórias do mês" cor={BEM_PECHE} linhas={4} check="c" cfg={cfg} />
+    </div>
+  );
+  return <MesNovo item={item} cfg={cfg} props={props} sup="BEM-ESTAR" rodape={rodape} cor2={BEM_PECHE} />;
+}
+function BemHabitos({ item, cfg, props }) {
+  const m = item.mes, n = new Date(cfg.ano, m + 1, 0).getDate(), linha = mix(cfg.cor, 0.7);
+  const g = `22% repeat(${n}, minmax(0, 1fr))`;
+  return (
+    <Shell cfg={cfg} props={props} pad="9mm">
+      <CabPagina cfg={cfg} cor2={BEM_PECHE} titulo={`Hábitos · ${MESES_PT[m]}`} sub={`${cfg.ano} · Marque cada dia cumprido`} />
+      <div className="flex-1 min-h-0 flex flex-col" style={{ border: `0.3mm solid ${mix(cfg.cor, 0.4)}`, borderRadius: "2.5mm", overflow: "hidden", marginBottom: "3mm" }}>
+        <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: g, background: cfg.cor, color: "#fff", fontSize: fs("2.2mm"), fontWeight: 700, alignItems: "center" }}>
+          <div style={{ padding: "1.2mm 2mm" }}>Hábito</div>
+          {Array.from({ length: n }).map((_, i) => <div key={i} style={{ textAlign: "center", lineHeight: 1.05, padding: "0.6mm 0", fontSize: fs("1.8mm"), overflow: "hidden" }}>{i + 1}<div style={{ fontWeight: 400, fontSize: fs("1.5mm"), opacity: 0.85 }}>{INICIAIS[new Date(cfg.ano, m, i + 1).getDay()]}</div></div>)}
+        </div>
+        {Array.from({ length: 14 }).map((_, i) => (
+          <div key={i} className="flex-1" style={{ minHeight: "5mm", display: "grid", gridTemplateColumns: g, borderTop: `0.2mm solid ${linha}`, background: i % 2 ? mix(cfg.cor, 0.95) : "transparent" }}>
+            <div style={{ padding: "0 2mm", display: "flex", alignItems: "center", fontSize: fs("2.2mm"), color: cfg.cor, fontWeight: 700 }}>{i + 1}.</div>
+            {Array.from({ length: n }).map((_, j) => <div key={j} style={{ borderLeft: `0.2mm solid ${mix(cfg.cor, 0.78)}`, display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ width: "2.4mm", height: "2.4mm", borderRadius: "50%", border: `0.25mm solid ${mix(cfg.cor, 0.3)}` }} /></div>)}
+          </div>
+        ))}
+      </div>
+      <div className="shrink-0" style={{ display: "flex", gap: "3mm", height: "21mm", marginBottom: "2mm" }}>
+        <Caixinha titulo="O que funcionou" cor={BEM_VERDE} linhas={3} cfg={cfg} />
+        <Caixinha titulo="O que ajustar no próximo mês" cor={BEM_PECHE} linhas={3} cfg={cfg} />
+      </div>
+    </Shell>
+  );
+}
+function BemPixels({ cfg, props }) {
+  const cores = ["#e8697d", "#f4a07a", "#f2d27a", "#9fcfb3", "#7aa8d8"];
+  return (
+    <Shell cfg={cfg} props={props} pad="9mm">
+      <CabPagina cfg={cfg} cor2={BEM_PECHE} titulo="Meu humor no ano" sub={`${cfg.ano} · Pinte um quadradinho por dia`} />
+      <div className="flex-1 min-h-0 flex flex-col" style={{ marginBottom: "3mm" }}>
+        <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: "6mm repeat(12, 1fr)", gap: "0.8mm", fontSize: fs("2.2mm"), fontWeight: 700, color: cfg.cor, textAlign: "center", marginBottom: "1mm" }}>
+          <span />{MESES_PT.map((mm) => <span key={mm}>{mm.slice(0, 3)}</span>)}
+        </div>
+        <div className="flex-1 min-h-0" style={{ display: "grid", gridTemplateColumns: "6mm repeat(12, 1fr)", gridTemplateRows: "repeat(31, 1fr)", gap: "0.8mm" }}>
+          {Array.from({ length: 31 }).map((_, d) => (
+            <div key={d} style={{ display: "contents" }}>
+              <span style={{ fontSize: fs("1.9mm"), color: "#6b7280", display: "flex", alignItems: "center", justifyContent: "center" }}>{d + 1}</span>
+              {Array.from({ length: 12 }).map((__, m) => <span key={m} style={{ borderRadius: "0.8mm", border: d + 1 <= new Date(cfg.ano, m + 1, 0).getDate() ? `0.25mm solid ${mix(cfg.cor, 0.55)}` : "none", background: d + 1 <= new Date(cfg.ano, m + 1, 0).getDate() ? "transparent" : mix(cfg.cor, 0.9) }} />)}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="shrink-0" style={{ display: "flex", justifyContent: "center", gap: "5mm", fontSize: fs("2.3mm"), color: "#6b7280", paddingBottom: "2mm" }}>
+        {["Muito mal", "Mal", "Neutro", "Bem", "Muito bem"].map((t, i) => <span key={t} style={{ display: "inline-flex", alignItems: "center", gap: "1.4mm" }}><i style={{ width: "3mm", height: "3mm", borderRadius: "0.8mm", background: cores[i] }} />{t}</span>)}
+      </div>
+    </Shell>
+  );
+}
+function BemIntencao({ cfg, props }) {
+  return (
+    <Shell cfg={cfg} props={props} pad="9mm">
+      <CabPagina cfg={cfg} cor2={BEM_PECHE} titulo="Minhas intenções" sub={`${cfg.ano} · Cuidar de mim, um dia de cada vez`} />
+      <div className="flex flex-col flex-1 min-h-0" style={{ gap: "3mm", paddingBottom: "3mm" }}>
+        <div className="shrink-0" style={{ display: "flex", gap: "4mm", alignItems: "center" }}>
+          <div style={{ width: "42mm", height: "42mm", flexShrink: 0, borderRadius: "50%", background: mix(cfg.cor, 0.88), border: `0.5mm dashed ${cfg.cor}`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", fontSize: fs("2.6mm"), color: cfg.cor, fontWeight: 700, letterSpacing: "0.4mm", textTransform: "uppercase" }}>Minha palavra<br />do ano<div style={{ width: "26mm", borderBottom: `0.3mm solid ${cfg.cor}`, height: "8mm" }} /></div>
+          <div style={{ flex: 1, display: "flex", flexDirection: "column", height: "42mm" }}><Caixinha titulo="Meu porquê" cor={BEM_PECHE} linhas={5} cfg={cfg} /></div>
+        </div>
+        <div className="flex-1 min-h-0" style={{ display: "flex", gap: "3mm" }}>
+          <Caixinha titulo="Quero cultivar" cor={BEM_VERDE} linhas={7} check="c" cfg={cfg} />
+          <Caixinha titulo="Quero soltar" cor={BEM_PECHE} linhas={7} cfg={cfg} />
+        </div>
+        <Caixinha titulo="Meus hábitos essenciais (até 6)" cor={cfg.cor} linhas={3} check="c" flex={false} h="26mm" cfg={cfg} />
+      </div>
+    </Shell>
+  );
+}
+
+/* ---------- Negócios ---------- */
+function BlocoNeg({ ms, cfg, compacto }) {
+  const d = new Date(ms), tri = Math.floor(d.getMonth() / 3) + 1;
+  return (
+    <div className="flex flex-col flex-1 min-h-0" style={{ gap: compacto ? "1.6mm" : "3mm" }}>
+      <CabDia ms={ms} cfg={cfg} compacto={compacto} selo={`${tri}º tri · semana ${semanaDoAno(d, cfg.semanaComeca)}`} extra="Entrou R$ ______ · Saiu R$ ______" />
+      <Fio cfg={cfg} />
+      <div className="shrink-0" style={{ background: mix(NEG_CORAL, 0.9), borderRadius: "2.5mm", borderLeft: `1.4mm solid ${NEG_CORAL}`, padding: "1.4mm 3mm" }}>
+        <AuRotulo cor="#d0553a">3 prioridades do dia</AuRotulo>
+        {[1, 2, 3].map((n) => <div key={n} style={{ display: "flex", alignItems: "flex-end", gap: "2mm", height: compacto ? "4.6mm" : "6.4mm", borderBottom: `0.25mm dotted ${mix(NEG_CORAL, 0.4)}` }}><Quad cor={NEG_CORAL} t="3mm" r="50%" /><b style={{ fontSize: fs("2.4mm"), color: "#d0553a" }}>{n}</b></div>)}
+      </div>
+      <Tabela cfg={cfg} cols={[["Hora", "13%"], ["Cliente / contato", "29%"], ["Assunto / serviço", "42%"], ["✓", "16%"]]} marca={3} linhas={compacto ? 4 : 7} min={compacto ? "4.4mm" : "5.8mm"} />
+      <div className="shrink-0" style={{ display: "flex", gap: "3mm", height: compacto ? "17mm" : "29mm" }}>
+        <Caixinha titulo="Ligar / responder" cor={cfg.cor} linhas={compacto ? 2 : 4} check="q" cfg={cfg} />
+        <Caixinha titulo="Ideias e observações" cor={NEG_OURO} linhas={compacto ? 2 : 4} cfg={cfg} />
+      </div>
+    </div>
+  );
+}
+function MesNeg({ item, cfg, props }) {
+  const meta = (
+    <div style={{ width: "40mm", background: "#fff", borderRadius: "3mm", padding: "2mm 3mm", fontSize: fs("2.3mm"), color: TXT, lineHeight: 1.7 }}>
+      <b style={{ color: cfg.cor, letterSpacing: "0.3mm", textTransform: "uppercase", fontSize: fs("2.2mm") }}>Faturamento</b><br />Meta: R$ __________<br />Real: R$ __________
+    </div>
+  );
+  const rodape = (
+    <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3mm", height: "30mm" }}>
+      <Caixinha titulo="Foco do mês" cor={cfg.cor} linhas={4} cfg={cfg} />
+      <Caixinha titulo="Metas e ações" cor={NEG_CORAL} linhas={4} check="q" cfg={cfg} />
+    </div>
+  );
+  return <MesNovo item={item} cfg={cfg} props={props} sup="NEGÓCIOS" direita={meta} rodape={rodape} cor2={NEG_OURO} />;
+}
+function NegFluxo({ item, cfg, props }) {
+  const rodape = (
+    <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: "62% 12.5% 12.5% 13%", background: mix(cfg.cor, 0.85), borderTop: `0.4mm solid ${cfg.cor}`, fontSize: fs("2.6mm"), fontWeight: 700, color: cfg.cor }}>
+      <div style={{ padding: "1.6mm 2mm", textAlign: "right" }}>TOTAIS</div><div style={{ borderLeft: `0.25mm solid ${mix(cfg.cor, 0.5)}` }} /><div style={{ borderLeft: `0.25mm solid ${mix(cfg.cor, 0.5)}` }} /><div style={{ borderLeft: `0.25mm solid ${mix(cfg.cor, 0.5)}` }} />
+    </div>
+  );
+  return (
+    <Shell cfg={cfg} props={props} pad="9mm">
+      <CabPagina cfg={cfg} cor2={NEG_CORAL} titulo={`Fluxo de caixa · ${MESES_PT[item.mes]}`} sub={`${cfg.ano} · Entradas, saídas e saldo`} />
+      <div className="flex-1 min-h-0 flex flex-col" style={{ marginBottom: "3mm" }}>
+        <Tabela cfg={cfg} cols={[["Dia", "9%"], ["Descrição", "37%"], ["Categoria", "16%"], ["Entrada", "12.5%"], ["Saída", "12.5%"], ["Saldo", "13%"]]} linhas={24} min="4.6mm" rodape={rodape} />
+      </div>
+      <div className="shrink-0" style={{ display: "flex", gap: "3mm", height: "21mm", marginBottom: "2mm" }}>
+        <Caixinha titulo="Contas a pagar nesta semana" cor={NEG_CORAL} linhas={3} check="q" cfg={cfg} />
+        <Caixinha titulo="A receber" cor={NEG_OURO} linhas={3} check="q" cfg={cfg} />
+      </div>
+    </Shell>
+  );
+}
+function NegConteudo({ item, cfg, props }) {
+  const m = item.mes, n = new Date(cfg.ano, m + 1, 0).getDate(), g = "9% 16% 41% 17% 17%", linha = mix(cfg.cor, 0.62);
+  return (
+    <Shell cfg={cfg} props={props} pad="9mm">
+      <CabPagina cfg={cfg} cor2={NEG_CORAL} titulo={`Conteúdo · ${MESES_PT[m]}`} sub={`${cfg.ano} · Calendário de postagens`} />
+      <div className="flex-1 min-h-0 flex flex-col" style={{ border: `0.3mm solid ${mix(cfg.cor, 0.4)}`, borderRadius: "2.5mm", overflow: "hidden", marginBottom: "3mm" }}>
+        <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: g, background: cfg.cor, color: "#fff", fontSize: fs("2.4mm"), fontWeight: 700 }}>
+          {["Dia", "Canal", "Tema / pauta", "Formato", "Status"].map((t) => <div key={t} style={{ padding: "1mm 1.6mm" }}>{t}</div>)}
+        </div>
+        {Array.from({ length: n }).map((_, i) => {
+          const w = new Date(cfg.ano, m, i + 1).getDay();
+          return (
+            <div key={i} className="flex-1" style={{ minHeight: "3.4mm", display: "grid", gridTemplateColumns: g, borderTop: `0.2mm solid ${linha}`, background: w === 0 || w === 6 ? mix(cfg.cor, 0.93) : "transparent" }}>
+              <div style={{ padding: "0 1.6mm", display: "flex", alignItems: "center", gap: "1mm", fontSize: fs("2.2mm"), fontWeight: 700, color: cfg.cor }}>{dois(i + 1)}<span style={{ fontWeight: 400, color: "#9aa0aa", fontSize: fs("1.7mm") }}>{INICIAIS[w]}</span></div>
+              {[1, 2, 3, 4].map((j) => <div key={j} style={{ borderLeft: `0.2mm solid ${linha}`, display: "flex", alignItems: "center", justifyContent: j === 4 ? "center" : "flex-start", gap: "1.2mm", padding: j === 4 ? 0 : "0 1mm", fontSize: fs("1.8mm"), color: "#9aa0aa" }}>{j === 4 && <>☐ <span>post</span> ☐ <span>feito</span></>}</div>)}
+            </div>
+          );
+        })}
+      </div>
+    </Shell>
+  );
+}
+function NegOKR({ item, cfg, props }) {
+  const tri = item.tri;
+  return (
+    <Shell cfg={cfg} props={props} pad="9mm">
+      <CabPagina cfg={cfg} cor2={NEG_CORAL} titulo={`Metas · ${tri + 1}º trimestre`} sub={`${cfg.ano} · ${MESES_PT[tri * 3]} a ${MESES_PT[tri * 3 + 2]}`} />
+      <div className="flex flex-col flex-1 min-h-0" style={{ gap: "3mm", paddingBottom: "3mm" }}>
+        <Caixinha titulo="Objetivo do trimestre" cor={cfg.cor} linhas={2} flex={false} h="19mm" cfg={cfg} />
+        <div className="shrink-0" style={{ border: `0.3mm solid ${mix(cfg.cor, 0.4)}`, borderRadius: "2.5mm", overflow: "hidden" }}>
+          <div style={{ background: cfg.cor, color: "#fff", fontSize: fs("2.5mm"), fontWeight: 700, padding: "1.2mm 2mm" }}>Resultados-chave (como vou medir)</div>
+          {[1, 2, 3].map((n) => (
+            <div key={n} style={{ borderTop: `0.25mm solid ${mix(cfg.cor, 0.6)}`, padding: "1.6mm 2mm", display: "flex", alignItems: "center", gap: "2mm" }}>
+              <b style={{ color: NEG_CORAL, fontSize: fs("3.4mm") }}>{n}</b><span style={{ flex: 1, borderBottom: `0.25mm dotted ${mix(cfg.cor, 0.4)}`, height: "6mm" }} />
+              <span style={{ display: "flex", gap: "0.6mm" }}>{Array.from({ length: 10 }).map((_, i) => <i key={i} style={{ width: "3mm", height: "3mm", border: `0.25mm solid ${cfg.cor}`, borderRadius: "0.5mm" }} />)}</span><span style={{ fontSize: fs("2mm"), color: "#6b7280" }}>%</span>
+            </div>
+          ))}
+        </div>
+        <div className="flex-1 min-h-0" style={{ display: "flex", gap: "3mm" }}>
+          <Caixinha titulo="Iniciativas / projetos" cor={NEG_CORAL} linhas={7} check="q" cfg={cfg} />
+          <Caixinha titulo="Riscos e aprendizados" cor={NEG_OURO} linhas={7} cfg={cfg} />
+        </div>
+        <div className="shrink-0" style={{ height: "40mm", display: "flex", flexDirection: "column" }}>
+          <Tabela cfg={cfg} cols={[["Indicador", "34%"], [MESES_PT[tri * 3], "22%"], [MESES_PT[tri * 3 + 1], "22%"], [MESES_PT[tri * 3 + 2], "22%"]]} linhas={4} min="5mm" />
+        </div>
+      </div>
+    </Shell>
+  );
+}
+function NegVisao({ cfg, props }) {
+  return (
+    <Shell cfg={cfg} props={props} pad="9mm">
+      <CabPagina cfg={cfg} cor2={NEG_CORAL} titulo="Visão do negócio" sub={`${cfg.ano} · Para onde estou levando minha empresa`} />
+      <div className="flex flex-col flex-1 min-h-0" style={{ gap: "3mm", paddingBottom: "3mm" }}>
+        <div className="shrink-0" style={{ display: "flex", gap: "3mm", height: "34mm" }}>
+          <Caixinha titulo="Propósito (por que existo)" cor={cfg.cor} linhas={3} cfg={cfg} />
+          <Caixinha titulo="Cliente ideal" cor={NEG_CORAL} linhas={3} cfg={cfg} />
+        </div>
+        <div className="shrink-0" style={{ display: "flex", gap: "3mm", height: "34mm" }}>
+          <Caixinha titulo="Proposta de valor" cor={NEG_OURO} linhas={3} cfg={cfg} />
+          <Caixinha titulo="Diferenciais" cor={cfg.cor} linhas={3} check="q" cfg={cfg} />
+        </div>
+        <div className="flex-1 min-h-0" style={{ display: "flex", gap: "3mm" }}>
+          <Caixinha titulo="Metas do ano" cor={NEG_CORAL} linhas={6} check="q" cfg={cfg} />
+          <Caixinha titulo="3 indicadores que vou acompanhar" cor={cfg.cor} linhas={6} cfg={cfg} />
+        </div>
+        <Caixinha titulo="Meu faturamento ideal no ano: R$" cor={NEG_OURO} linhas={1} flex={false} h="15mm" cfg={cfg} />
+      </div>
+    </Shell>
+  );
+}
+
 export function PaginaAnual({ item, cfg: cfg0, ...props }) {
   const cfg = item.vers != null ? { ...cfg0, _vers: item.vers } : cfg0;
   const c = { cfg, props };
@@ -1628,6 +2066,24 @@ export function PaginaAnual({ item, cfg: cfg0, ...props }) {
     case "profPresenca": return <ProfPresenca item={item} {...c} />;
     case "profNotas": return <ProfNotas item={item} {...c} />;
     case "profHorario": return <ProfHorario {...c} />;
+    case "diaEst": return <PaginaDias item={item} {...c} Bloco={BlocoEst} />;
+    case "mesEst": return <MesEst item={item} {...c} />;
+    case "estRevisao": return <EstRevisao item={item} {...c} />;
+    case "estSimulados": return <EstSimulados item={item} {...c} />;
+    case "estMetas": return <EstMetas {...c} />;
+    case "estMaterias": return <ListaGrade {...c} titulo="Matérias e conteúdos" sub="O que preciso estudar e como" colunas={[["Matéria", "24%"], ["Prioridade", "14%"], ["Horas/sem.", "14%"], ["Material", "28%"], ["Status", "20%"]]} linhas={16} />;
+    case "estProvas": return <ListaGrade {...c} titulo="Calendário de provas" sub="Datas importantes e notas" colunas={[["Data", "14%"], ["Prova / simulado", "34%"], ["Matéria", "22%"], ["Local", "14%"], ["Nota", "16%"]]} linhas={16} />;
+    case "diaBem": return <PaginaDias item={item} {...c} Bloco={BlocoBem} />;
+    case "mesBem": return <MesBem item={item} {...c} />;
+    case "bemHabitos": return <BemHabitos item={item} {...c} />;
+    case "bemPixels": return <BemPixels {...c} />;
+    case "bemIntencao": return <BemIntencao {...c} />;
+    case "diaNeg": return <PaginaDias item={item} {...c} Bloco={BlocoNeg} />;
+    case "mesNeg": return <MesNeg item={item} {...c} />;
+    case "negFluxo": return <NegFluxo item={item} {...c} />;
+    case "negConteudo": return <NegConteudo item={item} {...c} />;
+    case "negOKR": return <NegOKR item={item} {...c} />;
+    case "negVisao": return <NegVisao {...c} />;
     case "profTurmas": return <ListaGrade {...c} titulo="Minhas turmas" sub="Disciplinas, salas e observações" colunas={[["Turma", "16%"], ["Disciplina", "28%"], ["Sala", "12%"], ["Alunos", "12%"], ["Observações", "32%"]]} linhas={14} />;
     case "exMes": return <MesExec item={item} {...c} />;
     case "agFeriados": return <AgFeriados item={item} {...c} />;
