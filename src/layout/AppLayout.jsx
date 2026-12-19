@@ -7,6 +7,7 @@
 // nada se perde ao trocar de rota.
 
 import { cssFonte, fonteCfg } from "../lib/configFonte";
+import { MdLabel } from "react-icons/md";
 import { useEffect, useRef, useState } from "react";
 import { Outlet, NavLink, Link, useNavigate, useLocation } from "react-router-dom";
 import { MdHome, MdPrint, MdGridView, MdTune, MdVisibility, MdReceiptLong, MdFavorite, MdPictureAsPdf, MdBadge, MdRadioButtonChecked, MdCalendarMonth, MdAutoStories, MdLocalOffer, MdSell, MdMenuBook, MdInventory2, MdViewModule, MdExpandMore, MdQrCode2, MdPin } from "react-icons/md";
@@ -38,6 +39,7 @@ const NAV_ITEMS = [
   { to: "/cartazes", label: "Cartazes", icon: MdLocalOffer },
   { to: "/encarte", label: "Encarte", icon: MdViewModule },
   { to: "/adesivos", label: "Adesivos", icon: MdSell },
+  { to: "/etiquetas", label: "Etiquetas escolares", icon: MdLabel },
   { to: "/capas", label: "Capas", icon: MdMenuBook },
   { to: "/embalagens", label: "Embalagens", icon: MdInventory2 },
   { to: "/sobre", label: "Sobre", icon: MdFavorite },
@@ -47,7 +49,7 @@ const NAV_ITEMS = [
 const GRUPOS = [
   { id: "inicio", nome: "Início", icon: MdHome, itens: ["/"] },
   { id: "agenda", nome: "Agenda", icon: MdAutoStories, itens: ["/templates", "/config", "/preview", "/calendarios", "/mockup-catalogo"] },
-  { id: "papelaria", nome: "Papelaria", icon: MdMenuBook, itens: ["/capas", "/cartao-de-visita", "/qr-code", "/bottons", "/adesivos", "/embalagens"] },
+  { id: "papelaria", nome: "Papelaria", icon: MdMenuBook, itens: ["/capas", "/cartao-de-visita", "/qr-code", "/bottons", "/adesivos", "/etiquetas", "/embalagens"] },
   { id: "comercio", nome: "Comércio", icon: MdLocalOffer, itens: ["/talonario", "/cartazes", "/encarte"] },
   { id: "imprimir", nome: "Imprimir PDF", curto: "PDF", icon: MdPictureAsPdf, itens: ["/imprimir-pdf", "/numerar-pdf"] },
   { id: "sobre", nome: "Sobre", icon: MdFavorite, itens: ["/sobre"] },
@@ -122,7 +124,7 @@ export default function AppLayout() {
     return () => st.remove();
   }, [escalaFonte]);
 
-  const rotaPropria = ["/", "/talonario", "/sobre", "/imprimir-pdf", "/numerar-pdf", "/cartao-de-visita", "/bottons", "/calendarios", "/mockup-catalogo", "/qr-code", "/cartazes", "/encarte", "/adesivos", "/capas", "/embalagens"].includes(location.pathname);
+  const rotaPropria = ["/", "/talonario", "/sobre", "/imprimir-pdf", "/numerar-pdf", "/cartao-de-visita", "/bottons", "/calendarios", "/mockup-catalogo", "/qr-code", "/cartazes", "/encarte", "/adesivos", "/etiquetas", "/capas", "/embalagens"].includes(location.pathname);
   const headerRef = useRef(null);
   const mainRef = useRef(null);
 

@@ -17,6 +17,7 @@ import QrCodePage from "./pages/QrCodePage";
 import CartazesPage from "./pages/CartazesPage";
 import EncartePage from "./pages/EncartePage";
 import AdesivosPage from "./pages/AdesivosPage";
+import EtiquetasPage from "./pages/EtiquetasPage";
 import CapasPage from "./pages/CapasPage";
 import EmbalagensPage from "./pages/EmbalagensPage";
 import TemplatesPage from "./pages/TemplatesPage";
@@ -58,6 +59,7 @@ export default function App() {
                 <Route path="cartazes" element={<CartazesPage />} />
                 <Route path="encarte" element={<EncartePage />} />
                 <Route path="adesivos" element={<AdesivosPage />} />
+                <Route path="etiquetas" element={<EtiquetasPage />} />
                 <Route path="capas" element={<CapasPage />} />
                 <Route path="embalagens" element={<EmbalagensPage />} />
                 <Route path="sobre" element={<SobrePage />} />
