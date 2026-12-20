@@ -11,6 +11,8 @@ import OpcoesFonte from "../components/ui/OpcoesFonte";
 import { baixarPdfLeveFolhas, comAviso } from "../lib/pdfDaTela";
 import BarraEditor, { useAbaMobile } from "../components/ui/BarraEditor";
 import { useHistorico } from "../lib/historico";
+import { lerCsv } from "../lib/capas";
+import { MdUploadFile } from "react-icons/md";
 import { PAPEIS } from "../lib/cartaoVisita";
 import { aplicarModelo, cfgDoModelo, EMOJIS_ET, etiquetasCfg, FONTES_ET, FORMAS_ET, GRUPOS_MODELOS, LAYOUTS_ET, layoutFolhaEt, listaItens, MODELOS_ET, PADROES_ET, PALETAS_ET, TAMANHOS_ET } from "../lib/etiquetas";
 
@@ -67,6 +69,20 @@ export default function EtiquetasPage() {
     ler: () => ({ cfg: etiquetasCfg.get(), imgs: {}, stk: [] }),
     aplicar: (pr) => { setFolha(0); etiquetasCfg.set(pr.cfg); },
   };
+  // Importa .csv/.txt: colunas "nome" (ou 1ª coluna), "materia" e "serie"/"turma" (opcionais).
+  const importarCsv = async (f) => {
+    const { rows, cols } = lerCsv(await f.text());
+    const col = (...ns) => ns.find((n) => cols.includes(n));
+    const cn = col("nome", "nomes", "aluno", "aluna", "name") || cols[0], cm = col("materia", "disciplina"), cs = col("serie", "turma", "ano");
+    const linhas = rows.map((r) => [r[cn], cm && r[cm], cs && r[cs]]).filter((l) => l[0]).map((l) => (l[1] || l[2] ? `${l[0]} | ${l[1] || ""} | ${l[2] || ""}` : l[0]));
+    if (!linhas.length) { toast.error("Não encontrei nomes nesse arquivo."); return; }
+    set({ nomes: linhas.join("\n") }); toast.success(`${linhas.length} nomes importados`);
+  };
+  const baixarModelo = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\uFEFFnome;materia;serie\nMaria Souza;Matemática;5º ano B\nJoão Pereira;;5º ano B\n"], { type: "text/csv" }));
+    a.download = "modelo-etiquetas.csv"; a.click();
+  };
   const modelos = MODELOS_ET.filter((m) => grupo === "Todos" || m.grupo === grupo);
 
   return (
@@ -114,6 +130,15 @@ export default function EtiquetasPage() {
             <Campo rotulo="Nomes (um por linha)" dica="Opcional: “Nome | Matéria | Série” para mudar a matéria ou a série de uma linha. Vazio = etiqueta de exemplo.">
               <textarea className={`${entrada} min-h-[110px]`} value={cfg.nomes} onChange={(e) => set({ nomes: e.target.value })} placeholder={"Ana Clara Souza\nPedro Henrique | Matemática\nLívia Rocha | Inglês | 6º ano A"} />
             </Campo>
+            <div className="flex flex-wrap items-center gap-2">
+              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D8CBA8] bg-white text-xs font-semibold cursor-pointer text-[#24344D]">
+                <MdUploadFile /> Enviar arquivo .csv / .txt
+                <input type="file" accept=".csv,.txt,text/csv,text/plain" className="hidden" onChange={(e) => { const f = e.target.files[0]; e.target.value = ""; if (f) importarCsv(f); }} />
+              </label>
+              <button type="button" onClick={baixarModelo} className="text-xs text-[#8B6A1F] underline">Baixar modelo .csv</button>
+              <button type="button" onClick={() => set({ nomes: "" })} className="text-xs text-[#8B1D2C] underline">Limpar</button>
+              <span className="text-[11px] text-[#6B6458]">{cfg.nomes.split("\n").filter((l) => l.trim()).length} nome(s). Colunas: nome, materia, serie (as duas últimas são opcionais).</span>
+            </div>
             <div className="grid grid-cols-2 gap-3">
               <Campo rotulo="Cópias de cada nome"><NumInput min={1} max={500} className={entrada} value={cfg.qtd} onChange={(e) => set({ qtd: Math.max(1, Number(e.target.value) || 1) })} /></Campo>
               <Campo rotulo="Série / turma"><input className={entrada} value={cfg.serie} onChange={(e) => set({ serie: e.target.value })} placeholder="5º ano B" /></Campo>
