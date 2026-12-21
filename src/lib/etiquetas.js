@@ -108,6 +108,7 @@ export const etiquetasCfg = criarStore("etiquetas-cfg", {
   cor1: "#1f5fbf", cor2: "#f6b73c", fundo: "#ffffff", texto: "#14284b",
   fonte: F("Montserrat"), maiusculas: false, borda: 0.6, emoji: "✏️",
   nomes: "", qtd: 12, nomeVazio: false, escola: "", serie: "", materia: "", rotuloMateria: true,
+  pecas: {}, extras: [],
   papel: "a4", margem: 8, espaco: 2, guias: true, orientacao: "auto",
 });
 
@@ -116,13 +117,14 @@ export function aplicarModelo(m) {
   etiquetasCfg.set({
     modelo: m.id, layout: m.layout, forma: m.forma, w: m.w, h: m.h, padrao: m.padrao,
     cor1: p.c1, cor2: p.c2, fundo: p.fundo, texto: p.texto, fonte: m.fonte, emoji: m.emoji,
+    pecas: {},
     ...(m.materia !== undefined ? { materia: m.materia } : {}),
   });
 }
 
 export const cfgDoModelo = (m, base = {}) => {
   const p = paleta(m.pal);
-  return { ...base, layout: m.layout, forma: m.forma, w: m.w, h: m.h, padrao: m.padrao, cor1: p.c1, cor2: p.c2, fundo: p.fundo, texto: p.texto, fonte: m.fonte, emoji: m.emoji, materia: m.materia ?? "", escola: "Escola Sol Nascente", serie: "5º ano B", maiusculas: false, borda: 0.6, nomeVazio: false };
+  return { ...base, pecas: {}, extras: [], layout: m.layout, forma: m.forma, w: m.w, h: m.h, padrao: m.padrao, cor1: p.c1, cor2: p.c2, fundo: p.fundo, texto: p.texto, fonte: m.fonte, emoji: m.emoji, materia: m.materia ?? "", escola: "Escola Sol Nascente", serie: "5º ano B", maiusculas: false, borda: 0.6, nomeVazio: false };
 };
 
 // "Nome | Matéria | Série" por linha; matéria e série são opcionais.
@@ -181,3 +183,6 @@ export function ajustar(txt, W, H, fator = 0.54, linhasMax = 2) {
   const dois = Math.min(H / 2.3, W / (melhor.mx * fator));
   return dois > um ? { size: Math.max(dois, 1.2), linhas: [melhor.l1, melhor.l2] } : { size: Math.max(um, 1.2), linhas: [t] };
 }
+
+export const PECAS_ET = { nome: "Nome", mat: "Matéria / 1ª linha", sub: "Série e escola", esc: "Escola", rotulo: "Texto “Este livro pertence a”", emoji: "Ícone" };
+export const novoIdEt = () => Math.random().toString(36).slice(2, 9);
