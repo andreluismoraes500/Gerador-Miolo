@@ -4,7 +4,8 @@ import Footer from "../Footer";
 import Watermark from "../Watermark";
 import Background from "../Background";
 import { bibliaCfg, PALETAS_BIB } from "../../lib/configBiblia";
-const CAP_POR_LINHA = 25;
+const CAP_POR_LINHA = 20;
+import { MESES, diasDoMes, feriadosDoAno } from "../../lib/configDevocional";
 import { GRUPOS_BIBLIA, livrosBiblia, planoLeitura } from "../../lib/biblia";
 
 /* ---------- ornamentos ---------- */
@@ -37,8 +38,8 @@ function Shell({ children, p, titulo, fonteTitulo, props, semTitulo, sub }) {
       <div className="relative z-10 flex flex-col flex-1 min-h-0" style={{ paddingTop: "9mm", paddingBottom: "20mm" }}>
         {!semTitulo && (
           <div className="text-center shrink-0" style={{ marginBottom: "4mm" }}>
-            <h2 className="leading-none" style={{ fontFamily: fonteTitulo, color: p.titulo, fontSize: "8.5mm" }}>{titulo}</h2>
-            {sub && <p style={{ fontSize: "2.8mm", color: p.linha, opacity: 0.75, marginTop: "1.2mm" }}>{sub}</p>}
+            <h2 className="leading-none" style={{ fontFamily: fonteTitulo, color: p.titulo, fontSize: "11mm" }}>{titulo}</h2>
+            {sub && <p style={{ fontSize: "3.6mm", color: p.linha, opacity: 0.75, marginTop: "1.2mm" }}>{sub}</p>}
             <div className="flex items-center justify-center gap-2" style={{ marginTop: "2mm" }}>
               <span style={{ height: "0.3mm", width: "22mm", background: p.destaque, opacity: 0.5 }} /><Cruz cor={p.destaque} tam="4mm" /><span style={{ height: "0.3mm", width: "22mm", background: p.destaque, opacity: 0.5 }} />
             </div>
@@ -52,7 +53,7 @@ function Shell({ children, p, titulo, fonteTitulo, props, semTitulo, sub }) {
     </div>
   );
 }
-const Banda = ({ p, children, style }) => <div className="shrink-0" style={{ background: p.banda, color: p.titulo, fontWeight: 700, fontSize: "3.1mm", padding: "0.8mm 2mm", borderLeft: `1.2mm solid ${p.destaque}`, borderRadius: "0.6mm", ...style }}>{children}</div>;
+const Banda = ({ p, children, style }) => <div className="shrink-0" style={{ background: p.banda, color: p.titulo, fontWeight: 700, fontSize: "4.5mm", padding: "0.8mm 2mm", borderLeft: `1.2mm solid ${p.destaque}`, borderRadius: "0.6mm", ...style }}>{children}</div>;
 // Linhas de escrita que preenchem todo o espaço disponível
 const Linhas = ({ p, flex = 1, passo = 7, tracejado, minH }) => (
   <div style={{ flex, minHeight: minH || "9mm", backgroundImage: `repeating-linear-gradient(to bottom, transparent 0, transparent ${passo - 0.2}mm, ${p.linha}${tracejado ? "55" : "88"} ${passo - 0.2}mm, ${p.linha}${tracejado ? "55" : "88"} ${passo}mm)` }} />
@@ -61,13 +62,13 @@ const Pontos = ({ p }) => <div style={{ flex: 1, backgroundImage: `radial-gradie
 function Caixa({ p, titulo, flex = 1, children, linhas = true, style, dica }) {
   return (
     <div className="flex flex-col min-h-0" style={{ flex, border: `0.3mm solid ${p.destaque}88`, borderRadius: "1.6mm", overflow: "hidden", ...style }}>
-      {titulo && <div className="shrink-0" style={{ background: p.banda, color: p.titulo, fontWeight: 700, fontSize: "2.9mm", padding: "0.7mm 2mm" }}>{titulo}{dica && <span style={{ fontWeight: 400, opacity: 0.7, fontSize: "2.4mm" }}>  {dica}</span>}</div>}
+      {titulo && <div className="shrink-0" style={{ background: p.banda, color: p.titulo, fontWeight: 700, fontSize: "4.5mm", padding: "0.9mm 2.4mm" }}>{titulo}{dica && <span style={{ fontWeight: 400, opacity: 0.7, fontSize: "3.1mm" }}>  {dica}</span>}</div>}
       <div className="flex flex-col flex-1 min-h-0" style={{ padding: "0 2mm" }}>{children || (linhas && <Linhas p={p} />)}</div>
     </div>
   );
 }
 const Campo = ({ p, rotulo, flex = 1, valor }) => (
-  <div className="flex items-end" style={{ flex, borderBottom: `0.3mm solid ${p.linha}88`, minHeight: "7.5mm", fontSize: "2.8mm", color: p.linha, gap: "1.5mm" }}>
+  <div className="flex items-end" style={{ flex, borderBottom: `0.3mm solid ${p.linha}88`, minHeight: "10.5mm", fontSize: "4.3mm", color: p.linha, gap: "1.5mm" }}>
     <b style={{ color: p.destaque, whiteSpace: "nowrap" }}>{rotulo}</b><span style={{ flex: 1, paddingBottom: "0.6mm" }}>{valor}</span>
   </div>
 );
@@ -79,14 +80,14 @@ function Capa({ cfg, p, ...props }) {
   return (
     <Shell p={p} props={props} semTitulo>
       <div className="flex flex-col flex-1 items-center justify-center text-center" style={{ gap: "6mm" }}>
-        <div style={{ width: "86mm", height: "86mm", borderRadius: "50%", background: p.suave, border: `0.5mm solid ${p.banda}`, display: "grid", placeItems: "center" }}><LivroAberto p={p} tam="62mm" /></div>
+        <div style={{ width: "112mm", height: "112mm", borderRadius: "50%", background: p.suave, border: `0.5mm solid ${p.banda}`, display: "grid", placeItems: "center" }}><LivroAberto p={p} tam="82mm" /></div>
         <div>
-          <h1 style={{ fontFamily: cfg.fonteTitulo, color: p.titulo, fontSize: "17mm", lineHeight: 1.05 }}>{cfg.titulo}</h1>
-          <p style={{ color: p.destaque, fontSize: "4.6mm", letterSpacing: "0.5mm", textTransform: "uppercase", marginTop: "3mm", fontWeight: 700 }}>{cfg.subtitulo}</p>
+          <h1 style={{ fontFamily: cfg.fonteTitulo, color: p.titulo, fontSize: "22.1mm", lineHeight: 1.05 }}>{cfg.titulo}</h1>
+          <p style={{ color: p.destaque, fontSize: "6.0mm", letterSpacing: "0.5mm", textTransform: "uppercase", marginTop: "3mm", fontWeight: 700 }}>{cfg.subtitulo}</p>
         </div>
-        <div className="flex items-center gap-2"><span style={{ height: "0.4mm", width: "26mm", background: p.destaque, opacity: 0.5 }} /><Cruz cor={p.destaque} tam="6mm" /><span style={{ height: "0.4mm", width: "26mm", background: p.destaque, opacity: 0.5 }} /></div>
-        <p style={{ color: p.linha, fontSize: "3.4mm", fontStyle: "italic", maxWidth: "110mm", lineHeight: 1.45 }}>{cfg.frase}</p>
-        <div style={{ width: "90mm", borderBottom: `0.3mm solid ${p.linha}`, marginTop: "4mm", textAlign: "left", fontSize: "3mm", color: p.destaque, fontWeight: 700 }}>Nome:</div>
+        <div className="flex items-center gap-2"><span style={{ height: "0.4mm", width: "34mm", background: p.destaque, opacity: 0.5 }} /><Cruz cor={p.destaque} tam="6mm" /><span style={{ height: "0.4mm", width: "34mm", background: p.destaque, opacity: 0.5 }} /></div>
+        <p style={{ color: p.linha, fontSize: "4.4mm", fontStyle: "italic", maxWidth: "140mm", lineHeight: 1.45 }}>{cfg.frase}</p>
+        <div style={{ width: "115mm", borderBottom: `0.3mm solid ${p.linha}`, marginTop: "4mm", textAlign: "left", fontSize: "3.9mm", color: p.destaque, fontWeight: 700 }}>Nome:</div>
       </div>
     </Shell>
   );
@@ -104,6 +105,35 @@ function Dados({ cfg, p, ...props }) {
     </Shell>
   );
 }
+function MesCal({ ano, mes, p, fer }) {
+  const cel = diasDoMes(ano, mes).slice(0, 42);
+  const set = new Set(fer.filter((f) => f.mes === mes).map((f) => f.dia));
+  const linhas = cel.slice(35).some(Boolean) ? 6 : cel.slice(28).some(Boolean) ? 5 : 4;
+  return (
+    <div className="flex flex-col">
+      <div style={{ background: p.destaque, color: "#fff", fontWeight: 700, fontSize: "4.6mm", padding: "0.8mm 2.5mm", borderRadius: "1mm", textAlign: "center" }}>{MESES[mes]}</div>
+      <div className="grid grid-cols-7 text-center" style={{ fontSize: "3.4mm", fontWeight: 700, marginTop: "1mm" }}>
+        {["D", "S", "T", "Q", "Q", "S", "S"].map((d, i) => <span key={i} style={{ color: i === 0 ? p.destaque : p.linha }}>{d}</span>)}
+      </div>
+      <div className="grid grid-cols-7 text-center" style={{ gridTemplateRows: `repeat(${linhas}, 5.8mm)` }}>
+        {cel.slice(0, linhas * 7).map((d, i) => (
+          <span key={i} style={{ lineHeight: "5.8mm", fontSize: "4mm", color: d && (i % 7 === 0 || set.has(d)) ? p.destaque : p.linha, fontWeight: d && set.has(d) ? 700 : 400, background: d && set.has(d) ? p.banda : "transparent", borderRadius: "1mm" }}>{d || ""}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+function Calendario({ cfg, p, ano, ...props }) {
+  const fer = feriadosDoAno(ano);
+  return (
+    <Shell p={p} props={props} titulo={`Calendário ${ano}`} fonteTitulo={cfg.fonteTitulo}>
+      <div className="grid grid-cols-3 shrink-0" style={{ gap: "3mm 6mm" }}>{MESES.map((_, m) => <MesCal key={m} ano={ano} mes={m} p={p} fer={fer} />)}</div>
+      <div className="flex-1 min-h-0 overflow-hidden" style={{ marginTop: "4mm", borderTop: `0.4mm solid ${p.banda}`, paddingTop: "2mm", display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: "6mm", alignContent: "start", fontSize: "3.3mm", color: p.linha }}>
+        {fer.map((f, i) => <p key={i} style={{ lineHeight: 1.35 }}><b style={{ color: p.destaque }}>{String(f.dia).padStart(2, "0")}/{String(f.mes + 1).padStart(2, "0")}</b> {f.nome}</p>)}
+      </div>
+    </Shell>
+  );
+}
 function Metodo({ cfg, p, ...props }) {
   const passos = [["1", "Orar", "Peça a Deus que abra seu coração e seus olhos antes de ler."], ["2", "Ler e observar", "Leia com calma. O que o texto diz? Quem fala? Para quem? Anote o que chamou atenção."], ["3", "Refletir", "O que isso significa? O que o texto revela sobre Deus e sobre mim?"], ["4", "Aplicar", "O que vou fazer com o que aprendi? Escolha uma atitude para hoje."]];
   const comp = cfg.versao === "completa";
@@ -111,15 +141,15 @@ function Metodo({ cfg, p, ...props }) {
     <Shell p={p} props={props} titulo="Como estudar a Palavra" sub={comp ? "Método em 4 passos (Escritura, Observação, Aplicação, Oração)" : "Um jeito simples em 4 passos"} fonteTitulo={cfg.fonteTitulo}>
       <div className="flex flex-col flex-1 min-h-0" style={{ gap: "3mm" }}>
         {passos.map(([n, t, d]) => (
-          <div key={n} className="flex items-center" style={{ gap: "4mm", background: p.suave, border: `0.3mm solid ${p.banda}`, borderRadius: "2mm", padding: "3mm 4mm", flex: 1 }}>
-            <div className="shrink-0 grid place-items-center" style={{ width: "13mm", height: "13mm", borderRadius: "50%", background: p.destaque, color: "#fff", fontSize: "6.5mm", fontWeight: 700 }}>{n}</div>
-            <div><b style={{ color: p.titulo, fontSize: "4.2mm" }}>{t}</b><p style={{ color: p.linha, fontSize: "3mm", lineHeight: 1.4, marginTop: "0.6mm" }}>{d}</p></div>
+          <div key={n} className="flex items-center" style={{ gap: "4mm", background: p.suave, border: `0.3mm solid ${p.banda}`, borderRadius: "2mm", padding: "4mm 5mm", flex: 1 }}>
+            <div className="shrink-0 grid place-items-center" style={{ width: "17mm", height: "17mm", borderRadius: "50%", background: p.destaque, color: "#fff", fontSize: "8.5mm", fontWeight: 700 }}>{n}</div>
+            <div><b style={{ color: p.titulo, fontSize: "5.5mm" }}>{t}</b><p style={{ color: p.linha, fontSize: "3.9mm", lineHeight: 1.4, marginTop: "0.6mm" }}>{d}</p></div>
           </div>
         ))}
         {comp && (
           <div className="shrink-0" style={{ border: `0.3mm solid ${p.destaque}88`, borderRadius: "2mm", padding: "3mm 4mm" }}>
-            <b style={{ color: p.titulo, fontSize: "3.4mm" }}>Perguntas para qualquer texto</b>
-            <div className="grid grid-cols-3" style={{ gap: "1.5mm 4mm", marginTop: "1.5mm", fontSize: "2.9mm", color: p.linha }}>
+            <b style={{ color: p.titulo, fontSize: "4.4mm" }}>Perguntas para qualquer texto</b>
+            <div className="grid grid-cols-3" style={{ gap: "1.5mm 4mm", marginTop: "1.5mm", fontSize: "3.8mm", color: p.linha }}>
               {["Quem fala? Com quem?", "O que acontece?", "Onde e quando?", "Por que isso foi escrito?", "O que revela sobre Deus?", "O que mudo em mim?"].map((q) => <span key={q}>• {q}</span>)}
             </div>
           </div>
@@ -133,15 +163,15 @@ function Livros({ cfg, p, ...props }) {
   const comp = cfg.versao === "completa";
   return (
     <Shell p={p} props={props} titulo="Livros da Bíblia lidos" sub={`${lv.length} livros. Marque cada um ao terminar.`} fonteTitulo={cfg.fonteTitulo}>
-      <div className="flex-1 min-h-0" style={{ columnCount: 3, columnGap: "4mm", fontSize: "2.8mm", color: p.linha }}>
+      <div className="flex-1 min-h-0" style={{ columnCount: 3, columnGap: "5mm", fontSize: "4.5mm", color: p.linha }}>
         {["AT", "NT"].map((t) => (
           <div key={t}>
-            <div style={{ background: p.destaque, color: "#fff", fontWeight: 700, fontSize: "3mm", padding: "0.8mm 2mm", borderRadius: "0.8mm", margin: "1mm 0", breakInside: "avoid" }}>{t === "AT" ? "ANTIGO TESTAMENTO" : "NOVO TESTAMENTO"}</div>
+            <div style={{ background: p.destaque, color: "#fff", fontWeight: 700, fontSize: "3.9mm", padding: "0.8mm 2mm", borderRadius: "0.8mm", margin: "1mm 0", breakInside: "avoid" }}>{t === "AT" ? "ANTIGO TESTAMENTO" : "NOVO TESTAMENTO"}</div>
             {GRUPOS_BIBLIA.filter((g) => g.t === t).map((g) => (
               <div key={g.id} style={{ breakInside: "avoid", marginBottom: "1.6mm" }}>
-                <Banda p={p} style={{ fontSize: "2.7mm", padding: "0.4mm 1.5mm" }}>{g.nome}</Banda>
+                <Banda p={p} style={{ fontSize: "4.1mm", padding: "0.6mm 1.8mm" }}>{g.nome}</Banda>
                 {lv.filter((l) => l.grupo === g.id).map((l) => (
-                  <div key={l.nome} className="flex items-center" style={{ gap: "1.5mm", height: "3.7mm" }}><Quad p={p} tam="2.6mm" /><span>{l.nome}</span>{comp && <span style={{ marginLeft: "auto", opacity: 0.55, fontSize: "2.3mm" }}>{l.cap}</span>}</div>
+                  <div key={l.nome} className="flex items-center" style={{ gap: "2mm", height: "6.6mm" }}><Quad p={p} tam="4mm" /><span>{l.nome}</span>{comp && <span style={{ marginLeft: "auto", opacity: 0.55, fontSize: "3.0mm" }}>{l.cap}</span>}</div>
                 ))}
               </div>
             ))}
@@ -156,17 +186,17 @@ function Capitulos({ cfg, p, pagina, parte, partes, ...props }) {
     <Shell p={p} props={props} titulo="Capítulos lidos" sub="Pinte cada capítulo ao terminar a leitura" fonteTitulo={cfg.fonteTitulo}>
       <div className="flex flex-col flex-1 min-h-0" style={{ gap: "1mm" }}>
         {pagina.itens.map((it, i) => it.secao ? (
-          <div key={i} className="shrink-0" style={{ background: p.destaque, color: "#fff", fontWeight: 700, fontSize: "3.2mm", padding: "0.8mm 2mm", borderRadius: "0.8mm", marginTop: i ? "1.5mm" : 0 }}>{it.secao.toUpperCase()}</div>
+          <div key={i} className="shrink-0" style={{ background: p.destaque, color: "#fff", fontWeight: 700, fontSize: "4.2mm", padding: "0.8mm 2mm", borderRadius: "0.8mm", marginTop: i ? "1.5mm" : 0 }}>{it.secao.toUpperCase()}</div>
         ) : (
           <div key={i} className="shrink-0">
-            <Banda p={p} style={{ fontSize: "3mm", padding: "0.2mm 1.5mm" }}>{it.livro.nome}</Banda>
+            <Banda p={p} style={{ fontSize: "3.9mm", padding: "0.2mm 1.5mm" }}>{it.livro.nome}</Banda>
             <div className="grid" style={{ gridTemplateColumns: `repeat(${CAP_POR_LINHA}, 1fr)` }}>
-              {Array.from({ length: it.livro.cap }).map((_, c) => <span key={c} className="text-center" style={{ border: `0.25mm solid ${p.linha}99`, height: "5mm", lineHeight: "5mm", fontSize: "2.3mm", color: p.linha, marginRight: "-0.25mm", marginTop: "-0.25mm" }}>{c + 1}</span>)}
+              {Array.from({ length: it.livro.cap }).map((_, c) => <span key={c} className="text-center" style={{ border: `0.25mm solid ${p.linha}99`, height: "8mm", lineHeight: "8mm", fontSize: "3.8mm", color: p.linha, marginRight: "-0.25mm", marginTop: "-0.25mm" }}>{c + 1}</span>)}
             </div>
           </div>
         ))}
       </div>
-      <p className="text-center shrink-0" style={{ fontSize: "2.6mm", color: p.linha, opacity: 0.6 }}>{parte}/{partes}</p>
+      <p className="text-center shrink-0" style={{ fontSize: "3.4mm", color: p.linha, opacity: 0.6 }}>{parte}/{partes}</p>
     </Shell>
   );
 }
@@ -174,10 +204,10 @@ function Plano52({ cfg, p, ...props }) {
   const pl = planoLeitura(cfg.tradicao === "catolica" ? "catolica" : "protestante", 52);
   return (
     <Shell p={p} props={props} titulo="Plano de leitura em 1 ano" sub="A Bíblia inteira em 52 semanas. Leia um pouco a cada dia." fonteTitulo={cfg.fonteTitulo}>
-      <div className="flex-1 min-h-0 grid grid-cols-2" style={{ columnGap: "6mm", gridAutoFlow: "column", gridTemplateRows: "repeat(26, 1fr)", fontSize: "3mm", color: p.linha }}>
+      <div className="flex-1 min-h-0 grid grid-cols-2" style={{ columnGap: "6mm", gridAutoFlow: "column", gridTemplateRows: "repeat(26, 1fr)", fontSize: "5mm", color: p.linha }}>
         {pl.map((r, i) => (
           <div key={i} className="flex items-center" style={{ gap: "2mm", borderBottom: `0.2mm solid ${p.banda}` }}>
-            <b style={{ width: "13mm", color: p.destaque }}>Sem. {i + 1}</b><span style={{ flex: 1 }}>{r}</span><Quad p={p} />
+            <b style={{ width: "23mm", color: p.destaque }}>Sem. {i + 1}</b><span style={{ flex: 1 }}>{r}</span><Quad p={p} tam="4mm" />
           </div>
         ))}
       </div>
@@ -189,10 +219,10 @@ function Plano365({ cfg, p, parte, partes, ...props }) {
   const por = Math.ceil(365 / partes), ini = parte * por, fim = Math.min(365, ini + por);
   return (
     <Shell p={p} props={props} titulo="Plano de leitura: 365 dias" sub={`Dias ${ini + 1} a ${fim} (${parte + 1}/${partes})`} fonteTitulo={cfg.fonteTitulo}>
-      <div className="flex-1 min-h-0 grid grid-cols-3" style={{ columnGap: "4mm", gridAutoFlow: "column", gridTemplateRows: `repeat(${Math.ceil((fim - ini) / 3)}, 1fr)`, fontSize: "2.7mm", color: p.linha }}>
+      <div className="flex-1 min-h-0 grid grid-cols-3" style={{ columnGap: "4mm", gridAutoFlow: "column", gridTemplateRows: `repeat(${Math.ceil((fim - ini) / 3)}, 1fr)`, fontSize: "4.3mm", color: p.linha }}>
         {pl.slice(ini, fim).map((r, i) => (
           <div key={i} className="flex items-center" style={{ gap: "1.5mm", borderBottom: `0.2mm solid ${p.banda}`, whiteSpace: "nowrap" }}>
-            <b style={{ width: "7mm", color: p.destaque }}>{ini + i + 1}</b><span style={{ flex: 1, overflow: "hidden" }}>{r}</span><Quad p={p} tam="2.8mm" />
+            <b style={{ width: "11mm", color: p.destaque }}>{ini + i + 1}</b><span style={{ flex: 1, overflow: "hidden" }}>{r}</span><Quad p={p} tam="2.8mm" />
           </div>
         ))}
       </div>
@@ -240,7 +270,7 @@ function Versiculos({ cfg, p, ...props }) {
       <div className="flex flex-col flex-1 min-h-0" style={{ gap: "2mm" }}>
         {Array.from({ length: 8 }).map((_, i) => (
           <div key={i} className="flex flex-1 min-h-0" style={{ border: `0.3mm solid ${p.destaque}77`, borderRadius: "1.6mm", overflow: "hidden" }}>
-            <div className="shrink-0 flex flex-col justify-between" style={{ width: "34mm", background: p.banda, padding: "1.5mm 2mm", fontSize: "2.6mm", color: p.titulo }}>
+            <div className="shrink-0 flex flex-col justify-between" style={{ width: "44mm", background: p.banda, padding: "1.5mm 2mm", fontSize: "3.4mm", color: p.titulo }}>
               <b>Referência:</b><span style={{ borderBottom: `0.25mm solid ${p.linha}66`, flex: 1 }} />
               <span className="flex items-center" style={{ gap: "1.5mm" }}><Quad p={p} tam="3mm" /> Memorizado</span>
             </div>
@@ -255,11 +285,11 @@ function Oracao({ cfg, p, ...props }) {
   return (
     <Shell p={p} props={props} titulo="Pedidos de oração" fonteTitulo={cfg.fonteTitulo}>
       <div className="flex flex-col flex-1 min-h-0" style={{ border: `0.3mm solid ${p.destaque}88`, borderRadius: "1.6mm", overflow: "hidden" }}>
-        <div className="grid shrink-0" style={{ gridTemplateColumns: "18mm 1fr 27mm 8mm", background: p.destaque, color: "#fff", fontSize: "2.8mm", fontWeight: 700 }}>
+        <div className="grid shrink-0" style={{ gridTemplateColumns: "24mm 1fr 34mm 11mm", background: p.destaque, color: "#fff", fontSize: "3.6mm", fontWeight: 700 }}>
           {["Data", "Pedido", "Respondido em", "✓"].map((t) => <div key={t} style={{ padding: "1.2mm 2mm" }}>{t}</div>)}
         </div>
         {Array.from({ length: 20 }).map((_, i) => (
-          <div key={i} className="grid flex-1" style={{ gridTemplateColumns: "18mm 1fr 27mm 8mm", borderTop: `0.2mm solid ${p.linha}55`, background: i % 2 ? p.suave : "transparent" }}>
+          <div key={i} className="grid flex-1" style={{ gridTemplateColumns: "24mm 1fr 34mm 11mm", borderTop: `0.2mm solid ${p.linha}55`, background: i % 2 ? p.suave : "transparent" }}>
             <span /><span style={{ borderLeft: `0.2mm solid ${p.linha}44` }} /><span style={{ borderLeft: `0.2mm solid ${p.linha}44` }} /><span className="grid place-items-center" style={{ borderLeft: `0.2mm solid ${p.linha}44` }}><Quad p={p} tam="3mm" /></span>
           </div>
         ))}
@@ -275,7 +305,7 @@ function OracaoACTS({ cfg, p, ...props }) {
       <div className="flex flex-col flex-1 min-h-0" style={{ gap: "2.5mm", marginTop: "2mm" }}>
         {q.map(([l, t, d]) => (
           <div key={l} className="flex flex-1 min-h-0" style={{ gap: "2mm" }}>
-            <div className="shrink-0 grid place-items-center" style={{ width: "12mm", borderRadius: "1.6mm", background: p.destaque, color: "#fff", fontSize: "8mm", fontWeight: 700, fontFamily: cfg.fonteTitulo }}>{l}</div>
+            <div className="shrink-0 grid place-items-center" style={{ width: "16mm", borderRadius: "1.6mm", background: p.destaque, color: "#fff", fontSize: "10.4mm", fontWeight: 700, fontFamily: cfg.fonteTitulo }}>{l}</div>
             <Caixa p={p} titulo={t} dica={d} flex={1} />
           </div>
         ))}
@@ -287,11 +317,11 @@ function Promessas({ cfg, p, ...props }) {
   return (
     <Shell p={p} props={props} titulo="Promessas de Deus" sub="Anote as promessas que encontrou e marque quando as viu cumpridas" fonteTitulo={cfg.fonteTitulo}>
       <div className="flex flex-col flex-1 min-h-0" style={{ border: `0.3mm solid ${p.destaque}88`, borderRadius: "1.6mm", overflow: "hidden" }}>
-        <div className="grid shrink-0" style={{ gridTemplateColumns: "1fr 28mm 18mm 8mm", background: p.destaque, color: "#fff", fontSize: "2.8mm", fontWeight: 700 }}>
+        <div className="grid shrink-0" style={{ gridTemplateColumns: "1fr 36mm 24mm 11mm", background: p.destaque, color: "#fff", fontSize: "3.6mm", fontWeight: 700 }}>
           {["Promessa", "Referência", "Data", "✓"].map((t) => <div key={t} style={{ padding: "1.2mm 2mm" }}>{t}</div>)}
         </div>
         {Array.from({ length: 16 }).map((_, i) => (
-          <div key={i} className="grid flex-1" style={{ gridTemplateColumns: "1fr 28mm 18mm 8mm", borderTop: `0.2mm solid ${p.linha}55`, background: i % 2 ? p.suave : "transparent" }}>
+          <div key={i} className="grid flex-1" style={{ gridTemplateColumns: "1fr 36mm 24mm 11mm", borderTop: `0.2mm solid ${p.linha}55`, background: i % 2 ? p.suave : "transparent" }}>
             <span /><span style={{ borderLeft: `0.2mm solid ${p.linha}44` }} /><span style={{ borderLeft: `0.2mm solid ${p.linha}44` }} /><span className="grid place-items-center" style={{ borderLeft: `0.2mm solid ${p.linha}44` }}><Quad p={p} tam="3mm" /></span>
           </div>
         ))}
@@ -358,6 +388,7 @@ export function PaginaBiblia({ item, idx, ...props }) {
   switch (item.tipo) {
     case "capa": return <Capa {...c} />;
     case "dados": return <Dados {...c} />;
+    case "calendario": return <Calendario {...c} ano={item.ano} />;
     case "metodo": return <Metodo {...c} />;
     case "livros": return <Livros {...c} />;
     case "capitulos": return <Capitulos {...c} pagina={item.pagina} parte={item.parte} partes={item.partes} />;

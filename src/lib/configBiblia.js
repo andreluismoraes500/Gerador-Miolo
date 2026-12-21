@@ -3,8 +3,10 @@ import { criarStore } from "./storeSimples";
 import { FONTES_TODAS } from "./fontes";
 import { livrosBiblia } from "./biblia";
 
+const ANO_ATUAL = new Date().getFullYear() + (new Date().getMonth() >= 9 ? 1 : 0);
+
 // Distribui os livros em páginas de "capítulos lidos" (alturas estimadas em mm).
-const CAP_LINHA = 25, ALT_BANDA = 5.5, ALT_LINHA = 5, ALT_GAP = 1.2, ALT_TEST = 7, CAPACIDADE = 134;
+const CAP_LINHA = 20, ALT_BANDA = 9, ALT_LINHA = 8, ALT_GAP = 2, ALT_TEST = 10.5, CAPACIDADE = 200;
 export function paginarCapitulos(tradicao) {
   const lv = livrosBiblia(tradicao);
   const paginas = [];
@@ -35,12 +37,13 @@ export const PALETAS_BIB = {
 export const FONTES_BIB = FONTES_TODAS.map(([v, n]) => ({ v, n }));
 
 export const CONTAGENS = {
-  simplificada: { estudos: 24, versiculos: 2, oracao: 2, anotacoes: 4, promessas: 0, fichasLivro: 0, personagens: 0, sermoes: 0, oracaoACTS: 0 },
-  completa: { estudos: 52, versiculos: 4, oracao: 4, anotacoes: 6, promessas: 2, fichasLivro: 12, personagens: 6, sermoes: 12, oracaoACTS: 4 },
+  simplificada: { anosCalendario: 1, estudos: 24, versiculos: 2, oracao: 2, anotacoes: 4, promessas: 0, fichasLivro: 0, personagens: 0, sermoes: 0, oracaoACTS: 0 },
+  completa: { anosCalendario: 2, estudos: 52, versiculos: 4, oracao: 4, anotacoes: 6, promessas: 2, fichasLivro: 12, personagens: 6, sermoes: 12, oracaoACTS: 4 },
 };
 
 export const bibliaCfg = criarStore("biblia-cfg", {
   versao: "simplificada", // simplificada | completa
+  ano: ANO_ATUAL,
   titulo: "Minha Bíblia",
   subtitulo: "Estudo e leitura",
   frase: "Lâmpada para os meus pés é a tua palavra. (Sl 119:105)",
@@ -63,6 +66,7 @@ export function montarPaginasBiblia(cfg) {
   const comp = cfg.versao === "completa";
   const p = [{ tipo: "capa" }];
   if (cfg.dados) p.push({ tipo: "dados" });
+  for (let i = 0; i < cfg.anosCalendario; i += 1) p.push({ tipo: "calendario", ano: cfg.ano + i });
   if (cfg.metodo) p.push({ tipo: "metodo" });
   if (cfg.livros) {
     p.push({ tipo: "livros" });
