@@ -3,6 +3,7 @@
 import NumInput from "../components/ui/NumInput";
 import { useMemo, useState } from "react";
 import { toast } from "react-hot-toast";
+import EditorLivre from "../components/etiqueta/EditorLivre";
 import Etiqueta from "../components/etiqueta/Etiqueta";
 import BotaoPadrao from "../components/BotaoPadrao";
 import Painel from "../components/ui/Painel";
@@ -44,6 +45,7 @@ export default function EtiquetasPage() {
   const hist = useHistorico(etiquetasCfg);
   const [folha, setFolha] = useState(0);
   const [grupo, setGrupo] = useState("Todos");
+  const [sel, setSel] = useState(null);
 
   const itens = useMemo(() => listaItens(cfg), [cfg.nomes, cfg.qtd, cfg.materia, cfg.serie]);
   const lista = useMemo(() => itens.flatMap((i) => Array.from({ length: i.qtd }, () => i)), [itens]);
@@ -115,7 +117,7 @@ export default function EtiquetasPage() {
                 const c = cfgDoModelo(m, cfg);
                 const z = Math.min(150 / (c.w * MM), 84 / (c.h * MM));
                 return (
-                  <button key={m.id} type="button" onClick={() => { aplicarModelo(m); toast.success(`Modelo “${m.nome}” aplicado`); }} className={`flex flex-col items-center gap-1 rounded-xl border bg-white p-2 hover:border-[#24344D] ${cfg.modelo === m.id ? "border-[#24344D]" : "border-[#E8DFC8]"}`}>
+                  <button key={m.id} type="button" onClick={() => { aplicarModelo(m); setSel(null); toast.success(`Modelo “${m.nome}” aplicado`); }} className={`flex flex-col items-center gap-1 rounded-xl border bg-white p-2 hover:border-[#24344D] ${cfg.modelo === m.id ? "border-[#24344D]" : "border-[#E8DFC8]"}`}>
                     <div style={{ width: 150, height: 84, display: "grid", placeItems: "center", overflow: "hidden" }}>
                       <div style={{ zoom: z }}><Etiqueta cfg={{ ...c, guias: false }} it={{ ...amostra, materia: c.materia }} /></div>
                     </div>
@@ -186,6 +188,10 @@ export default function EtiquetasPage() {
         </Fluxo>
 
         <div className={`pre-fixa flex flex-col gap-4 min-w-0 ${abas.clsVer}`}>
+          <Painel titulo="🖐️ Editor livre: arraste cada detalhe e cole stickers">
+            <EditorLivre cfg={cfg} it={itens[0]} sel={sel} setSel={setSel} />
+          </Painel>
+
           <Painel titulo="📐 Tamanho e folha">
             <BotaoPadrao onClick={() => { etiquetasCfg.resetar(["papel", "margem", "espaco", "guias", "orientacao"]); toast.success("Medidas padrão restauradas"); }} />
             <div className="grid gap-3 sm:grid-cols-3">
