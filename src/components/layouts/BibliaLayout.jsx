@@ -111,13 +111,13 @@ function MesCal({ ano, mes, p, fer }) {
   const linhas = cel.slice(35).some(Boolean) ? 6 : cel.slice(28).some(Boolean) ? 5 : 4;
   return (
     <div className="flex flex-col">
-      <div style={{ background: p.destaque, color: "#fff", fontWeight: 700, fontSize: "4.6mm", padding: "0.8mm 2.5mm", borderRadius: "1mm", textAlign: "center" }}>{MESES[mes]}</div>
+      <div style={{ background: p.destaque, color: "#fff", fontWeight: 700, fontSize: "4.2mm", padding: "0.6mm 2.5mm", borderRadius: "1mm", textAlign: "center" }}>{MESES[mes]}</div>
       <div className="grid grid-cols-7 text-center" style={{ fontSize: "3.4mm", fontWeight: 700, marginTop: "1mm" }}>
         {["D", "S", "T", "Q", "Q", "S", "S"].map((d, i) => <span key={i} style={{ color: i === 0 ? p.destaque : p.linha }}>{d}</span>)}
       </div>
-      <div className="grid grid-cols-7 text-center" style={{ gridTemplateRows: `repeat(${linhas}, 5.8mm)` }}>
+      <div className="grid grid-cols-7 text-center" style={{ gridTemplateRows: `repeat(${linhas}, 5.2mm)` }}>
         {cel.slice(0, linhas * 7).map((d, i) => (
-          <span key={i} style={{ lineHeight: "5.8mm", fontSize: "4mm", color: d && (i % 7 === 0 || set.has(d)) ? p.destaque : p.linha, fontWeight: d && set.has(d) ? 700 : 400, background: d && set.has(d) ? p.banda : "transparent", borderRadius: "1mm" }}>{d || ""}</span>
+          <span key={i} style={{ lineHeight: "5.2mm", fontSize: "3.8mm", color: d && (i % 7 === 0 || set.has(d)) ? p.destaque : p.linha, fontWeight: d && set.has(d) ? 700 : 400, background: d && set.has(d) ? p.banda : "transparent", borderRadius: "1mm" }}>{d || ""}</span>
         ))}
       </div>
     </div>
@@ -128,8 +128,8 @@ function Calendario({ cfg, p, ano, ...props }) {
   return (
     <Shell p={p} props={props} titulo={`Calendário ${ano}`} fonteTitulo={cfg.fonteTitulo}>
       <div className="grid grid-cols-3 shrink-0" style={{ gap: "3mm 6mm" }}>{MESES.map((_, m) => <MesCal key={m} ano={ano} mes={m} p={p} fer={fer} />)}</div>
-      <div className="flex-1 min-h-0 overflow-hidden" style={{ marginTop: "4mm", borderTop: `0.4mm solid ${p.banda}`, paddingTop: "2mm", display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: "6mm", alignContent: "start", fontSize: "3.3mm", color: p.linha }}>
-        {fer.map((f, i) => <p key={i} style={{ lineHeight: 1.35 }}><b style={{ color: p.destaque }}>{String(f.dia).padStart(2, "0")}/{String(f.mes + 1).padStart(2, "0")}</b> {f.nome}</p>)}
+      <div className="shrink-0" style={{ marginTop: "3mm", borderTop: `0.4mm solid ${p.banda}`, paddingTop: "2mm", display: "grid", gridTemplateColumns: "1fr 1fr 1fr", columnGap: "5mm", rowGap: "0.6mm", alignContent: "start", fontSize: "3.1mm", color: p.linha }}>
+        {fer.map((f, i) => <p key={i} style={{ lineHeight: 1.25, margin: 0 }}><b style={{ color: p.destaque }}>{String(f.dia).padStart(2, "0")}/{String(f.mes + 1).padStart(2, "0")}</b> {f.nome}</p>)}
       </div>
     </Shell>
   );
