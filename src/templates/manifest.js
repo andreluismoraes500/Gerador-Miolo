@@ -71,6 +71,7 @@ export const TEMPLATE_MANIFEST = {
   noivas: { nome: "Planner de Noivas", categoria: "criativos" },
   partituras: { nome: "Caderno de Partituras", categoria: "criativos" },
   devocional: { nome: "Diário Devocional", categoria: "criativos" },
+  biblia: { nome: "Bíblia: estudo e leitura (simplificada e completa)", categoria: "criativos" },
   agendaAnual: { nome: "Agenda Anual Completa", categoria: "agendas" },
   plannerDatado: { nome: "Planner Datado (wire-o)", categoria: "agendas" },
 };

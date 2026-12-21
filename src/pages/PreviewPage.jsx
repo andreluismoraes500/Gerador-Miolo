@@ -1,5 +1,6 @@
 // src/pages/PreviewPage.jsx
 import { useEffect, useRef, useState } from "react";
+import BibliaOpcoes from "../components/BibliaOpcoes";
 import { useNavigate, useOutletContext, useLocation } from "react-router-dom";
 import { MdArrowBack, MdDownload, MdPrint } from "react-icons/md";
 import { LadosImpressao, PartiturasOpcoes, PautadoOpcoes, HorarioOpcoes, DevocionalOpcoes, AgendaAnualOpcoes } from "../components/OpcoesImpressao";
@@ -125,6 +126,7 @@ export default function PreviewPage() {
         {((builderMode && modules.some((m) => m.templateKey === "pautado")) || (!builderMode && template === "pautado")) && <PautadoOpcoes />}
         {((builderMode && modules.some((m) => m.templateKey === "diarioHorario")) || (!builderMode && template === "diarioHorario")) && <HorarioOpcoes />}
         {((builderMode && modules.some((m) => m.templateKey === "devocional")) || (!builderMode && template === "devocional")) && <DevocionalOpcoes />}
+        {((builderMode && modules.some((m) => m.templateKey === "biblia")) || (!builderMode && template === "biblia")) && <BibliaOpcoes />}
         {((builderMode && modules.some((m) => m.templateKey === "agendaAnual")) || (!builderMode && template === "agendaAnual")) && <AgendaAnualOpcoes />}
         {((builderMode && modules.some((m) => m.templateKey === "matematica")) || (!builderMode && template === "matematica")) && <MatematicaOpcoes />}
         {((builderMode && modules.some((m) => m.templateKey === "plannerDatado")) || (!builderMode && template === "plannerDatado")) && <AgendaAnualOpcoes fixo />}

@@ -73,6 +73,7 @@ const LOADERS = {
   noivas: () => import("./noivas.jsx"),
   partituras: () => import("./partituras.jsx"),
   devocional: () => import("./devocional.jsx"),
+  biblia: () => import("./biblia.jsx"),
   agendaAnual: () => import("./agendaAnual.jsx"),
   plannerDatado: () => import("./plannerDatado.jsx"),
 };
