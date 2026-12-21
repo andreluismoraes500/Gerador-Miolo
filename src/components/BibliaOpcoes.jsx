@@ -28,6 +28,12 @@ export default function BibliaOpcoes() {
         ))}
       </div>
       <div className="flex flex-wrap items-end gap-3">
+        <label className="flex flex-col gap-1">Ano do calendário
+          <NumInput min={2000} max={2100} value={c.ano} onChange={(e) => set({ ano: Math.max(2000, Math.min(2100, Number(e.target.value) || 2000)) })} className="w-24 border rounded px-2 py-1 text-xs bg-white" />
+        </label>
+        <label className="flex flex-col gap-1">Calendários
+          <select value={c.anosCalendario} onChange={(e) => set({ anosCalendario: Number(e.target.value) })} className="border rounded px-2 py-1 bg-white"><option value={0}>Nenhum</option><option value={1}>Só o ano</option><option value={2}>Ano e o seguinte</option></select>
+        </label>
         <label className="flex flex-col gap-1">Cores
           <select value={c.paleta} onChange={(e) => set({ paleta: e.target.value })} className="border rounded px-2 py-1 bg-white">{Object.entries(PALETAS_BIB).map(([k, v]) => <option key={k} value={k}>{v.nome}</option>)}</select>
         </label>
