@@ -1,6 +1,6 @@
 // Editor livre da etiqueta: arraste cada detalhe (nome, matéria, série, escola, ícone) e cole stickers
 // (emojis, formas, fitas, textos e imagens). O que você fizer vale para todas as etiquetas da folha.
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import { MdAdd, MdDeleteOutline, MdContentCopy, MdUploadFile, MdFlipToFront, MdFlipToBack, MdRestartAlt, MdVisibility, MdVisibilityOff } from "react-icons/md";
 import Etiqueta, { FORMAS_ADORNO } from "./Etiqueta";
@@ -11,9 +11,23 @@ import OpcoesFonte from "../ui/OpcoesFonte";
 
 const MM = 3.7795;
 const entrada = "w-full rounded-lg border border-[#D8CBA8] bg-white px-2 py-1.5 text-sm";
+// Campo numérico que aceita digitar livremente (inclusive "-" e valores parciais) e só aplica números válidos.
+function Num({ valor, min, max, step, onChange }) {
+  const [txt, setTxt] = useState(String(Math.round(valor * 10) / 10));
+  const ref = useRef(null);
+  useEffect(() => { if (document.activeElement !== ref.current) setTxt(String(Math.round(valor * 10) / 10)); }, [valor]);
+  return (
+    <input ref={ref} type="text" inputMode="decimal" value={txt} className="w-16 rounded-lg border border-[#D8CBA8] bg-white px-1.5 py-0.5 text-center text-xs"
+      onChange={(e) => { setTxt(e.target.value); const n = Number(e.target.value.replace(",", ".")); if (e.target.value.trim() !== "" && Number.isFinite(n)) onChange(Math.min(max, Math.max(min, n))); }}
+      onBlur={() => setTxt(String(Math.round(valor * 10) / 10))}
+      onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); e.stopPropagation(); }} />
+  );
+}
 const Faixa = ({ rotulo, valor, min, max, step = 1, un = "", onChange }) => (
-  <label className="flex flex-col gap-0.5 text-xs text-[#24344D]"><span className="font-semibold">{rotulo}: {Math.round(valor * 10) / 10}{un}</span>
-    <input type="range" min={min} max={max} step={step} value={valor} onChange={(e) => onChange(Number(e.target.value))} /></label>
+  <div className="flex flex-col gap-0.5 text-xs text-[#24344D]">
+    <div className="flex items-center justify-between gap-2"><span className="font-semibold">{rotulo}</span><span className="flex items-center gap-1"><Num valor={valor} min={min} max={max} step={step} onChange={onChange} />{un}</span></div>
+    <input type="range" min={min} max={max} step={step} value={Math.min(max, Math.max(min, valor))} onChange={(e) => onChange(Number(e.target.value))} />
+  </div>
 );
 const Btn = ({ children, ...p }) => <button type="button" {...p} className={`inline-flex items-center gap-1 rounded-lg border border-[#D8CBA8] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#24344D] hover:border-[#24344D] ${p.className || ""}`}>{children}</button>;
 
@@ -112,7 +126,7 @@ export default function EditorLivre({ cfg, it, sel, setSel }) {
           {extra && (
             <>
               <div className="grid grid-cols-2 gap-3">
-                <Faixa rotulo="Tamanho" valor={extra.tam} min={2} max={Math.max(40, Math.round(m * 1.6))} step={0.5} un=" mm" onChange={(v) => updExtra(extra.id, { tam: v })} />
+                <Faixa rotulo="Tamanho" valor={extra.tam} min={1} max={Math.max(40, Math.round(m * 1.6))} step={0.5} un=" mm" onChange={(v) => updExtra(extra.id, { tam: v })} />
                 <Faixa rotulo="Giro" valor={extra.rot || 0} min={-180} max={180} un="°" onChange={(v) => updExtra(extra.id, { rot: v })} />
                 <Faixa rotulo="Opacidade" valor={extra.op ?? 100} min={10} max={100} un="%" onChange={(v) => updExtra(extra.id, { op: v })} />
                 {(extra.tipo === "forma" || extra.tipo === "texto") && <label className="flex flex-col gap-0.5 text-xs font-semibold text-[#24344D]">Cor<input type="color" className="h-8 w-full rounded" value={extra.c || cfg.cor1} onChange={(e) => updExtra(extra.id, { c: e.target.value })} /></label>}
