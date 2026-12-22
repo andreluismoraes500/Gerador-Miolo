@@ -5,6 +5,7 @@
 // pelo botão principal; quem procura outra coisa acha pelo grupo ou digitando.
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { MdExtension } from "react-icons/md";
 import { MdLabel } from "react-icons/md";
 import { Link } from "react-router-dom";
 import {
@@ -31,6 +32,7 @@ const GRUPOS = [
       { to: "/qr-code", label: "QR Code", desc: "Escolha o tipo, personalize e baixe em PNG ou SVG.", icon: MdQrCode2 },
       { to: "/bottons", label: "Bottons", desc: "Várias imagens por folha, com guia circular de corte.", icon: MdRadioButtonChecked },
       { to: "/adesivos", label: "Adesivos", desc: "Redondo, quadrado, oval, selo e coração, vários por página.", icon: MdSell },
+      { to: "/passatempos", label: "Passatempos", desc: "Sudoku em 5 níveis e caça-palavras sorteados na hora, com gabarito.", icon: MdExtension },
       { to: "/etiquetas", label: "Etiquetas escolares", desc: "Mais de 35 modelos para caderno, livro, lápis, marcador e crachá.", icon: MdLabel },
       { to: "/embalagens", label: "Embalagens", desc: "Moldes de sacola, caixas, cone e pirâmide com arte por peça.", icon: MdInventory2 },
     ],
