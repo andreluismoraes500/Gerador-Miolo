@@ -1,3 +1,4 @@
+import { BANCO_PALAVRAS } from "./palavrasBanco.js";
 // Temas de palavras para o caça-palavras (todas sem espaços; acentos aparecem na lista, mas não na grade).
 export const normalizar = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z]/g, "").toUpperCase();
 const T = (id, nome, emoji, txt) => ({ id, nome, emoji, palavras: txt.split(/\s+/).filter(Boolean) });
@@ -23,3 +24,13 @@ export const TEMAS_CACA = [
   T("paises", "Países e lugares", "🌎", "Brasil Argentina Chile Peru Colômbia Uruguai Paraguai Bolívia Equador Venezuela México Canadá Portugal Espanha França Itália Alemanha Inglaterra Japão China Índia Rússia Egito Israel Grécia Austrália Angola Moçambique Suíça Holanda Noruega Suécia Turquia Marrocos Cuba Jamaica Haiti Panamá Irlanda"),
   T("dinossauros", "Dinossauros", "🦖", "Tiranossauro Triceratops Velociraptor Estegossauro Braquiossauro Diplodoco Anquilossauro Espinossauro Pterodáctilo Alossauro Fóssil Jurássico Cretáceo Triássico Extinção Meteoro Ovo Garra Dente Pescoço Cauda Chifre Escama Herbívoro Carnívoro Pegada Esqueleto Paleontólogo Ossos Vulcão Pântano Samambaia Planta"),
 ];
+
+// Temas montados a partir do banco de ~10 mil palavras: cada jogo sorteia palavras diferentes.
+const faixa = (a, b) => BANCO_PALAVRAS.filter((x) => x.length >= a && x.length <= b);
+export const TEMAS_BANCO = [
+  { id: "geral", nome: "Mistura geral · 10 mil palavras", emoji: "🎲", banco: true, minGrade: 0, palavras: BANCO_PALAVRAS },
+  { id: "curtas", nome: "Palavras curtas (4 a 6 letras)", emoji: "🔹", banco: true, minGrade: 0, palavras: faixa(4, 6) },
+  { id: "medias", nome: "Palavras médias (7 a 9 letras)", emoji: "🔷", banco: true, minGrade: 12, palavras: faixa(7, 9) },
+  { id: "longas", nome: "Palavras longas (10 a 13 letras)", emoji: "💠", banco: true, minGrade: 14, palavras: faixa(10, 13) },
+];
+export const TODOS_TEMAS = [...TEMAS_CACA, ...TEMAS_BANCO];

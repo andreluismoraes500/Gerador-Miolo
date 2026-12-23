@@ -1,7 +1,7 @@
 // Configuração e montagem dos jogos da página Passatempos. Tudo é sorteado a partir de uma "semente":
 // trocar a semente gera jogos novos; a mesma semente reproduz exatamente os mesmos jogos.
 import { criarStore } from "./storeSimples";
-import { gerarCaca, gerarSudoku, hash, mulberry32, NIVEIS_CACA, novaSemente, ORDEM_NIVEIS, sortearPalavras, TAM_PADRAO_CACA, TEMAS_CACA } from "./passatempos";
+import { gerarCaca, gerarSudoku, hash, mulberry32, NIVEIS_CACA, novaSemente, ORDEM_NIVEIS, sortearPalavras, TAM_PADRAO_CACA, TEMAS_CACA, TODOS_TEMAS } from "./passatempos";
 
 export const PAPEIS_PA = { a4: { nome: "A4 (210 × 297 mm)", W: 210, H: 297 }, a5: { nome: "A5 (148 × 210 mm)", W: 148, H: 210 }, carta: { nome: "Carta (216 × 279 mm)", W: 216, H: 279 } };
 export const PALETAS_PA = [
@@ -33,8 +33,8 @@ export function montarJogos(cfg) {
     const extras = cfg.extras.split(/[\n,;]+/).map((x) => x.trim()).filter(Boolean);
     for (let i = 0; i < cfg.qtdCaca; i += 1) {
       const seed = seedDe(cfg, "c", i);
-      const tema = cfg.temaCaca === "variado" ? TEMAS_CACA[(hash(`${cfg.semente}|tema`) + i * 7 + (cfg.trocas["c" + i] || 0)) % TEMAS_CACA.length] : TEMAS_CACA.find((t) => t.id === cfg.temaCaca) || TEMAS_CACA[0];
-      const n = cfg.tamCaca || Math.min(22, Math.max(TAM_PADRAO_CACA[cfg.nivelCaca], Math.ceil(cfg.nPalavras * 0.9) + 4));
+      const tema = cfg.temaCaca === "variado" ? TEMAS_CACA[(hash(`${cfg.semente}|tema`) + i * 7 + (cfg.trocas["c" + i] || 0)) % TEMAS_CACA.length] : TODOS_TEMAS.find((t) => t.id === cfg.temaCaca) || TEMAS_CACA[0];
+      const n = cfg.tamCaca || Math.min(22, Math.max(TAM_PADRAO_CACA[cfg.nivelCaca], Math.ceil(cfg.nPalavras * 0.9) + 4, tema.minGrade || 0));
       const palavras = sortearPalavras(tema.id, cfg.nPalavras, extras, seed);
       const g = gerarCaca({ palavras, n, nivel: cfg.nivelCaca, seed });
       cacas.push({ key: `c${i}`, tema, ...g });
@@ -42,4 +42,4 @@ export function montarJogos(cfg) {
   }
   return { sudokus, cacas };
 }
-export { NIVEIS_CACA, TEMAS_CACA };
+export { NIVEIS_CACA, TEMAS_CACA, TODOS_TEMAS };
