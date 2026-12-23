@@ -7,6 +7,15 @@
     <title>Miolos de Agenda — gerador de miolos e talonários</title>
     <meta name="description" content="Gere miolos de agenda, cadernos e talonários personalizáveis e salve em PDF direto do navegador." />
     <meta name="theme-color" content="#24344D" />
+    <script>
+      (function () {
+        try {
+          var e = (JSON.parse(localStorage.getItem("tema-cfg")) || {}).escolha || "papel";
+          if (e === "auto") e = matchMedia("(prefers-color-scheme: dark)").matches ? "noite" : "papel";
+          document.documentElement.setAttribute("data-tema", e);
+        } catch (_) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
