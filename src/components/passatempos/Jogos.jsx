@@ -92,3 +92,55 @@ export function areaFolha(W, H, cfg) {
   const m = 10 * f + 2;
   return { aw: W - 2 * m, ah: H - (7 * f + hdr + 3 * f) - 9 * f, f };
 }
+
+// ---------------------------------------------------------------- palavras cruzadas
+export function Cruzada({ jogo, lado, pal, resposta = false }) {
+  const { linhas, colunas, grade, numeros } = jogo;
+  const cel = Math.min(lado / Math.max(linhas, colunas), 14);
+  return (
+    <div style={{ width: `${cel * colunas}mm`, height: `${cel * linhas}mm`, display: "grid", gridTemplateColumns: `repeat(${colunas}, 1fr)`, gridTemplateRows: `repeat(${linhas}, 1fr)`, boxSizing: "border-box" }}>
+      {grade.flatMap((lin, r) => lin.map((ch, c) => {
+        if (!ch) return <div key={`${r}-${c}`} />;
+        const num = numeros.get(`${r},${c}`);
+        return (
+          <div key={`${r}-${c}`} style={{ position: "relative", display: "grid", placeItems: "center", background: "#fff", border: `0.35mm solid ${pal.c1}`, margin: "-0.175mm", boxSizing: "border-box", fontSize: `${cel * 0.58}mm`, fontWeight: 800, color: pal.c2, lineHeight: 1 }}>
+            {num && <span style={{ position: "absolute", left: "0.35mm", top: "0.1mm", fontSize: `${Math.max(1.8, cel * 0.27)}mm`, fontWeight: 800, color: pal.c1, lineHeight: 1 }}>{num}</span>}
+            {resposta ? ch : ""}
+          </div>
+        );
+      }))}
+    </div>
+  );
+}
+
+export function DicasCruzada({ jogo, pal, f }) {
+  const col = (dir) => jogo.palavras.filter((p) => p.dir === dir).sort((a, b) => a.num - b.num);
+  const Bloco = ({ titulo, itens }) => (
+    <div style={{ minWidth: 0 }}>
+      <div style={{ fontSize: `${3.8 * f}mm`, fontWeight: 900, color: pal.c2, marginBottom: `${1.2 * f}mm`, borderBottom: `0.4mm solid ${pal.c1}`, paddingBottom: "0.5mm" }}>{titulo}</div>
+      {itens.map((p) => (
+        <div key={`${p.dir}${p.num}`} style={{ fontSize: `${3.3 * f}mm`, lineHeight: 1.25, marginBottom: `${0.9 * f}mm`, color: "#1f2937" }}>
+          <b style={{ color: pal.c1 }}>{p.num}.</b> {p.dica} <span style={{ color: "#8a8fa3" }}>({p.resp.length})</span>
+        </div>
+      ))}
+    </div>
+  );
+  return <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: `${6 * f}mm`, width: "100%" }}><Bloco titulo="→ Horizontais" itens={col("H")} /><Bloco titulo="↓ Verticais" itens={col("V")} /></div>;
+}
+
+// Modo "encaixe": sem dicas, só a lista das palavras, agrupadas por tamanho.
+export function ListaEncaixe({ jogo, pal, f }) {
+  const itens = [...jogo.palavras].sort((a, b) => a.resp.length - b.resp.length || a.exibir.localeCompare(b.exibir, "pt"));
+  const grupos = [];
+  itens.forEach((p) => { const g = grupos[grupos.length - 1]; if (g && g.n === p.resp.length) g.v.push(p); else grupos.push({ n: p.resp.length, v: [p] }); });
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: `${2 * f}mm ${4 * f}mm`, width: "100%" }}>
+      {grupos.map((g) => (
+        <div key={g.n} style={{ fontSize: `${3.3 * f}mm`, color: "#1f2937" }}>
+          <div style={{ fontWeight: 900, color: pal.c2, borderBottom: `0.3mm solid ${pal.c1}`, marginBottom: `${0.8 * f}mm` }}>{g.n} letras</div>
+          {g.v.map((p) => <div key={p.resp} style={{ fontWeight: 700, lineHeight: 1.35 }}>{p.exibir.toUpperCase()}</div>)}
+        </div>
+      ))}
+    </div>
+  );
+}
