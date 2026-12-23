@@ -21,6 +21,10 @@ import { animateHeaderIn, animatePageIn } from "../utils/gsapAnimations";
 import ErrorBoundary from "../components/ErrorBoundary";
 import EtapasAgenda from "../components/EtapasAgenda";
 import "../styles/print.css";
+import "../styles/temas.css";
+import "../styles/layout.css";
+import SeletorTema from "../components/SeletorTema";
+import { registrarRecente } from "../lib/recentes";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -53,7 +57,7 @@ const GRUPOS = [
   { id: "agenda", nome: "Agenda", icon: MdAutoStories, itens: ["/templates", "/config", "/preview", "/calendarios", "/mockup-catalogo"] },
   { id: "papelaria", nome: "Papelaria", icon: MdMenuBook, itens: ["/capas", "/cartao-de-visita", "/qr-code", "/bottons", "/adesivos", "/etiquetas", "/passatempos", "/embalagens"] },
   { id: "comercio", nome: "Comércio", icon: MdLocalOffer, itens: ["/talonario", "/cartazes", "/encarte"] },
-  { id: "imprimir", nome: "Imprimir PDF", curto: "PDF", icon: MdPictureAsPdf, itens: ["/imprimir-pdf", "/numerar-pdf"] },
+  { id: "imprimir", nome: "Imprimir PDF", curto: "Imprimir", icon: MdPictureAsPdf, itens: ["/imprimir-pdf", "/numerar-pdf"] },
   { id: "sobre", nome: "Sobre", icon: MdFavorite, itens: ["/sobre"] },
 ];
 const ITEM = Object.fromEntries(NAV_ITEMS.map((n) => [n.to, n]));
@@ -70,11 +74,11 @@ function MenuGrupos() {
     document.addEventListener("keydown", esc);
     return () => { document.removeEventListener("pointerdown", fora); document.removeEventListener("keydown", esc); };
   }, []);
-  const base = "flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 flex-1 min-w-0 px-1 sm:px-4 py-1.5 sm:py-2.5 rounded-lg text-[10px] sm:text-xs leading-tight font-semibold transition-all";
+  const base = "flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 flex-1 min-w-0 px-1 sm:px-3.5 py-1.5 sm:py-2.5 whitespace-nowrap rounded-lg text-[10px] sm:text-xs leading-tight font-semibold transition-all";
   const on = "bg-[#24344D] text-[#F6F1E7] shadow-sm";
   const off = "text-[#6B6458] hover:bg-[#EFE4C8] hover:text-[#24344D]";
   return (
-    <nav ref={raiz} aria-label="Navegação principal" className="order-last xl:order-none w-full max-w-3xl xl:max-w-none xl:w-auto xl:min-w-[720px] mx-auto xl:mx-0 flex items-center gap-1 bg-[#F1EADB] border border-[#D8CBA8] rounded-xl p-1 shadow-inner relative">
+    <nav ref={raiz} aria-label="Navegação principal" className="order-last xl:order-none w-full max-w-3xl xl:max-w-[820px] xl:flex-1 xl:w-auto mx-auto xl:mx-0 flex items-center gap-1 bg-[#F1EADB] border border-[#D8CBA8] rounded-xl p-1 shadow-inner relative">
       {GRUPOS.map((g) => {
         const Icon = g.icon;
         const ativoGrupo = g.itens.includes(location.pathname);
@@ -82,16 +86,16 @@ function MenuGrupos() {
         if (g.itens.length === 1) {
           return (
             <NavLink key={g.id} to={g.itens[0]} title={g.nome} className={({ isActive }) => `${base} ${isActive ? on : off}`}>
-              <Icon className="w-4 h-4 shrink-0" /><span className="truncate max-w-full">{g.curto || g.nome}</span>
+              {({ isActive }) => (<><Icon className="w-4 h-4 shrink-0" /><span className={`whitespace-nowrap ${isActive ? "" : "max-sm:sr-only"}`}>{g.curto || g.nome}</span></>)}
             </NavLink>
           );
         }
         const open = aberto === g.id;
         return (
-          <div key={g.id} className={`relative min-w-0 flex ${g.itens.includes(location.pathname) ? "flex-[1.6]" : "flex-1"}`}>
+          <div key={g.id} className={`relative min-w-0 flex ${g.itens.includes(location.pathname) ? "flex-[1.5] sm:min-w-fit" : "flex-1 sm:min-w-fit"}`}>
             <button type="button" aria-haspopup="menu" aria-expanded={open} onClick={() => setAberto(open ? null : g.id)} className={`${base} w-full ${ativoGrupo ? on : off} ${open && !ativoGrupo ? "bg-[#EFE4C8]" : ""}`} title={g.nome}>
               <Icon className="w-4 h-4 shrink-0" />
-              <span className="flex items-center gap-0.5 max-w-full"><span className="truncate">{atual || g.nome}</span><MdExpandMore className={`w-3.5 h-3.5 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} /></span>
+              <span className="flex items-center gap-0.5 max-w-full"><span className={atual ? "truncate max-w-[9.5rem]" : `whitespace-nowrap ${ativoGrupo ? "" : "max-sm:sr-only"}`}>{atual || g.nome}</span><MdExpandMore className={`w-3.5 h-3.5 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} /></span>
             </button>
             {open && (
               <div role="menu" className="absolute left-0 top-full mt-2 z-50 min-w-[210px] bg-[#FBF8F1] border border-[#D8CBA8] rounded-xl shadow-lg p-1.5 flex flex-col gap-0.5">
@@ -159,6 +163,7 @@ export default function AppLayout() {
   // recalcular as posições dos triggers da página recém-montada.
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    registrarRecente(location.pathname);
 
     const tween = animatePageIn(mainRef.current);
 
@@ -185,17 +190,18 @@ export default function AppLayout() {
   };
 
   return (
-    <div className="min-h-screen print:!bg-none print:!bg-white bg-[#F6F1E7] bg-[radial-gradient(circle_at_top,#FBF8F1_0%,#F1EADB_55%,#EAE1CD_100%)] flex flex-col font-sans text-[#2B2A28]">
-      <Toaster position="bottom-right" />
+    <div className="min-h-screen print:!bg-none print:!bg-white bg-[#F6F1E7] flex flex-col font-sans text-[#2B2A28]" style={{ backgroundImage: "var(--fundo-grad)", backgroundAttachment: "fixed" }}>
+      <Toaster position="bottom-right" toastOptions={{ className: "toast-tema", style: { borderRadius: "14px", fontSize: "13px", fontWeight: 600 } }} />
 
       <header
         ref={headerRef}
         className="sticky top-0 z-40 bg-[#FBF8F1]/90 backdrop-blur-md border-b border-[#D8CBA8] print:hidden"
       >
+        <div aria-hidden="true" className="h-[3px] w-full bg-gradient-to-r from-[var(--acento)] via-[var(--ouro)] to-[var(--destaque)] opacity-90" />
         <div className="max-w-7xl 2xl:max-w-[2100px] mx-auto px-4 sm:px-6 py-2 md:py-3 flex flex-wrap xl:flex-nowrap items-center justify-center gap-x-6 gap-y-2">
           {/* Marca */}
           <Link to="/" aria-label="Ir para o início" className="flex items-center justify-center gap-3 shrink-0">
-            <div className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-[#24344D] shadow-[2px_2px_0_0_#B8933D]">
+            <div className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-[#24344D] shadow-[2px_2px_0_0_var(--ouro)]">
               <span
                 className="text-[#F6F1E7] text-base leading-none"
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
@@ -219,13 +225,15 @@ export default function AppLayout() {
           {/* Navegação entre páginas (agrupada) */}
           <MenuGrupos />
 
+          <SeletorTema />
+
           {/* Ação principal — o Talonário tem seu próprio botão de impressão
               em lote (numeração/marca d'água), então o botão global de PDF
               da agenda fica escondido nessa rota para não confundir. */}
           {!rotaPropria && (
             <button
               onClick={handlePrintClick}
-              className="relative shrink-0 bg-[#8B2E3F] hover:bg-[#7A2837] text-[#FBF8F1] text-xs font-semibold py-2.5 px-4 sm:px-5 rounded-lg flex items-center gap-2 transition-all shadow-[0_2px_0_0_#5E1F2B] hover:shadow-[0_1px_0_0_#5E1F2B] hover:translate-y-px active:translate-y-0.5 active:shadow-none"
+              className="relative shrink-0 bg-[#8B2E3F] hover:bg-[#7A2837] text-[#FBF8F1] text-xs font-semibold py-2.5 px-4 sm:px-5 rounded-lg flex items-center gap-2 transition-all shadow-[0_2px_0_0_var(--dsombra)] hover:shadow-[0_1px_0_0_var(--dsombra)] hover:translate-y-px active:translate-y-0.5 active:shadow-none"
             >
               <MdPrint className="w-4 h-4" />
               <span className="hidden sm:inline">Gerar Impressão / PDF</span>

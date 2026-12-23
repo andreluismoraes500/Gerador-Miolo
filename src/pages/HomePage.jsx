@@ -14,10 +14,11 @@ import {
   MdTouchApp, MdTune, MdDownload, MdLockOutline,
 } from "react-icons/md";
 import { staggerIn } from "../utils/gsapAnimations";
+import { lerRecentes } from "../lib/recentes";
 
 const GRUPOS = [
   {
-    id: "agenda", nome: "Agenda", cor: "#24344D", desc: "Miolos para agendas e cadernos",
+    id: "agenda", nome: "Agenda", cor: "var(--acento)", desc: "Miolos para agendas e cadernos",
     itens: [
       { to: "/templates", label: "Miolo de agenda", desc: "Diário, semanal, mensal, anual e dezenas de modelos prontos.", icon: MdAutoStories, destaque: true },
       { to: "/calendarios", label: "Calendários", desc: "Parede, pôster anual, mesa triangular, ímã e planner de mesa.", icon: MdCalendarMonth },
@@ -25,7 +26,7 @@ const GRUPOS = [
     ],
   },
   {
-    id: "papelaria", nome: "Papelaria", cor: "#8B2E3F", desc: "Capas, cartões e brindes",
+    id: "papelaria", nome: "Papelaria", cor: "var(--dbg)", desc: "Capas, cartões e brindes",
     itens: [
       { to: "/capas", label: "Capas", desc: "Edite direto na tela, mala direta por CSV e molde de corte.", icon: MdMenuBook },
       { to: "/cartao-de-visita", label: "Cartão de visita", desc: "Frente e verso alinhados, com as folhas montadas para duplex.", icon: MdBadge },
@@ -92,7 +93,7 @@ function CartaoFerramenta({ item, cor }) {
       to={item.to}
       className="group relative flex items-start gap-3.5 p-4 rounded-2xl bg-[#FBF8F1] border border-[#D8CBA8] shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-[#24344D] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24344D]"
     >
-      <span className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-[#FBF8F1]" style={{ background: cor }}>
+      <span className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-white shadow-md transition-transform group-hover:scale-105 group-hover:-rotate-3" style={{ background: `linear-gradient(135deg, ${cor}, color-mix(in srgb, ${cor} 70%, #000))` }}>
         <Icon className="w-5 h-5" />
       </span>
       <span className="min-w-0 flex-1">
@@ -110,6 +111,20 @@ function CartaoFerramenta({ item, cor }) {
 export default function HomePage() {
   const [busca, setBusca] = useState("");
   const raiz = useRef(null);
+  const campoBusca = useRef(null);
+  useEffect(() => {
+    const atalho = (e) => {
+      const t = e.target;
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable) return;
+      e.preventDefault(); campoBusca.current?.focus(); campoBusca.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+    };
+    window.addEventListener("keydown", atalho);
+    return () => window.removeEventListener("keydown", atalho);
+  }, []);
+  const recentes = useMemo(() => {
+    const todos = Object.fromEntries(GRUPOS.flatMap((g) => g.itens.map((i) => [i.to, { ...i, cor: g.cor }])));
+    return lerRecentes().map((c) => todos[c]).filter(Boolean).slice(0, 4);
+  }, []);
   useEffect(() => {
     const tween = staggerIn(raiz.current?.children);
     return () => tween?.kill();
@@ -124,7 +139,9 @@ export default function HomePage() {
   return (
     <div ref={raiz} className="max-w-6xl mx-auto px-5 sm:px-6 py-8 sm:py-12 flex flex-col gap-12">
       {/* Hero */}
-      <section className="grid md:grid-cols-[1.15fr_1fr] gap-8 items-center">
+      <section className="relative grid md:grid-cols-[1.15fr_1fr] gap-8 items-center">
+        <div aria-hidden="true" className="pointer-events-none absolute -z-10 -top-16 -left-24 h-72 w-72 rounded-full blur-3xl" style={{ background: "var(--brilho)" }} />
+        <div aria-hidden="true" className="pointer-events-none absolute -z-10 -top-10 right-0 h-80 w-80 rounded-full blur-3xl opacity-60" style={{ background: "color-mix(in srgb, var(--acento) 22%, transparent)" }} />
         <div>
           <span className="inline-block text-[10px] uppercase tracking-[0.2em] font-semibold text-[#8B6A1F] bg-[#EFE4C8] border border-[#DEC98B] px-3 py-1 rounded-full">Gerador de miolos e materiais gráficos</span>
           <h1 className="mt-4 text-4xl sm:text-5xl leading-[1.05] font-semibold tracking-tight text-[#24344D]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
@@ -145,6 +162,24 @@ export default function HomePage() {
         </div>
         <FolhasHero />
       </section>
+
+      {recentes.length > 0 && (
+        <section aria-labelledby="recentes" className="-mt-4">
+          <h2 id="recentes" className="text-xs uppercase tracking-[0.18em] font-bold text-[#8B6A1F] mb-3">Continue de onde parou</h2>
+          <div className="flex flex-wrap gap-2">
+            {recentes.map((r) => {
+              const Icon = r.icon;
+              return (
+                <Link key={r.to} to={r.to} className="group inline-flex items-center gap-2.5 rounded-full border border-[#D8CBA8] bg-[#FBF8F1] py-1.5 pl-1.5 pr-4 text-sm font-semibold text-[#24344D] shadow-sm hover:-translate-y-0.5 hover:border-[#24344D] hover:shadow-md transition-all">
+                  <span className="grid h-8 w-8 place-items-center rounded-full text-white" style={{ background: r.cor }}><Icon className="h-4 w-4" /></span>
+                  {r.label}
+                  <MdArrowForward className="h-3.5 w-3.5 text-[#B8933D] transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* Como funciona */}
       <section aria-labelledby="como-funciona">
@@ -179,7 +214,7 @@ export default function HomePage() {
             <span className="sr-only">Buscar ferramenta</span>
             <MdSearch className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8B6A1F]" />
             <input
-              type="search" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Buscar: capa, QR, adesivo…"
+              ref={campoBusca} type="search" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Buscar: capa, QR, adesivo…  ( / )"
               className="w-full border border-[#D8CBA8] rounded-xl pl-9 pr-3 py-2.5 text-sm bg-[#FBF8F1] focus:ring-2 focus:ring-[#B8933D]/40 focus:border-[#B8933D] focus:outline-none transition"
             />
           </label>

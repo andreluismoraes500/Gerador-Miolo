@@ -1,0 +1,51 @@
+/* Ajustes só de layout da tela (nada aqui vale para impressão nem para as folhas geradas). */
+@media screen {
+  /* Telas largas: mais espaço para a pré-visualização */
+  @media (min-width: 1700px) { main .max-w-7xl { max-width: 1560px; } }
+
+  /* Pré-visualização: o painel interno preenchia só o tamanho do conteúdo e deixava um vazio ao lado.
+     Agora ocupa a coluna inteira, e a altura considera a barra de ações do rodapé. */
+  .pre-fixa .pre-fixa { align-self: stretch; position: static; max-height: none; overflow: visible; }
+  main .pre-fixa { max-height: calc(100vh - var(--cab-h, 64px) - 92px); }
+  main .pre-fixa:not(.pre-fixa .pre-fixa) { padding-bottom: 2px; }
+
+  /* Folha de papel centralizada dentro da pré-visualização */
+  .pre-fixa [style*="zoom"] { margin-inline: auto; }
+
+  /* Barra de ações do rodapé: separada do conteúdo e mais legível */
+  .fixed.bottom-0.inset-x-0.z-30 { box-shadow: 0 -10px 30px -16px var(--sombra); }
+
+  /* Passos numerados (1 Modelos, 2 Textos…) */
+  nav[aria-label="Etapas"] button { transition: transform .15s ease, box-shadow .2s ease, background-color .15s ease; }
+  nav[aria-label="Etapas"] button:hover { transform: translateY(-1px); }
+  nav[aria-label="Etapas"] button[aria-current="step"] { box-shadow: 0 8px 18px -10px var(--sombra); }
+
+  /* Etapa aberta: realce mais suave que a borda grossa */
+  main section.border-2.rounded-2xl { box-shadow: 0 14px 34px -22px var(--sombra); }
+
+  /* Painéis um pouco mais respirados e com título destacado */
+  main section.rounded-2xl > button[aria-expanded] { padding-top: .85rem; padding-bottom: .85rem; }
+  main section.rounded-2xl > div.px-4.pb-4 { padding-bottom: 1.1rem; }
+
+  /* Rótulos dos campos legíveis em qualquer tema */
+  main label { letter-spacing: .005em; }
+
+  /* Menu suspenso do cabeçalho: entrada suave */
+  header [role="menu"] { animation: menu-entra .14s ease-out; transform-origin: top left; box-shadow: 0 18px 40px -16px var(--sombra); }
+  @keyframes menu-entra { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: none; } }
+
+  /* Rolagem das listas internas (modelos etc.) */
+  main .overflow-auto, main .overflow-y-auto { scrollbar-gutter: stable; }
+}
+@media screen and (max-width: 1023px) {
+  /* celular/tablet: o botão do rodapé não cobre o fim da página */
+  main > div, main > div > div { scroll-margin-bottom: 96px; }
+  .pre-fixa { position: static !important; max-height: none !important; overflow: visible !important; }
+}
+@media screen and (max-width: 639px) {
+  /* celular: a barra de ações quebra em duas linhas em vez de cortar o botão de imprimir */
+  .fixed.bottom-0.inset-x-0.z-30 > div { flex-wrap: wrap; row-gap: .4rem; }
+  .fixed.bottom-0.inset-x-0.z-30 > div > select { margin-left: 0 !important; flex: 0 0 auto; }
+  .fixed.bottom-0.inset-x-0.z-30 > div > button:nth-last-child(-n+2) { flex: 1 1 0; min-width: 0; }
+  main [class*="pb-28"], main [class*="pb-24"] { padding-bottom: 9.5rem !important; }
+}
