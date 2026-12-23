@@ -1,6 +1,6 @@
 // Monta as folhas (sudoku, caça-palavras e respostas) a partir dos jogos sorteados.
 import { PALETAS_PA } from "../../lib/passatemposCfg";
-import { areaFolha, Caca, estrelas, FolhaPa, ListaPalavras, nomeNivel, Sudoku } from "./Jogos";
+import { areaFolha, Caca, Cruzada, DicasCruzada, estrelas, FolhaPa, ListaEncaixe, ListaPalavras, nomeNivel, Sudoku } from "./Jogos";
 
 const fatiar = (a, k) => Array.from({ length: Math.ceil(a.length / k) }, (_, i) => a.slice(i * k, (i + 1) * k));
 
@@ -63,6 +63,23 @@ export function montarPaginas(cfg, jogos, W, H, trocar) {
     ) });
   });
 
+
+  // ---- Palavras cruzadas (uma por folha)
+  jogos.cruzadas.forEach((j, pi) => {
+    const dicas = cfg.modoCruz === "dicas";
+    const nLin = dicas ? Math.max(j.palavras.filter((x) => x.dir === "H").length, j.palavras.filter((x) => x.dir === "V").length) : Math.ceil(j.palavras.length / 4) + 3;
+    const listaH = nLin * (dicas ? 5.6 : 4.7) * f + 14 * f;
+    const lado = Math.max(60, Math.min(aw, ah - listaH - 12 * f));
+    paginas.push({ chave: `cr${pi}`, titulo: "Palavras cruzadas", sub: dicas ? "Leia as dicas e escreva uma letra em cada quadradinho." : "Encaixe todas as palavras da lista na grade.", conteudo: (
+      <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: `${4 * f}mm`, height: "100%" }}>
+        <Trocar onClick={t(j.key)} />
+        <div style={{ fontSize: `${3.8 * f}mm`, fontWeight: 800, color: pal.c1 }}>{j.tema.emoji} {j.tema.nome}</div>
+        <Cruzada jogo={j} lado={lado} pal={pal} />
+        {dicas ? <DicasCruzada jogo={j} pal={pal} f={f} /> : <ListaEncaixe jogo={j} pal={pal} f={f} />}
+      </div>
+    ) });
+  });
+
   // ---- Gabaritos
   if (cfg.gabarito) {
     fatiar(jogos.sudokus, 6).forEach((grupo, pi) => {
@@ -86,6 +103,19 @@ export function montarPaginas(cfg, jogos, W, H, trocar) {
             <div key={j.key} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
               <Titulo f={f} pal={pal} texto={`${j.tema.emoji} ${j.tema.nome}`} />
               <Caca jogo={j} lado={lado} pal={pal} resposta />
+            </div>
+          ))}
+        </div>
+      ) });
+    });
+    fatiar(jogos.cruzadas, 4).forEach((grupo, pi) => {
+      const lado = Math.min(aw / 2 - 8 * f, ah / 2 - 14 * f);
+      paginas.push({ chave: `gx${pi}`, titulo: "Respostas", sub: "Palavras cruzadas.", conteudo: (
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gridTemplateRows: "1fr 1fr", width: "100%", height: "100%" }}>
+          {grupo.map((j) => (
+            <div key={j.key} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+              <Titulo f={f} pal={pal} texto={`${j.tema.emoji} ${j.tema.nome}`} />
+              <Cruzada jogo={j} lado={lado} pal={pal} resposta />
             </div>
           ))}
         </div>

@@ -1,5 +1,7 @@
 // Configuração e montagem dos jogos da página Passatempos. Tudo é sorteado a partir de uma "semente":
 // trocar a semente gera jogos novos; a mesma semente reproduz exatamente os mesmos jogos.
+import { gerarCruzada } from "./cruzadas.js";
+import { TEMAS_DICAS } from "./dicasCruzadas.js";
 import { criarStore } from "./storeSimples";
 import { gerarCaca, gerarSudoku, hash, mulberry32, NIVEIS_CACA, novaSemente, ORDEM_NIVEIS, sortearPalavras, TAM_PADRAO_CACA, TEMAS_CACA, TODOS_TEMAS } from "./passatempos";
 
@@ -17,6 +19,7 @@ export const passaCfg = criarStore("passatempos-cfg", {
   semente: novaSemente(), trocas: {},
   papel: "a4", titulo: "", cabecalho: true, gabarito: true, paleta: "indigo", fonte: "",
   usarSudoku: true, qtdSudoku: 4, tamSudoku: 9, modoNivel: "unico", nivelSudoku: "medio", ppSudoku: 2,
+  usarCruz: false, qtdCruz: 2, modoCruz: "dicas", temaCruz: "animais", nPalavrasCruz: 14,
   usarCaca: true, qtdCaca: 2, temaCaca: "animais", nivelCaca: "medio", tamCaca: 0, nPalavras: 12, extras: "", ppCaca: 1,
 });
 
@@ -27,7 +30,7 @@ export const nivelDoJogo = (cfg, i) => {
   return cfg.nivelSudoku;
 };
 export function montarJogos(cfg) {
-  const sudokus = [], cacas = [];
+  const sudokus = [], cacas = [], cruzadas = [];
   if (cfg.usarSudoku) for (let i = 0; i < cfg.qtdSudoku; i += 1) sudokus.push({ key: `s${i}`, ...gerarSudoku(cfg.tamSudoku, nivelDoJogo(cfg, i), seedDe(cfg, "s", i)) });
   if (cfg.usarCaca) {
     const extras = cfg.extras.split(/[\n,;]+/).map((x) => x.trim()).filter(Boolean);
@@ -40,6 +43,17 @@ export function montarJogos(cfg) {
       cacas.push({ key: `c${i}`, tema, ...g });
     }
   }
-  return { sudokus, cacas };
+  if (cfg.usarCruz) {
+    for (let i = 0; i < cfg.qtdCruz; i += 1) {
+      const seed = seedDe(cfg, "x", i);
+      const dicas = cfg.modoCruz === "dicas";
+      const pool = dicas ? TEMAS_DICAS : TODOS_TEMAS;
+      const tema = cfg.temaCruz === "variado" ? pool[(hash(`${cfg.semente}|temax`) + i * 5 + (cfg.trocas["x" + i] || 0)) % (dicas ? pool.length : TEMAS_CACA.length)] : pool.find((t) => t.id === cfg.temaCruz) || pool[0];
+      const itens = dicas ? tema.itens.map(([exibir, dica]) => ({ exibir, dica })) : tema.palavras.filter((w) => w.length >= 4 && w.length <= 10).map((exibir) => ({ exibir, dica: "" }));
+      cruzadas.push({ key: `x${i}`, tema, modo: cfg.modoCruz, ...gerarCruzada({ itens, seed, max: cfg.nPalavrasCruz }) });
+    }
+  }
+  return { sudokus, cacas, cruzadas };
 }
+export { TEMAS_DICAS };
 export { NIVEIS_CACA, TEMAS_CACA, TODOS_TEMAS };

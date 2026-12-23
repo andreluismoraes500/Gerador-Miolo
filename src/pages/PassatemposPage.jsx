@@ -13,7 +13,7 @@ import { useHistorico } from "../lib/historico";
 import { baixarPdfLeveFolhas, comAviso } from "../lib/pdfDaTela";
 import { FONTES_TODAS } from "../lib/fontes";
 import { NIVEIS_CACA, NIVEIS_SUDOKU, novaSemente, ORDEM_NIVEIS, TAMANHOS_SUDOKU } from "../lib/passatempos";
-import { montarJogos, PALETAS_PA, PAPEIS_PA, passaCfg, TEMAS_CACA, TODOS_TEMAS } from "../lib/passatemposCfg";
+import { montarJogos, PALETAS_PA, PAPEIS_PA, passaCfg, TEMAS_CACA, TEMAS_DICAS, TODOS_TEMAS } from "../lib/passatemposCfg";
 import { estrelas } from "../components/passatempos/Jogos";
 import { montarPaginas } from "../components/passatempos/Paginas";
 
@@ -33,7 +33,7 @@ export default function PassatemposPage() {
   const [pg, setPg] = useState(0);
   const { W, H } = PAPEIS_PA[cfg.papel] || PAPEIS_PA.a4;
 
-  const chaveJogos = JSON.stringify([cfg.semente, cfg.trocas, cfg.usarSudoku, cfg.qtdSudoku, cfg.tamSudoku, cfg.modoNivel, cfg.nivelSudoku, cfg.usarCaca, cfg.qtdCaca, cfg.temaCaca, cfg.nivelCaca, cfg.tamCaca, cfg.nPalavras, cfg.extras]);
+  const chaveJogos = JSON.stringify([cfg.semente, cfg.trocas, cfg.usarSudoku, cfg.qtdSudoku, cfg.tamSudoku, cfg.modoNivel, cfg.nivelSudoku, cfg.usarCaca, cfg.qtdCaca, cfg.temaCaca, cfg.nivelCaca, cfg.tamCaca, cfg.nPalavras, cfg.extras, cfg.usarCruz, cfg.qtdCruz, cfg.modoCruz, cfg.temaCruz, cfg.nPalavrasCruz]);
   const jogos = useMemo(() => montarJogos(cfg), [chaveJogos]); // eslint-disable-line react-hooks/exhaustive-deps
   const trocar = (k) => set({ trocas: { ...cfg.trocas, [k]: (cfg.trocas[k] || 0) + 1 } });
   const telaPaginas = montarPaginas(cfg, jogos, W, H, trocar);
@@ -41,8 +41,7 @@ export default function PassatemposPage() {
   const p = Math.min(pg, Math.max(0, telaPaginas.length - 1));
   const escala = Math.min(1, 640 / (W * MM));
   const gerar = () => { set({ semente: novaSemente(), trocas: {} }); toast.success("Jogos novos sorteados! 🎲"); };
-  const semJogo = !cfg.usarSudoku && !cfg.usarCaca;
-  const modo = cfg.usarSudoku && cfg.usarCaca ? "ambos" : cfg.usarSudoku ? "sudoku" : "caca";
+  const semJogo = !cfg.usarSudoku && !cfg.usarCaca && !cfg.usarCruz;
   const aviso = jogos.cacas.reduce((a, j) => a + (j.falhou.length || 0), 0);
 
   const adaptador = {
@@ -70,16 +69,21 @@ export default function PassatemposPage() {
       <div className="pa-tela grid gap-5 lg:grid-cols-[420px_minmax(0,1fr)]">
         <BarraEditor tipo="passatempos" abas={abas} historico={hist} onImprimir={() => window.print()} onPdfLeve={comAviso((prog) => baixarPdfLeveFolhas({ raiz: ".pa-print", folhas: ".pa-folha", nome: "passatempos", aoProgresso: prog }))} rotuloImprimir="Imprimir" adaptador={adaptador} aoRestaurar={() => {}} />
         <Fluxo cls={`flex flex-col gap-4 min-w-0 ${abas.clsEditar}`}>
-          <Painel titulo="🖨️ Imprimir: sudoku, caça ou os dois">
+          <Painel titulo="🖨️ Imprimir: o que incluir">
             <div className="grid grid-cols-3 gap-2">
-              {[["sudoku", "🔢", "Só sudoku", { usarSudoku: true, usarCaca: false }], ["caca", "🔤", "Só caça-palavras", { usarSudoku: false, usarCaca: true }], ["ambos", "🧩", "Os dois", { usarSudoku: true, usarCaca: true }]].map(([id, emo, nome, v]) => (
-                <button key={id} type="button" onClick={() => set(v)} aria-pressed={modo === id}
-                  className={`flex flex-col items-center gap-1 rounded-xl border-2 px-2 py-3 text-xs font-bold ${modo === id ? "border-[#24344D] bg-[#24344D] text-white" : "border-[#D8CBA8] bg-white text-[#24344D] hover:border-[#B8933D]"}`}>
-                  <span className="text-xl leading-none">{emo}</span>{nome}
-                </button>
-              ))}
+              {[["usarSudoku", "🔢", "Sudoku"], ["usarCaca", "🔤", "Caça-palavras"], ["usarCruz", "✏️", "Palavras cruzadas"]].map(([k, emo, nome]) => {
+                const on = !!cfg[k];
+                const ligados = ["usarSudoku", "usarCaca", "usarCruz"].filter((x) => cfg[x]).length;
+                return (
+                  <button key={k} type="button" aria-pressed={on} onClick={() => { if (on && ligados === 1) { toast("Deixe pelo menos um tipo marcado."); return; } set({ [k]: !on }); }}
+                    className={`relative flex flex-col items-center gap-1 rounded-xl border-2 px-2 py-3 text-xs font-bold ${on ? "border-[#24344D] bg-[#24344D] text-white" : "border-[#D8CBA8] bg-white text-[#24344D] hover:border-[#B8933D]"}`}>
+                    <span className="text-xl leading-none">{emo}</span>{nome}
+                    <span className={`absolute right-1.5 top-1.5 grid h-4 w-4 place-items-center rounded-full text-[10px] ${on ? "bg-[#E0A800] text-[#24344D]" : "border border-[#D8CBA8]"}`}>{on ? "✓" : ""}</span>
+                  </button>
+                );
+              })}
             </div>
-            <p className="text-[11px] text-[#8B6A1F]">A impressão e o PDF levam só o que estiver escolhido aqui.</p>
+            <p className="text-[11px] text-[#8B6A1F]">Marque um, dois ou os três. A impressão e o PDF levam só o que estiver marcado.</p>
           </Painel>
 
           <Painel titulo="🎲 Sorteio">
@@ -123,6 +127,27 @@ export default function PassatemposPage() {
               </Campo>
               {aviso > 0 && <p className="text-[11px] text-red-700">{aviso} palavra(s) não couberam na grade e ficaram de fora. Aumente o tamanho da grade.</p>}
             </>)}
+          </Painel>}
+
+          {cfg.usarCruz && <Painel titulo="✏️ Palavras cruzadas">
+            <div className="grid grid-cols-2 gap-3">
+              <Campo rotulo="Quantas cruzadas"><NumInput min={1} max={12} className={entrada} value={cfg.qtdCruz} onChange={(e) => set({ qtdCruz: Math.min(12, Math.max(1, Number(e.target.value) || 1)) })} /></Campo>
+              <Campo rotulo="Nº de palavras"><NumInput min={6} max={24} className={entrada} value={cfg.nPalavrasCruz} onChange={(e) => set({ nPalavrasCruz: Math.min(24, Math.max(6, Number(e.target.value) || 6)) })} /></Campo>
+            </div>
+            <Campo rotulo="Estilo">
+              <div className="flex flex-wrap gap-1.5">
+                <Chip ativo={cfg.modoCruz === "dicas"} onClick={() => set({ modoCruz: "dicas", temaCruz: TEMAS_DICAS.some((t) => t.id === cfg.temaCruz) ? cfg.temaCruz : "animais" })}>💡 Com dicas</Chip>
+                <Chip ativo={cfg.modoCruz === "encaixe"} onClick={() => set({ modoCruz: "encaixe" })}>🧩 Encaixe (lista de palavras)</Chip>
+              </div>
+            </Campo>
+            <Campo rotulo="Tema" dica={cfg.modoCruz === "dicas" ? "Cada palavra tem uma dica escrita." : "Sem dicas: você recebe a lista e encaixa na grade. Aceita o banco de 10 mil palavras."}>
+              <select className={entrada} value={cfg.temaCruz} onChange={(e) => set({ temaCruz: e.target.value })}>
+                <option value="variado">🎲 Variado (um tema por jogo)</option>
+                {cfg.modoCruz === "dicas"
+                  ? TEMAS_DICAS.map((t) => <option key={t.id} value={t.id}>{t.emoji} {t.nome}</option>)
+                  : (<><optgroup label="Banco com 10 mil palavras">{TODOS_TEMAS.filter((t) => t.banco).map((t) => <option key={t.id} value={t.id}>{t.emoji} {t.nome}</option>)}</optgroup><optgroup label="Temas">{TEMAS_CACA.map((t) => <option key={t.id} value={t.id}>{t.emoji} {t.nome}</option>)}</optgroup></>)}
+              </select>
+            </Campo>
           </Painel>}
 
           <Painel titulo="🎨 Visual e folha">
