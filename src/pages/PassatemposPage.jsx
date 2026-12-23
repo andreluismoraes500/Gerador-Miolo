@@ -13,7 +13,7 @@ import { useHistorico } from "../lib/historico";
 import { baixarPdfLeveFolhas, comAviso } from "../lib/pdfDaTela";
 import { FONTES_TODAS } from "../lib/fontes";
 import { NIVEIS_CACA, NIVEIS_SUDOKU, novaSemente, ORDEM_NIVEIS, TAMANHOS_SUDOKU } from "../lib/passatempos";
-import { montarJogos, PALETAS_PA, PAPEIS_PA, passaCfg, TEMAS_CACA } from "../lib/passatemposCfg";
+import { montarJogos, PALETAS_PA, PAPEIS_PA, passaCfg, TEMAS_CACA, TODOS_TEMAS } from "../lib/passatemposCfg";
 import { estrelas } from "../components/passatempos/Jogos";
 import { montarPaginas } from "../components/passatempos/Paginas";
 
@@ -42,6 +42,7 @@ export default function PassatemposPage() {
   const escala = Math.min(1, 640 / (W * MM));
   const gerar = () => { set({ semente: novaSemente(), trocas: {} }); toast.success("Jogos novos sorteados! 🎲"); };
   const semJogo = !cfg.usarSudoku && !cfg.usarCaca;
+  const modo = cfg.usarSudoku && cfg.usarCaca ? "ambos" : cfg.usarSudoku ? "sudoku" : "caca";
   const aviso = jogos.cacas.reduce((a, j) => a + (j.falhou.length || 0), 0);
 
   const adaptador = {
@@ -69,6 +70,18 @@ export default function PassatemposPage() {
       <div className="pa-tela grid gap-5 lg:grid-cols-[420px_minmax(0,1fr)]">
         <BarraEditor tipo="passatempos" abas={abas} historico={hist} onImprimir={() => window.print()} onPdfLeve={comAviso((prog) => baixarPdfLeveFolhas({ raiz: ".pa-print", folhas: ".pa-folha", nome: "passatempos", aoProgresso: prog }))} rotuloImprimir="Imprimir" adaptador={adaptador} aoRestaurar={() => {}} />
         <Fluxo cls={`flex flex-col gap-4 min-w-0 ${abas.clsEditar}`}>
+          <Painel titulo="🖨️ Imprimir: sudoku, caça ou os dois">
+            <div className="grid grid-cols-3 gap-2">
+              {[["sudoku", "🔢", "Só sudoku", { usarSudoku: true, usarCaca: false }], ["caca", "🔤", "Só caça-palavras", { usarSudoku: false, usarCaca: true }], ["ambos", "🧩", "Os dois", { usarSudoku: true, usarCaca: true }]].map(([id, emo, nome, v]) => (
+                <button key={id} type="button" onClick={() => set(v)} aria-pressed={modo === id}
+                  className={`flex flex-col items-center gap-1 rounded-xl border-2 px-2 py-3 text-xs font-bold ${modo === id ? "border-[#24344D] bg-[#24344D] text-white" : "border-[#D8CBA8] bg-white text-[#24344D] hover:border-[#B8933D]"}`}>
+                  <span className="text-xl leading-none">{emo}</span>{nome}
+                </button>
+              ))}
+            </div>
+            <p className="text-[11px] text-[#8B6A1F]">A impressão e o PDF levam só o que estiver escolhido aqui.</p>
+          </Painel>
+
           <Painel titulo="🎲 Sorteio">
             <button type="button" onClick={gerar} className="flex items-center justify-center gap-2 rounded-xl bg-[#24344D] px-4 py-3 text-base font-bold text-white shadow hover:opacity-90"><MdCasino size={22} /> Gerar novos jogos</button>
             <p className="text-[11px] text-[#8B6A1F]">Cada clique sorteia tudo de novo. Para trocar só um jogo, use o botão “🎲 trocar” em cima dele na pré-visualização.</p>
@@ -80,9 +93,8 @@ export default function PassatemposPage() {
             </Campo>
           </Painel>
 
-          <Painel titulo="🔢 Sudoku">
-            <label className="flex items-center gap-2 text-xs font-semibold"><input type="checkbox" checked={cfg.usarSudoku} onChange={(e) => set({ usarSudoku: e.target.checked })} /> Incluir sudoku</label>
-            {cfg.usarSudoku && (<>
+          {cfg.usarSudoku && <Painel titulo="🔢 Sudoku">
+            {(<>
               <div className="grid grid-cols-2 gap-3">
                 <Campo rotulo="Quantos jogos"><NumInput min={1} max={30} className={entrada} value={cfg.qtdSudoku} onChange={(e) => set({ qtdSudoku: Math.min(30, Math.max(1, Number(e.target.value) || 1)) })} /></Campo>
                 <Campo rotulo="Por página"><select className={entrada} value={cfg.ppSudoku} onChange={(e) => set({ ppSudoku: Number(e.target.value) })}><option value={1}>1 (grande)</option><option value={2}>2</option><option value={4}>4 (pequenos)</option></select></Campo>
@@ -94,15 +106,14 @@ export default function PassatemposPage() {
               )}
               <p className="text-[11px] text-[#8B6A1F]">Todo jogo tem uma única solução. Quanto mais difícil, menos números já vêm preenchidos.</p>
             </>)}
-          </Painel>
+          </Painel>}
 
-          <Painel titulo="🔤 Caça-palavras">
-            <label className="flex items-center gap-2 text-xs font-semibold"><input type="checkbox" checked={cfg.usarCaca} onChange={(e) => set({ usarCaca: e.target.checked })} /> Incluir caça-palavras</label>
-            {cfg.usarCaca && (<>
+          {cfg.usarCaca && <Painel titulo="🔤 Caça-palavras">
+            {(<>
               <div className="grid grid-cols-2 gap-3">
                 <Campo rotulo="Quantos jogos"><NumInput min={1} max={20} className={entrada} value={cfg.qtdCaca} onChange={(e) => set({ qtdCaca: Math.min(20, Math.max(1, Number(e.target.value) || 1)) })} /></Campo>
                 <Campo rotulo="Por página"><select className={entrada} value={cfg.ppCaca} onChange={(e) => set({ ppCaca: Number(e.target.value) })}><option value={1}>1 (grande)</option><option value={2}>2</option></select></Campo>
-                <Campo rotulo="Tema"><select className={entrada} value={cfg.temaCaca} onChange={(e) => set({ temaCaca: e.target.value })}><option value="variado">🎲 Variado (um tema por jogo)</option>{TEMAS_CACA.map((t) => <option key={t.id} value={t.id}>{t.emoji} {t.nome}</option>)}</select></Campo>
+                <Campo rotulo="Tema"><select className={entrada} value={cfg.temaCaca} onChange={(e) => set({ temaCaca: e.target.value })}><option value="variado">🎲 Variado (um tema por jogo)</option><optgroup label="Banco com 10 mil palavras">{TODOS_TEMAS.filter((t) => t.banco).map((t) => <option key={t.id} value={t.id}>{t.emoji} {t.nome}</option>)}</optgroup><optgroup label="Temas">{TEMAS_CACA.map((t) => <option key={t.id} value={t.id}>{t.emoji} {t.nome}</option>)}</optgroup></select></Campo>
                 <Campo rotulo="Nível"><select className={entrada} value={cfg.nivelCaca} onChange={(e) => set({ nivelCaca: e.target.value })}>{Object.entries(NIVEIS_CACA).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></Campo>
                 <Campo rotulo="Nº de palavras"><NumInput min={5} max={30} className={entrada} value={cfg.nPalavras} onChange={(e) => set({ nPalavras: Math.min(30, Math.max(5, Number(e.target.value) || 5)) })} /></Campo>
                 <Campo rotulo="Tamanho da grade" dica="0 = automático"><NumInput min={0} max={24} className={entrada} value={cfg.tamCaca} onChange={(e) => set({ tamCaca: Math.min(24, Math.max(0, Number(e.target.value) || 0)) })} /></Campo>
@@ -112,7 +123,7 @@ export default function PassatemposPage() {
               </Campo>
               {aviso > 0 && <p className="text-[11px] text-red-700">{aviso} palavra(s) não couberam na grade e ficaram de fora. Aumente o tamanho da grade.</p>}
             </>)}
-          </Painel>
+          </Painel>}
 
           <Painel titulo="🎨 Visual e folha">
             <Campo rotulo="Cores">
@@ -138,7 +149,7 @@ export default function PassatemposPage() {
 
         <div className={`pre-fixa flex flex-col gap-4 min-w-0 ${abas.clsVer}`}>
           <Painel titulo="👀 Pré-visualização" cls="pre-fixa">
-            {semJogo || !telaPaginas.length ? <p className="text-sm text-[#8B6A1F]">Marque Sudoku e/ou Caça-palavras para ver as folhas.</p> : (
+            {semJogo || !telaPaginas.length ? <p className="text-sm text-[#8B6A1F]">Escolha em “O que imprimir” para ver as folhas.</p> : (
               <>
                 <div className="flex items-center gap-2">
                   <button type="button" className="rounded-lg border border-[#D8CBA8] bg-white px-3 py-1 text-xs font-semibold" disabled={p === 0} onClick={() => setPg(p - 1)}>◀</button>

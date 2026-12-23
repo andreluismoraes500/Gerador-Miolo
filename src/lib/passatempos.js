@@ -1,6 +1,6 @@
 // Passatempos: gerador de Sudoku (4×4, 6×6 e 9×9, 5 níveis, solução única) e de Caça-palavras.
 // Tudo é sorteado no navegador a partir de uma semente: "Gerar novos" só troca a semente.
-import { TEMAS_CACA, normalizar } from "./palavrasCaca.js";
+import { TEMAS_CACA, TODOS_TEMAS, normalizar } from "./palavrasCaca.js";
 
 /* ---------- aleatório com semente ---------- */
 export function mulberry32(a) {
@@ -177,9 +177,9 @@ export function gerarCaca({ palavras, n, nivel, seed }) {
 
 export function sortearPalavras(temaId, qtd, extras, seed) {
   const rng = mulberry32(seed ^ 0x9e3779b9);
-  const tema = TEMAS_CACA.find((t) => t.id === temaId) || TEMAS_CACA[0];
+  const tema = TODOS_TEMAS.find((t) => t.id === temaId) || TEMAS_CACA[0];
   const meus = extras.filter(Boolean);
   const base = embaralhar(tema.palavras, rng).slice(0, Math.max(0, qtd - meus.length));
   return [...meus, ...base];
 }
-export { TEMAS_CACA };
+export { TEMAS_CACA, TODOS_TEMAS };
