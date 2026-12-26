@@ -15,6 +15,7 @@ import {
 } from "react-icons/md";
 import { staggerIn } from "../utils/gsapAnimations";
 import { lerRecentes } from "../lib/recentes";
+import { FAQ } from "../lib/seo";
 
 const GRUPOS = [
   {
@@ -145,7 +146,7 @@ export default function HomePage() {
         <div>
           <span className="inline-block text-[10px] uppercase tracking-[0.2em] font-semibold text-[#8B6A1F] bg-[#EFE4C8] border border-[#DEC98B] px-3 py-1 rounded-full">Gerador de miolos e materiais gráficos</span>
           <h1 className="mt-4 text-4xl sm:text-5xl leading-[1.05] font-semibold tracking-tight text-[#24344D]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-            O que você quer <em className="text-[#8B2E3F] not-italic">criar</em> hoje?
+            Gerador de <em className="text-[#8B2E3F] not-italic">miolo de agenda</em> online
           </h1>
           <p className="mt-4 text-base text-[#6B6458] max-w-xl leading-relaxed">
             Monte agendas, capas, adesivos, talonários e muito mais em poucos cliques. Você personaliza na tela e baixa um PDF pronto para imprimir.
@@ -238,6 +239,18 @@ export default function HomePage() {
             </div>
           </div>
         ))}
+      </section>
+
+      <section className="mt-12" aria-labelledby="faq">
+        <h2 id="faq" className="text-xs uppercase tracking-[0.18em] font-bold text-[#8B6A1F] mb-4">Perguntas frequentes</h2>
+        <div className="flex flex-col gap-2">
+          {FAQ.map(([q, a]) => (
+            <details key={q} className="border border-[#D8CBA8] rounded-xl bg-[#FBF8F1] px-4 py-3">
+              <summary className="cursor-pointer font-semibold text-sm text-[#24344D]">{q}</summary>
+              <p className="mt-2 text-sm text-[#6B6458] leading-relaxed">{a}</p>
+            </details>
+          ))}
+        </div>
       </section>
     </div>
   );
