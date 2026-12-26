@@ -24,6 +24,7 @@ import "../styles/print.css";
 import "../styles/temas.css";
 import "../styles/layout.css";
 import SeletorTema from "../components/SeletorTema";
+import SeoRota from "../components/SeoRota";
 import { registrarRecente } from "../lib/recentes";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -191,6 +192,7 @@ export default function AppLayout() {
 
   return (
     <div className="min-h-screen print:!bg-none print:!bg-white bg-[#F6F1E7] flex flex-col font-sans text-[#2B2A28]" style={{ backgroundImage: "var(--fundo-grad)", backgroundAttachment: "fixed" }}>
+      <SeoRota />
       <Toaster position="bottom-right" toastOptions={{ className: "toast-tema", style: { borderRadius: "14px", fontSize: "13px", fontWeight: 600 } }} />
 
       <header
@@ -210,12 +212,12 @@ export default function AppLayout() {
               </span>
             </div>
             <div className="hidden sm:flex items-baseline gap-2.5">
-              <h1
+              <p
                 className="text-xl font-semibold tracking-tight text-[#24344D]"
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
               >
                 Miolos de Agenda
-              </h1>
+              </p>
               <span className="text-[9px] uppercase tracking-[0.15em] bg-[#EFE4C8] text-[#8B6A1F] px-2 py-0.5 font-semibold rounded-full border border-[#DEC98B]">
                 Beta
               </span>
