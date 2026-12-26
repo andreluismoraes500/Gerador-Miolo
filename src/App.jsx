@@ -26,6 +26,7 @@ import ConfigPage from "./pages/ConfigPage";
 import PreviewPage from "./pages/PreviewPage";
 import TalonarioPage from "./pages/TalonarioPage";
 import SobrePage from "./pages/SobrePage";
+import ProjetosPage from "./pages/ProjetosPage";
 import { AgendaConfigProvider } from "./context/AgendaConfigContext";
 import { AgendaDataProvider } from "./context/AgendaDataContext";
 import { BusinessProfileProvider } from "./context/BusinessProfileContext";
@@ -65,6 +66,7 @@ export default function App() {
                 <Route path="capas" element={<CapasPage />} />
                 <Route path="embalagens" element={<EmbalagensPage />} />
                 <Route path="sobre" element={<SobrePage />} />
+                <Route path="projetos" element={<ProjetosPage />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Route>
             </Routes>

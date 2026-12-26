@@ -119,3 +119,25 @@ export function temImagem(v) {
   if (v && typeof v === "object") return Object.values(v).some(temImagem);
   return false;
 }
+
+// ---------- visão geral e backup ----------
+export async function listarTodosProjetos() {
+  const todos = (await tx("readonly", (s) => s.getAll())) || [];
+  return todos.filter((p) => !p.rascunho).sort((a, b) => b.atualizado - a.atualizado);
+}
+export async function exportarProjetos() {
+  const lista = await listarTodosProjetos();
+  return JSON.stringify({ app: "miolos-de-agenda", versao: 1, exportado: new Date().toISOString(), projetos: lista });
+}
+// devolve quantos projetos foram importados; ids novos para nunca sobrescrever os existentes
+export async function importarProjetos(texto) {
+  const dados = JSON.parse(texto);
+  if (dados?.app !== "miolos-de-agenda" || !Array.isArray(dados.projetos)) throw new Error("arquivo inválido");
+  let n = 0;
+  for (const p of dados.projetos) {
+    if (!p || typeof p !== "object" || !p.tipo || p.rascunho) continue;
+    await tx("readwrite", (s) => s.put({ ...p, id: novoId(), nome: p.nome || "Sem nome", atualizado: Date.now() }));
+    n += 1;
+  }
+  return n;
+}
