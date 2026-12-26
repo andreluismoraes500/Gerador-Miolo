@@ -2,6 +2,9 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
 import ErrorBoundary from "./components/ErrorBoundary.jsx";
+import { iniciarAnalytics } from "./lib/analytics";
+
+iniciarAnalytics();
 
 // Vite dispara este evento quando um chunk (import dinâmico) falha ao
 // carregar — típico após um deploy novo ou rede instável na 1ª visita.

@@ -11,7 +11,7 @@ import { MdExtension } from "react-icons/md";
 import { MdLabel } from "react-icons/md";
 import { useEffect, useRef, useState } from "react";
 import { Outlet, NavLink, Link, useNavigate, useLocation } from "react-router-dom";
-import { MdHome, MdPrint, MdGridView, MdTune, MdVisibility, MdReceiptLong, MdFavorite, MdPictureAsPdf, MdBadge, MdRadioButtonChecked, MdCalendarMonth, MdAutoStories, MdLocalOffer, MdSell, MdMenuBook, MdInventory2, MdViewModule, MdExpandMore, MdQrCode2, MdPin } from "react-icons/md";
+import { MdHome, MdPrint, MdGridView, MdTune, MdVisibility, MdReceiptLong, MdFavorite, MdPictureAsPdf, MdBadge, MdRadioButtonChecked, MdCalendarMonth, MdAutoStories, MdLocalOffer, MdSell, MdMenuBook, MdInventory2, MdViewModule, MdExpandMore, MdQrCode2, MdPin, MdFolderOpen } from "react-icons/md";
 import { Toaster } from "react-hot-toast";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -50,11 +50,12 @@ const NAV_ITEMS = [
   { to: "/capas", label: "Capas", icon: MdMenuBook },
   { to: "/embalagens", label: "Embalagens", icon: MdInventory2 },
   { to: "/sobre", label: "Sobre", icon: MdFavorite },
+  { to: "/projetos", label: "Meus projetos", icon: MdFolderOpen },
 ];
 
 // Menu agrupado por assunto: cada grupo abre uma lista com as ferramentas dele.
 const GRUPOS = [
-  { id: "inicio", nome: "Início", icon: MdHome, itens: ["/"] },
+  { id: "inicio", nome: "Início", icon: MdHome, itens: ["/", "/projetos"] },
   { id: "agenda", nome: "Agenda", icon: MdAutoStories, itens: ["/templates", "/config", "/preview", "/calendarios", "/mockup-catalogo"] },
   { id: "papelaria", nome: "Papelaria", icon: MdMenuBook, itens: ["/capas", "/cartao-de-visita", "/qr-code", "/bottons", "/adesivos", "/etiquetas", "/passatempos", "/embalagens"] },
   { id: "comercio", nome: "Comércio", icon: MdLocalOffer, itens: ["/talonario", "/cartazes", "/encarte"] },

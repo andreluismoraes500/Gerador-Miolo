@@ -1,6 +1,7 @@
 // Barra fixa no rodapé das telas de edição: Editar/Ver (celular), desfazer/refazer, projetos e imprimir.
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
+import { evento } from "../../lib/analytics";
 import { MdCopyAll, MdDeleteOutline, MdDownload, MdEdit, MdFolderOpen, MdPrint, MdRedo, MdSave, MdUndo, MdVisibility } from "react-icons/md";
 import { QUALIDADES_PDF, qualidadePdf } from "../../lib/pdfDaTela";
 import { assinatura, abrirProjeto, duplicarProjeto, excluirProjeto, listarProjetos, renomearProjeto, restaurarRascunho, salvarProjeto, salvarRascunho, TIPOS } from "../../lib/projetos";
@@ -20,7 +21,13 @@ function useRascunho(tipo, adRef, aoRestaurar) {
   useEffect(() => {
     let vivo = true;
     const ad = () => adRef.current;
-    if (ad().vazio ? ad().vazio() : true) restaurarRascunho(tipo, ad()).then((ok) => { if (ok && vivo) aoRestaurar(); }).catch(() => {});
+    const pedido = (() => { try { return sessionStorage.getItem("abrir-projeto") || ""; } catch { return ""; } })();
+    if (pedido.startsWith(`${tipo}:`)) {
+      // veio de "Meus projetos": abre o projeto escolhido em vez do rascunho
+      try { sessionStorage.removeItem("abrir-projeto"); } catch { /* ok */ }
+      const id = pedido.slice(tipo.length + 1);
+      abrirProjeto(id, tipo, ad()).then((r) => { if (r && vivo) { gravaAtual(tipo, id); aoRestaurar(); toast.success(`Projeto “${r.nome}” aberto.`); } }).catch(() => {});
+    } else if (ad().vazio ? ad().vazio() : true) restaurarRascunho(tipo, ad()).then((ok) => { if (ok && vivo) aoRestaurar(); }).catch(() => {});
     let ultima = assinatura(ad().imgs());
     const t = setInterval(() => {
       const a = assinatura(ad().imgs());
@@ -92,12 +99,14 @@ export default function BarraEditor({ tipo, abas, historico, onImprimir, onPdfLe
   useRascunho(tipo, adRef, aoRestaurar);
   const imprimir = async () => {
     setImprimindo(true);
+    evento("Imprimir", { ferramenta: tipo });
     try { await onImprimir(); } finally { setImprimindo(false); }
   };
   const [gerandoPdf, setGerandoPdf] = useState("");
   const { nivel: nivelPdf } = qualidadePdf.useStore();
   const pdfLeve = async () => {
     setGerandoPdf("…");
+    evento("Baixar PDF", { ferramenta: tipo });
     try { await onPdfLeve((a, t) => setGerandoPdf(`${Math.round((a / t) * 100)}%`)); } finally { setGerandoPdf(""); }
   };
   const ib = "w-8 sm:w-9 h-9 grid place-items-center rounded-lg border border-[#D8CBA8] bg-white text-[#24344D] disabled:opacity-40";
