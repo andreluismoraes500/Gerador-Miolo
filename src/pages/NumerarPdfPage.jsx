@@ -487,7 +487,7 @@ export default function NumerarPdfPage() {
 
             <Bloco n="8" atual={etapa}>
               <button type="button" onClick={gerar} disabled={gerando !== null || !carimbos.some((k) => k.ativo)} className="inline-flex items-center justify-center gap-2 bg-[#8B1D2C] disabled:opacity-50 text-white font-semibold text-sm py-3 px-6 rounded-xl">
-                <MdDownload className="text-lg" /> {gerando !== null ? `Gerando… ${Math.round(gerando * 100)}%` : tl("Baixar PDF numerado ({0} páginas)", { 0: total })}
+                <MdDownload className="text-lg" /> {gerando !== null ? tl("Gerando… {0}%", { 0: Math.round(gerando * 100) }) : tl("Baixar PDF numerado ({0} páginas)", { 0: total })}
               </button>
               <button type="button" onClick={imprimirNav} disabled={gerando !== null || !carimbos.some((k) => k.ativo)} className="inline-flex items-center justify-center gap-2 bg-[#24344D] disabled:opacity-50 text-white font-semibold text-sm py-3 px-6 rounded-xl">
                 <MdPrint className="text-lg" />{" "}{tl("Imprimir pelo navegador")}</button>

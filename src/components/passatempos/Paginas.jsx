@@ -30,7 +30,7 @@ export function montarPaginas(cfg, jogos, W, H, trocar) {
         {grupo.map((j) => (
           <div key={j.key} style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: 0 }}>
             <Trocar onClick={t(j.key)} />
-            <Titulo f={f} pal={pal} texto={`Jogo ${Number(j.key.slice(1)) + 1} · ${nomeNivel(j.nivel)} ${estrelas(j.nivel)}`} />
+            <Titulo f={f} pal={pal} texto={`${tl("Jogo {0}", { 0: Number(j.key.slice(1)) + 1 })} · ${nomeNivel(j.nivel)} ${estrelas(j.nivel)}`} />
             <Sudoku jogo={j} lado={lado} pal={pal} />
           </div>
         ))}
@@ -89,7 +89,7 @@ export function montarPaginas(cfg, jogos, W, H, trocar) {
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gridTemplateRows: "repeat(3, 1fr)", width: "100%", height: "100%" }}>
           {grupo.map((j) => (
             <div key={j.key} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-              <Titulo f={f} pal={pal} texto={`Jogo ${Number(j.key.slice(1)) + 1}`} />
+              <Titulo f={f} pal={pal} texto={tl("Jogo {0}", { 0: Number(j.key.slice(1)) + 1 })} />
               <Sudoku jogo={j} lado={lado} pal={pal} resposta />
             </div>
           ))}
@@ -111,7 +111,7 @@ export function montarPaginas(cfg, jogos, W, H, trocar) {
     });
     fatiar(jogos.cruzadas, 4).forEach((grupo, pi) => {
       const lado = Math.min(aw / 2 - 8 * f, ah / 2 - 14 * f);
-      paginas.push({ chave: `gx${pi}`, titulo: tl("Respostas"), sub: "Palavras cruzadas.", conteudo: (
+      paginas.push({ chave: `gx${pi}`, titulo: tl("Respostas"), sub: tl("Palavras cruzadas."), conteudo: (
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gridTemplateRows: "1fr 1fr", width: "100%", height: "100%" }}>
           {grupo.map((j) => (
             <div key={j.key} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>

@@ -194,7 +194,7 @@ export default function ImprimirPdfPage() {
             <p className="text-[11px] text-[#8B6A1F]">{tl("{0} página(s){1} → {2} folha(s) {3}. Na caixa de impressão do navegador, deixe", { 0: escolhidas.length, 1: rep > 1 ? ` × ${rep} cópias seguidas = ${sequencia.length} páginas` : "", 2: folhas, 3: f.id === "a4" ? "A4" : f.nome.toLowerCase() })}{" "}<b>{tl("escala 100%")}</b> e <b>{tl("margens: nenhuma")}</b>.
             </p>
             <button type="button" onClick={baixarLeve} disabled={lendo || !!gerando} className="self-start bg-[#8B1D2C] disabled:opacity-50 text-white font-semibold text-sm py-2.5 px-6 rounded-xl">
-              {gerando ? `Gerando PDF leve… ${gerando}` : tl("⬇️ Baixar PDF leve (recomendado para imprimir)")}
+              {gerando ? tl("Gerando PDF leve… {0}", { 0: gerando }) : tl("⬇️ Baixar PDF leve (recomendado para imprimir)")}
             </button>
             <p className="text-[11px] text-[#6B6458] -mt-1">{tl("Gera um PDF pequeno e já organizado (frente/verso, 2 por folha, brochura…) para abrir e mandar para a impressora. Leva também o fundo, a marca d'água e os stickers.")}</p>
             <button type="button" onClick={imprimir} disabled={lendo} className="self-start bg-[#24344D] disabled:opacity-50 text-[#F6F1E7] font-semibold text-sm py-2.5 px-6 rounded-xl">{tl("🖨️ Imprimir / salvar PDF")}</button>

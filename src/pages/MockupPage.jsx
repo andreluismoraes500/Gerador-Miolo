@@ -439,7 +439,7 @@ export default function MockupPage() {
                 </div>
                 {origem === "agenda" ? (
                   <button type="button" className="mk-link" onClick={capturar} disabled={gerando}>
-                    <MdRefresh /> {gerando ? "Gerando…" : "Atualizar arte"}
+                    <MdRefresh /> {gerando ? tl("Gerando…") : tl("Atualizar arte")}
                   </button>
                 ) : (
                   <label className="mk-upload">
@@ -629,7 +629,7 @@ export default function MockupPage() {
             </div>
             {origem === "agenda" ? (
               <button type="button" className="mk-link" onClick={capturar} disabled={gerando}>
-                <MdRefresh /> {gerando ? "Gerando…" : "Atualizar capa"}
+                <MdRefresh /> {gerando ? tl("Gerando…") : tl("Atualizar capa")}
               </button>
             ) : (
               <label className="mk-upload">
