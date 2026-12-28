@@ -16,6 +16,7 @@ import Logo from "../Logo";
 import Watermark from "../Watermark";
 import Background from "../Background";
 import EditableField from "../EditableField";
+import { tl } from "../../i18n";
 
 const HORARIOS = gerarHorarios();
 const LINHAS_NOTAS = 5;
@@ -74,12 +75,12 @@ export default function SemDataLayout({
                   fieldKey={`${chave}-dia-semana`}
                   className="capitalize text-2xl font-semibold min-w-28"
                   style={{ color: primaryColor }}
-                  placeholder="Dia da semana"
+                  placeholder={tl("Dia da semana")}
                 />
                 <EditableField
                   fieldKey={`${chave}-mes-ano`}
                   className="text-[13px] uppercase tracking-wide text-gray-400 font-semibold min-w-28"
-                  placeholder="Mês / Ano"
+                  placeholder={tl("Mês / Ano")}
                 />
               </div>
             </div>
@@ -92,9 +93,7 @@ export default function SemDataLayout({
               erro. Agora é uma linha de data com sublinhados de verdade
               (border-bottom, não texto), que fica limpa até ser preenchida. */}
           <div className="flex flex-col items-end gap-1.5">
-            <span className="text-[10.5px] uppercase tracking-wider font-semibold text-gray-300">
-              Data
-            </span>
+            <span className="text-[10.5px] uppercase tracking-wider font-semibold text-gray-300">{tl("Data")}</span>
             <div className="flex items-baseline gap-1.5">
               <EditableField
                 fieldKey={`${chave}-data-dia`}
@@ -135,16 +134,12 @@ export default function SemDataLayout({
                 <th
                   className="w-[14%] pb-2 text-black border-r pr-1"
                   style={{ borderRightColor: secondary }}
-                >
-                  Hora
-                </th>
+                >{tl("Hora")}</th>
                 <th
                   className="w-[55%] pb-2 text-black border-r px-2"
                   style={{ borderRightColor: secondary }}
-                >
-                  Compromisso / Tarefa
-                </th>
-                <th className="w-[31%] pb-2 text-black px-2">Observações</th>
+                >{tl("Compromisso / Tarefa")}</th>
+                <th className="w-[31%] pb-2 text-black px-2">{tl("Observações")}</th>
               </tr>
             </thead>
             <tbody>
@@ -188,9 +183,7 @@ export default function SemDataLayout({
           <p
             className="text-[10px] uppercase tracking-widest font-bold mb-1.5"
             style={{ color: primaryColor }}
-          >
-            Notas do Dia
-          </p>
+          >{tl("Notas do Dia")}</p>
           <div className="border-t" style={{ borderColor: secondary }}>
             {Array.from({ length: LINHAS_NOTAS }).map((_, i) => (
               <div

@@ -9,11 +9,12 @@ import {
   PartiturasPautaPage,
 } from "../components/layouts/PartiturasLayout";
 import { partiturasCfg, tipoDaPagina } from "../lib/configPartituras";
+import { tl } from "../i18n";
 
 const PAGINAS_NA_TELA = 10;
 
 export default {
-  nome: "Caderno de Partituras",
+  nome: tl("Caderno de Partituras"),
   layout: (props) => {
     const { printing, ...rest } = props;
 
@@ -38,9 +39,7 @@ export default {
             />
           ))}
           {total > amostra && (
-            <p className="text-center text-xs text-gray-500">
-              Mostrando 10 páginas; o arquivo completo terá {total + 1}.
-            </p>
+            <p className="text-center text-xs text-gray-500">{tl("Mostrando 10 páginas; o arquivo completo terá {0}.", { 0: total + 1 })}</p>
           )}
         </div>
       );

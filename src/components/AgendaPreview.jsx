@@ -15,6 +15,7 @@ import { paginasAmostra } from "../lib/amostraPaginas";
 import { StickerLayer } from "./StickersEditor";
 import { stickersDados } from "../lib/stickers";
 import { usePdfReadySignal } from "../hooks/usePdfReadySignal";
+import { tl } from "../i18n";
 
 const AgendaPreview = React.memo(function AgendaPreview({
   template,
@@ -88,23 +89,19 @@ const AgendaPreview = React.memo(function AgendaPreview({
   if (loadError) {
     return (
       <div className="agenda-preview-container flex flex-col items-center justify-center gap-2 py-24 text-xs text-[#8a8272] print:hidden">
-        <p>Não foi possível carregar este modelo.</p>
+        <p>{tl("Não foi possível carregar este modelo.")}</p>
         <button
           type="button"
           onClick={() => setRetryCount((n) => n + 1)}
           className="text-[#8B6A1F] font-semibold underline underline-offset-2 hover:text-[#6B4F10]"
-        >
-          Tentar novamente
-        </button>
+        >{tl("Tentar novamente")}</button>
       </div>
     );
   }
 
   if (!currentTemplate) {
     return (
-      <div className="agenda-preview-container flex items-center justify-center py-24 text-xs text-[#8a8272] print:hidden">
-        Carregando modelo...
-      </div>
+      <div className="agenda-preview-container flex items-center justify-center py-24 text-xs text-[#8a8272] print:hidden">{tl("Carregando modelo...")}</div>
     );
   }
 
@@ -136,7 +133,7 @@ const AgendaPreview = React.memo(function AgendaPreview({
     if (amostra.length > 0) {
       return (
         <div ref={containerRef} className="flex flex-col items-center gap-3 w-full">
-          <p className="text-xs text-[#6B6458] text-center">Prévia das primeiras páginas — é como sairá na impressão.</p>
+          <p className="text-xs text-[#6B6458] text-center">{tl("Prévia das primeiras páginas — é como sairá na impressão.")}</p>
           <div className="amostra-pg">
           {amostra.map((pg, i) => (
             // stickers também aparecem na prévia (mesmo índice de página da impressão)

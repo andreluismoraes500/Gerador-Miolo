@@ -12,27 +12,28 @@ import {
   caminhoArredondado,
   caminhoCantos,
 } from "./bindings";
+import { tl } from "../../i18n";
 
 export const STAGE_W = 1200;
 export const STAGE_H = 1000;
 
 export const CENAS = {
-  creme: { nome: "Creme", a: "#f6f0e2", b: "#e8dcc2" },
-  cinza: { nome: "Cinza", a: "#eceef1", b: "#cfd4db" },
-  grafite: { nome: "Grafite", a: "#3a3f48", b: "#1d2025" },
-  azul: { nome: "Azul", a: "#dfe9f5", b: "#b7cbe6" },
-  rosa: { nome: "Rosa", a: "#fbe9ec", b: "#f1c6cf" },
-  madeira: { nome: "Madeira", a: "#b98a5a", b: "#8a5f37", madeira: true },
-  branco: { nome: "Branco", a: "#ffffff", b: "#f1f1f1" },
-  concreto: { nome: "Concreto", a: "#c9cbcd", b: "#9fa3a8" },
-  verde: { nome: "Verde", a: "#e1ece1", b: "#b9d1bb" },
-  bege: { nome: "Estúdio bege", a: "#efe3d0", b: "#d9c4a3" },
-  marmore: { nome: "Mármore", a: "#f4f4f2", b: "#d9dadc", textura: "marmore" },
-  escritorio: { nome: "Escritório", a: "#5a4636", b: "#2f241b", madeira: true, escuro: true },
-  papelaria: { nome: "Papelaria", a: "#fdf6ee", b: "#ecd9c6", textura: "papelaria" },
-  floral: { nome: "Floral", a: "#fcebee", b: "#f3c4cf", textura: "floral" },
-  minimalista: { nome: "Minimalista", a: "#f7f7f5", b: "#e9e9e6" },
-  premium: { nome: "Premium", a: "#2b2f3a", b: "#0f1116", escuro: true },
+  creme: { nome: tl("Creme"), a: "#f6f0e2", b: "#e8dcc2" },
+  cinza: { nome: tl("Cinza"), a: "#eceef1", b: "#cfd4db" },
+  grafite: { nome: tl("Grafite"), a: "#3a3f48", b: "#1d2025" },
+  azul: { nome: tl("Azul"), a: "#dfe9f5", b: "#b7cbe6" },
+  rosa: { nome: tl("Rosa"), a: "#fbe9ec", b: "#f1c6cf" },
+  madeira: { nome: tl("Madeira"), a: "#b98a5a", b: "#8a5f37", madeira: true },
+  branco: { nome: tl("Branco"), a: "#ffffff", b: "#f1f1f1" },
+  concreto: { nome: tl("Concreto"), a: "#c9cbcd", b: "#9fa3a8" },
+  verde: { nome: tl("Verde"), a: "#e1ece1", b: "#b9d1bb" },
+  bege: { nome: tl("Estúdio bege"), a: "#efe3d0", b: "#d9c4a3" },
+  marmore: { nome: tl("Mármore"), a: "#f4f4f2", b: "#d9dadc", textura: "marmore" },
+  escritorio: { nome: tl("Escritório"), a: "#5a4636", b: "#2f241b", madeira: true, escuro: true },
+  papelaria: { nome: tl("Papelaria"), a: "#fdf6ee", b: "#ecd9c6", textura: "papelaria" },
+  floral: { nome: tl("Floral"), a: "#fcebee", b: "#f3c4cf", textura: "floral" },
+  minimalista: { nome: tl("Minimalista"), a: "#f7f7f5", b: "#e9e9e6" },
+  premium: { nome: tl("Premium"), a: "#2b2f3a", b: "#0f1116", escuro: true },
 };
 
 function clarear(hex, f) {
@@ -46,7 +47,7 @@ export function cenaDe(cena) {
   if (/^#[0-9a-f]{6}$/i.test(cena || "")) {
     const n = parseInt(cena.slice(1), 16);
     const lum = (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
-    return { nome: "Personalizada", a: clarear(cena, 0.28), b: cena, escuro: lum < 0.35 };
+    return { nome: tl("Personalizada"), a: clarear(cena, 0.28), b: cena, escuro: lum < 0.35 };
   }
   return CENAS[cena] || CENAS.creme;
 }

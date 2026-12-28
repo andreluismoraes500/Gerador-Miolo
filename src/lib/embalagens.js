@@ -2,6 +2,7 @@
 // arestas compartilhadas viram linhas de DOBRA (tracejadas) e as demais, linhas de CORTE.
 import { criarStore } from "./storeSimples";
 import { FONTES_PAR } from "./fontes";
+import { PAPEL_CARTA, tl } from "../i18n";
 
 export const PT = 0.3528;
 export const idNovo = () => Math.random().toString(36).slice(2, 9);
@@ -14,18 +15,18 @@ const aba = (a, b, n, t, i = 3) => {
 };
 const CIMA = [0, -1], BAIXO = [0, 1], ESQ = [-1, 0], DIR = [1, 0];
 const face = (id, nome, pts, rot = 0) => ({ id, nome, pts, tipo: "face", rot });
-const ab = (id, pai, pts) => ({ id, nome: "Aba", pts, tipo: "aba", pai });
+const ab = (id, pai, pts) => ({ id, nome: tl("Aba"), pts, tipo: "aba", pai });
 
 // ---------- construtores ----------
 function caixaEncaixe(p) {
   const { W, D, H } = p, cola = p.cola || 10, tab = 12, x1 = cola, y0 = D + tab;
-  const frente = face("frente", "Frente", R(x1, y0, W, H));
+  const frente = face("frente", tl("Frente"), R(x1, y0, W, H));
   const lat1 = face("lat1", "Lateral 1", R(x1 + W, y0, D, H));
-  const costas = face("costas", "Costas", R(x1 + W + D, y0, W, H));
+  const costas = face("costas", tl("Costas"), R(x1 + W + D, y0, W, H));
   const lat2 = face("lat2", "Lateral 2", R(x1 + 2 * W + D, y0, D, H));
   const xc = x1 + W + D;
-  const tampa = face("tampa", "Tampa", R(xc, y0 - D, W, D));
-  const fundo = face("fundo", "Fundo", R(xc, y0 + H, W, D));
+  const tampa = face("tampa", tl("Tampa"), R(xc, y0 - D, W, D));
+  const fundo = face("fundo", tl("Fundo"), R(xc, y0 + H, W, D));
   const dh = Math.min(D * 0.5 + 2, 14);
   const pecas = [
     frente, lat1, costas, lat2, tampa, fundo,
@@ -42,9 +43,9 @@ function caixaEncaixe(p) {
 
 function sacola(p) {
   const { W, D, H } = p, cola = 12, bainha = 15, x1 = cola, y0 = bainha;
-  const fr = face("frente", "Frente", R(x1, y0, W, H));
+  const fr = face("frente", tl("Frente"), R(x1, y0, W, H));
   const l1 = face("lat1", "Lateral 1", R(x1 + W, y0, D, H));
-  const co = face("costas", "Costas", R(x1 + W + D, y0, W, H));
+  const co = face("costas", tl("Costas"), R(x1 + W + D, y0, W, H));
   const l2 = face("lat2", "Lateral 2", R(x1 + 2 * W + D, y0, D, H));
   const xs = [[x1, W, "frente"], [x1 + W, D, "lat1"], [x1 + W + D, W, "costas"], [x1 + 2 * W + D, D, "lat2"]];
   const pecas = [fr, l1, co, l2, ab("cola", "frente", aba([x1, y0], [x1, y0 + H], ESQ, cola, 4))];
@@ -60,15 +61,15 @@ function sacola(p) {
 
 function milk(p) {
   const { W, D, H } = p, cola = 12, rp = D * 0.5, fin = 14, x1 = cola, y0 = rp + fin;
-  const fr = face("frente", "Frente", R(x1, y0, W, H));
+  const fr = face("frente", tl("Frente"), R(x1, y0, W, H));
   const l1 = face("lat1", "Lateral 1", R(x1 + W, y0, D, H));
-  const co = face("costas", "Costas", R(x1 + W + D, y0, W, H));
+  const co = face("costas", tl("Costas"), R(x1 + W + D, y0, W, H));
   const l2 = face("lat2", "Lateral 2", R(x1 + 2 * W + D, y0, D, H));
   const xc = x1 + W + D;
   const pecas = [
     fr, l1, co, l2,
-    face("telhaF", "Teto frente", R(x1, y0 - rp, W, rp)),
-    face("telhaC", "Teto costas", R(xc, y0 - rp, W, rp)),
+    face("telhaF", tl("Teto frente"), R(x1, y0 - rp, W, rp)),
+    face("telhaC", tl("Teto costas"), R(xc, y0 - rp, W, rp)),
     ab("finF", "telhaF", R(x1, y0 - rp - fin, W, fin)),
     ab("finC", "telhaC", R(xc, y0 - rp - fin, W, fin)),
     ab("cola", "frente", aba([x1, y0], [x1, y0 + H], ESQ, cola, 4)),
@@ -87,11 +88,11 @@ function pizza(p) {
   const xt = x0 + W + H;
   const pecas = [
     face("base", "Base (fundo)", R(x0, y0, W, D)),
-    face("tras", "Parede de trás", R(x0, 0, W, H)),
-    face("frente", "Parede da frente", R(x0, y0 + D, W, H)),
-    face("esq", "Parede esquerda", R(0, y0, H, D), 270),
-    face("dir", "Parede direita", R(x0 + W, y0, H, D), 90),
-    face("tampa", "Tampa", R(xt, y0, W, D)),
+    face("tras", tl("Parede de trás"), R(x0, 0, W, H)),
+    face("frente", tl("Parede da frente"), R(x0, y0 + D, W, H)),
+    face("esq", tl("Parede esquerda"), R(0, y0, H, D), 270),
+    face("dir", tl("Parede direita"), R(x0 + W, y0, H, D), 90),
+    face("tampa", tl("Tampa"), R(xt, y0, W, D)),
     ab("aba-tampa", "tampa", aba([xt + W, y0], [xt + W, y0 + D], DIR, H, 4)),
     ab("tampa-cima", "tampa", aba([xt, y0], [xt + W, y0], CIMA, H * 0.9, 4)),
     ab("tampa-baixo", "tampa", aba([xt, y0 + D], [xt + W, y0 + D], BAIXO, H * 0.9, 4)),
@@ -110,7 +111,7 @@ function piramide(p) {
   const c = 8;
   const cola = [P1, apexT, [apexT[0] + n[0] * c - d[0] * 3, apexT[1] + n[1] * c - d[1] * 3], [P1[0] + n[0] * c + d[0] * 3, P1[1] + n[1] * c + d[1] * 3]];
   const pecas = [
-    face("base", "Base", R(x0, y0, a, a)),
+    face("base", tl("Base"), R(x0, y0, a, a)),
     face("f1", "Face 1", [[x0, y0], [x0 + a, y0], apexT], 0),
     face("f2", "Face 2", [[x0 + a, y0], [x0 + a, y0 + a], [x0 + a + hp, y0 + a / 2]], 90),
     face("f3", "Face 3", [[x0 + a, y0 + a], [x0, y0 + a], [x0 + a / 2, y0 + a + hp]], 180),
@@ -127,7 +128,7 @@ function cone(p) {
   const pts = [[0, 0]];
   for (let i = 0; i <= passos; i += 1) { const ang = a0 + ((th * Math.PI) / 180) * (i / passos); pts.push([Rr * Math.cos(ang), Rr * Math.sin(ang)]); }
   const P0 = pts[1], nrm = [Math.sin(a0), -Math.cos(a0)];
-  return { pecas: [face("cone", "Cone", pts), ab("cola", "cone", aba([0, 0], P0, nrm, 9, 2))], furos: [] };
+  return { pecas: [face("cone", tl("Cone"), pts), ab("cola", "cone", aba([0, 0], P0, nrm, 9, 2))], furos: [] };
 }
 
 function marcador(p) {
@@ -140,46 +141,46 @@ function marcador(p) {
     return pts;
   };
   const furos = p.furo ? [{ x: w / 2, y: 8, rx: 2.3, ry: 2.3 }, { x: w + gap + w / 2, y: 8, rx: 2.3, ry: 2.3 }] : [];
-  return { pecas: [face("frente", "Frente", forma(0)), face("verso", "Verso", forma(w + gap))], furos };
+  return { pecas: [face("frente", tl("Frente"), forma(0)), face("verso", tl("Verso"), forma(w + gap))], furos };
 }
 
 const num = (k, rotulo, def, min, max, passo = 1) => ({ k, rotulo, def, min, max, passo });
 
 export const MODELOS_EMB = {
   bala: {
-    nome: "Caixa de bala / bombom", icone: "🍬", desc: "Caixinha com tampa de encaixe e fundo, ideal para balas e lembrancinhas.", montar: caixaEncaixe,
-    campos: [num("W", "Largura (mm)", 60, 15, 250), num("D", "Profundidade (mm)", 25, 8, 150), num("H", "Altura (mm)", 90, 15, 250)],
+    nome: tl("Caixa de bala / bombom"), icone: "🍬", desc: tl("Caixinha com tampa de encaixe e fundo, ideal para balas e lembrancinhas."), montar: caixaEncaixe,
+    campos: [num("W", tl("Largura (mm)"), 60, 15, 250), num("D", "Profundidade (mm)", 25, 8, 150), num("H", tl("Altura (mm)"), 90, 15, 250)],
   },
   cubo: {
-    nome: "Caixa cubo / presente", icone: "🎁", desc: "Caixa quadrada com tampa de encaixe. Mude as medidas para o tamanho que quiser.", montar: caixaEncaixe,
-    campos: [num("W", "Largura (mm)", 50, 15, 200), num("D", "Profundidade (mm)", 50, 15, 200), num("H", "Altura (mm)", 50, 15, 200)],
+    nome: tl("Caixa cubo / presente"), icone: "🎁", desc: tl("Caixa quadrada com tampa de encaixe. Mude as medidas para o tamanho que quiser."), montar: caixaEncaixe,
+    campos: [num("W", tl("Largura (mm)"), 50, 15, 200), num("D", "Profundidade (mm)", 50, 15, 200), num("H", tl("Altura (mm)"), 50, 15, 200)],
   },
   sacola: {
-    nome: "Sacola", icone: "🛍️", desc: "Sacolinha com fundo, bainha e alça vazada opcional.", montar: sacola,
-    campos: [num("W", "Largura (mm)", 80, 30, 250), num("D", "Fundo / lateral (mm)", 40, 15, 150), num("H", "Altura (mm)", 110, 30, 300), { k: "alca", rotulo: "Alça vazada (furo oval)", tipo: "check", def: true }],
+    nome: tl("Sacola"), icone: "🛍️", desc: tl("Sacolinha com fundo, bainha e alça vazada opcional."), montar: sacola,
+    campos: [num("W", tl("Largura (mm)"), 80, 30, 250), num("D", "Fundo / lateral (mm)", 40, 15, 150), num("H", tl("Altura (mm)"), 110, 30, 300), { k: "alca", rotulo: tl("Alça vazada (furo oval)"), tipo: "check", def: true }],
   },
   milk: {
-    nome: "Caixa milk (leitinho)", icone: "🥛", desc: "Caixinha de leite com telhado e selo no topo.", montar: milk,
-    campos: [num("W", "Largura (mm)", 55, 20, 200), num("D", "Profundidade (mm)", 55, 20, 200), num("H", "Altura do corpo (mm)", 90, 20, 250)],
+    nome: tl("Caixa milk (leitinho)"), icone: "🥛", desc: tl("Caixinha de leite com telhado e selo no topo."), montar: milk,
+    campos: [num("W", tl("Largura (mm)"), 55, 20, 200), num("D", "Profundidade (mm)", 55, 20, 200), num("H", tl("Altura do corpo (mm)"), 90, 20, 250)],
   },
   pizza: {
-    nome: "Caixa de pizza", icone: "🍕", desc: "Caixa quadrada com tampa articulada e abas de fechamento.", montar: pizza,
-    campos: [num("W", "Largura (mm)", 80, 30, 250), num("D", "Profundidade (mm)", 80, 30, 250), num("H", "Altura das paredes (mm)", 30, 12, 120)],
+    nome: tl("Caixa de pizza"), icone: "🍕", desc: tl("Caixa quadrada com tampa articulada e abas de fechamento."), montar: pizza,
+    campos: [num("W", tl("Largura (mm)"), 80, 30, 250), num("D", "Profundidade (mm)", 80, 30, 250), num("H", tl("Altura das paredes (mm)"), 30, 12, 120)],
   },
   churros: {
-    nome: "Cone de churros / pipoca", icone: "🥐", desc: "Cone enrolado (setor circular) com aba de cola. Boca e altura ajustáveis.", montar: cone,
-    campos: [num("W", "Diâmetro da boca (mm)", 70, 30, 200), num("H", "Altura inclinada (mm)", 180, 60, 400)],
+    nome: tl("Cone de churros / pipoca"), icone: "🥐", desc: tl("Cone enrolado (setor circular) com aba de cola. Boca e altura ajustáveis."), montar: cone,
+    campos: [num("W", tl("Diâmetro da boca (mm)"), 70, 30, 200), num("H", "Altura inclinada (mm)", 180, 60, 400)],
   },
   piramide: {
-    nome: "Caixa pirâmide", icone: "🔺", desc: "Pirâmide de base quadrada com 4 faces triangulares.", montar: piramide,
-    campos: [num("W", "Lado da base (mm)", 60, 25, 200), num("H", "Altura das faces (mm)", 65, 25, 200)],
+    nome: tl("Caixa pirâmide"), icone: "🔺", desc: tl("Pirâmide de base quadrada com 4 faces triangulares."), montar: piramide,
+    campos: [num("W", tl("Lado da base (mm)"), 60, 25, 200), num("H", tl("Altura das faces (mm)"), 65, 25, 200)],
   },
   marcador: {
-    nome: "Marcador de página", icone: "🔖", desc: "Frente e verso, com cantos retos, arredondados ou em ponta e furo para fita.", montar: marcador,
+    nome: tl("Marcador de página"), icone: "🔖", desc: tl("Frente e verso, com cantos retos, arredondados ou em ponta e furo para fita."), montar: marcador,
     campos: [
-      num("W", "Largura (mm)", 50, 20, 120), num("H", "Altura (mm)", 150, 60, 280), num("gap", "Espaço entre frente e verso (mm)", 8, 0, 40),
-      { k: "forma", rotulo: "Formato", tipo: "sel", def: "arredondada", ops: [["reta", "Reto"], ["arredondada", "Cantos arredondados"], ["ponta", "Ponta (seta)"]] },
-      { k: "furo", rotulo: "Furo para fita", tipo: "check", def: true },
+      num("W", tl("Largura (mm)"), 50, 20, 120), num("H", tl("Altura (mm)"), 150, 60, 280), num("gap", tl("Espaço entre frente e verso (mm)"), 8, 0, 40),
+      { k: "forma", rotulo: tl("Formato"), tipo: "sel", def: "arredondada", ops: [["reta", tl("Reto")], ["arredondada", tl("Cantos arredondados")], ["ponta", "Ponta (seta)"]] },
+      { k: "furo", rotulo: tl("Furo para fita"), tipo: "check", def: true },
     ],
   },
 };
@@ -210,7 +211,7 @@ export function geometria(id, params) {
     e.n += 1; mapa.set(key, e);
   }));
   const arestas = [...mapa.values()];
-  const d = (lista) => lista.map((e) => `M${e.a[0].toFixed(2)} ${e.a[1].toFixed(2)}L${e.b[0].toFixed(2)} ${e.b[1].toFixed(2)}`).join("");
+  const d = (lista) => lista.map((e) => tl("M{0} {1}L{2} {3}", { 0: e.a[0].toFixed(2), 1: e.a[1].toFixed(2), 2: e.b[0].toFixed(2), 3: e.b[1].toFixed(2) })).join("");
   return {
     w: x1 - x0 + 2 * pad, h: y1 - y0 + 2 * pad, pecas: ps, furos: fu,
     corte: d(arestas.filter((e) => e.n === 1)), dobra: d(arestas.filter((e) => e.n > 1)),
@@ -222,8 +223,8 @@ export function geometria(id, params) {
 export const FONTES_EMB = FONTES_PAR;
 export const TEMAS_EMB = ["#d6567a", "#2f6fd0", "#5f8f6b", "#e0a526", "#24344D", "#7b5cc4", "#c0643a", "#3a3f48", "#ffffff"];
 
-export const itemTextoEmb = (p = {}) => ({ id: idNovo(), texto: "Seu texto", fonte: "'DM Serif Display', serif", tam: 22, cor: "#ffffff", x: 50, y: 50, alinh: "center", negrito: false, italico: false, caixaAlta: false, esp: 0, ...p });
-export const faceNova = (cor, comTexto) => ({ fundo: cor, imgOn: false, op: 100, modo: "cobrir", rot: null, textos: comTexto ? [itemTextoEmb({ texto: "Seu nome", cor: corTexto(cor) })] : [] });
+export const itemTextoEmb = (p = {}) => ({ id: idNovo(), texto: tl("Seu texto"), fonte: "'DM Serif Display', serif", tam: 22, cor: "#ffffff", x: 50, y: 50, alinh: "center", negrito: false, italico: false, caixaAlta: false, esp: 0, ...p });
+export const faceNova = (cor, comTexto) => ({ fundo: cor, imgOn: false, op: 100, modo: "cobrir", rot: null, textos: comTexto ? [itemTextoEmb({ texto: tl("Seu nome"), cor: corTexto(cor) })] : [] });
 export const corTexto = (bg) => {
   const h = /^#[0-9a-f]{6}$/i.test(bg) ? bg.slice(1) : "ffffff";
   const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -233,7 +234,7 @@ export const corTexto = (bg) => {
 export const EMB_PADRAO = {
   modelo: "bala", tema: "#d6567a", params: {}, arte: {}, sel: "",
   linhaCorte: true, linhaDobra: true, corLinha: "#231f20", espLinha: 0.25, rotulos: true,
-  papel: "a4", orient: "auto", margem: 8, espaco: 4, escala: 100, qtd: 1, usarNomes: false, nomes: "Maria\nJoão\nAna",
+  papel: PAPEL_CARTA, orient: "auto", margem: 8, espaco: 4, escala: 100, qtd: 1, usarNomes: false, nomes: tl("Maria\nJoão\nAna"),
 };
 export const embCfg = criarStore("embalagens-cfg", EMB_PADRAO);
 // imagens (não persistem): chave `${modelo}:${face}`

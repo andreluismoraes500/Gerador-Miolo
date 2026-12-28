@@ -4,9 +4,10 @@
 // Lista numerada de compromissos em branco.
 
 import DiaComercial from "../components/layouts/DiaComercial";
+import { tl } from "../i18n";
 
 export default {
-  nome: "Diário Comercial (sem horário)",
+  nome: tl("Diário Comercial (sem horário)"),
   layout: (props) => {
     const { selectedDate, ...rest } = props;
     const [y, m, d] = selectedDate.split("-").map(Number);

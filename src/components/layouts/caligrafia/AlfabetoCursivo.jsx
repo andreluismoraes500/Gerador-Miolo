@@ -21,6 +21,7 @@ import {
   LARGURA,
   FONTE_CURSIVA,
 } from "./base";
+import { tl } from "../../../i18n";
 
 const ALFABETO = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const FS = 14; // mm — tamanho do corpo da letra na pauta
@@ -42,7 +43,7 @@ export function CaligrafiaAlfabetoCursivoPage({ item, ...rest }) {
   const { primaryColor } = useVisual(rest.colorTheme, rest.customColors, rest.fontFamily);
   const { letra, maiuscula } = item;
   const n = qtdPorLinha(letra, maiuscula);
-  const nome = `Letra ${letra} ${maiuscula ? "Maiúscula" : "Minúscula"}`;
+  const nome = tl("Letra {0} {1}", { 0: letra, 1: maiuscula ? tl("Maiúscula") : tl("Minúscula") });
   const tipo = maiuscula ? "maiúscula" : "minúscula";
 
   const linhaTraco = (modo) => (
@@ -64,25 +65,25 @@ export function CaligrafiaAlfabetoCursivoPage({ item, ...rest }) {
   return (
     <PageShell {...rest}>
       <Cabecalho
-        titulo="Alfabeto Cursivo"
+        titulo={tl("Alfabeto Cursivo")}
         faixa={nome}
         logo={rest.logo}
         primaryColor={primaryColor}
       />
 
-      <Secao n={1}>Cubra os tracejados.</Secao>
+      <Secao n={1}>{tl("Cubra os tracejados.")}</Secao>
       <div className="flex flex-col gap-1 shrink-0">
         {linhaTraco("pontos")}
         {linhaTraco("pontos")}
       </div>
 
-      <Secao n={2}>Cubra os tracejados.</Secao>
+      <Secao n={2}>{tl("Cubra os tracejados.")}</Secao>
       <div className="flex flex-col gap-1 shrink-0">
         {linhaTraco("tracejado")}
         {linhaTraco("tracejado")}
       </div>
 
-      <Secao n={3}>Copie a letra {letra} {tipo}.</Secao>
+      <Secao n={3}>{tl("Copie a letra {0} {1}.", { 0: letra, 1: tipo })}</Secao>
       <div className="flex flex-col gap-1 shrink-0">
         {linhaCopia}
         {linhaCopia}
@@ -122,8 +123,8 @@ export function CaligrafiaPalavraCursivaPage({ numLinhas = 8, ...rest }) {
   return (
     <PageShell {...rest}>
       <Cabecalho
-        titulo="Meu Nome em Cursiva"
-        faixa="Palavra personalizada"
+        titulo={tl("Meu Nome em Cursiva")}
+        faixa={tl("Palavra personalizada")}
         logo={rest.logo}
         primaryColor={primaryColor}
       />
@@ -145,9 +146,7 @@ export function CaligrafiaPalavraCursivaPage({ numLinhas = 8, ...rest }) {
 function EditavelPalavra() {
   return (
     <div className="mb-2 shrink-0">
-      <span className="text-[9px] uppercase tracking-widest text-gray-400">
-        Escreva aqui o nome ou a palavra-modelo (ex.: nome da criança)
-      </span>
+      <span className="text-[9px] uppercase tracking-widest text-gray-400">{tl("Escreva aqui o nome ou a palavra-modelo (ex.: nome da criança)")}</span>
       <EditableField
         fieldKey="caligrafia-palavra-modelo"
         className="w-full min-h-8 border-b-2 text-lg py-0.5"
@@ -173,8 +172,8 @@ export function CaligrafiaFrasesCursivaPage({
   return (
     <PageShell {...rest}>
       <Cabecalho
-        titulo="Frases para Copiar"
-        faixa={totalPaginas > 1 ? `Cursiva · ${pageIndex + 1}/${totalPaginas}` : "Cursiva"}
+        titulo={tl("Frases para Copiar")}
+        faixa={totalPaginas > 1 ? `Cursiva · ${pageIndex + 1}/${totalPaginas}` : tl("Cursiva")}
         logo={rest.logo}
         primaryColor={primaryColor}
       />

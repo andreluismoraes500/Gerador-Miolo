@@ -1,6 +1,7 @@
 // src/context/AgendaConfigContext.jsx
 import { createContext, useContext, useCallback, useMemo } from "react";
 import { usePersistedState } from "../hooks/usePersistedState";
+import { tl } from "../i18n";
 
 const AgendaConfigContext = createContext(null);
 
@@ -96,23 +97,23 @@ export function AgendaConfigProvider({ children }) {
   // --- RÓTULOS DAS COLUNAS ---
   const [colunaHora, setColunaHora] = usePersistedState(
     "agenda-colunaHora",
-    "Hora",
+    tl("Hora"),
   );
   const [colunaCliente, setColunaCliente] = usePersistedState(
     "agenda-colunaCliente",
-    "Cliente",
+    tl("Cliente"),
   );
   const [colunaServico, setColunaServico] = usePersistedState(
     "agenda-colunaServico",
-    "Serviço",
+    tl("Serviço"),
   );
   const [colunaValor, setColunaValor] = usePersistedState(
     "agenda-colunaValor",
-    "Valor",
+    tl("Valor"),
   );
   const [colunaStatus, setColunaStatus] = usePersistedState(
     "agenda-colunaStatus",
-    "Status",
+    tl("Status"),
   );
 
   // --- conteúdo da capa ---

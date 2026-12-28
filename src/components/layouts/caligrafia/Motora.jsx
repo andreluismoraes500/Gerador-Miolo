@@ -21,6 +21,7 @@ import {
   Forma,
   Labirinto,
 } from "./graficos";
+import { tl } from "../../../i18n";
 
 const COR = PALETA_INFANTIL.map((p) => p.ink);
 const W = 176;
@@ -30,9 +31,9 @@ function Pagina({ faixa, dica, children, ...rest }) {
   return (
     <PageShell {...rest}>
       <Cabecalho
-        titulo="Coordenação Motora"
+        titulo={tl("Coordenação Motora")}
         faixa={faixa}
-        selo="TRAÇADOS"
+        selo={tl("TRAÇADOS")}
         logo={rest.logo}
         primaryColor={primaryColor}
       />
@@ -63,8 +64,8 @@ export function MotoraRetasPage(rest) {
     ["lua", "bola"],
   ];
   return (
-    <Pagina faixa="Linhas retas" {...rest}>
-      <Secao n={1}>Cubra os traçados: linhas retas.</Secao>
+    <Pagina faixa={tl("Linhas retas")} {...rest}>
+      <Secao n={1}>{tl("Cubra os traçados: linhas retas.")}</Secao>
       <Svg h={196} pct={86}>
         {/* horizontais */}
         {pares.map(([a, b], i) => (
@@ -123,8 +124,8 @@ export function MotoraCurvasPage(rest) {
     { d: caminhos.lacos(10, 158, 6, 4.5, 9), y: 168, fim: "triangulo" },
   ];
   return (
-    <Pagina faixa="Linhas curvas" {...rest}>
-      <Secao n={2}>Cubra os traçados: linhas curvas.</Secao>
+    <Pagina faixa={tl("Linhas curvas")} {...rest}>
+      <Secao n={2}>{tl("Cubra os traçados: linhas curvas.")}</Secao>
       <Svg h={192} pct={84}>
         {linhas.map((l, i) => (
           <g key={i} transform={`translate(0 ${l.y})`}>
@@ -148,8 +149,8 @@ export function MotoraOndasPage(rest) {
     [4.5, 5, "bola"], [2.5, 9, "coracao"], [5, 4, "nuvem"],
   ];
   return (
-    <Pagina faixa="Ondas" dica="Comece pelo ponto e siga a onda até o final, sem tirar o lápis do papel." {...rest}>
-      <Secao n={3}>Cubra os traçados: ondas.</Secao>
+    <Pagina faixa={tl("Ondas")} dica={tl("Comece pelo ponto e siga a onda até o final, sem tirar o lápis do papel.")} {...rest}>
+      <Secao n={3}>{tl("Cubra os traçados: ondas.")}</Secao>
       <div className="rounded-3xl p-2 shrink-0" style={{ border: "2px solid #93c5fd" }}>
         <Svg h={182}>
           {cfg.map(([amp, ciclos, tipo], i) => (
@@ -177,8 +178,8 @@ export function MotoraCaminhosPage(rest) {
     { d: caminhos.lacos(22, W - 22, 8, 7, 6), a: "gota", b: "flor" },
   ];
   return (
-    <Pagina faixa="Caminhos pontilhados" dica="Estimule a criança a seguir os caminhos com atenção e calma." {...rest}>
-      <Secao n={4}>Cubra os traçados: caminhos pontilhados.</Secao>
+    <Pagina faixa={tl("Caminhos pontilhados")} dica={tl("Estimule a criança a seguir os caminhos com atenção e calma.")} {...rest}>
+      <Secao n={4}>{tl("Cubra os traçados: caminhos pontilhados.")}</Secao>
       <Svg h={180}>
         {linhas.map((l, i) => (
           <g key={i} transform={`translate(0 ${i * 36})`}>
@@ -199,8 +200,8 @@ export function MotoraCaminhosPage(rest) {
 export function MotoraEspiraisPage(rest) {
   const tipos = ["estrela", "gota", "flor"];
   return (
-    <Pagina faixa="Espirais" dica="Parabéns! Cada espiral treina o movimento circular que a escrita vai pedir." {...rest}>
-      <Secao n={5}>Cubra cada espiral, começando pelo ponto.</Secao>
+    <Pagina faixa={tl("Espirais")} dica={tl("Parabéns! Cada espiral treina o movimento circular que a escrita vai pedir.")} {...rest}>
+      <Secao n={5}>{tl("Cubra cada espiral, começando pelo ponto.")}</Secao>
       <Svg h={60}>
         {[0, 1, 2].map((i) => {
           const cx = 30 + i * 58;
@@ -214,7 +215,7 @@ export function MotoraEspiraisPage(rest) {
           );
         })}
       </Svg>
-      <Secao n={6}>Cubra as espirais menores.</Secao>
+      <Secao n={6}>{tl("Cubra as espirais menores.")}</Secao>
       <Svg h={36}>
         {[0, 1, 2, 3, 4].map((i) => {
           const cx = 18 + i * 35;
@@ -228,7 +229,7 @@ export function MotoraEspiraisPage(rest) {
           );
         })}
       </Svg>
-      <Secao n={7}>Cubra o caminho espiral até chegar ao centro de cada desenho.</Secao>
+      <Secao n={7}>{tl("Cubra o caminho espiral até chegar ao centro de cada desenho.")}</Secao>
       <Svg h={62}>
         {tipos.map((t, i) => {
           const cx = 30 + i * 58;
@@ -253,12 +254,12 @@ export function MotoraEspiraisPage(rest) {
 // ─────────────────────────────────────────────────────────────────────────
 
 const NOMES_FORMAS = [
-  ["circulo", "Círculo"],
-  ["quadrado", "Quadrado"],
-  ["triangulo", "Triângulo"],
-  ["retangulo", "Retângulo"],
-  ["coracao", "Coração"],
-  ["estrela", "Estrela"],
+  ["circulo", tl("Círculo")],
+  ["quadrado", tl("Quadrado")],
+  ["triangulo", tl("Triângulo")],
+  ["retangulo", tl("Retângulo")],
+  ["coracao", tl("Coração")],
+  ["estrela", tl("Estrela")],
 ];
 
 export function MotoraFormasPage(rest) {
@@ -267,8 +268,8 @@ export function MotoraFormasPage(rest) {
     "circulo", "triangulo", "coracao", "quadrado", "estrela", "circulo", "retangulo",
   ];
   return (
-    <Pagina faixa="Formas geométricas" dica="Aprender formas é construir o mundo com muita criatividade!" {...rest}>
-      <Secao n={1}>Cubra os tracejados das formas geométricas.</Secao>
+    <Pagina faixa={tl("Formas geométricas")} dica={tl("Aprender formas é construir o mundo com muita criatividade!")} {...rest}>
+      <Secao n={1}>{tl("Cubra os tracejados das formas geométricas.")}</Secao>
       <Svg h={36}>
         {NOMES_FORMAS.map(([t, nome], i) => {
           const x = i * 29.5 + 2;
@@ -283,7 +284,7 @@ export function MotoraFormasPage(rest) {
         })}
       </Svg>
 
-      <Secao n={2}>Quantas formas há em cada grupo?</Secao>
+      <Secao n={2}>{tl("Quantas formas há em cada grupo?")}</Secao>
       <div className="flex flex-col gap-1.5 shrink-0">
         {[
           ["circulo", "quadrado", "circulo", "quadrado", "circulo"],
@@ -296,19 +297,17 @@ export function MotoraFormasPage(rest) {
                 <Forma key={k} tipo={t} size="9mm" modo="cheia" />
               ))}
             </div>
-            <span className="text-[9px] font-bold" style={{ color: COR[(i * 2 + 4) % 6], fontFamily: FONTE_INFANTIL }}>
-              Quantas?
-            </span>
+            <span className="text-[9px] font-bold" style={{ color: COR[(i * 2 + 4) % 6], fontFamily: FONTE_INFANTIL }}>{tl("Quantas?")}</span>
             <span className="rounded-lg" style={{ width: "10mm", height: "10mm", border: "1.5px dashed #6b7280" }} />
           </div>
         ))}
       </div>
 
-      <Secao n={3}>Pinte as formas indicadas.</Secao>
+      <Secao n={3}>{tl("Pinte as formas indicadas.")}</Secao>
       <div className="flex items-center gap-4 text-[9px] mb-1 shrink-0" style={{ fontFamily: FONTE_INFANTIL }}>
-        <span><b style={{ color: "#16a34a" }}>●</b> círculos de verde</span>
-        <span><b style={{ color: "#ec4899" }}>■</b> quadrados de rosa</span>
-        <span><b style={{ color: "#eab308" }}>▲</b> triângulos de amarelo</span>
+        <span><b style={{ color: "#16a34a" }}>●</b>{" "}{tl("círculos de verde")}</span>
+        <span><b style={{ color: "#ec4899" }}>■</b>{" "}{tl("quadrados de rosa")}</span>
+        <span><b style={{ color: "#eab308" }}>▲</b>{" "}{tl("triângulos de amarelo")}</span>
       </div>
       <div className="flex flex-wrap items-center justify-around gap-2 rounded-2xl px-3 py-2 shrink-0" style={{ border: "2px solid #374151" }}>
         {pintar.map((t, i) => (
@@ -316,7 +315,7 @@ export function MotoraFormasPage(rest) {
         ))}
       </div>
 
-      <Secao n={4}>Desenhe uma forma de cada tipo nos espaços abaixo.</Secao>
+      <Secao n={4}>{tl("Desenhe uma forma de cada tipo nos espaços abaixo.")}</Secao>
       <div className="grid grid-cols-6 gap-2 shrink-0">
         {NOMES_FORMAS.map(([t, nome], i) => (
           <div key={t} className="rounded-xl flex flex-col items-center justify-start pt-1" style={{ border: `1.5px dashed ${COR[i % 6]}`, height: "26mm" }}>
@@ -339,8 +338,8 @@ export function MotoraLabirintosPage(rest) {
     ["lua", "bola", "#ea580c", 31],
   ];
   return (
-    <Pagina faixa="Labirintos simples" dica="Ajude cada personagem a chegar ao seu destino — use o dedo antes do lápis!" {...rest}>
-      <Secao n={8}>Ajude cada personagem a chegar ao seu destino.</Secao>
+    <Pagina faixa={tl("Labirintos simples")} dica={tl("Ajude cada personagem a chegar ao seu destino — use o dedo antes do lápis!")} {...rest}>
+      <Secao n={8}>{tl("Ajude cada personagem a chegar ao seu destino.")}</Secao>
       <div className="flex flex-col gap-4 shrink-0 pt-1">
         {itens.map(([a, b, cor, seed], i) => (
           <div key={i} className="flex items-center gap-2">
@@ -355,9 +354,7 @@ export function MotoraLabirintosPage(rest) {
         ))}
       </div>
       <div className="mt-3 rounded-2xl px-3 py-2 shrink-0" style={{ border: "2px dashed #ec4899" }}>
-        <p className="text-[9px] font-bold mb-1" style={{ color: "#ec4899", fontFamily: FONTE_INFANTIL }}>
-          Treine seu traçado! Siga o caminho pontilhado com o lápis.
-        </p>
+        <p className="text-[9px] font-bold mb-1" style={{ color: "#ec4899", fontFamily: FONTE_INFANTIL }}>{tl("Treine seu traçado! Siga o caminho pontilhado com o lápis.")}</p>
         <Svg h={20}>
           <FormaSvg tipo="estrela" x={0} y={3} s={14} />
           <FormaSvg tipo="nuvem" x={W - 16} y={3} s={14} />

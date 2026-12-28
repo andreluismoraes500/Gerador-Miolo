@@ -1,6 +1,7 @@
 // Uma folha de encarte (em mm): cabeçalho, grade de ofertas e rodapé.
 import { emLargura, fitTexto, splitPreco } from "../../lib/cartaz";
 import { encarteFotos, encarteLogo } from "../../lib/encarte";
+import { tl } from "../../i18n";
 
 function Oferta({ it, w, h, P, fonteNum, nomeFs }) {
   const pillH = Math.min(h * 0.15, 9), priceH = h * 0.27;
@@ -14,7 +15,7 @@ function Oferta({ it, w, h, P, fonteNum, nomeFs }) {
       <div style={{ height: `${pillH}mm`, background: P.pill, color: "#fff", display: "grid", placeItems: "center", textAlign: "center", fontWeight: 800, fontFamily: "'Montserrat', sans-serif", fontSize: `${nomeFs}mm`, lineHeight: 1, textTransform: "uppercase", padding: `0 ${w * 0.04}mm`, overflow: "hidden" }}>{it.nome}</div>
       <div style={{ flex: 1, minHeight: 0, display: "grid", placeItems: "center", background: foto ? "#fff" : "#f3f3f3", position: "relative", overflow: "hidden" }}>
         {foto ? <img src={foto} alt="" style={{ maxWidth: "94%", maxHeight: "94%", objectFit: "contain" }} /> : it.emoji ? <span style={{ fontSize: `${Math.min(w, h) * 0.38}mm`, lineHeight: 1 }}>{it.emoji}</span> : null}
-        {it.de && <span style={{ position: "absolute", left: `${w * 0.05}mm`, top: `${h * 0.015}mm`, fontSize: `${Math.max(2.2, w * 0.055)}mm`, color: "#666", textDecoration: "line-through", fontWeight: 700, fontFamily: "'Montserrat', sans-serif" }}>de R$ {it.de}</span>}
+        {it.de && <span style={{ position: "absolute", left: `${w * 0.05}mm`, top: `${h * 0.015}mm`, fontSize: `${Math.max(2.2, w * 0.055)}mm`, color: "#666", textDecoration: "line-through", fontWeight: 700, fontFamily: "'Montserrat', sans-serif" }}>{tl("de R$ {0}", { 0: it.de })}</span>}
       </div>
       <div style={{ height: `${priceH}mm`, display: "flex", alignItems: "center", gap: `${w * 0.03}mm`, padding: `0 ${w * 0.05}mm`, background: "#fff" }}>
         <div style={{ width: `${circ}mm`, height: `${circ}mm`, borderRadius: "50%", background: P.preco, color: "#fff", display: "grid", placeItems: "center", fontWeight: 800, fontFamily: "'Montserrat', sans-serif", fontSize: `${circ * 0.4}mm`, flex: "none" }}>R$</div>

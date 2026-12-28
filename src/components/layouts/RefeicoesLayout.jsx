@@ -3,14 +3,15 @@ import Logo from "../Logo";
 import Watermark from "../Watermark";
 import Background from "../Background";
 import EditableField from "../EditableField";
+import { tl } from "../../i18n";
 
 const REFEICOES = [
-  "Café da Manhã",
-  "Lanche da Manhã",
-  "Almoço",
-  "Lanche da Tarde",
-  "Jantar",
-  "Ceia",
+  tl("Café da Manhã"),
+  tl("Lanche da Manhã"),
+  tl("Almoço"),
+  tl("Lanche da Tarde"),
+  tl("Jantar"),
+  tl("Ceia"),
 ];
 
 function WaterTracker({ primaryColor }) {
@@ -66,19 +67,13 @@ export default function RefeicoesLayout({
             <h2
               className="text-2xl font-light tracking-[0.2em] uppercase"
               style={{ color: primaryColor }}
-            >
-              Planejamento Alimentar
-            </h2>
+            >{tl("Planejamento Alimentar")}</h2>
 
-            <p className="text-sm text-gray-500 mt-1">
-              Organize suas refeições e mantenha hábitos saudáveis.
-            </p>
+            <p className="text-sm text-gray-500 mt-1">{tl("Organize suas refeições e mantenha hábitos saudáveis.")}</p>
           </div>
 
           <div className="w-32">
-            <span className="text-xs uppercase tracking-widest text-gray-400">
-              Data
-            </span>
+            <span className="text-xs uppercase tracking-widest text-gray-400">{tl("Data")}</span>
 
             <EditableField
               fieldKey="refeicoes-data"
@@ -114,24 +109,18 @@ export default function RefeicoesLayout({
               <h3
                 className="text-sm font-semibold uppercase tracking-[0.15em] mb-4"
                 style={{ color: primaryColor }}
-              >
-                Hidratação
-              </h3>
+              >{tl("Hidratação")}</h3>
 
               <WaterTracker primaryColor={primaryColor} />
 
-              <p className="text-xs text-gray-400 mt-3">
-                Meta diária de 8 copos.
-              </p>
+              <p className="text-xs text-gray-400 mt-3">{tl("Meta diária de 8 copos.")}</p>
             </div>
 
             <div className="p-4 rounded-xl border border-gray-200">
               <h3
                 className="text-sm font-semibold uppercase tracking-[0.15em] mb-4"
                 style={{ color: primaryColor }}
-              >
-                Meta nutricional
-              </h3>
+              >{tl("Meta nutricional")}</h3>
 
               <EditableField
                 fieldKey="refeicoes-meta"
@@ -144,9 +133,7 @@ export default function RefeicoesLayout({
               <h3
                 className="text-sm font-semibold uppercase tracking-[0.15em] mb-4"
                 style={{ color: primaryColor }}
-              >
-                Lista de compras
-              </h3>
+              >{tl("Lista de compras")}</h3>
 
               {[...Array(6)].map((_, i) => (
                 <div key={i} className="flex items-center gap-3 mb-3">
@@ -163,9 +150,7 @@ export default function RefeicoesLayout({
           <h3
             className="text-sm font-semibold uppercase tracking-[0.15em] mb-4"
             style={{ color: primaryColor }}
-          >
-            Observações
-          </h3>
+          >{tl("Observações")}</h3>
 
           {[...Array(3)].map((_, i) => (
             <div

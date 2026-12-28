@@ -8,6 +8,7 @@ import { useState, useEffect } from "react";
 import { MdImage, MdCasino, MdRestartAlt, MdPalette } from "react-icons/md";
 import { TAL_COLOR_PRESETS } from "../../hooks/useTalonarioBuilder";
 import Faixa from "../ui/Faixa";
+import { tl } from "../../i18n";
 
 export function SectionTitle({ children }) {
   return (
@@ -118,23 +119,23 @@ export function CountBadge({ children }) {
 export function PedidoPanel({ pedido, setField, toggleCampo, range }) {
   return (
     <div>
-      <SectionTitle>Identidade</SectionTitle>
-      <Label first>Nome da empresa / loja</Label>
+      <SectionTitle>{tl("Identidade")}</SectionTitle>
+      <Label first>{tl("Nome da empresa / loja")}</Label>
       <TextInput
-        placeholder="Ex: Papelaria Estrela"
+        placeholder={tl("Ex: Papelaria Estrela")}
         value={pedido.empresa}
         onChange={(e) => setField("empresa", e.target.value)}
       />
-      <Label>Slogan (opcional)</Label>
+      <Label>{tl("Slogan (opcional)")}</Label>
       <TextInput
-        placeholder="Ex: Tudo para seu negócio"
+        placeholder={tl("Ex: Tudo para seu negócio")}
         value={pedido.slogan}
         onChange={(e) => setField("slogan", e.target.value)}
       />
 
-      <SectionTitle>Numeração automática</SectionTitle>
+      <SectionTitle>{tl("Numeração automática")}</SectionTitle>
       <CheckRow
-        label="Numerar os pedidos"
+        label={tl("Numerar os pedidos")}
         checked={pedido.numerar}
         onChange={(e) => setField("numerar", e.target.checked)}
       />
@@ -142,7 +143,7 @@ export function PedidoPanel({ pedido, setField, toggleCampo, range }) {
         <>
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <Label first>Do número</Label>
+              <Label first>{tl("Do número")}</Label>
               <NumberInput
                 min={1}
                 value={pedido.numStart}
@@ -150,7 +151,7 @@ export function PedidoPanel({ pedido, setField, toggleCampo, range }) {
               />
             </div>
             <div>
-              <Label first>Até o número</Label>
+              <Label first>{tl("Até o número")}</Label>
               <NumberInput
                 min={1}
                 value={pedido.numEnd}
@@ -160,87 +161,83 @@ export function PedidoPanel({ pedido, setField, toggleCampo, range }) {
           </div>
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <Label>Prefixo (opcional)</Label>
+              <Label>{tl("Prefixo (opcional)")}</Label>
               <TextInput
-                placeholder="Ex: PV-"
+                placeholder={tl("Ex: PV-")}
                 value={pedido.prefix}
                 onChange={(e) => setField("prefix", e.target.value)}
               />
             </div>
             <div>
-              <Label>Zeros à esquerda</Label>
+              <Label>{tl("Zeros à esquerda")}</Label>
               <Select
                 value={pedido.digits}
                 onChange={(e) => setField("digits", Number(e.target.value))}
               >
-                <option value={0}>Sem zeros (1, 2, 3…)</option>
-                <option value={3}>3 dígitos (001)</option>
-                <option value={4}>4 dígitos (0001)</option>
-                <option value={5}>5 dígitos (00001)</option>
-                <option value={6}>6 dígitos (000001)</option>
-                <option value={7}>7 dígitos (0000001)</option>
-                <option value={8}>8 dígitos (00000001)</option>
+                <option value={0}>{tl("Sem zeros (1, 2, 3…)")}</option>
+                <option value={3}>{tl("3 dígitos (001)")}</option>
+                <option value={4}>{tl("4 dígitos (0001)")}</option>
+                <option value={5}>{tl("5 dígitos (00001)")}</option>
+                <option value={6}>{tl("6 dígitos (000001)")}</option>
+                <option value={7}>{tl("7 dígitos (0000001)")}</option>
+                <option value={8}>{tl("8 dígitos (00000001)")}</option>
               </Select>
             </div>
           </div>
-          <CountBadge>
-            {range.total} página{range.total > 1 ? "s" : ""} será
-            {range.total > 1 ? "ão" : ""} gerada
-            {range.total > 1 ? "s" : ""}
-          </CountBadge>
+          <CountBadge>{tl(range.total > 1 ? "{0} páginas serão geradas" : "{0} página será gerada", { 0: range.total })}</CountBadge>
         </>
       )}
 
-      <SectionTitle>Campos do cabeçalho</SectionTitle>
+      <SectionTitle>{tl("Campos do cabeçalho")}</SectionTitle>
       <div className="grid grid-cols-2 gap-x-2.5">
         <CheckRow
-          label="Nome / Razão Social"
+          label={tl("Nome / Razão Social")}
           checked={pedido.campos.nome}
           onChange={() => toggleCampo("nome")}
         />
         <CheckRow
-          label="Endereço"
+          label={tl("Endereço")}
           checked={pedido.campos.endereco}
           onChange={() => toggleCampo("endereco")}
         />
         <CheckRow
-          label="Telefone"
+          label={tl("Telefone")}
           checked={pedido.campos.tel}
           onChange={() => toggleCampo("tel")}
         />
         <CheckRow
-          label="Município / UF / CEP"
+          label={tl("Município / UF / CEP")}
           checked={pedido.campos.municipio}
           onChange={() => toggleCampo("municipio")}
         />
         <CheckRow
-          label="CNPJ / CPF"
+          label={tl("CNPJ / CPF")}
           checked={pedido.campos.cnpj}
           onChange={() => toggleCampo("cnpj")}
         />
         <CheckRow
-          label="Insc. Estadual"
+          label={tl("Insc. Estadual")}
           checked={pedido.campos.insc}
           onChange={() => toggleCampo("insc")}
         />
         <CheckRow
-          label="E-mail"
+          label={tl("E-mail")}
           checked={pedido.campos.email}
           onChange={() => toggleCampo("email")}
         />
       </div>
 
-      <SectionTitle>Tabela de itens</SectionTitle>
-      <Label first>Linhas em branco na tabela</Label>
+      <SectionTitle>{tl("Tabela de itens")}</SectionTitle>
+      <Label first>{tl("Linhas em branco na tabela")}</Label>
       <NumberInput
         min={4}
         max={60}
         value={pedido.linhas}
         onChange={(e) => setField("linhas", Number(e.target.value) || 12)}
       />
-      <Label>Texto de rodapé (opcional)</Label>
+      <Label>{tl("Texto de rodapé (opcional)")}</Label>
       <TextInput
-        placeholder="Ex: Válido por 7 dias"
+        placeholder={tl("Ex: Válido por 7 dias")}
         value={pedido.rodape}
         onChange={(e) => setField("rodape", e.target.value)}
       />
@@ -253,23 +250,23 @@ export function PedidoPanel({ pedido, setField, toggleCampo, range }) {
 export function OrdemServicoPanel({ ordemServico, setField, range }) {
   return (
     <div>
-      <SectionTitle>Identidade</SectionTitle>
-      <Label first>Nome da oficina / assistência técnica</Label>
+      <SectionTitle>{tl("Identidade")}</SectionTitle>
+      <Label first>{tl("Nome da oficina / assistência técnica")}</Label>
       <TextInput
-        placeholder="Ex: Assistência TechFix"
+        placeholder={tl("Ex: Assistência TechFix")}
         value={ordemServico.empresa}
         onChange={(e) => setField("empresa", e.target.value)}
       />
-      <Label>Slogan (opcional)</Label>
+      <Label>{tl("Slogan (opcional)")}</Label>
       <TextInput
-        placeholder="Ex: Conserto rápido e garantido"
+        placeholder={tl("Ex: Conserto rápido e garantido")}
         value={ordemServico.slogan}
         onChange={(e) => setField("slogan", e.target.value)}
       />
 
-      <SectionTitle>Numeração automática</SectionTitle>
+      <SectionTitle>{tl("Numeração automática")}</SectionTitle>
       <CheckRow
-        label="Numerar as ordens de serviço"
+        label={tl("Numerar as ordens de serviço")}
         checked={ordemServico.numerar}
         onChange={(e) => setField("numerar", e.target.checked)}
       />
@@ -277,7 +274,7 @@ export function OrdemServicoPanel({ ordemServico, setField, range }) {
         <>
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <Label first>Do número</Label>
+              <Label first>{tl("Do número")}</Label>
               <NumberInput
                 min={1}
                 value={ordemServico.numStart}
@@ -285,7 +282,7 @@ export function OrdemServicoPanel({ ordemServico, setField, range }) {
               />
             </div>
             <div>
-              <Label first>Até o número</Label>
+              <Label first>{tl("Até o número")}</Label>
               <NumberInput
                 min={1}
                 value={ordemServico.numEnd}
@@ -295,46 +292,43 @@ export function OrdemServicoPanel({ ordemServico, setField, range }) {
           </div>
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <Label>Prefixo (opcional)</Label>
+              <Label>{tl("Prefixo (opcional)")}</Label>
               <TextInput
-                placeholder="Ex: OS-"
+                placeholder={tl("Ex: OS-")}
                 value={ordemServico.prefix}
                 onChange={(e) => setField("prefix", e.target.value)}
               />
             </div>
             <div>
-              <Label>Zeros à esquerda</Label>
+              <Label>{tl("Zeros à esquerda")}</Label>
               <Select
                 value={ordemServico.digits}
                 onChange={(e) => setField("digits", Number(e.target.value))}
               >
-                <option value={0}>Sem zeros (1, 2, 3…)</option>
-                <option value={3}>3 dígitos (001)</option>
-                <option value={4}>4 dígitos (0001)</option>
-                <option value={5}>5 dígitos (00001)</option>
-                <option value={6}>6 dígitos (000001)</option>
-                <option value={7}>7 dígitos (0000001)</option>
-                <option value={8}>8 dígitos (00000001)</option>
+                <option value={0}>{tl("Sem zeros (1, 2, 3…)")}</option>
+                <option value={3}>{tl("3 dígitos (001)")}</option>
+                <option value={4}>{tl("4 dígitos (0001)")}</option>
+                <option value={5}>{tl("5 dígitos (00001)")}</option>
+                <option value={6}>{tl("6 dígitos (000001)")}</option>
+                <option value={7}>{tl("7 dígitos (0000001)")}</option>
+                <option value={8}>{tl("8 dígitos (00000001)")}</option>
               </Select>
             </div>
           </div>
-          <CountBadge>
-            {range.total} ordem{range.total > 1 ? "ns" : ""} de serviço será
-            {range.total > 1 ? "ão" : ""} gerada{range.total > 1 ? "s" : ""}
-          </CountBadge>
+          <CountBadge>{tl(range.total > 1 ? "{0} ordens de serviço serão geradas" : "{0} ordem de serviço será gerada", { 0: range.total })}</CountBadge>
         </>
       )}
 
-      <SectionTitle>Condições</SectionTitle>
-      <Label first>Contato (lado direito do cabeçalho — uma linha por linha)</Label>
+      <SectionTitle>{tl("Condições")}</SectionTitle>
+      <Label first>{tl("Contato (lado direito do cabeçalho — uma linha por linha)")}</Label>
       <textarea
         rows={3}
-        placeholder={"Ex: Jaime Castro - Responsável\nFone: (12) 3456-7890\nAceitamos todos os cartões"}
+        placeholder={tl("Ex: Jaime Castro - Responsável\nFone: (12) 3456-7890\nAceitamos todos os cartões")}
         value={ordemServico.contato}
         onChange={(e) => setField("contato", e.target.value)}
         className="w-full border border-[#D8CBA8] rounded-lg px-2.5 py-2 text-xs bg-[#FBF8F1] text-[#24344D]"
       />
-      <Label>Linhas da tabela (produtos/serviços)</Label>
+      <Label>{tl("Linhas da tabela (produtos/serviços)")}</Label>
       <NumInput
         className="w-full border border-[#D8CBA8] rounded-lg px-2.5 py-2 text-xs bg-[#FBF8F1] text-[#24344D]"
         min={1}
@@ -342,15 +336,15 @@ export function OrdemServicoPanel({ ordemServico, setField, range }) {
         value={ordemServico.linhas ?? 10}
         onChange={(e) => setField("linhas", Math.min(30, Math.max(1, Number(e.target.value) || 10)))}
       />
-      <Label>Garantia do serviço (opcional)</Label>
+      <Label>{tl("Garantia do serviço (opcional)")}</Label>
       <TextInput
-        placeholder="Ex: 90 dias"
+        placeholder={tl("Ex: 90 dias")}
         value={ordemServico.garantia}
         onChange={(e) => setField("garantia", e.target.value)}
       />
-      <Label>Texto de rodapé (opcional)</Label>
+      <Label>{tl("Texto de rodapé (opcional)")}</Label>
       <TextInput
-        placeholder="Ex: Peças substituídas ficam com a assistência"
+        placeholder={tl("Ex: Peças substituídas ficam com a assistência")}
         value={ordemServico.rodape}
         onChange={(e) => setField("rodape", e.target.value)}
       />
@@ -363,22 +357,22 @@ export function OrdemServicoPanel({ ordemServico, setField, range }) {
 export function ReciboPanel({ recibo, setField, range }) {
   return (
     <div>
-      <SectionTitle>Identidade</SectionTitle>
-      <Label first>Nome / empresa</Label>
+      <SectionTitle>{tl("Identidade")}</SectionTitle>
+      <Label first>{tl("Nome / empresa")}</Label>
       <TextInput
-        placeholder="Ex: João Silva - Serviços Gerais"
+        placeholder={tl("Ex: João Silva - Serviços Gerais")}
         value={recibo.empresa}
         onChange={(e) => setField("empresa", e.target.value)}
       />
-      <Label>Slogan (opcional)</Label>
+      <Label>{tl("Slogan (opcional)")}</Label>
       <TextInput
         value={recibo.slogan}
         onChange={(e) => setField("slogan", e.target.value)}
       />
 
-      <SectionTitle>Numeração automática</SectionTitle>
+      <SectionTitle>{tl("Numeração automática")}</SectionTitle>
       <CheckRow
-        label="Numerar os recibos"
+        label={tl("Numerar os recibos")}
         checked={recibo.numerar}
         onChange={(e) => setField("numerar", e.target.checked)}
       />
@@ -386,7 +380,7 @@ export function ReciboPanel({ recibo, setField, range }) {
         <>
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <Label first>Do número</Label>
+              <Label first>{tl("Do número")}</Label>
               <NumberInput
                 min={1}
                 value={recibo.numStart}
@@ -394,7 +388,7 @@ export function ReciboPanel({ recibo, setField, range }) {
               />
             </div>
             <div>
-              <Label first>Até o número</Label>
+              <Label first>{tl("Até o número")}</Label>
               <NumberInput
                 min={1}
                 value={recibo.numEnd}
@@ -404,44 +398,41 @@ export function ReciboPanel({ recibo, setField, range }) {
           </div>
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <Label>Prefixo (opcional)</Label>
+              <Label>{tl("Prefixo (opcional)")}</Label>
               <TextInput
-                placeholder="Ex: REC-"
+                placeholder={tl("Ex: REC-")}
                 value={recibo.prefix}
                 onChange={(e) => setField("prefix", e.target.value)}
               />
             </div>
             <div>
-              <Label>Zeros à esquerda</Label>
+              <Label>{tl("Zeros à esquerda")}</Label>
               <Select
                 value={recibo.digits}
                 onChange={(e) => setField("digits", Number(e.target.value))}
               >
-                <option value={0}>Sem zeros (1, 2, 3…)</option>
-                <option value={3}>3 dígitos (001)</option>
-                <option value={4}>4 dígitos (0001)</option>
-                <option value={5}>5 dígitos (00001)</option>
-                <option value={6}>6 dígitos (000001)</option>
-                <option value={7}>7 dígitos (0000001)</option>
-                <option value={8}>8 dígitos (00000001)</option>
+                <option value={0}>{tl("Sem zeros (1, 2, 3…)")}</option>
+                <option value={3}>{tl("3 dígitos (001)")}</option>
+                <option value={4}>{tl("4 dígitos (0001)")}</option>
+                <option value={5}>{tl("5 dígitos (00001)")}</option>
+                <option value={6}>{tl("6 dígitos (000001)")}</option>
+                <option value={7}>{tl("7 dígitos (0000001)")}</option>
+                <option value={8}>{tl("8 dígitos (00000001)")}</option>
               </Select>
             </div>
           </div>
-          <CountBadge>
-            {range.total} recibo{range.total > 1 ? "s" : ""} será
-            {range.total > 1 ? "ão" : ""} gerado{range.total > 1 ? "s" : ""}
-          </CountBadge>
+          <CountBadge>{tl(range.total > 1 ? "{0} recibos serão gerados" : "{0} recibo será gerado", { 0: range.total })}</CountBadge>
         </>
       )}
 
-      <SectionTitle>Conteúdo</SectionTitle>
-      <Label first>Texto padrão de "Referente a" (opcional)</Label>
+      <SectionTitle>{tl("Conteúdo")}</SectionTitle>
+      <Label first>{tl("Texto padrão de \"Referente a\" (opcional)")}</Label>
       <TextInput
-        placeholder="Ex: Prestação de serviço"
+        placeholder={tl("Ex: Prestação de serviço")}
         value={recibo.referenteA}
         onChange={(e) => setField("referenteA", e.target.value)}
       />
-      <Label>Texto de rodapé (opcional)</Label>
+      <Label>{tl("Texto de rodapé (opcional)")}</Label>
       <TextInput
         value={recibo.rodape}
         onChange={(e) => setField("rodape", e.target.value)}
@@ -455,22 +446,22 @@ export function ReciboPanel({ recibo, setField, range }) {
 export function ComandaPanel({ comanda, setField, range }) {
   return (
     <div>
-      <SectionTitle>Identidade</SectionTitle>
-      <Label first>Nome do estabelecimento</Label>
+      <SectionTitle>{tl("Identidade")}</SectionTitle>
+      <Label first>{tl("Nome do estabelecimento")}</Label>
       <TextInput
-        placeholder="Ex: Restaurante Sabor & Arte"
+        placeholder={tl("Ex: Restaurante Sabor & Arte")}
         value={comanda.empresa}
         onChange={(e) => setField("empresa", e.target.value)}
       />
-      <Label>Slogan (opcional)</Label>
+      <Label>{tl("Slogan (opcional)")}</Label>
       <TextInput
         value={comanda.slogan}
         onChange={(e) => setField("slogan", e.target.value)}
       />
 
-      <SectionTitle>Numeração automática</SectionTitle>
+      <SectionTitle>{tl("Numeração automática")}</SectionTitle>
       <CheckRow
-        label="Numerar as comandas"
+        label={tl("Numerar as comandas")}
         checked={comanda.numerar}
         onChange={(e) => setField("numerar", e.target.checked)}
       />
@@ -478,7 +469,7 @@ export function ComandaPanel({ comanda, setField, range }) {
         <>
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <Label first>Do número</Label>
+              <Label first>{tl("Do número")}</Label>
               <NumberInput
                 min={1}
                 value={comanda.numStart}
@@ -486,7 +477,7 @@ export function ComandaPanel({ comanda, setField, range }) {
               />
             </div>
             <div>
-              <Label first>Até o número</Label>
+              <Label first>{tl("Até o número")}</Label>
               <NumberInput
                 min={1}
                 value={comanda.numEnd}
@@ -496,44 +487,41 @@ export function ComandaPanel({ comanda, setField, range }) {
           </div>
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <Label>Prefixo (opcional)</Label>
+              <Label>{tl("Prefixo (opcional)")}</Label>
               <TextInput
                 value={comanda.prefix}
                 onChange={(e) => setField("prefix", e.target.value)}
               />
             </div>
             <div>
-              <Label>Zeros à esquerda</Label>
+              <Label>{tl("Zeros à esquerda")}</Label>
               <Select
                 value={comanda.digits}
                 onChange={(e) => setField("digits", Number(e.target.value))}
               >
-                <option value={0}>Sem zeros (1, 2, 3…)</option>
-                <option value={3}>3 dígitos (001)</option>
-                <option value={4}>4 dígitos (0001)</option>
-                <option value={5}>5 dígitos (00001)</option>
-                <option value={6}>6 dígitos (000001)</option>
-                <option value={7}>7 dígitos (0000001)</option>
-                <option value={8}>8 dígitos (00000001)</option>
+                <option value={0}>{tl("Sem zeros (1, 2, 3…)")}</option>
+                <option value={3}>{tl("3 dígitos (001)")}</option>
+                <option value={4}>{tl("4 dígitos (0001)")}</option>
+                <option value={5}>{tl("5 dígitos (00001)")}</option>
+                <option value={6}>{tl("6 dígitos (000001)")}</option>
+                <option value={7}>{tl("7 dígitos (0000001)")}</option>
+                <option value={8}>{tl("8 dígitos (00000001)")}</option>
               </Select>
             </div>
           </div>
-          <CountBadge>
-            {range.total} comanda{range.total > 1 ? "s" : ""} será
-            {range.total > 1 ? "ão" : ""} gerada{range.total > 1 ? "s" : ""}
-          </CountBadge>
+          <CountBadge>{tl(range.total > 1 ? "{0} comandas serão geradas" : "{0} comanda será gerada", { 0: range.total })}</CountBadge>
         </>
       )}
 
-      <SectionTitle>Layout</SectionTitle>
-      <Label first>Linhas de itens</Label>
+      <SectionTitle>{tl("Layout")}</SectionTitle>
+      <Label first>{tl("Linhas de itens")}</Label>
       <NumberInput
         min={4}
         max={60}
         value={comanda.linhas}
         onChange={(e) => setField("linhas", Number(e.target.value) || 10)}
       />
-      <Label>Texto de rodapé (opcional)</Label>
+      <Label>{tl("Texto de rodapé (opcional)")}</Label>
       <TextInput
         value={comanda.rodape}
         onChange={(e) => setField("rodape", e.target.value)}
@@ -547,22 +535,22 @@ export function ComandaPanel({ comanda, setField, range }) {
 export function ReservaPanel({ reserva, setField, range }) {
   return (
     <div>
-      <SectionTitle>Identidade</SectionTitle>
-      <Label first>Nome do negócio</Label>
+      <SectionTitle>{tl("Identidade")}</SectionTitle>
+      <Label first>{tl("Nome do negócio")}</Label>
       <TextInput
-        placeholder="Ex: Studio Bela Hair"
+        placeholder={tl("Ex: Studio Bela Hair")}
         value={reserva.empresa}
         onChange={(e) => setField("empresa", e.target.value)}
       />
-      <Label>Slogan (opcional)</Label>
+      <Label>{tl("Slogan (opcional)")}</Label>
       <TextInput
         value={reserva.slogan}
         onChange={(e) => setField("slogan", e.target.value)}
       />
 
-      <SectionTitle>Numeração automática</SectionTitle>
+      <SectionTitle>{tl("Numeração automática")}</SectionTitle>
       <CheckRow
-        label="Numerar as fichas de reserva"
+        label={tl("Numerar as fichas de reserva")}
         checked={reserva.numerar}
         onChange={(e) => setField("numerar", e.target.checked)}
       />
@@ -570,7 +558,7 @@ export function ReservaPanel({ reserva, setField, range }) {
         <>
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <Label first>Do número</Label>
+              <Label first>{tl("Do número")}</Label>
               <NumberInput
                 min={1}
                 value={reserva.numStart}
@@ -578,7 +566,7 @@ export function ReservaPanel({ reserva, setField, range }) {
               />
             </div>
             <div>
-              <Label first>Até o número</Label>
+              <Label first>{tl("Até o número")}</Label>
               <NumberInput
                 min={1}
                 value={reserva.numEnd}
@@ -588,43 +576,40 @@ export function ReservaPanel({ reserva, setField, range }) {
           </div>
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <Label>Prefixo (opcional)</Label>
+              <Label>{tl("Prefixo (opcional)")}</Label>
               <TextInput
                 value={reserva.prefix}
                 onChange={(e) => setField("prefix", e.target.value)}
               />
             </div>
             <div>
-              <Label>Zeros à esquerda</Label>
+              <Label>{tl("Zeros à esquerda")}</Label>
               <Select
                 value={reserva.digits}
                 onChange={(e) => setField("digits", Number(e.target.value))}
               >
-                <option value={0}>Sem zeros (1, 2, 3…)</option>
-                <option value={3}>3 dígitos (001)</option>
-                <option value={4}>4 dígitos (0001)</option>
-                <option value={5}>5 dígitos (00001)</option>
-                <option value={6}>6 dígitos (000001)</option>
-                <option value={7}>7 dígitos (0000001)</option>
-                <option value={8}>8 dígitos (00000001)</option>
+                <option value={0}>{tl("Sem zeros (1, 2, 3…)")}</option>
+                <option value={3}>{tl("3 dígitos (001)")}</option>
+                <option value={4}>{tl("4 dígitos (0001)")}</option>
+                <option value={5}>{tl("5 dígitos (00001)")}</option>
+                <option value={6}>{tl("6 dígitos (000001)")}</option>
+                <option value={7}>{tl("7 dígitos (0000001)")}</option>
+                <option value={8}>{tl("8 dígitos (00000001)")}</option>
               </Select>
             </div>
           </div>
-          <CountBadge>
-            {range.total} ficha{range.total > 1 ? "s" : ""} de reserva será
-            {range.total > 1 ? "ão" : ""} gerada{range.total > 1 ? "s" : ""}
-          </CountBadge>
+          <CountBadge>{tl(range.total > 1 ? "{0} fichas de reserva serão geradas" : "{0} ficha de reserva será gerada", { 0: range.total })}</CountBadge>
         </>
       )}
 
-      <SectionTitle>Condições</SectionTitle>
-      <Label first>Política de cancelamento (opcional)</Label>
+      <SectionTitle>{tl("Condições")}</SectionTitle>
+      <Label first>{tl("Política de cancelamento (opcional)")}</Label>
       <TextInput
-        placeholder="Ex: cancelamento com 24h de antecedência"
+        placeholder={tl("Ex: cancelamento com 24h de antecedência")}
         value={reserva.politica}
         onChange={(e) => setField("politica", e.target.value)}
       />
-      <Label>Texto de rodapé (opcional)</Label>
+      <Label>{tl("Texto de rodapé (opcional)")}</Label>
       <TextInput
         value={reserva.rodape}
         onChange={(e) => setField("rodape", e.target.value)}
@@ -638,22 +623,22 @@ export function ReservaPanel({ reserva, setField, range }) {
 export function ValePresentePanel({ valePresente, setField, range }) {
   return (
     <div>
-      <SectionTitle>Identidade</SectionTitle>
-      <Label first>Nome da loja / negócio</Label>
+      <SectionTitle>{tl("Identidade")}</SectionTitle>
+      <Label first>{tl("Nome da loja / negócio")}</Label>
       <TextInput
-        placeholder="Ex: Boutique Flor de Lis"
+        placeholder={tl("Ex: Boutique Flor de Lis")}
         value={valePresente.empresa}
         onChange={(e) => setField("empresa", e.target.value)}
       />
-      <Label>Slogan (opcional)</Label>
+      <Label>{tl("Slogan (opcional)")}</Label>
       <TextInput
         value={valePresente.slogan}
         onChange={(e) => setField("slogan", e.target.value)}
       />
 
-      <SectionTitle>Numeração automática (código do vale)</SectionTitle>
+      <SectionTitle>{tl("Numeração automática (código do vale)")}</SectionTitle>
       <CheckRow
-        label="Numerar os vales-presente"
+        label={tl("Numerar os vales-presente")}
         checked={valePresente.numerar}
         onChange={(e) => setField("numerar", e.target.checked)}
       />
@@ -661,7 +646,7 @@ export function ValePresentePanel({ valePresente, setField, range }) {
         <>
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <Label first>Do número</Label>
+              <Label first>{tl("Do número")}</Label>
               <NumberInput
                 min={1}
                 value={valePresente.numStart}
@@ -669,7 +654,7 @@ export function ValePresentePanel({ valePresente, setField, range }) {
               />
             </div>
             <div>
-              <Label first>Até o número</Label>
+              <Label first>{tl("Até o número")}</Label>
               <NumberInput
                 min={1}
                 value={valePresente.numEnd}
@@ -679,45 +664,42 @@ export function ValePresentePanel({ valePresente, setField, range }) {
           </div>
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <Label>Prefixo (opcional)</Label>
+              <Label>{tl("Prefixo (opcional)")}</Label>
               <TextInput
-                placeholder="Ex: VP-"
+                placeholder={tl("Ex: VP-")}
                 value={valePresente.prefix}
                 onChange={(e) => setField("prefix", e.target.value)}
               />
             </div>
             <div>
-              <Label>Zeros à esquerda</Label>
+              <Label>{tl("Zeros à esquerda")}</Label>
               <Select
                 value={valePresente.digits}
                 onChange={(e) => setField("digits", Number(e.target.value))}
               >
-                <option value={0}>Sem zeros (1, 2, 3…)</option>
-                <option value={4}>4 dígitos (0001)</option>
-                <option value={5}>5 dígitos (00001)</option>
-                <option value={6}>6 dígitos (000001)</option>
-                <option value={7}>7 dígitos (0000001)</option>
-                <option value={8}>8 dígitos (00000001)</option>
+                <option value={0}>{tl("Sem zeros (1, 2, 3…)")}</option>
+                <option value={4}>{tl("4 dígitos (0001)")}</option>
+                <option value={5}>{tl("5 dígitos (00001)")}</option>
+                <option value={6}>{tl("6 dígitos (000001)")}</option>
+                <option value={7}>{tl("7 dígitos (0000001)")}</option>
+                <option value={8}>{tl("8 dígitos (00000001)")}</option>
               </Select>
             </div>
           </div>
-          <CountBadge>
-            {range.total} vale{range.total > 1 ? "s" : ""}-presente será
-            {range.total > 1 ? "ão" : ""} gerado{range.total > 1 ? "s" : ""}
-          </CountBadge>
+          <CountBadge>{tl(range.total > 1 ? "{0} vales-presente serão gerados" : "{0} vale-presente será gerado", { 0: range.total })}</CountBadge>
         </>
       )}
 
-      <SectionTitle>Conteúdo</SectionTitle>
-      <Label first>Validade (opcional)</Label>
+      <SectionTitle>{tl("Conteúdo")}</SectionTitle>
+      <Label first>{tl("Validade (opcional)")}</Label>
       <TextInput
-        placeholder="Ex: 90 dias após a emissão"
+        placeholder={tl("Ex: 90 dias após a emissão")}
         value={valePresente.validade}
         onChange={(e) => setField("validade", e.target.value)}
       />
-      <Label>Mensagem padrão (opcional)</Label>
+      <Label>{tl("Mensagem padrão (opcional)")}</Label>
       <TextInput
-        placeholder="Ex: Feliz aniversário!"
+        placeholder={tl("Ex: Feliz aniversário!")}
         value={valePresente.mensagemPadrao}
         onChange={(e) => setField("mensagemPadrao", e.target.value)}
       />
@@ -730,53 +712,53 @@ export function ValePresentePanel({ valePresente, setField, range }) {
 export function ReceituarioPanel({ receituario, setField, range }) {
   return (
     <div>
-      <SectionTitle>Identidade da clínica</SectionTitle>
-      <Label first>Nome da clínica / consultório</Label>
+      <SectionTitle>{tl("Identidade da clínica")}</SectionTitle>
+      <Label first>{tl("Nome da clínica / consultório")}</Label>
       <TextInput
-        placeholder="Ex: Clínica Vida Plena"
+        placeholder={tl("Ex: Clínica Vida Plena")}
         value={receituario.clinica}
         onChange={(e) => setField("clinica", e.target.value)}
       />
-      <Label>Profissional responsável</Label>
+      <Label>{tl("Profissional responsável")}</Label>
       <TextInput
-        placeholder="Ex: Dr. João Pereira"
+        placeholder={tl("Ex: Dr. João Pereira")}
         value={receituario.profissional}
         onChange={(e) => setField("profissional", e.target.value)}
       />
       <div className="grid grid-cols-2 gap-2.5">
         <div>
-          <Label first>Registro (CRM/CRO...)</Label>
+          <Label first>{tl("Registro (CRM/CRO...)")}</Label>
           <TextInput
-            placeholder="CRM 12345"
+            placeholder={tl("CRM 12345")}
             value={receituario.registro}
             onChange={(e) => setField("registro", e.target.value)}
           />
         </div>
         <div>
-          <Label first>Especialidade</Label>
+          <Label first>{tl("Especialidade")}</Label>
           <TextInput
-            placeholder="Clínico geral"
+            placeholder={tl("Clínico geral")}
             value={receituario.especialidade}
             onChange={(e) => setField("especialidade", e.target.value)}
           />
         </div>
       </div>
-      <Label>Endereço</Label>
+      <Label>{tl("Endereço")}</Label>
       <TextInput
-        placeholder="Rua, número, bairro, cidade"
+        placeholder={tl("Rua, número, bairro, cidade")}
         value={receituario.endereco}
         onChange={(e) => setField("endereco", e.target.value)}
       />
       <div className="grid grid-cols-2 gap-2.5">
         <div>
-          <Label first>Telefone</Label>
+          <Label first>{tl("Telefone")}</Label>
           <TextInput
             value={receituario.telefone}
             onChange={(e) => setField("telefone", e.target.value)}
           />
         </div>
         <div>
-          <Label first>E-mail</Label>
+          <Label first>{tl("E-mail")}</Label>
           <TextInput
             value={receituario.email}
             onChange={(e) => setField("email", e.target.value)}
@@ -784,8 +766,8 @@ export function ReceituarioPanel({ receituario, setField, range }) {
         </div>
       </div>
 
-      <SectionTitle>Conteúdo da via</SectionTitle>
-      <Label first>Linhas para prescrição</Label>
+      <SectionTitle>{tl("Conteúdo da via")}</SectionTitle>
+      <Label first>{tl("Linhas para prescrição")}</Label>
       <NumberInput
         min={4}
         max={40}
@@ -793,9 +775,9 @@ export function ReceituarioPanel({ receituario, setField, range }) {
         onChange={(e) => setField("linhas", Number(e.target.value) || 9)}
       />
 
-      <SectionTitle>Numeração (talonário controlado)</SectionTitle>
+      <SectionTitle>{tl("Numeração (talonário controlado)")}</SectionTitle>
       <CheckRow
-        label="Numerar as vias"
+        label={tl("Numerar as vias")}
         checked={receituario.numerar}
         onChange={(e) => setField("numerar", e.target.checked)}
       />
@@ -803,7 +785,7 @@ export function ReceituarioPanel({ receituario, setField, range }) {
         <div className="mt-1">
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <Label first>Do número</Label>
+              <Label first>{tl("Do número")}</Label>
               <NumberInput
                 min={1}
                 value={receituario.numStart}
@@ -811,7 +793,7 @@ export function ReceituarioPanel({ receituario, setField, range }) {
               />
             </div>
             <div>
-              <Label first>Até o número</Label>
+              <Label first>{tl("Até o número")}</Label>
               <NumberInput
                 min={1}
                 value={receituario.numEnd}
@@ -819,11 +801,7 @@ export function ReceituarioPanel({ receituario, setField, range }) {
               />
             </div>
           </div>
-          <CountBadge>
-            {range.total} via{range.total > 1 ? "s" : ""} será
-            {range.total > 1 ? "ão" : ""} gerada
-            {range.total > 1 ? "s" : ""}
-          </CountBadge>
+          <CountBadge>{tl(range.total > 1 ? "{0} vias serão geradas" : "{0} via será gerada", { 0: range.total })}</CountBadge>
         </div>
       )}
     </div>
@@ -838,37 +816,37 @@ export function ReceituarioPanel({ receituario, setField, range }) {
 export function ReceitaPanel({ receita, setField }) {
   return (
     <div>
-      <SectionTitle>Sobre o prato</SectionTitle>
-      <Label first>Nome da receita</Label>
+      <SectionTitle>{tl("Sobre o prato")}</SectionTitle>
+      <Label first>{tl("Nome da receita")}</Label>
       <TextInput
-        placeholder="Ex: Bolo de Cenoura com Cobertura"
+        placeholder={tl("Ex: Bolo de Cenoura com Cobertura")}
         value={receita.titulo}
         onChange={(e) => setField("titulo", e.target.value)}
       />
       <div className="grid grid-cols-2 gap-2.5">
         <div>
-          <Label first>Categoria</Label>
+          <Label first>{tl("Categoria")}</Label>
           <TextInput
-            placeholder="Sobremesa"
+            placeholder={tl("Sobremesa")}
             value={receita.categoria}
             onChange={(e) => setField("categoria", e.target.value)}
           />
         </div>
         <div>
-          <Label first>Dificuldade</Label>
+          <Label first>{tl("Dificuldade")}</Label>
           <Select
             value={receita.dificuldade}
             onChange={(e) => setField("dificuldade", e.target.value)}
           >
-            <option>Fácil</option>
-            <option>Média</option>
-            <option>Difícil</option>
+            <option>{tl("Fácil")}</option>
+            <option>{tl("Média")}</option>
+            <option>{tl("Difícil")}</option>
           </Select>
         </div>
       </div>
       <div className="grid grid-cols-3 gap-2.5">
         <div>
-          <Label first>Porções</Label>
+          <Label first>{tl("Porções")}</Label>
           <TextInput
             placeholder="8"
             value={receita.porcoes}
@@ -876,34 +854,34 @@ export function ReceitaPanel({ receita, setField }) {
           />
         </div>
         <div>
-          <Label first>Preparo</Label>
+          <Label first>{tl("Preparo")}</Label>
           <TextInput
-            placeholder="20 min"
+            placeholder={tl("20 min")}
             value={receita.tempoPreparo}
             onChange={(e) => setField("tempoPreparo", e.target.value)}
           />
         </div>
         <div>
-          <Label first>Cocção</Label>
+          <Label first>{tl("Cocção")}</Label>
           <TextInput
-            placeholder="40 min"
+            placeholder={tl("40 min")}
             value={receita.tempoCoccao}
             onChange={(e) => setField("tempoCoccao", e.target.value)}
           />
         </div>
       </div>
 
-      <Label>Assinatura / marca do autor</Label>
+      <Label>{tl("Assinatura / marca do autor")}</Label>
       <TextInput
-        placeholder="Ex: Receitas da Vovó Alice"
+        placeholder={tl("Ex: Receitas da Vovó Alice")}
         value={receita.autor}
         onChange={(e) => setField("autor", e.target.value)}
       />
 
-      <SectionTitle>Pautas do talão</SectionTitle>
+      <SectionTitle>{tl("Pautas do talão")}</SectionTitle>
       <div className="grid grid-cols-2 gap-2.5">
         <div>
-          <Label first>Linhas p/ ingredientes</Label>
+          <Label first>{tl("Linhas p/ ingredientes")}</Label>
           <NumberInput
             min={3}
             max={30}
@@ -914,7 +892,7 @@ export function ReceitaPanel({ receita, setField }) {
           />
         </div>
         <div>
-          <Label first>Linhas p/ modo de preparo</Label>
+          <Label first>{tl("Linhas p/ modo de preparo")}</Label>
           <NumberInput
             min={4}
             max={50}
@@ -934,53 +912,51 @@ export function ReceitaPanel({ receita, setField }) {
 export function BingoPanel({ bingo, setField, qty, onRegenerate }) {
   return (
     <div>
-      <SectionTitle>Identidade do evento</SectionTitle>
-      <Label first>Título</Label>
+      <SectionTitle>{tl("Identidade do evento")}</SectionTitle>
+      <Label first>{tl("Título")}</Label>
       <TextInput
-        placeholder="Ex: Bingo Beneficente"
+        placeholder={tl("Ex: Bingo Beneficente")}
         value={bingo.titulo}
         onChange={(e) => setField("titulo", e.target.value)}
       />
-      <Label>Subtítulo (opcional)</Label>
+      <Label>{tl("Subtítulo (opcional)")}</Label>
       <TextInput
-        placeholder="Ex: Sábado, 20h — Salão Paroquial"
+        placeholder={tl("Ex: Sábado, 20h — Salão Paroquial")}
         value={bingo.subtitulo}
         onChange={(e) => setField("subtitulo", e.target.value)}
       />
 
-      <SectionTitle>Cartelas</SectionTitle>
+      <SectionTitle>{tl("Cartelas")}</SectionTitle>
       <CheckRow
-        label="Numerar as cartelas"
+        label={tl("Numerar as cartelas")}
         checked={bingo.numerar}
         onChange={(e) => setField("numerar", e.target.checked)}
       />
 
-      <Label first>Quantidade de cartelas</Label>
+      <Label first>{tl("Quantidade de cartelas")}</Label>
       <NumberInput
         min={1}
         max={300}
         value={bingo.quantidade}
         onChange={(e) => setField("quantidade", e.target.value)}
       />
-      <CountBadge>
-        {qty} cartela{qty > 1 ? "s" : ""} — números sorteados automaticamente
-      </CountBadge>
+      <CountBadge>{tl("{0} cartela{1} — números sorteados automaticamente", { 0: qty, 1: qty > 1 ? "s" : "" })}</CountBadge>
 
-      <Label>Cartelas por folha impressa</Label>
+      <Label>{tl("Cartelas por folha impressa")}</Label>
       <Select
         value={bingo.porPagina}
         onChange={(e) => setField("porPagina", Number(e.target.value))}
       >
-        <option value={1}>1 (uma cartela grande por folha)</option>
-        <option value={2}>2 (lado a lado)</option>
-        <option value={4}>4 (grade 2×2, recomendado)</option>
-        <option value={6}>6 (grade 2×3, compacta)</option>
-        <option value={9}>9 (grade 3×3, máximo por folha)</option>
+        <option value={1}>{tl("1 (uma cartela grande por folha)")}</option>
+        <option value={2}>{tl("2 (lado a lado)")}</option>
+        <option value={4}>{tl("4 (grade 2×2, recomendado)")}</option>
+        <option value={6}>{tl("6 (grade 2×3, compacta)")}</option>
+        <option value={9}>{tl("9 (grade 3×3, máximo por folha)")}</option>
       </Select>
 
       <div className="mt-3">
         <CheckRow
-          label="Espaço livre no centro (coluna N)"
+          label={tl("Espaço livre no centro (coluna N)")}
           checked={bingo.freeSpace}
           onChange={(e) => setField("freeSpace", e.target.checked)}
         />
@@ -994,14 +970,8 @@ export function BingoPanel({ bingo, setField, qty, onRegenerate }) {
           color: "var(--tal-accent-dark)",
         }}
       >
-        <MdCasino className="w-4 h-4" />
-        Sortear novos números
-      </button>
-      <p className="text-[11px] text-(--tal-ink-soft) mt-2 leading-relaxed">
-        Cada cartela segue o bingo tradicional de 75 bolas: coluna B (1–15), I
-        (16–30), N (31–45), G (46–60) e O (61–75), sem números repetidos dentro
-        da mesma cartela.
-      </p>
+        <MdCasino className="w-4 h-4" />{tl("Sortear novos números")}</button>
+      <p className="text-[11px] text-(--tal-ink-soft) mt-2 leading-relaxed">{tl("Cada cartela segue o bingo tradicional de 75 bolas: coluna B (1–15), I (16–30), N (31–45), G (46–60) e O (61–75), sem números repetidos dentro da mesma cartela.")}</p>
     </div>
   );
 }
@@ -1026,7 +996,7 @@ export function ColorPanel({ activeTab, tabLabel, color, onChange, onReset }) {
 
   return (
     <div>
-      <SectionTitle>Cor do {tabLabel || "talão"}</SectionTitle>
+      <SectionTitle>{tl("Cor do {0}", { 0: tabLabel || "talão" })}</SectionTitle>
       <div className="flex items-center gap-2.5">
         <label
           className="relative w-10 h-10 rounded-lg border-[1.5px] border-[#dfe3e1] overflow-hidden shrink-0 cursor-pointer"
@@ -1047,7 +1017,7 @@ export function ColorPanel({ activeTab, tabLabel, color, onChange, onReset }) {
         <button
           type="button"
           onClick={onReset}
-          title="Restaurar cor padrão"
+          title={tl("Restaurar cor padrão")}
           className="w-9 h-9 shrink-0 flex items-center justify-center rounded-lg border-[1.5px] border-[#dfe3e1] text-(--tal-ink-soft) hover:text-(--tal-accent-dark) hover:border-(--tal-accent) transition-colors"
         >
           <MdRestartAlt className="w-4 h-4" />
@@ -1074,10 +1044,7 @@ export function ColorPanel({ activeTab, tabLabel, color, onChange, onReset }) {
         ))}
       </div>
       <p className="text-[11px] text-(--tal-ink-soft) mt-2 leading-relaxed flex items-start gap-1">
-        <MdPalette className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-        Essa cor é só desta aba ({tabLabel}) — cada tipo de talão guarda a
-        própria cor.
-      </p>
+        <MdPalette className="w-3.5 h-3.5 shrink-0 mt-0.5" />{tl("Essa cor é só desta aba ({0}) — cada tipo de talão guarda a própria cor.", { 0: tabLabel })}</p>
     </div>
   );
 }
@@ -1087,9 +1054,9 @@ export function ColorPanel({ activeTab, tabLabel, color, onChange, onReset }) {
 export function WatermarkPanel({ watermark, setField, activeTab, hasLogo }) {
   return (
     <div>
-      <SectionTitle>Marca d'água</SectionTitle>
+      <SectionTitle>{tl("Marca d'água")}</SectionTitle>
       <CheckRow
-        label="Ativar marca d'água"
+        label={tl("Ativar marca d'água")}
         checked={watermark.on}
         onChange={(e) => setField("on", e.target.checked)}
       />
@@ -1108,9 +1075,7 @@ export function WatermarkPanel({ watermark, setField, activeTab, hasLogo }) {
                     }
                   : { color: "var(--tal-ink-soft)" }
               }
-            >
-              Texto
-            </button>
+            >{tl("Texto")}</button>
             <button
               onClick={() => setField("type", "logo")}
               disabled={!hasLogo}
@@ -1124,19 +1089,17 @@ export function WatermarkPanel({ watermark, setField, activeTab, hasLogo }) {
                     }
                   : { color: "var(--tal-ink-soft)" }
               }
-            >
-              Usar logo
-            </button>
+            >{tl("Usar logo")}</button>
           </div>
           {watermark.type === "text" && (
             <TextInput
-              placeholder="Ex: AMOSTRA"
+              placeholder={tl("Ex: AMOSTRA")}
               value={watermark.text}
               onChange={(e) => setField("text", e.target.value)}
             />
           )}
-          <Faixa rotulo="Opacidade" valor={watermark.opacity} min={4} max={35} un="%" onChange={(v) => setField("opacity", v)} />
-          <Faixa rotulo="Tamanho" valor={watermark.size} min={120} max={420} onChange={(v) => setField("size", v)} />
+          <Faixa rotulo={tl("Opacidade")} valor={watermark.opacity} min={4} max={35} un="%" onChange={(v) => setField("opacity", v)} />
+          <Faixa rotulo={tl("Tamanho")} valor={watermark.size} min={120} max={420} onChange={(v) => setField("size", v)} />
         </div>
       )}
     </div>
@@ -1148,53 +1111,53 @@ export function WatermarkPanel({ watermark, setField, activeTab, hasLogo }) {
 export function EntregaPanel({ entrega, setField, range }) {
   return (
     <div>
-      <SectionTitle>Cabeçalho</SectionTitle>
-      <Label first>Nome do estabelecimento</Label>
-      <TextInput placeholder="Ex: Mercado Bom Preço" value={entrega.empresa} onChange={(e) => setField("empresa", e.target.value)} />
-      <Label>Texto acima do telefone (opcional)</Label>
+      <SectionTitle>{tl("Cabeçalho")}</SectionTitle>
+      <Label first>{tl("Nome do estabelecimento")}</Label>
+      <TextInput placeholder={tl("Ex: Mercado Bom Preço")} value={entrega.empresa} onChange={(e) => setField("empresa", e.target.value)} />
+      <Label>{tl("Texto acima do telefone (opcional)")}</Label>
       <TextInput value={entrega.rotuloTel} onChange={(e) => setField("rotuloTel", e.target.value)} />
-      <Label>Telefone / WhatsApp do mercado</Label>
+      <Label>{tl("Telefone / WhatsApp do mercado")}</Label>
       <TextInput placeholder="(00) 0000-0000" value={entrega.telefone} onChange={(e) => setField("telefone", e.target.value)} />
-      <Label>Endereço do mercado (linha pequena)</Label>
+      <Label>{tl("Endereço do mercado (linha pequena)")}</Label>
       <TextInput value={entrega.endereco} onChange={(e) => setField("endereco", e.target.value)} />
-      <Label>Título do canto direito</Label>
+      <Label>{tl("Título do canto direito")}</Label>
       <TextInput value={entrega.titulo} onChange={(e) => setField("titulo", e.target.value)} />
 
-      <SectionTitle>Campos do pedido</SectionTitle>
-      <CheckRow label="Quantidade de caixas que vão com o cliente" checked={entrega.caixas} onChange={(e) => setField("caixas", e.target.checked)} />
-      <CheckRow label="Linha de conferência do cliente (assinatura e data)" checked={entrega.recebedor} onChange={(e) => setField("recebedor", e.target.checked)} />
+      <SectionTitle>{tl("Campos do pedido")}</SectionTitle>
+      <CheckRow label={tl("Quantidade de caixas que vão com o cliente")} checked={entrega.caixas} onChange={(e) => setField("caixas", e.target.checked)} />
+      <CheckRow label={tl("Linha de conferência do cliente (assinatura e data)")} checked={entrega.recebedor} onChange={(e) => setField("recebedor", e.target.checked)} />
 
-      <SectionTitle>Numeração automática</SectionTitle>
-      <CheckRow label="Numerar os pedidos" checked={entrega.numerar} onChange={(e) => setField("numerar", e.target.checked)} />
+      <SectionTitle>{tl("Numeração automática")}</SectionTitle>
+      <CheckRow label={tl("Numerar os pedidos")} checked={entrega.numerar} onChange={(e) => setField("numerar", e.target.checked)} />
       {entrega.numerar && (
         <>
           <div className="grid grid-cols-2 gap-2.5">
-            <div><Label first>Do número</Label><NumberInput min={1} value={entrega.numStart} onChange={(e) => setField("numStart", e.target.value)} /></div>
-            <div><Label first>Até o número</Label><NumberInput min={1} value={entrega.numEnd} onChange={(e) => setField("numEnd", e.target.value)} /></div>
+            <div><Label first>{tl("Do número")}</Label><NumberInput min={1} value={entrega.numStart} onChange={(e) => setField("numStart", e.target.value)} /></div>
+            <div><Label first>{tl("Até o número")}</Label><NumberInput min={1} value={entrega.numEnd} onChange={(e) => setField("numEnd", e.target.value)} /></div>
           </div>
           <div className="grid grid-cols-2 gap-2.5">
-            <div><Label>Prefixo (opcional)</Label><TextInput value={entrega.prefix} onChange={(e) => setField("prefix", e.target.value)} /></div>
+            <div><Label>{tl("Prefixo (opcional)")}</Label><TextInput value={entrega.prefix} onChange={(e) => setField("prefix", e.target.value)} /></div>
             <div>
-              <Label>Zeros à esquerda</Label>
+              <Label>{tl("Zeros à esquerda")}</Label>
               <Select value={entrega.digits} onChange={(e) => setField("digits", Number(e.target.value))}>
-                <option value={0}>Sem zeros (1, 2, 3…)</option>
-                <option value={3}>3 dígitos (001)</option>
-                <option value={4}>4 dígitos (0001)</option>
-                <option value={5}>5 dígitos (00001)</option>
-                <option value={6}>6 dígitos (000001)</option>
-                <option value={7}>7 dígitos (0000001)</option>
-                <option value={8}>8 dígitos (00000001)</option>
+                <option value={0}>{tl("Sem zeros (1, 2, 3…)")}</option>
+                <option value={3}>{tl("3 dígitos (001)")}</option>
+                <option value={4}>{tl("4 dígitos (0001)")}</option>
+                <option value={5}>{tl("5 dígitos (00001)")}</option>
+                <option value={6}>{tl("6 dígitos (000001)")}</option>
+                <option value={7}>{tl("7 dígitos (0000001)")}</option>
+                <option value={8}>{tl("8 dígitos (00000001)")}</option>
               </Select>
             </div>
           </div>
-          <CountBadge>{range.total} pedido{range.total > 1 ? "s" : ""} será{range.total > 1 ? "ão" : ""} gerado{range.total > 1 ? "s" : ""}</CountBadge>
+          <CountBadge>{tl(range.total > 1 ? "{0} pedidos serão gerados" : "{0} pedido será gerado", { 0: range.total })}</CountBadge>
         </>
       )}
 
-      <SectionTitle>Layout</SectionTitle>
-      <Label first>Linhas de mercadoria</Label>
+      <SectionTitle>{tl("Layout")}</SectionTitle>
+      <Label first>{tl("Linhas de mercadoria")}</Label>
       <NumberInput min={4} max={60} value={entrega.linhas} onChange={(e) => setField("linhas", Number(e.target.value) || 14)} />
-      <Label>Texto de rodapé (opcional)</Label>
+      <Label>{tl("Texto de rodapé (opcional)")}</Label>
       <TextInput value={entrega.rodape} onChange={(e) => setField("rodape", e.target.value)} />
     </div>
   );

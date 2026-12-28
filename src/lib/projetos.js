@@ -5,6 +5,7 @@ import { capasCfg, capasImgs } from "./capas";
 import { embCfg, embImgs } from "./embalagens";
 import { encarteCfg, encarteFotos, encarteLogo } from "./encarte";
 import { stickersDados } from "./stickers";
+import { tl } from "../i18n";
 
 const limpar = (o) => { Object.keys(o).forEach((k) => { delete o[k]; }); };
 const filtraStk = (pref) => (i) => String(i.pagina).startsWith(pref);
@@ -13,7 +14,7 @@ const aplicarStk = (pref, lista) => stickersDados.set({ itens: [...stickersDados
 
 export const TIPOS = {
   capas: {
-    nome: "Capas",
+    nome: tl("Capas"),
     vazio: () => !temImagem(capasImgs),
     ler: () => ({ cfg: capasCfg.get(), imgs: { ...capasImgs }, stk: lerStk("capa") }),
     imgs: () => ({ ...capasImgs }),
@@ -21,7 +22,7 @@ export const TIPOS = {
     aplicar(p) { this.aplicarImgs(p.imgs); aplicarStk("capa", p.stk); capasCfg.set(p.cfg); },
   },
   embalagens: {
-    nome: "Embalagens",
+    nome: tl("Embalagens"),
     vazio: () => !temImagem(embImgs),
     ler: () => ({ cfg: embCfg.get(), imgs: { ...embImgs }, stk: lerStk("emb-") }),
     imgs: () => ({ ...embImgs }),
@@ -29,7 +30,7 @@ export const TIPOS = {
     aplicar(p) { this.aplicarImgs(p.imgs); aplicarStk("emb-", p.stk); embCfg.set(p.cfg); },
   },
   encarte: {
-    nome: "Encarte",
+    nome: tl("Encarte"),
     vazio: () => !temImagem(encarteFotos) && !encarteLogo.url,
     ler: () => ({ cfg: encarteCfg.get(), imgs: { fotos: { ...encarteFotos }, logo: encarteLogo.url }, stk: [] }),
     imgs: () => ({ fotos: { ...encarteFotos }, logo: encarteLogo.url }),
@@ -77,14 +78,14 @@ export async function salvarProjeto(tipo, nome, idExistente, ad = TIPOS[tipo]) {
   const dados = ad.ler();
   const agora = Date.now();
   const antigo = idExistente ? await obterProjeto(idExistente) : null;
-  const p = { id: antigo ? antigo.id : novoId(), tipo, nome: nome || "Sem nome", criado: antigo ? antigo.criado : agora, atualizado: agora, ...dados };
+  const p = { id: antigo ? antigo.id : novoId(), tipo, nome: nome || tl("Sem nome"), criado: antigo ? antigo.criado : agora, atualizado: agora, ...dados };
   await tx("readwrite", (s) => s.put(p));
   return p;
 }
 export async function duplicarProjeto(id) {
   const p = await obterProjeto(id);
   if (!p) return null;
-  const c = { ...p, id: novoId(), nome: `${p.nome} (cópia)`, criado: Date.now(), atualizado: Date.now() };
+  const c = { ...p, id: novoId(), nome: tl("{0} (cópia)", { 0: p.nome }), criado: Date.now(), atualizado: Date.now() };
   await tx("readwrite", (s) => s.put(c));
   return c;
 }
@@ -136,7 +137,7 @@ export async function importarProjetos(texto) {
   let n = 0;
   for (const p of dados.projetos) {
     if (!p || typeof p !== "object" || !p.tipo || p.rascunho) continue;
-    await tx("readwrite", (s) => s.put({ ...p, id: novoId(), nome: p.nome || "Sem nome", atualizado: Date.now() }));
+    await tx("readwrite", (s) => s.put({ ...p, id: novoId(), nome: p.nome || tl("Sem nome"), atualizado: Date.now() }));
     n += 1;
   }
   return n;

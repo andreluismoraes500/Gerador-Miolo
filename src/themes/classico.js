@@ -1,6 +1,7 @@
+import { tl } from "../i18n";
 // src/themes/classico.js
 export default {
-  nome: "Clássico",
+  nome: tl("Clássico"),
   border: "border-slate-300",
   text: "text-slate-600",
   headerBorder: "border-slate-900",
@@ -21,10 +22,10 @@ export default {
   },
 
   labels: {
-    hora: "Hora",
-    cliente: "Cliente",
+    hora: tl("Hora"),
+    cliente: tl("Cliente"),
     servico: "Compromisso",
     valor: "Valor",
-    status: "Status",
+    status: tl("Status"),
   },
 };

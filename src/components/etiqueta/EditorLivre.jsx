@@ -8,6 +8,7 @@ import { EMOJIS, WASHI } from "../../lib/stickers";
 import { etiquetasCfg, FONTES_ET, novoIdEt, PECAS_ET } from "../../lib/etiquetas";
 import { lerImagem } from "../../lib/lerImagem";
 import OpcoesFonte from "../ui/OpcoesFonte";
+import { tl } from "../../i18n";
 
 const MM = 3.7795;
 const entrada = "w-full rounded-lg border border-[#D8CBA8] bg-white px-2 py-1.5 text-sm";
@@ -84,7 +85,7 @@ export default function EditorLivre({ cfg, it, sel, setSel }) {
   const ordem = (frente) => { if (!extra) return; const l = cur().extras.filter((x) => x.id !== extra.id); set({ extras: frente ? [...l, extra] : [extra, ...l] }); };
   const enviarImg = async (f) => {
     try { const src = await lerImagem(f, 500); adicionar({ tipo: "img", v: src, tam: Math.round(m * 0.55) }); }
-    catch { toast.error("Não foi possível ler a imagem."); }
+    catch { toast.error(tl("Não foi possível ler a imagem.")); }
   };
   const mexer = (dx, dy) => {
     if (extra) updExtra(extra.id, { x: Math.min(100, Math.max(0, extra.x + dx)), y: Math.min(100, Math.max(0, extra.y + dy)) });
@@ -96,7 +97,7 @@ export default function EditorLivre({ cfg, it, sel, setSel }) {
   return (
     <div className="flex flex-col gap-3">
       <style>{".et-ed *{pointer-events:none}"}</style>
-      <p className="text-[11px] text-[#8B6A1F]">Arraste qualquer detalhe da etiqueta (nome, matéria, série, escola, ícone) ou os stickers. Clique para ajustar tamanho, giro e cor. Vale para todas as etiquetas.</p>
+      <p className="text-[11px] text-[#8B6A1F]">{tl("Arraste qualquer detalhe da etiqueta (nome, matéria, série, escola, ícone) ou os stickers. Clique para ajustar tamanho, giro e cor. Vale para todas as etiquetas.")}</p>
       <div className="grid place-items-center overflow-auto rounded-xl bg-[repeating-conic-gradient(#e9e4d6_0%_25%,#f6f2e6_0%_50%)] [background-size:16px_16px] p-5" onPointerDown={() => setSel(null)}>
         <div ref={cvRef} style={{ zoom: Z, width: "fit-content", boxShadow: "0 3px 14px #0004" }}>
           <Etiqueta cfg={cfg} it={it} ed={ed} />
@@ -112,24 +113,24 @@ export default function EditorLivre({ cfg, it, sel, setSel }) {
           {peca && (
             <>
               <div className="grid grid-cols-2 gap-3">
-                <Faixa rotulo="Tamanho" valor={(peca.s || 1) * 100} min={30} max={300} un="%" onChange={(v) => updPeca(sel.id, { s: v / 100 })} />
-                <Faixa rotulo="Giro" valor={peca.r || 0} min={-90} max={90} un="°" onChange={(v) => updPeca(sel.id, { r: v })} />
+                <Faixa rotulo={tl("Tamanho")} valor={(peca.s || 1) * 100} min={30} max={300} un="%" onChange={(v) => updPeca(sel.id, { s: v / 100 })} />
+                <Faixa rotulo={tl("Giro")} valor={peca.r || 0} min={-90} max={90} un="°" onChange={(v) => updPeca(sel.id, { r: v })} />
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                {sel.id !== "emoji" && <label className="flex items-center gap-1 text-xs">Cor <input type="color" className="h-7 w-10 rounded" value={peca.c || "#000000"} onChange={(e) => updPeca(sel.id, { c: e.target.value })} /></label>}
-                {peca.c && <Btn onClick={() => updPeca(sel.id, { c: undefined })}>Cor original</Btn>}
-                <Btn onClick={() => updPeca(sel.id, { off: !peca.off })}>{peca.off ? <><MdVisibility size={14} /> Mostrar</> : <><MdVisibilityOff size={14} /> Ocultar</>}</Btn>
-                <Btn onClick={() => { const p = { ...cur().pecas }; delete p[sel.id]; set({ pecas: p }); }}><MdRestartAlt size={14} /> Voltar ao lugar</Btn>
+                {sel.id !== "emoji" && <label className="flex items-center gap-1 text-xs">{tl("Cor")}{" "}<input type="color" className="h-7 w-10 rounded" value={peca.c || "#000000"} onChange={(e) => updPeca(sel.id, { c: e.target.value })} /></label>}
+                {peca.c && <Btn onClick={() => updPeca(sel.id, { c: undefined })}>{tl("Cor original")}</Btn>}
+                <Btn onClick={() => updPeca(sel.id, { off: !peca.off })}>{peca.off ? <><MdVisibility size={14} />{" "}{tl("Mostrar")}</> : <><MdVisibilityOff size={14} />{" "}{tl("Ocultar")}</>}</Btn>
+                <Btn onClick={() => { const p = { ...cur().pecas }; delete p[sel.id]; set({ pecas: p }); }}><MdRestartAlt size={14} />{" "}{tl("Voltar ao lugar")}</Btn>
               </div>
             </>
           )}
           {extra && (
             <>
               <div className="grid grid-cols-2 gap-3">
-                <Faixa rotulo="Tamanho" valor={extra.tam} min={1} max={Math.max(40, Math.round(m * 1.6))} step={0.5} un=" mm" onChange={(v) => updExtra(extra.id, { tam: v })} />
-                <Faixa rotulo="Giro" valor={extra.rot || 0} min={-180} max={180} un="°" onChange={(v) => updExtra(extra.id, { rot: v })} />
-                <Faixa rotulo="Opacidade" valor={extra.op ?? 100} min={10} max={100} un="%" onChange={(v) => updExtra(extra.id, { op: v })} />
-                {(extra.tipo === "forma" || extra.tipo === "texto") && <label className="flex flex-col gap-0.5 text-xs font-semibold text-[#24344D]">Cor<input type="color" className="h-8 w-full rounded" value={extra.c || cfg.cor1} onChange={(e) => updExtra(extra.id, { c: e.target.value })} /></label>}
+                <Faixa rotulo={tl("Tamanho")} valor={extra.tam} min={1} max={Math.max(40, Math.round(m * 1.6))} step={0.5} un=" mm" onChange={(v) => updExtra(extra.id, { tam: v })} />
+                <Faixa rotulo={tl("Giro")} valor={extra.rot || 0} min={-180} max={180} un="°" onChange={(v) => updExtra(extra.id, { rot: v })} />
+                <Faixa rotulo={tl("Opacidade")} valor={extra.op ?? 100} min={10} max={100} un="%" onChange={(v) => updExtra(extra.id, { op: v })} />
+                {(extra.tipo === "forma" || extra.tipo === "texto") && <label className="flex flex-col gap-0.5 text-xs font-semibold text-[#24344D]">{tl("Cor")}<input type="color" className="h-8 w-full rounded" value={extra.c || cfg.cor1} onChange={(e) => updExtra(extra.id, { c: e.target.value })} /></label>}
               </div>
               {extra.tipo === "texto" && (
                 <div className="grid grid-cols-2 gap-3">
@@ -138,12 +139,12 @@ export default function EditorLivre({ cfg, it, sel, setSel }) {
                 </div>
               )}
               <div className="flex flex-wrap gap-2">
-                <Btn onClick={() => updExtra(extra.id, { x: 50 })}>Centralizar ↔</Btn>
-                <Btn onClick={() => updExtra(extra.id, { y: 50 })}>Centralizar ↕</Btn>
-                <Btn onClick={() => ordem(true)}><MdFlipToFront size={14} /> Frente</Btn>
-                <Btn onClick={() => ordem(false)}><MdFlipToBack size={14} /> Trás</Btn>
-                <Btn onClick={duplicar}><MdContentCopy size={13} /> Duplicar</Btn>
-                <Btn onClick={excluir}><MdDeleteOutline size={15} /> Excluir</Btn>
+                <Btn onClick={() => updExtra(extra.id, { x: 50 })}>{tl("Centralizar ↔")}</Btn>
+                <Btn onClick={() => updExtra(extra.id, { y: 50 })}>{tl("Centralizar ↕")}</Btn>
+                <Btn onClick={() => ordem(true)}><MdFlipToFront size={14} />{" "}{tl("Frente")}</Btn>
+                <Btn onClick={() => ordem(false)}><MdFlipToBack size={14} />{" "}{tl("Trás")}</Btn>
+                <Btn onClick={duplicar}><MdContentCopy size={13} />{" "}{tl("Duplicar")}</Btn>
+                <Btn onClick={excluir}><MdDeleteOutline size={15} />{" "}{tl("Excluir")}</Btn>
               </div>
             </>
           )}
@@ -155,7 +156,7 @@ export default function EditorLivre({ cfg, it, sel, setSel }) {
           {[["emoji", "😀 Emojis"], ["forma", "⭐ Formas"], ["washi", "🎀 Fitas"], ["texto", "🔤 Texto"], ["img", "🖼️ Imagem"]].map(([k, n]) => (
             <button key={k} type="button" onClick={() => setAba(k)} className={`rounded-full border px-3 py-1 text-[11px] font-semibold ${aba === k ? "border-[#24344D] bg-[#24344D] text-white" : "border-[#D8CBA8] bg-white text-[#24344D]"}`}>{n}</button>
           ))}
-          {cfg.extras.length > 0 && <button type="button" className="ml-auto text-[11px] text-[#8B1D2C] underline" onClick={() => { set({ extras: [] }); setSel(null); }}>Limpar stickers ({cfg.extras.length})</button>}
+          {cfg.extras.length > 0 && <button type="button" className="ml-auto text-[11px] text-[#8B1D2C] underline" onClick={() => { set({ extras: [] }); setSel(null); }}>{tl("Limpar stickers ({0})", { 0: cfg.extras.length })}</button>}
         </div>
         {aba === "emoji" && <div className="flex max-h-40 flex-wrap gap-1 overflow-auto">{TODOS_EMOJIS.map((e) => <button key={e} type="button" onClick={() => adicionar({ tipo: "emoji", v: e })} className="h-9 w-9 rounded-lg border border-[#E8DFC8] bg-white text-xl hover:border-[#24344D]">{e}</button>)}</div>}
         {aba === "forma" && <div className="flex flex-wrap gap-2">{Object.entries(FORMAS_ADORNO).map(([k, f]) => (
@@ -163,12 +164,12 @@ export default function EditorLivre({ cfg, it, sel, setSel }) {
             <svg viewBox="0 0 24 24" width="26" height="26">{f.flor ? <g fill={cfg.cor1}>{[0, 72, 144, 216, 288].map((r) => <ellipse key={r} cx="12" cy="6.4" rx="3.8" ry="5" transform={`rotate(${r} 12 12)`} />)}</g> : f.arco ? <g fill="none" strokeWidth="2.4" strokeLinecap="round">{[["#ff6b6b", 10], ["#ffd23f", 7.4], ["#4ecb71", 4.8]].map(([c, r]) => <path key={c} d={`M${12 - r} 18 A${r} ${r} 0 0 1 ${12 + r} 18`} stroke={c} />)}</g> : <path d={f.d} fill={cfg.cor1} />}</svg>{f.nome}
           </button>))}</div>}
         {aba === "washi" && <div className="flex flex-wrap gap-2">{[...WASHI, cfg.cor1, cfg.cor2].map((c, i) => <button key={c + i} type="button" onClick={() => adicionar({ tipo: "washi", v: c, tam: Math.max(4, Math.round(m * 0.22)), rot: -8 })} className="h-7 w-16 rounded border border-[#D8CBA8]" style={{ background: `repeating-linear-gradient(45deg, ${c}, ${c} 2mm, ${c}cc 2mm, ${c}cc 4mm)` }} />)}</div>}
-        {aba === "texto" && <Btn onClick={() => adicionar({ tipo: "texto", v: "Texto", tam: Math.max(3, Math.round(m * 0.18)), c: cfg.cor1, fonte: cfg.fonte })}><MdAdd size={15} /> Adicionar texto livre</Btn>}
+        {aba === "texto" && <Btn onClick={() => adicionar({ tipo: "texto", v: tl("Texto"), tam: Math.max(3, Math.round(m * 0.18)), c: cfg.cor1, fonte: cfg.fonte })}><MdAdd size={15} />{" "}{tl("Adicionar texto livre")}</Btn>}
         {aba === "img" && (
           <div className="flex flex-wrap items-center gap-2">
-            <Btn onClick={() => inp.current?.click()}><MdUploadFile size={16} /> Enviar imagem / logo</Btn>
+            <Btn onClick={() => inp.current?.click()}><MdUploadFile size={16} />{" "}{tl("Enviar imagem / logo")}</Btn>
             <input ref={inp} type="file" accept="image/*" hidden onChange={(e) => { if (e.target.files[0]) enviarImg(e.target.files[0]); e.target.value = ""; }} />
-            <span className="text-[11px] text-[#8B6A1F]">PNG com fundo transparente fica melhor.</span>
+            <span className="text-[11px] text-[#8B6A1F]">{tl("PNG com fundo transparente fica melhor.")}</span>
           </div>
         )}
       </div>

@@ -3,6 +3,7 @@ import Logo from "../Logo";
 import Watermark from "../Watermark";
 import Background from "../Background";
 import EditableField from "../EditableField";
+import { tl } from "../../i18n";
 
 function ItineraryRow({ index }) {
   return (
@@ -85,19 +86,13 @@ export default function ViagemLayout({
             <h2
               className="text-2xl font-light tracking-[0.2em] uppercase"
               style={{ color: primaryColor }}
-            >
-              Planner de Viagem
-            </h2>
+            >{tl("Planner de Viagem")}</h2>
 
-            <p className="text-sm text-gray-500 mt-1">
-              Roteiro, mala e orçamento em um só lugar.
-            </p>
+            <p className="text-sm text-gray-500 mt-1">{tl("Roteiro, mala e orçamento em um só lugar.")}</p>
           </div>
 
           <div className="w-36">
-            <span className="text-xs uppercase tracking-widest text-gray-400">
-              Destino
-            </span>
+            <span className="text-xs uppercase tracking-widest text-gray-400">{tl("Destino")}</span>
 
             <EditableField
               fieldKey="viagem-destino"
@@ -108,27 +103,21 @@ export default function ViagemLayout({
 
         <div className="grid grid-cols-3 gap-4 mb-6">
           <div className="p-3 rounded-xl border border-gray-200">
-            <span className="text-[10px] uppercase tracking-widest text-gray-400">
-              Data de ida
-            </span>
+            <span className="text-[10px] uppercase tracking-widest text-gray-400">{tl("Data de ida")}</span>
             <EditableField
               fieldKey="viagem-data-ida"
               className="w-full min-h-6 text-sm border-b border-gray-200"
             />
           </div>
           <div className="p-3 rounded-xl border border-gray-200">
-            <span className="text-[10px] uppercase tracking-widest text-gray-400">
-              Data de volta
-            </span>
+            <span className="text-[10px] uppercase tracking-widest text-gray-400">{tl("Data de volta")}</span>
             <EditableField
               fieldKey="viagem-data-volta"
               className="w-full min-h-6 text-sm border-b border-gray-200"
             />
           </div>
           <div className="p-3 rounded-xl border border-gray-200">
-            <span className="text-[10px] uppercase tracking-widest text-gray-400">
-              Hospedagem
-            </span>
+            <span className="text-[10px] uppercase tracking-widest text-gray-400">{tl("Hospedagem")}</span>
             <EditableField
               fieldKey="viagem-hospedagem"
               className="w-full min-h-6 text-sm border-b border-gray-200"
@@ -141,9 +130,7 @@ export default function ViagemLayout({
             <h3
               className="text-sm font-semibold uppercase tracking-[0.15em] mb-3"
               style={{ color: primaryColor }}
-            >
-              Roteiro dia a dia
-            </h3>
+            >{tl("Roteiro dia a dia")}</h3>
 
             {[...Array(6)].map((_, index) => (
               <ItineraryRow key={index} index={index} />
@@ -155,9 +142,7 @@ export default function ViagemLayout({
               <h3
                 className="text-sm font-semibold uppercase tracking-[0.15em] mb-3"
                 style={{ color: primaryColor }}
-              >
-                Checklist da mala
-              </h3>
+              >{tl("Checklist da mala")}</h3>
 
               <ChecklistItem fieldKey="viagem-mala-1" />
               <ChecklistItem fieldKey="viagem-mala-2" />
@@ -170,9 +155,7 @@ export default function ViagemLayout({
               <h3
                 className="text-sm font-semibold uppercase tracking-[0.15em] mb-3"
                 style={{ color: primaryColor }}
-              >
-                Orçamento
-              </h3>
+              >{tl("Orçamento")}</h3>
 
               {[...Array(5)].map((_, index) => (
                 <BudgetRow key={index} index={index} />

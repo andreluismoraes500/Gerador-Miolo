@@ -1,13 +1,14 @@
 // Produtos desenhados em Konva (vetoriais) para compor mockups 2D.
 import { Arc, Circle, Group, Image as KImage, Rect } from "react-konva";
+import { tl } from "../../i18n";
 
 export const PRODUTOS_2D = [
-  { id: "agenda", nome: "Agenda wire-o", w: 300, h: 420 },
-  { id: "caderno", nome: "Caderno espiral", w: 300, h: 400 },
-  { id: "bloco", nome: "Bloco de notas", w: 260, h: 340 },
-  { id: "cartao", nome: "Cartão", w: 320, h: 190 },
-  { id: "quadro", nome: "Quadro", w: 300, h: 400 },
-  { id: "caneca", nome: "Caneca", w: 300, h: 260 },
+  { id: "agenda", nome: tl("Agenda wire-o"), w: 300, h: 420 },
+  { id: "caderno", nome: tl("Caderno espiral"), w: 300, h: 400 },
+  { id: "bloco", nome: tl("Bloco de notas"), w: 260, h: 340 },
+  { id: "cartao", nome: tl("Cartão"), w: 320, h: 190 },
+  { id: "quadro", nome: tl("Quadro"), w: 300, h: 400 },
+  { id: "caneca", nome: tl("Caneca"), w: 300, h: 260 },
 ];
 
 function crop(img, w, h) {

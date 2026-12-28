@@ -5,8 +5,9 @@
 // com um selo sólido — estilo comercial/profissional, sem enfeites.
 
 import { getFeriado, getComemorativa } from "../utils/agendaUtils";
+import { iniciaisDias } from "../i18n";
 
-const DIAS_SEMANA = ["D", "S", "T", "Q", "Q", "S", "S"];
+const DIAS_SEMANA = iniciaisDias(0);
 
 function gerarSemanas(ano, mes) {
   const primeiroDiaSemana = new Date(ano, mes, 1).getDay();

@@ -1,12 +1,13 @@
 // Operações sobre os elementos do editor 2D (funções puras sobre o estado).
 import { novoId } from "./projetos";
+import { tl } from "../i18n";
 
 export const FONTES = ["'DM Serif Display', serif", "'Cormorant Garamond', serif", "Inter, system-ui, sans-serif", "'Playfair Display', serif", "'Courier New', monospace", "cursive"];
 
 export function elemento(tipo, extra = {}) {
   return { id: "e" + novoId(), tipo, x: 100, y: 100, w: 200, h: 200, rotation: 0, opacidade: 1, locked: false, hidden: false, grupo: null, sombra: { on: false, cor: "#000000", blur: 18, x: 6, y: 10, op: 0.3 }, ...extra };
 }
-export const novoTexto = (texto = "Seu texto aqui") => elemento("texto", { nome: "Texto", texto, w: 420, h: 64, fontSize: 56, fonte: FONTES[0], cor: "#1e293b", negrito: false, alinhar: "left" });
+export const novoTexto = (texto = tl("Seu texto aqui")) => elemento("texto", { nome: tl("Texto"), texto, w: 420, h: 64, fontSize: 56, fonte: FONTES[0], cor: "#1e293b", negrito: false, alinhar: "left" });
 export function novaImagem(src, w, h, W, H, nome = "Imagem") {
   const k = Math.min((W * 0.6) / w, (H * 0.6) / h, 1);
   const ww = Math.round(w * k), hh = Math.round(h * k);

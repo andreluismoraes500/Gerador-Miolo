@@ -3,8 +3,9 @@ import Logo from "../Logo";
 import Watermark from "../Watermark";
 import Background from "../Background";
 import EditableField from "../EditableField";
+import { diasCurtos, tl } from "../../i18n";
 
-const DIAS = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
+const DIAS = diasCurtos(1);
 
 function GradeRow({ index }) {
   return (
@@ -84,19 +85,13 @@ export default function EstudosLayout({
             <h2
               className="text-2xl font-light tracking-[0.2em] uppercase"
               style={{ color: primaryColor }}
-            >
-              Planner de Estudos
-            </h2>
+            >{tl("Planner de Estudos")}</h2>
 
-            <p className="text-sm text-gray-500 mt-1">
-              Organize sua grade semanal e as próximas avaliações.
-            </p>
+            <p className="text-sm text-gray-500 mt-1">{tl("Organize sua grade semanal e as próximas avaliações.")}</p>
           </div>
 
           <div className="w-32">
-            <span className="text-xs uppercase tracking-widest text-gray-400">
-              Semana
-            </span>
+            <span className="text-xs uppercase tracking-widest text-gray-400">{tl("Semana")}</span>
 
             <EditableField
               fieldKey="estudos-semana"
@@ -109,12 +104,10 @@ export default function EstudosLayout({
           <h3
             className="text-sm font-semibold uppercase tracking-[0.15em] mb-3"
             style={{ color: primaryColor }}
-          >
-            Grade de matérias
-          </h3>
+          >{tl("Grade de matérias")}</h3>
 
           <div className="grid grid-cols-8 gap-2 mb-1">
-            <span className="text-[10px] uppercase text-gray-400">Hora</span>
+            <span className="text-[10px] uppercase text-gray-400">{tl("Hora")}</span>
             {DIAS.map((dia) => (
               <span
                 key={dia}
@@ -135,9 +128,7 @@ export default function EstudosLayout({
             <h3
               className="text-sm font-semibold uppercase tracking-[0.15em] mb-3"
               style={{ color: primaryColor }}
-            >
-              Cronograma de provas e trabalhos
-            </h3>
+            >{tl("Cronograma de provas e trabalhos")}</h3>
 
             {[...Array(5)].map((_, index) => (
               <ExamRow key={index} index={index} primaryColor={primaryColor} />
@@ -146,9 +137,7 @@ export default function EstudosLayout({
 
           <div className="flex flex-col gap-4">
             <div className="p-4 rounded-xl border border-gray-200 bg-gray-50">
-              <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-2">
-                Meta de estudo da semana
-              </h3>
+              <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-2">{tl("Meta de estudo da semana")}</h3>
 
               <EditableField
                 fieldKey="estudos-meta"
@@ -158,9 +147,7 @@ export default function EstudosLayout({
             </div>
 
             <div className="p-4 rounded-xl border border-gray-200 flex-1">
-              <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-3">
-                Revisar depois
-              </h3>
+              <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-3">{tl("Revisar depois")}</h3>
 
               {[...Array(4)].map((_, i) => (
                 <div key={i} className="flex items-center gap-2 mb-2.5">

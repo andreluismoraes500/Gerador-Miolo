@@ -1,21 +1,24 @@
+import { CFG, tl } from "../i18n";
+import { feriadosDoPais } from "../i18n/feriados";
+
 export const FERIADOS = [
-  { mes: 1, dia: 1, nome: "Confraternização Universal" },
-  { mes: 4, dia: 21, nome: "Tiradentes" },
-  { mes: 5, dia: 1, nome: "Dia do Trabalho" },
-  { mes: 9, dia: 7, nome: "Independência do Brasil" },
-  { mes: 10, dia: 12, nome: "Nossa Senhora Aparecida" },
-  { mes: 11, dia: 2, nome: "Finados" },
-  { mes: 11, dia: 15, nome: "Proclamação da República" },
-  { mes: 11, dia: 20, nome: "Consciência Negra" },
-  { mes: 12, dia: 25, nome: "Natal" },
+  { mes: 1, dia: 1, nome: tl("Confraternização Universal") },
+  { mes: 4, dia: 21, nome: tl("Tiradentes") },
+  { mes: 5, dia: 1, nome: tl("Dia do Trabalho") },
+  { mes: 9, dia: 7, nome: tl("Independência do Brasil") },
+  { mes: 10, dia: 12, nome: tl("Nossa Senhora Aparecida") },
+  { mes: 11, dia: 2, nome: tl("Finados") },
+  { mes: 11, dia: 15, nome: tl("Proclamação da República") },
+  { mes: 11, dia: 20, nome: tl("Consciência Negra") },
+  { mes: 12, dia: 25, nome: tl("Natal") },
 ];
 
 const COMEMORATIVAS_FIXAS = [
-  { mes: 3, dia: 8, nome: "Dia Internacional da Mulher" },
-  { mes: 6, dia: 12, nome: "Dia dos Namorados" },
-  { mes: 10, dia: 12, nome: "Dia das Crianças" },
-  { mes: 10, dia: 15, nome: "Dia do Professor" },
-  { mes: 10, dia: 28, nome: "Dia do Servidor Público" },
+  { mes: 3, dia: 8, nome: tl("Dia Internacional da Mulher") },
+  { mes: 6, dia: 12, nome: tl("Dia dos Namorados") },
+  { mes: 10, dia: 12, nome: tl("Dia das Crianças") },
+  { mes: 10, dia: 15, nome: tl("Dia do Professor") },
+  { mes: 10, dia: 28, nome: tl("Dia do Servidor Público") },
 ];
 
 // Algoritmo matemático para calcular o Domingo de Páscoa de qualquer ano
@@ -63,7 +66,13 @@ function segundoDomingo(ano, mes) {
   return { mes, dia: primeiroDomingo + 7 };
 }
 
+const doPais = (date, tipo) => {
+  const f = feriadosDoPais(CFG.feriados, date.getFullYear()).filter((x) => x.mes === date.getMonth() && x.dia === date.getDate() && x.tipo === tipo);
+  return f.length ? [...new Set(f.map((x) => x.nome))].join(" / ") : null;
+};
+
 export function getComemorativa(date) {
+  if (CFG.feriados !== "BR") return getFeriado(date) ? null : doPais(date, "d");
   const mes = date.getMonth();
   const dia = date.getDate();
   const ano = date.getFullYear();
@@ -82,18 +91,19 @@ export function getComemorativa(date) {
   if (moveis.carnaval.getMonth() === mes && moveis.carnaval.getDate() === dia)
     return "Carnaval";
   if (moveis.cinzas.getMonth() === mes && moveis.cinzas.getDate() === dia)
-    return "Quarta-feira de Cinzas";
+    return tl("Quarta-feira de Cinzas");
 
   // 3. Checa os domingos de Mães e Pais
   const maes = segundoDomingo(ano, 4);
   const pais = segundoDomingo(ano, 7);
-  if (maes.mes === mes && maes.dia === dia) return "Dia das Mães";
-  if (pais.mes === mes && pais.dia === dia) return "Dia dos Pais";
+  if (maes.mes === mes && maes.dia === dia) return tl("Dia das Mães");
+  if (pais.mes === mes && pais.dia === dia) return tl("Dia dos Pais");
 
   return null;
 }
 
 export function getFeriado(date) {
+  if (CFG.feriados !== "BR") { const n = doPais(date, "f"); return n ? { mes: date.getMonth() + 1, dia: date.getDate(), nome: n } : null; }
   const mes = date.getMonth();
   const dia = date.getDate();
   const ano = date.getFullYear();
@@ -108,13 +118,13 @@ export function getFeriado(date) {
     moveis.sextaSanta.getMonth() === mes &&
     moveis.sextaSanta.getDate() === dia
   ) {
-    return { mes: mes + 1, dia, nome: "Sexta-feira Santa" };
+    return { mes: mes + 1, dia, nome: tl("Sexta-feira Santa") };
   }
   if (
     moveis.corpusChristi.getMonth() === mes &&
     moveis.corpusChristi.getDate() === dia
   ) {
-    return { mes: mes + 1, dia, nome: "Corpus Christi" };
+    return { mes: mes + 1, dia, nome: tl("Corpus Christi") };
   }
 
   return null;

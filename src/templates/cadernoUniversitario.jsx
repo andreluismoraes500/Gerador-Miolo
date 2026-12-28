@@ -14,6 +14,7 @@ import {
   CadernoPautadaPage,
   CadernoQuadriculadaPage,
 } from "../components/layouts/CadernoUniversitarioLayout";
+import { tl } from "../i18n";
 
 const NUM_MATERIAS = 10;
 const PAGINAS_POR_MATERIA = 20;
@@ -21,7 +22,7 @@ const NUM_BIMESTRES = 4;
 const PAGINAS_QUADRICULADAS = 6;
 
 export default {
-  nome: "Caderno Universitário",
+  nome: tl("Caderno Universitário"),
   layout: (props) => {
     const { printing, ...rest } = props;
 
@@ -57,7 +58,7 @@ export default {
             <div className="page-break">
               <CadernoDivisoriaPage
                 index={materiaIndex}
-                defaultTitle={`Disciplina ${String(materiaIndex + 1).padStart(2, "0")}`}
+                defaultTitle={tl("Disciplina {0}", { 0: String(materiaIndex + 1).padStart(2, "0") })}
                 {...rest}
               />
             </div>
@@ -80,8 +81,8 @@ export default {
         <div className="page-break">
           <CadernoDivisoriaPage
             index={null}
-            defaultTitle="Folhas Quadriculadas"
-            subtitle="Exercícios, desenhos e gráficos"
+            defaultTitle={tl("Folhas Quadriculadas")}
+            subtitle={tl("Exercícios, desenhos e gráficos")}
             {...rest}
           />
         </div>

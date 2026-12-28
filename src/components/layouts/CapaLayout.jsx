@@ -5,6 +5,7 @@ import { TEMAS } from "../../themes";
 import { getCapaEstiloById } from "../../config/capaStyles.jsx";
 import { getJapaneseInitial } from "../../utils/japaneseInitials";
 import { capaCfg } from "../../lib/capaCfg";
+import { tl } from "../../i18n";
 
 export default function CapaLayout({
   capaNome = "",
@@ -105,7 +106,7 @@ export default function CapaLayout({
             className={estilo.nomeClasse}
             style={{ color: cc.corNome || secondaryColor, zoom: cc.tamNome / 100, fontFamily: cc.fonte || undefined }}
           >
-            {capaNome || "Seu Nome Aqui"}
+            {capaNome || tl("Seu Nome Aqui")}
           </h1>
 
           {estilo.linhaClasse && (

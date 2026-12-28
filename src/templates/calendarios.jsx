@@ -1,7 +1,8 @@
 import CalendarioLayout from "../components/layouts/CalendarioLayout";
+import { tl } from "../i18n";
 
 export default {
-  nome: "Calendários",
+  nome: tl("Calendários"),
   layout: (props) => {
     const { selectedDate, printing, ...rest } = props;
     const anoBase = parseInt(selectedDate.split("-")[0], 10);

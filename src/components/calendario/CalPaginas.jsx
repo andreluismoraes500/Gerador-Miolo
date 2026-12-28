@@ -1,6 +1,7 @@
 // Páginas dos calendários, desenhadas em milímetros.
 import { feriadosCal, feriadosDoMesCal, PALETAS_CAL } from "../../lib/calendario";
 import { cabecalhoSemana, celulasMes, DIAS_PT, INICIAIS, MESES_PT, mix, semanaDoAno } from "../../lib/configAgendaAnual";
+import { tl } from "../../i18n";
 
 const mm = (v) => `${v}mm`;
 const TXT = "#2f3140";
@@ -120,7 +121,7 @@ export function MesParede({ ano, mes, cfg, w, h, foto }) {
         {hExtra > 0 && (
           <div style={{ display: "flex", gap: mm(m * 0.6), flex: 1, minHeight: 0, overflow: "hidden" }}>
             {cfg.listaFeriados && <div style={{ flex: 1 }}><ListaFeriados ano={ano} mes={mes} tam={tam * 0.85} cor={cfg.cor} corF={cfg.corFeriado || (cfg.corFeriado || "#d6455d")} corT={cfg.corTexto || "#555"} /></div>}
-            {cfg.notas && <div style={{ flex: 1, borderBottom: `${mm(0.2)} solid ${mix(cfg.cor, 0.5)}`, fontSize: mm(tam * 0.8), color: "#999" }}>Notas</div>}
+            {cfg.notas && <div style={{ flex: 1, borderBottom: `${mm(0.2)} solid ${mix(cfg.cor, 0.5)}`, fontSize: mm(tam * 0.8), color: "#999" }}>{tl("Notas")}</div>}
           </div>
         )}
       </div>
@@ -209,7 +210,7 @@ export function CabecalhoIma({ cfg, w, h, foto }) {
       <div style={{ height: mm(hc), background: cfg.corCab, color: tx, position: "relative" }}>
         {temNome && <div style={{ height: mm(hNome), display: "grid", placeItems: "center", padding: `0 ${mm(m)}`, fontFamily: cfg.fonteTitulo, fontWeight: 800, fontSize: mm(fsNome), lineHeight: 1, whiteSpace: "nowrap" }}>{nome}</div>}
         <div style={{ height: mm(hLogo), background: foto?.src ? "transparent" : "#fff", display: "grid", placeItems: "center" }}>
-          {foto?.src ? <Foto foto={foto} cfg={{ ...cfg, semFotoArea: false }} w={w} h={hLogo} /> : <span className="print:invisible" style={{ color: "#b9b9b9", fontWeight: 800, fontSize: mm(hLogo * 0.3), letterSpacing: mm(0.4) }}>SEU LOGO</span>}
+          {foto?.src ? <Foto foto={foto} cfg={{ ...cfg, semFotoArea: false }} w={w} h={hLogo} /> : <span className="print:invisible" style={{ color: "#b9b9b9", fontWeight: 800, fontSize: mm(hLogo * 0.3), letterSpacing: mm(0.4) }}>{tl("SEU LOGO")}</span>}
         </div>
         {temFone && <div style={{ height: mm(hFone), display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: mm(hFone * 0.04) }}>
           {cfg.cabLinha && <span style={{ fontSize: mm(hFone * 0.2), letterSpacing: mm(hFone * 0.04), textTransform: "uppercase", opacity: 0.92, lineHeight: 1 }}>{cfg.cabLinha}</span>}
@@ -223,7 +224,7 @@ export function CabecalhoIma({ cfg, w, h, foto }) {
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: mm(Math.max(0.6, h * 0.008)), background: cfg.corDetalhe || "transparent" }} />
       </div>
       {cfg.guiaCal && (
-        <div className="print:invisible" style={{ position: "absolute", left: mm(m), right: mm(m), top: mm(hc + m * 0.8), bottom: mm(m), border: `${mm(0.3)} dashed #bbb`, display: "grid", placeItems: "center", color: "#bbb", fontSize: mm(Math.min(w, h) * 0.05), textAlign: "center" }}>cole o calendário aqui</div>
+        <div className="print:invisible" style={{ position: "absolute", left: mm(m), right: mm(m), top: mm(hc + m * 0.8), bottom: mm(m), border: `${mm(0.3)} dashed #bbb`, display: "grid", placeItems: "center", color: "#bbb", fontSize: mm(Math.min(w, h) * 0.05), textAlign: "center" }}>{tl("cole o calendário aqui")}</div>
       )}
     </div>
   );
@@ -276,8 +277,8 @@ export function PlannerMes({ ano, mes, cfg, w, h, foto }) {
         <div style={{ height: mm(h * 0.28), borderRadius: mm(2), overflow: "hidden" }}><Foto foto={foto} cfg={cfg} w={lado} h={h * 0.28} /></div>
         <div style={{ fontFamily: cfg.fonteTitulo, fontSize: mm(tit * 0.8), color: corT(cfg), lineHeight: 1 }}>{MESES_PT[mes]}</div>
         {anoPos !== "oculto" && <div style={{ fontSize: mm(tam * 1.3), color: cfg.cor, marginTop: mm(-m * 0.3) }}>{ano}</div>}
-        {cfg.listaFeriados && feriadosDoMes(ano, mes).length > 0 && <div style={{ border: `${mm(0.3)} solid ${mix(cfg.cor, 0.45)}`, borderRadius: mm(2), padding: mm(tam * 0.5), background: mix(cfg.cor, 0.95) }}><div style={{ fontSize: mm(tam * 0.9), fontWeight: 700, marginBottom: mm(tam * 0.3) }}>Feriados</div><ListaFeriados ano={ano} mes={mes} tam={tam * 0.85} cor={cfg.cor} corF={cfg.corFeriado || (cfg.corFeriado || "#d6455d")} corT={cfg.corTexto || "#555"} /></div>}
-        {["Metas do mês", "Prioridades", "Notas"].map((t) => (
+        {cfg.listaFeriados && feriadosDoMes(ano, mes).length > 0 && <div style={{ border: `${mm(0.3)} solid ${mix(cfg.cor, 0.45)}`, borderRadius: mm(2), padding: mm(tam * 0.5), background: mix(cfg.cor, 0.95) }}><div style={{ fontSize: mm(tam * 0.9), fontWeight: 700, marginBottom: mm(tam * 0.3) }}>{tl("Feriados")}</div><ListaFeriados ano={ano} mes={mes} tam={tam * 0.85} cor={cfg.cor} corF={cfg.corFeriado || (cfg.corFeriado || "#d6455d")} corT={cfg.corTexto || "#555"} /></div>}
+        {[tl("Metas do mês"), "Prioridades", "Notas"].map((t) => (
           <div key={t} style={{ flex: 1, border: `${mm(0.3)} solid ${mix(cfg.cor, 0.45)}`, borderRadius: mm(2), overflow: "hidden", display: "flex", flexDirection: "column" }}>
             <div style={{ background: mix(cfg.cor, 0.85), fontSize: mm(tam * 0.9), fontWeight: 700, padding: `${mm(tam * 0.3)} ${mm(tam * 0.6)}` }}>{t}</div>
             <div style={{ flex: 1, backgroundImage: `repeating-linear-gradient(transparent 0 ${mm(tam * 2.4 - 0.2)}, ${mix(cfg.cor, 0.7)} ${mm(tam * 2.4 - 0.2)} ${mm(tam * 2.4)})` }} />

@@ -3,13 +3,14 @@
 import { criarStore } from "./storeSimples";
 import { getFeriado } from "../utils/agendaUtils";
 import { FONTES_TODAS } from "./fontes";
+import { nomesMeses, tl } from "../i18n";
 
 export const PALETAS = {
-  rosa: { nome: "Rosa", banda: "#fde1e1", linha: "#4b4b4b", destaque: "#e0703a", flor: ["#f4a9a8", "#e9858b", "#f7cdb8"], folha: "#b7c7a3", titulo: "#5a4a4a" },
-  lavanda: { nome: "Lavanda", banda: "#ece4f8", linha: "#4a4560", destaque: "#7b5cc4", flor: ["#c7b0ee", "#a98de0", "#e4d6f7"], folha: "#a9c2ae", titulo: "#4a4560" },
-  azul: { nome: "Azul", banda: "#dfeefa", linha: "#3f4e60", destaque: "#2f7fc1", flor: ["#9ccaee", "#6aa9dc", "#cfe6f7"], folha: "#a8c4b0", titulo: "#3f4e60" },
-  salvia: { nome: "Sálvia", banda: "#e3eedd", linha: "#45503f", destaque: "#5a8a4a", flor: ["#bcd3a5", "#93b57d", "#e2d4b0"], folha: "#8fae83", titulo: "#45503f" },
-  dourado: { nome: "Bege & dourado", banda: "#f6ecd7", linha: "#4f4638", destaque: "#b8862d", flor: ["#e6c27a", "#d4a24e", "#f2dfb4"], folha: "#b5bd96", titulo: "#4f4638" },
+  rosa: { nome: tl("Rosa"), banda: "#fde1e1", linha: "#4b4b4b", destaque: "#e0703a", flor: ["#f4a9a8", "#e9858b", "#f7cdb8"], folha: "#b7c7a3", titulo: "#5a4a4a" },
+  lavanda: { nome: tl("Lavanda"), banda: "#ece4f8", linha: "#4a4560", destaque: "#7b5cc4", flor: ["#c7b0ee", "#a98de0", "#e4d6f7"], folha: "#a9c2ae", titulo: "#4a4560" },
+  azul: { nome: tl("Azul"), banda: "#dfeefa", linha: "#3f4e60", destaque: "#2f7fc1", flor: ["#9ccaee", "#6aa9dc", "#cfe6f7"], folha: "#a8c4b0", titulo: "#3f4e60" },
+  salvia: { nome: tl("Sálvia"), banda: "#e3eedd", linha: "#45503f", destaque: "#5a8a4a", flor: ["#bcd3a5", "#93b57d", "#e2d4b0"], folha: "#8fae83", titulo: "#45503f" },
+  dourado: { nome: tl("Bege & dourado"), banda: "#f6ecd7", linha: "#4f4638", destaque: "#b8862d", flor: ["#e6c27a", "#d4a24e", "#f2dfb4"], folha: "#b5bd96", titulo: "#4f4638" },
 };
 
 export const FONTES_TITULO = FONTES_TODAS.map(([v, n]) => ({ v, n }));
@@ -17,7 +18,7 @@ export const FONTES_TITULO = FONTES_TODAS.map(([v, n]) => ({ v, n }));
 const ANO_ATUAL = new Date().getFullYear();
 
 export const devocionalCfg = criarStore("devocional-cfg", {
-  titulo: "Diário Devocional",
+  titulo: tl("Diário Devocional"),
   frase: "Seja o vento que espalha a mudança!",
   paleta: "rosa",
   fonteTitulo: "'DM Serif Display', serif",
@@ -36,7 +37,7 @@ export const devocionalCfg = criarStore("devocional-cfg", {
 });
 
 /* ---------- Calendário ---------- */
-export const MESES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+export const MESES = nomesMeses();
 
 export function diasDoMes(ano, mes) {
   const prim = new Date(ano, mes, 1).getDay();
@@ -62,18 +63,18 @@ export function feriadosDoAno(ano) {
 /* ---------- Bíblia (capítulos por livro) ---------- */
 // [nome, capítulos, deuterocanônico]
 const AT = [
-  ["Gênesis", 50], ["Êxodo", 40], ["Levítico", 27], ["Números", 36], ["Deuteronômio", 34], ["Josué", 24], ["Juízes", 21], ["Rute", 4],
-  ["1 Samuel", 31], ["2 Samuel", 24], ["1 Reis", 22], ["2 Reis", 25], ["1 Crônicas", 29], ["2 Crônicas", 36], ["Esdras", 10], ["Neemias", 13],
-  ["Tobias", 14, 1], ["Judite", 16, 1], ["Ester", 10], ["1 Macabeus", 16, 1], ["2 Macabeus", 15, 1], ["Jó", 42], ["Salmos", 150], ["Provérbios", 31],
-  ["Eclesiastes", 12], ["Cântico dos Cânticos", 8], ["Sabedoria", 19, 1], ["Eclesiástico (Sirácida)", 51, 1], ["Isaías", 66], ["Jeremias", 52],
-  ["Lamentações", 5], ["Baruc", 6, 1], ["Ezequiel", 48], ["Daniel", 12], ["Oseias", 14], ["Joel", 4], ["Amós", 9], ["Obadias", 1], ["Jonas", 4],
-  ["Miqueias", 7], ["Naum", 3], ["Habacuque", 3], ["Sofonias", 3], ["Ageu", 2], ["Zacarias", 14], ["Malaquias", 3],
+  [tl("Gênesis"), 50], [tl("Êxodo"), 40], [tl("Levítico"), 27], [tl("Números"), 36], [tl("Deuteronômio"), 34], [tl("Josué"), 24], [tl("Juízes"), 21], [tl("Rute"), 4],
+  ["1 Samuel", 31], ["2 Samuel", 24], ["1 Reis", 22], ["2 Reis", 25], [tl("1 Crônicas"), 29], [tl("2 Crônicas"), 36], [tl("Esdras"), 10], [tl("Neemias"), 13],
+  [tl("Tobias"), 14, 1], [tl("Judite"), 16, 1], [tl("Ester"), 10], ["1 Macabeus", 16, 1], ["2 Macabeus", 15, 1], ["Jó", 42], [tl("Salmos"), 150], [tl("Provérbios"), 31],
+  [tl("Eclesiastes"), 12], [tl("Cântico dos Cânticos"), 8], [tl("Sabedoria"), 19, 1], [tl("Eclesiástico (Sirácida)"), 51, 1], [tl("Isaías"), 66], [tl("Jeremias"), 52],
+  [tl("Lamentações"), 5], [tl("Baruc"), 6, 1], [tl("Ezequiel"), 48], ["Daniel", 12], [tl("Oseias"), 14], ["Joel", 4], [tl("Amós"), 9], [tl("Obadias"), 1], [tl("Jonas"), 4],
+  [tl("Miqueias"), 7], [tl("Naum"), 3], [tl("Habacuque"), 3], [tl("Sofonias"), 3], [tl("Ageu"), 2], [tl("Zacarias"), 14], ["Malaquias", 3],
 ];
 const NT = [
-  ["Mateus", 28], ["Marcos", 16], ["Lucas", 24], ["João", 21], ["Atos dos Apóstolos", 28], ["Romanos", 16], ["1 Coríntios", 16], ["2 Coríntios", 13],
-  ["Gálatas", 6], ["Efésios", 6], ["Filipenses", 4], ["Colossenses", 4], ["1 Tessalonicenses", 5], ["2 Tessalonicenses", 3], ["1 Timóteo", 6],
-  ["2 Timóteo", 4], ["Tito", 3], ["Filemom", 1], ["Hebreus", 13], ["Tiago", 5], ["1 Pedro", 5], ["2 Pedro", 3], ["1 João", 5], ["2 João", 1],
-  ["3 João", 1], ["Judas", 1], ["Apocalipse", 22],
+  [tl("Mateus"), 28], [tl("Marcos"), 16], [tl("Lucas"), 24], [tl("João"), 21], [tl("Atos dos Apóstolos"), 28], [tl("Romanos"), 16], [tl("1 Coríntios"), 16], [tl("2 Coríntios"), 13],
+  [tl("Gálatas"), 6], [tl("Efésios"), 6], [tl("Filipenses"), 4], [tl("Colossenses"), 4], ["1 Tessalonicenses", 5], ["2 Tessalonicenses", 3], [tl("1 Timóteo"), 6],
+  [tl("2 Timóteo"), 4], [tl("Tito"), 3], [tl("Filemom"), 1], [tl("Hebreus"), 13], [tl("Tiago"), 5], ["1 Pedro", 5], ["2 Pedro", 3], [tl("1 João"), 5], [tl("2 João"), 1],
+  [tl("3 João"), 1], [tl("Judas"), 1], [tl("Apocalipse"), 22],
 ];
 
 export function livros(tradicao) {
@@ -116,8 +117,8 @@ export function paginarLeitura(tradicao) {
       atual.altura += h;
     });
   };
-  adiciona("Velho Testamento", at);
-  adiciona("Novo Testamento", nt);
+  adiciona(tl("Velho Testamento"), at);
+  adiciona(tl("Novo Testamento"), nt);
   return paginas;
 }
 

@@ -1,8 +1,9 @@
 import { Children, Fragment, cloneElement, isValidElement, useState } from "react";
+import { tl } from "../../i18n";
 // Fluxo em etapas: barra de passos numerados, uma etapa visível por vez e botões Voltar/Próximo.
 export function Passos({ etapa, setEtapa, passos }) {
   return (
-    <nav aria-label="Etapas" className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(${passos.length > 5 ? 62 : 70}px, 1fr))` }}>
+    <nav aria-label={tl("Etapas")} className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(${passos.length > 5 ? 62 : 70}px, 1fr))` }}>
       {passos.map((nome, i) => {
         const ativo = i === etapa;
         const feito = i < etapa;
@@ -35,8 +36,8 @@ export function NavEtapas({ etapa, setEtapa, total }) {
   const ir = (n) => { setEtapa(n); try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch { /* sem scroll */ } };
   return (
     <div className="flex gap-2">
-      <button type="button" disabled={etapa === 0} onClick={() => ir(etapa - 1)} className="flex-1 px-4 py-3 rounded-xl border border-[#D8CBA8] bg-white text-sm font-bold text-[#24344D] disabled:opacity-40">← Voltar</button>
-      {etapa < total - 1 && <button type="button" onClick={() => ir(etapa + 1)} className="flex-[2] px-4 py-3 rounded-xl bg-[#24344D] text-white text-sm font-bold">Próximo →</button>}
+      <button type="button" disabled={etapa === 0} onClick={() => ir(etapa - 1)} className="flex-1 px-4 py-3 rounded-xl border border-[#D8CBA8] bg-white text-sm font-bold text-[#24344D] disabled:opacity-40">{tl("← Voltar")}</button>
+      {etapa < total - 1 && <button type="button" onClick={() => ir(etapa + 1)} className="flex-[2] px-4 py-3 rounded-xl bg-[#24344D] text-white text-sm font-bold">{tl("Próximo →")}</button>}
     </div>
   );
 }
@@ -76,7 +77,7 @@ export function Fluxo({ children, cls = "" }) {
       <Passos etapa={atual} setEtapa={setEtapa} passos={nomes} />
       {el && cloneElement(el, { fixo: true, titulo: <>{atual + 1}. {el.props.titulo}</> })}
       {extra.map((x, i) => <Fragment key={i}>{x}</Fragment>)}
-      {ultimo && <p className="text-xs text-center text-[#6B6458]">Pronto! Confira a prévia e use o botão <b>Imprimir</b> da barra de baixo.</p>}
+      {ultimo && <p className="text-xs text-center text-[#6B6458]">{tl("Pronto! Confira a prévia e use o botão")}{" "}<b>{tl("Imprimir")}</b>{" "}{tl("da barra de baixo.")}</p>}
       <NavEtapas etapa={atual} setEtapa={setEtapa} total={passos.length} />
     </div>
   );

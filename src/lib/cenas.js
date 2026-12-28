@@ -1,3 +1,4 @@
+import { tl } from "../i18n";
 // Presets de cena do Mockup Multi-Cenas. Cada cena traz a foto de fundo (aqui geradas em SVG, para funcionar
 // sem arquivos externos), a posição da capa e a iluminação. Para usar uma foto real, troque `backgroundUrl`.
 
@@ -161,9 +162,9 @@ export const PRESETS_CENA = [
 
 // Cores do fio (as mesmas do mockup de agenda anterior).
 export const FIOS = [
-  { nome: "Branco", cor: "#f4f4f2" }, { nome: "Prata", cor: "#c4c8ce" }, { nome: "Dourado", cor: "#d4a63c" }, { nome: "Rosé gold", cor: "#d9a08f" },
-  { nome: "Cobre", cor: "#b8693a" }, { nome: "Preto", cor: "#26272b" }, { nome: "Azul", cor: "#2f6fd0" }, { nome: "Rosa", cor: "#e86a9a" },
-  { nome: "Vermelho", cor: "#c9243a" }, { nome: "Verde", cor: "#3f9a6a" }, { nome: "Roxo", cor: "#7b5cc4" }, { nome: "Laranja", cor: "#ef8a2f" },
+  { nome: tl("Branco"), cor: "#f4f4f2" }, { nome: tl("Prata"), cor: "#c4c8ce" }, { nome: tl("Dourado"), cor: "#d4a63c" }, { nome: tl("Rosé gold"), cor: "#d9a08f" },
+  { nome: tl("Cobre"), cor: "#b8693a" }, { nome: tl("Preto"), cor: "#26272b" }, { nome: tl("Azul"), cor: "#2f6fd0" }, { nome: tl("Rosa"), cor: "#e86a9a" },
+  { nome: tl("Vermelho"), cor: "#c9243a" }, { nome: tl("Verde"), cor: "#3f9a6a" }, { nome: tl("Roxo"), cor: "#7b5cc4" }, { nome: tl("Laranja"), cor: "#ef8a2f" },
 ];
 const NOMES_METAL = { silver: "#c4c8ce", gold: "#d4a63c", "rose-gold": "#d9a08f", black: "#26272b", bronze: "#b8693a" };
 // Aceita nome (silver/gold/rose-gold/black/bronze) ou cor #hex.

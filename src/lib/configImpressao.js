@@ -2,62 +2,63 @@
 // Páginas ímpares = frente; pares = verso (mesma lógica da margem espelhada).
 import { criarStore } from "./storeSimples";
 import { cssFonte, fonteCfg } from "./configFonte";
+import { tl } from "../i18n";
 
 export const LADOS = [
-  { id: "ambos", nome: "Frente e verso (tudo)" },
-  { id: "frente", nome: "Só frente (páginas 1, 3, 5…)" },
-  { id: "verso", nome: "Só verso (páginas 2, 4, 6…)" },
-  { id: "verso-inverso", nome: "Só verso, ordem invertida" },
+  { id: "ambos", nome: tl("Frente e verso (tudo)") },
+  { id: "frente", nome: tl("Só frente (páginas 1, 3, 5…)") },
+  { id: "verso", nome: tl("Só verso (páginas 2, 4, 6…)") },
+  { id: "verso-inverso", nome: tl("Só verso, ordem invertida") },
 ];
 
 
 export const DICAS_LADOS = {
-  ambos: "Use com impressora que imprime frente e verso (borda longa).",
-  frente: "Imprima, depois use “Só verso”: coloque as folhas impressas de volta na bandeja, viradas, e imprima.",
-  verso: "Recoloque a pilha impressa virando pela borda LONGA. Se o verso sair de ponta-cabeça ou fora de ordem, teste “ordem invertida”.",
-  "verso-inverso": "Use se a sua impressora entrega a pilha com a frente para cima: o verso sai da última folha para a primeira.",
+  ambos: tl("Use com impressora que imprime frente e verso (borda longa)."),
+  frente: tl("Imprima, depois use “Só verso”: coloque as folhas impressas de volta na bandeja, viradas, e imprima."),
+  verso: tl("Recoloque a pilha impressa virando pela borda LONGA. Se o verso sair de ponta-cabeça ou fora de ordem, teste “ordem invertida”."),
+  "verso-inverso": tl("Use se a sua impressora entrega a pilha com a frente para cima: o verso sai da última folha para a primeira."),
 };
 
 export const FORMATOS = [
-  { id: "a4", nome: "A4 (1 por folha)", folha: [210, 297], cols: 1, rows: 1, dica: "" },
-  { id: "a5", nome: "A5 (folha A5)", folha: [148, 210], cols: 1, rows: 1, dica: "Coloque papel A5 na bandeja." },
-  { id: "a6", nome: "A6 (folha A6)", folha: [105, 148], cols: 1, rows: 1, dica: "Coloque papel A6 na bandeja." },
+  { id: "a4", nome: tl("A4 (1 por folha)"), folha: [210, 297], cols: 1, rows: 1, dica: "" },
+  { id: "a5", nome: tl("A5 (folha A5)"), folha: [148, 210], cols: 1, rows: 1, dica: tl("Coloque papel A5 na bandeja.") },
+  { id: "a6", nome: tl("A6 (folha A6)"), folha: [105, 148], cols: 1, rows: 1, dica: tl("Coloque papel A6 na bandeja.") },
   {
-    id: "2up", nome: "2 por folha — páginas A5 em folha A4", folha: [297, 210], cols: 2, rows: 1,
-    dica: "Folha A4 deitada. Para frente e verso, vire pela borda CURTA (como página de livro). Depois corte ao meio nas linhas tracejadas.",
+    id: "2up", nome: tl("2 por folha — páginas A5 em folha A4"), folha: [297, 210], cols: 2, rows: 1,
+    dica: tl("Folha A4 deitada. Para frente e verso, vire pela borda CURTA (como página de livro). Depois corte ao meio nas linhas tracejadas."),
   },
   {
-    id: "2dup", nome: "2 iguais por folha — mesma página A5 repetida (corte ao meio)", folha: [297, 210], cols: 2, rows: 1, dup: true,
-    dica: "Folha A4 deitada: a página 1 sai 2 vezes na frente e a página 2 sai 2 vezes no verso (3 e 4 na folha seguinte…). Vire pela borda CURTA e corte na linha do meio: você obtém 2 folhas A5 idênticas (frente = página ímpar, verso = par).",
+    id: "2dup", nome: tl("2 iguais por folha — mesma página A5 repetida (corte ao meio)"), folha: [297, 210], cols: 2, rows: 1, dup: true,
+    dica: tl("Folha A4 deitada: a página 1 sai 2 vezes na frente e a página 2 sai 2 vezes no verso (3 e 4 na folha seguinte…). Vire pela borda CURTA e corte na linha do meio: você obtém 2 folhas A5 idênticas (frente = página ímpar, verso = par)."),
   },
   {
-    id: "livro", nome: "Brochura — caderno dobrado (A5 em folhas A4)", folha: [297, 210], cols: 2, rows: 1, livro: true,
-    dica: "Páginas na ordem de caderno: imprima frente e verso virando pela borda CURTA, empilhe as folhas na ordem, dobre ao meio (a linha tracejada é a dobra) e grampeie/costure na dobra. O total de páginas é completado com brancas até múltiplo de 4.",
+    id: "livro", nome: tl("Brochura — caderno dobrado (A5 em folhas A4)"), folha: [297, 210], cols: 2, rows: 1, livro: true,
+    dica: tl("Páginas na ordem de caderno: imprima frente e verso virando pela borda CURTA, empilhe as folhas na ordem, dobre ao meio (a linha tracejada é a dobra) e grampeie/costure na dobra. O total de páginas é completado com brancas até múltiplo de 4."),
   },
   {
-    id: "4up", nome: "4 por folha — páginas A6 em folha A4", folha: [210, 297], cols: 2, rows: 2,
-    dica: "Folha A4 em pé. Para frente e verso, vire pela borda LONGA. Depois corte nas linhas tracejadas.",
+    id: "4up", nome: tl("4 por folha — páginas A6 em folha A4"), folha: [210, 297], cols: 2, rows: 2,
+    dica: tl("Folha A4 em pé. Para frente e verso, vire pela borda LONGA. Depois corte nas linhas tracejadas."),
   },
 ];
 
 // Formatos de folha do Talonário: os mesmos da agenda, menos a brochura.
 export const FORMATOS_TAL = FORMATOS.filter((x) => !x.livro);
 export const DICAS_TAL = {
-  a4: "Um talão por folha A4.",
-  a5: "Um talão por folha A5 (coloque papel A5 na bandeja).",
-  a6: "Um talão por folha A6 (coloque papel A6 na bandeja).",
-  "2up": "Folha A4 deitada com 2 talões diferentes lado a lado (1 e 2, 3 e 4…). Corte ao meio.",
-  "2dup": "Folha A4 deitada com o MESMO talão 2 vezes (via do cliente e via da loja, com a mesma numeração). Corte ao meio.",
-  "4up": "Folha A4 em pé com 4 talões diferentes (A6). Corte em cruz.",
+  a4: tl("Um talão por folha A4."),
+  a5: tl("Um talão por folha A5 (coloque papel A5 na bandeja)."),
+  a6: tl("Um talão por folha A6 (coloque papel A6 na bandeja)."),
+  "2up": tl("Folha A4 deitada com 2 talões diferentes lado a lado (1 e 2, 3 e 4…). Corte ao meio."),
+  "2dup": tl("Folha A4 deitada com o MESMO talão 2 vezes (via do cliente e via da loja, com a mesma numeração). Corte ao meio."),
+  "4up": tl("Folha A4 em pé com 4 talões diferentes (A6). Corte em cruz."),
 };
 export const talImpressao = criarStore("talonario-impressao", { formato: "a4", copias: 1 });
 
 export const impressao = criarStore("impressao-lados", { lados: "ambos", formato: "a4", compensar: true, wire: false, wireMm: 12, wireLado: "auto", wireEspelhar: true, repetir: 1 });
 
 export const LADOS_WIRE = [
-  { id: "auto", nome: "Automático (lado maior da página)" },
-  { id: "esquerda", nome: "Lado esquerdo (como caderno)" },
-  { id: "topo", nome: "Em cima (como calendário)" },
+  { id: "auto", nome: tl("Automático (lado maior da página)") },
+  { id: "esquerda", nome: tl("Lado esquerdo (como caderno)") },
+  { id: "topo", nome: tl("Em cima (como calendário)") },
 ];
 
 // Margem extra para encadernação wire-o (espiral), em mm, para uma página/célula de cw × ch mm.

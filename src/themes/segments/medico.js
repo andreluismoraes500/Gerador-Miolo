@@ -1,5 +1,6 @@
+import { tl } from "../../i18n";
 export default {
-  nome: "Médico",
+  nome: tl("Médico"),
   border: "border-sky-200",
   text: "text-sky-700",
   headerBorder: "border-sky-600",

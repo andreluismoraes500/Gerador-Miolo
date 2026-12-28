@@ -12,6 +12,7 @@ import BusinessProfileSelector from "../components/BusinessProfileSelector";
 import BuilderPanel from "../components/BuilderPanel";
 import { useDateInput } from "../hooks/useDateInput";
 import { staggerIn, pulse } from "../utils/gsapAnimations";
+import { tl } from "../i18n";
 
 function SectionCard({ title, description, children }) {
   return (
@@ -63,13 +64,8 @@ export default function TemplatesPage() {
         <h1
           className="text-2xl sm:text-3xl font-semibold text-[#24344D] tracking-tight"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
-        >
-          Escolha o modelo da sua agenda
-        </h1>
-        <p className="text-sm text-[#6B6458] mt-1">
-          Comece selecionando o modo de criação. Depois é só ajustar aparência
-          e visualizar o resultado.
-        </p>
+        >{tl("Escolha o modelo da sua agenda")}</h1>
+        <p className="text-sm text-[#6B6458] mt-1">{tl("Comece selecionando o modo de criação. Depois é só ajustar aparência e visualizar o resultado.")}</p>
       </div>
 
       {/* Seleção de modo */}
@@ -90,10 +86,8 @@ export default function TemplatesPage() {
             <MdDescription className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-sm font-bold text-[#24344D]">Modelo único</div>
-            <p className="text-xs text-[#6B6458] mt-1 leading-relaxed">
-              Escolha um único miolo (diário, semanal, mensal...) para imprimir.
-            </p>
+            <div className="text-sm font-bold text-[#24344D]">{tl("Modelo único")}</div>
+            <p className="text-xs text-[#6B6458] mt-1 leading-relaxed">{tl("Escolha um único miolo (diário, semanal, mensal...) para imprimir.")}</p>
           </div>
         </button>
 
@@ -113,26 +107,23 @@ export default function TemplatesPage() {
             <MdAutoStories className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-sm font-bold text-[#24344D]">Montagem completa</div>
-            <p className="text-xs text-[#6B6458] mt-1 leading-relaxed">
-              Empilhe vários módulos (capa, mensal, semanal, hábitos...) em um
-              único PDF contínuo.
-            </p>
+            <div className="text-sm font-bold text-[#24344D]">{tl("Montagem completa")}</div>
+            <p className="text-xs text-[#6B6458] mt-1 leading-relaxed">{tl("Empilhe vários módulos (capa, mensal, semanal, hábitos...) em um único PDF contínuo.")}</p>
           </div>
         </button>
       </div>
 
       {/* Perfil e data base */}
       <SectionCard
-        title="Perfil de negócio"
-        description="Ajusta campos, textos e cores sugeridas para o seu segmento."
+        title={tl("Perfil de negócio")}
+        description={tl("Ajusta campos, textos e cores sugeridas para o seu segmento.")}
       >
         <BusinessProfileSelector selected={businessProfileId || "default"} onSelect={setBusinessProfile} />
       </SectionCard>
 
       <SectionCard
-        title={builderMode ? "Ano base" : "Data base"}
-        description="Usada para calcular os dias, semanas e meses do miolo."
+        title={builderMode ? tl("Ano base") : "Data base"}
+        description={tl("Usada para calcular os dias, semanas e meses do miolo.")}
       >
         <input
           type={inputType}
@@ -147,8 +138,8 @@ export default function TemplatesPage() {
       {/* Modo único: galeria de modelos / Modo montagem: painel de módulos */}
       {!builderMode ? (
         <SectionCard
-          title="Modelo de miolo"
-          description="Selecione o modelo que será usado na visualização e impressão."
+          title={tl("Modelo de miolo")}
+          description={tl("Selecione o modelo que será usado na visualização e impressão.")}
         >
           <TemplateSelector selected={template} onSelect={setTemplate} grid />
         </SectionCard>
@@ -161,8 +152,8 @@ export default function TemplatesPage() {
       {/* Barra de ação fixa: mostra a escolha atual e leva para a próxima etapa sem precisar rolar a galeria */}
       <div className="sticky bottom-4 z-30 flex items-center justify-between gap-4 bg-[#24344D] text-[#F6F1E7] rounded-2xl pl-5 pr-3 py-3 shadow-[0_12px_30px_-10px_rgba(17,27,43,.6)] print:hidden">
         <div className="min-w-0">
-          <div className="text-[10px] uppercase tracking-[0.15em] text-[#DEC98B]">{builderMode ? "Modo" : "Modelo selecionado"}</div>
-          <div className="text-sm font-semibold truncate">{builderMode ? "Montagem completa" : TEMPLATE_MANIFEST[template]?.nome || "Escolha um modelo acima"}</div>
+          <div className="text-[10px] uppercase tracking-[0.15em] text-[#DEC98B]">{builderMode ? tl("Modo") : "Modelo selecionado"}</div>
+          <div className="text-sm font-semibold truncate">{builderMode ? tl("Montagem completa") : TEMPLATE_MANIFEST[template]?.nome || tl("Escolha um modelo acima")}</div>
         </div>
         <button
           ref={ctaRef}
@@ -171,9 +162,7 @@ export default function TemplatesPage() {
             navigate("/config");
           }}
           className="shrink-0 bg-[#B8933D] hover:bg-[#C9A44E] text-[#1B2740] font-bold text-sm py-2.5 px-5 rounded-xl flex items-center gap-2 transition-all"
-        >
-          Continuar
-          <MdArrowForward className="w-4 h-4" />
+        >{tl("Continuar")}<MdArrowForward className="w-4 h-4" />
         </button>
       </div>
     </div>

@@ -3,13 +3,14 @@ import Logo from "../Logo";
 import Watermark from "../Watermark";
 import Background from "../Background";
 import EditableField from "../EditableField";
+import { tl } from "../../i18n";
 
 const ETAPAS = [
-  { key: "abertura", label: "Abertura / Introdução" },
-  { key: "desenvolvimento", label: "Desenvolvimento" },
-  { key: "pratica", label: "Prática / Exercícios" },
-  { key: "avaliacao", label: "Avaliação" },
-  { key: "encerramento", label: "Encerramento" },
+  { key: "abertura", label: tl("Abertura / Introdução") },
+  { key: "desenvolvimento", label: tl("Desenvolvimento") },
+  { key: "pratica", label: tl("Prática / Exercícios") },
+  { key: "avaliacao", label: tl("Avaliação") },
+  { key: "encerramento", label: tl("Encerramento") },
 ];
 
 export default function PlanoAulaLayout({
@@ -48,23 +49,19 @@ export default function PlanoAulaLayout({
             <h2
               className="text-2xl font-light tracking-[0.2em] uppercase"
               style={{ color: primaryColor }}
-            >
-              Plano de Aula
-            </h2>
-            <p className="text-sm text-gray-500 mt-1">
-              Planejamento pedagógico da aula.
-            </p>
+            >{tl("Plano de Aula")}</h2>
+            <p className="text-sm text-gray-500 mt-1">{tl("Planejamento pedagógico da aula.")}</p>
           </div>
         </div>
 
         {/* Dados gerais */}
         <div className="grid grid-cols-5 gap-3 mb-4">
           {[
-            { key: "planoaula-disciplina", label: "Disciplina" },
-            { key: "planoaula-turma", label: "Turma" },
-            { key: "planoaula-data", label: "Data" },
-            { key: "planoaula-duracao", label: "Duração" },
-            { key: "planoaula-professor", label: "Professor(a)" },
+            { key: "planoaula-disciplina", label: tl("Disciplina") },
+            { key: "planoaula-turma", label: tl("Turma") },
+            { key: "planoaula-data", label: tl("Data") },
+            { key: "planoaula-duracao", label: tl("Duração") },
+            { key: "planoaula-professor", label: tl("Professor(a)") },
           ].map((item) => (
             <div key={item.key}>
               <span className="text-[9px] uppercase tracking-widest text-gray-400">
@@ -80,9 +77,7 @@ export default function PlanoAulaLayout({
 
         {/* Tema da aula */}
         <div className="mb-4 p-4 rounded-xl bg-gray-50 border border-gray-200">
-          <span className="text-xs uppercase tracking-widest text-gray-400">
-            Tema / Título da aula
-          </span>
+          <span className="text-xs uppercase tracking-widest text-gray-400">{tl("Tema / Título da aula")}</span>
           <EditableField
             fieldKey="planoaula-tema"
             className="w-full mt-1 text-base font-medium"
@@ -95,9 +90,7 @@ export default function PlanoAulaLayout({
             <h3
               className="text-xs font-semibold uppercase tracking-widest mb-2"
               style={{ color: primaryColor }}
-            >
-              Objetivos de aprendizagem
-            </h3>
+            >{tl("Objetivos de aprendizagem")}</h3>
             <EditableField
               fieldKey="planoaula-objetivos"
               className="w-full min-h-16 text-sm"
@@ -109,9 +102,7 @@ export default function PlanoAulaLayout({
             <h3
               className="text-xs font-semibold uppercase tracking-widest mb-2"
               style={{ color: primaryColor }}
-            >
-              Conteúdo programático
-            </h3>
+            >{tl("Conteúdo programático")}</h3>
             <EditableField
               fieldKey="planoaula-conteudo"
               className="w-full min-h-16 text-sm"
@@ -125,9 +116,7 @@ export default function PlanoAulaLayout({
           <div
             className="text-[10px] font-semibold uppercase tracking-widest text-white px-4 py-2"
             style={{ backgroundColor: primaryColor }}
-          >
-            Desenvolvimento da aula
-          </div>
+          >{tl("Desenvolvimento da aula")}</div>
           {ETAPAS.map((etapa, i) => (
             <div
               key={etapa.key}
@@ -152,9 +141,7 @@ export default function PlanoAulaLayout({
         {/* Recursos e avaliação */}
         <div className="grid grid-cols-2 gap-4">
           <div className="p-4 rounded-xl border border-gray-200">
-            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-2">
-              Recursos didáticos
-            </h3>
+            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-2">{tl("Recursos didáticos")}</h3>
             <EditableField
               fieldKey="planoaula-recursos"
               className="w-full min-h-14 text-sm"
@@ -163,9 +150,7 @@ export default function PlanoAulaLayout({
           </div>
 
           <div className="p-4 rounded-xl border border-gray-200">
-            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-2">
-              Tarefa de casa / Observações
-            </h3>
+            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-2">{tl("Tarefa de casa / Observações")}</h3>
             <EditableField
               fieldKey="planoaula-observacoes"
               className="w-full min-h-14 text-sm"

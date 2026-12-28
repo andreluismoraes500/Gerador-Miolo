@@ -66,6 +66,7 @@ import { PainelStickers, StickerPortaisTal } from "../components/StickersEditor"
 import { stickersDados, stickersUi } from "../lib/stickers";
 import ExtrasPanel from "../components/talonario/ExtrasPanel";
 import BackgroundPanel from "../components/talonario/BackgroundPanel";
+import { tl } from "../i18n";
 
 function chunk(arr, size) {
   const out = [];
@@ -118,35 +119,35 @@ function CabecalhoOpcoes() {
   );
   return (
     <div className="bg-[#FFFEFB] pt-4 pb-2 mt-4 border-t border-[#eee] flex flex-col gap-3">
-      <h3 className="text-[12px] font-bold text-[#24344D] uppercase tracking-wide">Cabeçalho (logo e texto)</h3>
-      {grupo("Posição do logo", "logoPos", [["esq", "◧ Esquerda"], ["centro", "▣ Em cima"], ["dir", "◨ Direita"]])}
-      {grupo("Alinhamento do texto", "textoAlin", [["esq", "≡ Esquerda"], ["centro", "☰ Centro"], ["dir", "≣ Direita"]])}
-      <Faixa rotulo="Tamanho do logo" valor={c.logoTam} min={30} max={600} step={5} un="%" onChange={(v) => talCab.set({ logoTam: v })} />
-      <Faixa rotulo="Mover o logo ← →" valor={c.logoX} min={-120} max={120} step={1} un="px" onChange={(v) => talCab.set({ logoX: v })} />
-      <Faixa rotulo="Mover o logo ↑ ↓" valor={c.logoY} min={-60} max={60} step={1} un="px" onChange={(v) => talCab.set({ logoY: v })} />
-      <button type="button" onClick={() => talCab.set(CAB_PADRAO)} className="self-start text-[11px] underline text-[#8B6A1F]">↺ Restaurar cabeçalho</button>
+      <h3 className="text-[12px] font-bold text-[#24344D] uppercase tracking-wide">{tl("Cabeçalho (logo e texto)")}</h3>
+      {grupo(tl("Posição do logo"), "logoPos", [["esq", "◧ Esquerda"], ["centro", tl("▣ Em cima")], ["dir", "◨ Direita"]])}
+      {grupo(tl("Alinhamento do texto"), "textoAlin", [["esq", "≡ Esquerda"], ["centro", "☰ Centro"], ["dir", "≣ Direita"]])}
+      <Faixa rotulo={tl("Tamanho do logo")} valor={c.logoTam} min={30} max={600} step={5} un="%" onChange={(v) => talCab.set({ logoTam: v })} />
+      <Faixa rotulo={tl("Mover o logo ← →")} valor={c.logoX} min={-120} max={120} step={1} un="px" onChange={(v) => talCab.set({ logoX: v })} />
+      <Faixa rotulo={tl("Mover o logo ↑ ↓")} valor={c.logoY} min={-60} max={60} step={1} un="px" onChange={(v) => talCab.set({ logoY: v })} />
+      <button type="button" onClick={() => talCab.set(CAB_PADRAO)} className="self-start text-[11px] underline text-[#8B6A1F]">{tl("↺ Restaurar cabeçalho")}</button>
     </div>
   );
 }
 
 const TABS = [
-  { id: "pedido", label: "Pedido de Venda", icon: MdReceiptLong },
-  { id: "receituario", label: "Receituário", icon: MdMedicalServices },
-  { id: "receita", label: "Receita Culinária", icon: MdRestaurantMenu },
-  { id: "bingo", label: "Bingo", icon: MdGridOn },
-  { id: "ordemServico", label: "Ordem de Serviço", icon: MdBuild },
-  { id: "recibo", label: "Recibo de Pagamento", icon: MdReceipt },
-  { id: "comanda", label: "Comandas", icon: MdRoomService },
-  { id: "entrega", label: "Supermercado (caixas)", icon: MdLocalShipping },
-  { id: "reserva", label: "Reserva / Agendamento", icon: MdEventAvailable },
-  { id: "valePresente", label: "Vale-Presente", icon: MdCardGiftcard },
+  { id: "pedido", label: tl("Pedido de Venda"), icon: MdReceiptLong },
+  { id: "receituario", label: tl("Receituário"), icon: MdMedicalServices },
+  { id: "receita", label: tl("Receita Culinária"), icon: MdRestaurantMenu },
+  { id: "bingo", label: tl("Bingo"), icon: MdGridOn },
+  { id: "ordemServico", label: tl("Ordem de Serviço"), icon: MdBuild },
+  { id: "recibo", label: tl("Recibo de Pagamento"), icon: MdReceipt },
+  { id: "comanda", label: tl("Comandas"), icon: MdRoomService },
+  { id: "entrega", label: tl("Supermercado (caixas)"), icon: MdLocalShipping },
+  { id: "reserva", label: tl("Reserva / Agendamento"), icon: MdEventAvailable },
+  { id: "valePresente", label: tl("Vale-Presente"), icon: MdCardGiftcard },
 ];
 
 export default function TalonarioPage() {
   const t = useTalonarioBuilder();
   const abas = useAbaMobile();
   const adaptador = {
-    nome: "Talonário",
+    nome: tl("Talonário"),
     imgs: () => t.snapshot(),
     aplicarImgs: (sn) => t.restaurar(sn),
     vazio: () => true,
@@ -201,12 +202,8 @@ export default function TalonarioPage() {
             <h1
               className="text-lg font-semibold text-[#24344D] leading-tight"
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            >
-              Talonário
-            </h1>
-            <p className="text-[11.5px] text-[#8a8272]">
-              Pedidos, receituários e receitas em formato de talão
-            </p>
+            >{tl("Talonário")}</h1>
+            <p className="text-[11.5px] text-[#8a8272]">{tl("Pedidos, receituários e receitas em formato de talão")}</p>
           </div>
           <div className="flex gap-1 bg-[#F1EADB] border border-[#D8CBA8] p-1 rounded-xl overflow-x-auto max-w-full [&>button]:shrink-0">
             {TABS.map(({ id, label, icon: Icon }) => (
@@ -251,8 +248,8 @@ export default function TalonarioPage() {
               <div className="mt-4">
                 <UploadBox
                   inputId="tal-logo-pedido"
-                  label="Enviar logo"
-                  hint="PNG ou JPG, fundo transparente fica melhor"
+                  label={tl("Enviar logo")}
+                  hint={tl("PNG ou JPG, fundo transparente fica melhor")}
                   thumb={t.logos.pedido}
                   onFile={(f) => t.handleLogoUpload("pedido", f)}
                 />
@@ -261,9 +258,7 @@ export default function TalonarioPage() {
                     onClick={() => t.clearLogo("pedido")}
                     className="text-[11.5px] underline mt-1"
                     style={{ color: "var(--tal-stamp)" }}
-                  >
-                    remover logo
-                  </button>
+                  >{tl("remover logo")}</button>
                 )}
               </div>
             </>
@@ -279,8 +274,8 @@ export default function TalonarioPage() {
               <div className="mt-4">
                 <UploadBox
                   inputId="tal-logo-receituario"
-                  label="Enviar logo"
-                  hint="Aparece no cabeçalho da via"
+                  label={tl("Enviar logo")}
+                  hint={tl("Aparece no cabeçalho da via")}
                   thumb={t.logos.receituario}
                   onFile={(f) => t.handleLogoUpload("receituario", f)}
                 />
@@ -289,9 +284,7 @@ export default function TalonarioPage() {
                     onClick={() => t.clearLogo("receituario")}
                     className="text-[11.5px] underline mt-1"
                     style={{ color: "var(--tal-stamp)" }}
-                  >
-                    remover logo
-                  </button>
+                  >{tl("remover logo")}</button>
                 )}
               </div>
             </>
@@ -303,8 +296,8 @@ export default function TalonarioPage() {
               <div className="mt-2">
                 <UploadBox
                   inputId="tal-logo-receita"
-                  label="Enviar logo"
-                  hint="Selo no canto do cartão"
+                  label={tl("Enviar logo")}
+                  hint={tl("Selo no canto do cartão")}
                   thumb={t.logos.receita}
                   onFile={(f) => t.handleLogoUpload("receita", f)}
                 />
@@ -313,9 +306,7 @@ export default function TalonarioPage() {
                     onClick={() => t.clearLogo("receita")}
                     className="text-[11.5px] underline mt-1"
                     style={{ color: "var(--tal-stamp)" }}
-                  >
-                    remover logo
-                  </button>
+                  >{tl("remover logo")}</button>
                 )}
               </div>
             </>
@@ -331,8 +322,8 @@ export default function TalonarioPage() {
               <div className="mt-4">
                 <UploadBox
                   inputId="tal-logo-os"
-                  label="Enviar logo"
-                  hint="Aparece no cabeçalho da ordem de serviço"
+                  label={tl("Enviar logo")}
+                  hint={tl("Aparece no cabeçalho da ordem de serviço")}
                   thumb={t.logos.ordemServico}
                   onFile={(f) => t.handleLogoUpload("ordemServico", f)}
                 />
@@ -341,9 +332,7 @@ export default function TalonarioPage() {
                     onClick={() => t.clearLogo("ordemServico")}
                     className="text-[11.5px] underline mt-1"
                     style={{ color: "var(--tal-stamp)" }}
-                  >
-                    remover logo
-                  </button>
+                  >{tl("remover logo")}</button>
                 )}
               </div>
             </>
@@ -359,8 +348,8 @@ export default function TalonarioPage() {
               <div className="mt-4">
                 <UploadBox
                   inputId="tal-logo-recibo"
-                  label="Enviar logo"
-                  hint="Aparece no cabeçalho do recibo"
+                  label={tl("Enviar logo")}
+                  hint={tl("Aparece no cabeçalho do recibo")}
                   thumb={t.logos.recibo}
                   onFile={(f) => t.handleLogoUpload("recibo", f)}
                 />
@@ -369,9 +358,7 @@ export default function TalonarioPage() {
                     onClick={() => t.clearLogo("recibo")}
                     className="text-[11.5px] underline mt-1"
                     style={{ color: "var(--tal-stamp)" }}
-                  >
-                    remover logo
-                  </button>
+                  >{tl("remover logo")}</button>
                 )}
               </div>
             </>
@@ -381,9 +368,9 @@ export default function TalonarioPage() {
             <>
               <EntregaPanel entrega={t.entrega} setField={t.setEntregaField} range={t.entregaRange} />
               <div className="mt-4">
-                <UploadBox inputId="tal-logo-entrega" label="Enviar logo" hint="Aparece no cabeçalho do pedido" thumb={t.logos.entrega} onFile={(f) => t.handleLogoUpload("entrega", f)} />
+                <UploadBox inputId="tal-logo-entrega" label={tl("Enviar logo")} hint={tl("Aparece no cabeçalho do pedido")} thumb={t.logos.entrega} onFile={(f) => t.handleLogoUpload("entrega", f)} />
                 {t.logos.entrega && (
-                  <button onClick={() => t.clearLogo("entrega")} className="text-[11.5px] underline mt-1" style={{ color: "var(--tal-stamp)" }}>remover logo</button>
+                  <button onClick={() => t.clearLogo("entrega")} className="text-[11.5px] underline mt-1" style={{ color: "var(--tal-stamp)" }}>{tl("remover logo")}</button>
                 )}
               </div>
             </>
@@ -399,8 +386,8 @@ export default function TalonarioPage() {
               <div className="mt-4">
                 <UploadBox
                   inputId="tal-logo-comanda"
-                  label="Enviar logo"
-                  hint="Aparece no cabeçalho da comanda"
+                  label={tl("Enviar logo")}
+                  hint={tl("Aparece no cabeçalho da comanda")}
                   thumb={t.logos.comanda}
                   onFile={(f) => t.handleLogoUpload("comanda", f)}
                 />
@@ -409,9 +396,7 @@ export default function TalonarioPage() {
                     onClick={() => t.clearLogo("comanda")}
                     className="text-[11.5px] underline mt-1"
                     style={{ color: "var(--tal-stamp)" }}
-                  >
-                    remover logo
-                  </button>
+                  >{tl("remover logo")}</button>
                 )}
               </div>
             </>
@@ -427,8 +412,8 @@ export default function TalonarioPage() {
               <div className="mt-4">
                 <UploadBox
                   inputId="tal-logo-reserva"
-                  label="Enviar logo"
-                  hint="Aparece no cabeçalho da ficha"
+                  label={tl("Enviar logo")}
+                  hint={tl("Aparece no cabeçalho da ficha")}
                   thumb={t.logos.reserva}
                   onFile={(f) => t.handleLogoUpload("reserva", f)}
                 />
@@ -437,9 +422,7 @@ export default function TalonarioPage() {
                     onClick={() => t.clearLogo("reserva")}
                     className="text-[11.5px] underline mt-1"
                     style={{ color: "var(--tal-stamp)" }}
-                  >
-                    remover logo
-                  </button>
+                  >{tl("remover logo")}</button>
                 )}
               </div>
             </>
@@ -455,8 +438,8 @@ export default function TalonarioPage() {
               <div className="mt-4">
                 <UploadBox
                   inputId="tal-logo-vale"
-                  label="Enviar logo"
-                  hint="Aparece no vale-presente"
+                  label={tl("Enviar logo")}
+                  hint={tl("Aparece no vale-presente")}
                   thumb={t.logos.valePresente}
                   onFile={(f) => t.handleLogoUpload("valePresente", f)}
                 />
@@ -465,9 +448,7 @@ export default function TalonarioPage() {
                     onClick={() => t.clearLogo("valePresente")}
                     className="text-[11.5px] underline mt-1"
                     style={{ color: "var(--tal-stamp)" }}
-                  >
-                    remover logo
-                  </button>
+                  >{tl("remover logo")}</button>
                 )}
               </div>
             </>
@@ -484,8 +465,8 @@ export default function TalonarioPage() {
               <div className="mt-4">
                 <UploadBox
                   inputId="tal-logo-bingo"
-                  label="Enviar logo"
-                  hint="Aparece no cabeçalho de cada cartela"
+                  label={tl("Enviar logo")}
+                  hint={tl("Aparece no cabeçalho de cada cartela")}
                   thumb={t.logos.bingo}
                   onFile={(f) => t.handleLogoUpload("bingo", f)}
                 />
@@ -494,9 +475,7 @@ export default function TalonarioPage() {
                     onClick={() => t.clearLogo("bingo")}
                     className="text-[11.5px] underline mt-1"
                     style={{ color: "var(--tal-stamp)" }}
-                  >
-                    remover logo
-                  </button>
+                  >{tl("remover logo")}</button>
                 )}
               </div>
             </>
@@ -529,7 +508,7 @@ export default function TalonarioPage() {
           <PainelStickers talonario />
 
           <div className="bg-[#FFFEFB] pt-4 pb-1 mt-6 border-t border-[#eee]">
-            <label className="block text-[11.5px] font-semibold text-[#24344D] mb-1">Impressão na folha</label>
+            <label className="block text-[11.5px] font-semibold text-[#24344D] mb-1">{tl("Impressão na folha")}</label>
             <select
               value={fmtTal}
               onChange={(e) => talImpressao.set({ formato: e.target.value })}
@@ -542,24 +521,21 @@ export default function TalonarioPage() {
             <p className="text-[11px] text-[#8B6A1F] mb-3">{DICAS_TAL[fmtTal]}</p>
             {t.activeTab !== "bingo" && (
               <>
-                <label className="block text-[11.5px] font-semibold text-[#24344D] mb-1">Vias com o mesmo número (carbono)</label>
+                <label className="block text-[11.5px] font-semibold text-[#24344D] mb-1">{tl("Vias com o mesmo número (carbono)")}</label>
                 <select
                   value={copiasTal}
                   onChange={(e) => talImpressao.set({ copias: Number(e.target.value) })}
                   className="w-full border border-[#D8CBA8] rounded-lg px-2.5 py-2 text-xs bg-[#FBF8F1] font-medium text-[#24344D] mb-1"
                 >
-                  <option value={1}>1 — cada número uma vez (1, 2, 3…)</option>
-                  <option value={2}>2 vias — 1, 1, 2, 2, 3, 3…</option>
-                  <option value={3}>3 vias — 1, 1, 1, 2, 2, 2…</option>
-                  <option value={4}>4 vias — 1, 1, 1, 1, 2, 2, 2, 2…</option>
+                  <option value={1}>{tl("1 — cada número uma vez (1, 2, 3…)")}</option>
+                  <option value={2}>{tl("2 vias — 1, 1, 2, 2, 3, 3…")}</option>
+                  <option value={3}>{tl("3 vias — 1, 1, 1, 2, 2, 2…")}</option>
+                  <option value={4}>{tl("4 vias — 1, 1, 1, 1, 2, 2, 2, 2…")}</option>
                 </select>
-                <p className="text-[11px] text-[#8B6A1F] mb-3">Para talões com papel carbono: as vias de cada número saem seguidas, com o mesmo número.</p>
+                <p className="text-[11px] text-[#8B6A1F] mb-3">{tl("Para talões com papel carbono: as vias de cada número saem seguidas, com o mesmo número.")}</p>
               </>
             )}
-            <p className="text-[11px] text-[#8a9694] text-center mt-2 leading-relaxed">
-              Na janela de impressão, escolha <b>"Salvar como PDF"</b> para
-              baixar o arquivo pronto.
-            </p>
+            <p className="text-[11px] text-[#8a9694] text-center mt-2 leading-relaxed">{tl("Na janela de impressão, escolha")}{" "}<b>{tl("\"Salvar como PDF\"")}</b>{" "}{tl("para baixar o arquivo pronto.")}</p>
           </div>
         </div>
 
@@ -693,42 +669,42 @@ export default function TalonarioPage() {
           <p className="text-[12.5px] text-[#8a9694] text-center max-w-160">
             {t.activeTab === "pedido" &&
               (t.pedido.numerar
-                ? `Pré-visualização do 1º pedido do lote (Nº ${t.pedido.prefix || ""}${String(t.pedidoRange.start).padStart(Number(t.pedido.digits) || 0, "0")}). Cada página impressa terá um número diferente, em sequência.`
-                : "Pré-visualização do pedido sem numeração. Todos os exemplares sairão sem número.")}
+                ? tl("Pré-visualização do 1º pedido do lote (Nº {0}{1}). Cada página impressa terá um número diferente, em sequência.", { 0: t.pedido.prefix || "", 1: String(t.pedidoRange.start).padStart(Number(t.pedido.digits) || 0, "0") })
+                : tl("Pré-visualização do pedido sem numeração. Todos os exemplares sairão sem número."))}
             {t.activeTab === "receituario" &&
               (t.receituario.numerar
-                ? "Pré-visualização da 1ª via numerada do lote."
-                : "Pré-visualização da via de receituário sem numeração.")}
+                ? tl("Pré-visualização da 1ª via numerada do lote.")
+                : tl("Pré-visualização da via de receituário sem numeração."))}
             {t.activeTab === "receita" &&
-              "Pré-visualização do talão de receita — pautas para preencher à mão."}
+              tl("Pré-visualização do talão de receita — pautas para preencher à mão.")}
             {t.activeTab === "recibo" &&
               (t.recibo.numerar
-                ? `Pré-visualização do 1º recibo do lote (Nº ${t.recibo.prefix || ""}${String(t.reciboRange.start).padStart(Number(t.recibo.digits) || 0, "0")}). Cada página impressa terá um número diferente, em sequência.`
-                : "Pré-visualização do recibo sem numeração. Todos os exemplares sairão sem número.")}
+                ? tl("Pré-visualização do 1º recibo do lote (Nº {0}{1}). Cada página impressa terá um número diferente, em sequência.", { 0: t.recibo.prefix || "", 1: String(t.reciboRange.start).padStart(Number(t.recibo.digits) || 0, "0") })
+                : tl("Pré-visualização do recibo sem numeração. Todos os exemplares sairão sem número."))}
             {t.activeTab === "entrega" &&
               (t.entrega.numerar
-                ? `Pré-visualização do 1º pedido do lote (Nº ${t.entrega.prefix || ""}${String(t.entregaRange.start).padStart(Number(t.entrega.digits) || 0, "0")}). Cada página impressa terá um número diferente, em sequência.`
-                : "Pré-visualização do pedido sem numeração. Todos os exemplares sairão sem número.")}
+                ? tl("Pré-visualização do 1º pedido do lote (Nº {0}{1}). Cada página impressa terá um número diferente, em sequência.", { 0: t.entrega.prefix || "", 1: String(t.entregaRange.start).padStart(Number(t.entrega.digits) || 0, "0") })
+                : tl("Pré-visualização do pedido sem numeração. Todos os exemplares sairão sem número."))}
             {t.activeTab === "comanda" &&
               (t.comanda.numerar
-                ? `Pré-visualização da 1ª comanda do lote (Nº ${t.comanda.prefix || ""}${String(t.comandaRange.start).padStart(Number(t.comanda.digits) || 0, "0")}). Cada página impressa terá um número diferente, em sequência.`
-                : "Pré-visualização da comanda sem numeração. Todos os exemplares sairão sem número.")}
+                ? tl("Pré-visualização da 1ª comanda do lote (Nº {0}{1}). Cada página impressa terá um número diferente, em sequência.", { 0: t.comanda.prefix || "", 1: String(t.comandaRange.start).padStart(Number(t.comanda.digits) || 0, "0") })
+                : tl("Pré-visualização da comanda sem numeração. Todos os exemplares sairão sem número."))}
             {t.activeTab === "reserva" &&
               (t.reserva.numerar
-                ? `Pré-visualização da 1ª ficha do lote (Nº ${t.reserva.prefix || ""}${String(t.reservaRange.start).padStart(Number(t.reserva.digits) || 0, "0")}). Cada página impressa terá um número diferente, em sequência.`
-                : "Pré-visualização da ficha de reserva sem numeração. Todos os exemplares sairão sem número.")}
+                ? tl("Pré-visualização da 1ª ficha do lote (Nº {0}{1}). Cada página impressa terá um número diferente, em sequência.", { 0: t.reserva.prefix || "", 1: String(t.reservaRange.start).padStart(Number(t.reserva.digits) || 0, "0") })
+                : tl("Pré-visualização da ficha de reserva sem numeração. Todos os exemplares sairão sem número."))}
             {t.activeTab === "valePresente" &&
               (t.valePresente.numerar
-                ? `Pré-visualização do 1º vale-presente do lote (Código ${t.valePresente.prefix || ""}${String(t.valePresenteRange.start).padStart(Number(t.valePresente.digits) || 0, "0")}). Cada página impressa terá um código diferente, em sequência.`
-                : "Pré-visualização do vale-presente sem numeração. Todos os exemplares sairão sem código.")}
+                ? tl("Pré-visualização do 1º vale-presente do lote (Código {0}{1}). Cada página impressa terá um código diferente, em sequência.", { 0: t.valePresente.prefix || "", 1: String(t.valePresenteRange.start).padStart(Number(t.valePresente.digits) || 0, "0") })
+                : tl("Pré-visualização do vale-presente sem numeração. Todos os exemplares sairão sem código."))}
             {t.activeTab === "ordemServico" &&
               (t.ordemServico.numerar
-                ? `Pré-visualização da 1ª ordem de serviço do lote (Nº ${t.ordemServico.prefix || ""}${String(t.ordemServicoRange.start).padStart(Number(t.ordemServico.digits) || 0, "0")}). Cada página impressa terá um número diferente, em sequência.`
-                : "Pré-visualização da ordem de serviço sem numeração. Todos os exemplares sairão sem número.")}
+                ? tl("Pré-visualização da 1ª ordem de serviço do lote (Nº {0}{1}). Cada página impressa terá um número diferente, em sequência.", { 0: t.ordemServico.prefix || "", 1: String(t.ordemServicoRange.start).padStart(Number(t.ordemServico.digits) || 0, "0") })
+                : tl("Pré-visualização da ordem de serviço sem numeração. Todos os exemplares sairão sem número."))}
             {t.activeTab === "bingo" &&
               (t.bingo.numerar
-                ? `Pré-visualização da cartela 1 de ${t.bingoCards.length}. Na impressão, ${t.bingo.porPagina} cartela${t.bingo.porPagina > 1 ? "s" : ""} ${t.bingo.porPagina > 1 ? "saem lado a lado em cada" : "sai por"} folha, cada uma com números diferentes.`
-                : `Pré-visualização da cartela 1 de ${t.bingoCards.length} (sem numeração). Na impressão, ${t.bingo.porPagina} cartela${t.bingo.porPagina > 1 ? "s" : ""} ${t.bingo.porPagina > 1 ? "saem lado a lado em cada" : "sai por"} folha.`)}
+                ? tl("Pré-visualização da cartela 1 de {0}. Na impressão, {1} cartela{2} {3} folha, cada uma com números diferentes.", { 0: t.bingoCards.length, 1: t.bingo.porPagina, 2: t.bingo.porPagina > 1 ? "s" : "", 3: t.bingo.porPagina > 1 ? tl("saem lado a lado em cada") : tl("sai por") })
+                : tl("Pré-visualização da cartela 1 de {0} (sem numeração). Na impressão, {1} cartela{2} {3} folha.", { 0: t.bingoCards.length, 1: t.bingo.porPagina, 2: t.bingo.porPagina > 1 ? "s" : "", 3: t.bingo.porPagina > 1 ? tl("saem lado a lado em cada") : tl("sai por") }))}
           </p>
         </div>
       </div>

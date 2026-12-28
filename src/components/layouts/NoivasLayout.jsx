@@ -22,6 +22,7 @@ import Watermark from "../Watermark";
 import Background from "../Background";
 import EditableField from "../EditableField";
 import FloralCorner from "../FloralCorner";
+import { tl } from "../../i18n";
 
 export const ROSE_GOLD_PALETTE = {
   petalDark: "#b76e79",
@@ -187,16 +188,14 @@ export function NoivasCapaPage(rest) {
       <div className="flex-1 flex flex-col items-center justify-center text-center px-10 relative">
         {rest.logo && <Logo src={rest.logo} className="h-14 mb-8 mx-auto" />}
 
-        <p className="text-xs uppercase tracking-[0.4em] text-gray-400 mb-4">
-          Planner de Casamento
-        </p>
+        <p className="text-xs uppercase tracking-[0.4em] text-gray-400 mb-4">{tl("Planner de Casamento")}</p>
 
         <div className="flex items-center justify-center gap-4 mb-3">
           <EditableField
             fieldKey="noivas-nome-1"
             className="min-h-14 text-center text-5xl px-2"
             style={{ color: primaryColor, fontFamily: FONTE_SCRIPT }}
-            placeholder="Noiva"
+            placeholder={tl("Noiva")}
           />
           <span
             className="text-3xl"
@@ -208,7 +207,7 @@ export function NoivasCapaPage(rest) {
             fieldKey="noivas-nome-2"
             className="min-h-14 text-center text-5xl px-2"
             style={{ color: primaryColor, fontFamily: FONTE_SCRIPT }}
-            placeholder="Noivo"
+            placeholder={tl("Noivo")}
           />
         </div>
 
@@ -218,9 +217,7 @@ export function NoivasCapaPage(rest) {
         />
 
         <div className="w-64 mx-auto">
-          <span className="text-[10px] uppercase tracking-widest text-gray-400">
-            Data do grande dia
-          </span>
+          <span className="text-[10px] uppercase tracking-widest text-gray-400">{tl("Data do grande dia")}</span>
           <EditableField
             fieldKey="noivas-data-casamento"
             className="w-full min-h-8 border-b text-center text-lg py-1"
@@ -229,10 +226,7 @@ export function NoivasCapaPage(rest) {
           />
         </div>
 
-        <p className="text-xs text-gray-500 mt-10 max-w-xs mx-auto leading-relaxed italic">
-          "O amor não se vê com os olhos, mas com o coração." — cada detalhe
-          deste planner é um passo a mais rumo ao seu grande dia.
-        </p>
+        <p className="text-xs text-gray-500 mt-10 max-w-xs mx-auto leading-relaxed italic">{tl("\"O amor não se vê com os olhos, mas com o coração.\" — cada detalhe deste planner é um passo a mais rumo ao seu grande dia.")}</p>
       </div>
     </PageShell>
   );
@@ -249,17 +243,17 @@ export function NoivasContagemPage(rest) {
     <PageShell {...rest}>
       <PageHeader
         logo={rest.logo}
-        titulo="Nosso Grande Dia"
-        subtitulo="Contagem regressiva & dados essenciais"
+        titulo={tl("Nosso Grande Dia")}
+        subtitulo={tl("Contagem regressiva & dados essenciais")}
         primaryColor={primaryColor}
       />
 
       <div className="grid grid-cols-4 gap-3 mb-6 shrink-0">
         {[
-          { label: "Meses", key: "noivas-cd-meses" },
-          { label: "Semanas", key: "noivas-cd-semanas" },
-          { label: "Dias", key: "noivas-cd-dias" },
-          { label: "Convidados", key: "noivas-cd-convidados" },
+          { label: tl("Meses"), key: "noivas-cd-meses" },
+          { label: tl("Semanas"), key: "noivas-cd-semanas" },
+          { label: tl("Dias"), key: "noivas-cd-dias" },
+          { label: tl("Convidados"), key: "noivas-cd-convidados" },
         ].map((item) => (
           <div
             key={item.key}
@@ -281,42 +275,40 @@ export function NoivasContagemPage(rest) {
 
       <div className="grid grid-cols-2 gap-x-8 gap-y-4">
         <CampoLabel
-          label="Local da cerimônia"
+          label={tl("Local da cerimônia")}
           fieldKey="noivas-local-cerimonia"
         />
         <CampoLabel
-          label="Local da recepção"
+          label={tl("Local da recepção")}
           fieldKey="noivas-local-recepcao"
         />
         <CampoLabel
-          label="Horário da cerimônia"
+          label={tl("Horário da cerimônia")}
           fieldKey="noivas-horario-cerimonia"
         />
-        <CampoLabel label="Estilo / tema" fieldKey="noivas-tema" />
-        <CampoLabel label="Paleta de cores" fieldKey="noivas-paleta-cores" />
+        <CampoLabel label={tl("Estilo / tema")} fieldKey="noivas-tema" />
+        <CampoLabel label={tl("Paleta de cores")} fieldKey="noivas-paleta-cores" />
         <CampoLabel
-          label="Orçamento total previsto"
+          label={tl("Orçamento total previsto")}
           fieldKey="noivas-orcamento-total"
         />
         <CampoLabel
-          label="Celebrante / cerimonialista"
+          label={tl("Celebrante / cerimonialista")}
           fieldKey="noivas-celebrante"
         />
         <CampoLabel
-          label="Assessoria / wedding planner"
+          label={tl("Assessoria / wedding planner")}
           fieldKey="noivas-assessoria"
         />
       </div>
 
       <div className="mt-6 flex-1 min-h-0">
-        <span className="text-[9px] uppercase tracking-widest text-gray-400">
-          Nossa visão para este dia
-        </span>
+        <span className="text-[9px] uppercase tracking-widest text-gray-400">{tl("Nossa visão para este dia")}</span>
         <EditableField
           fieldKey="noivas-visao"
           className="w-full min-h-24 border-b border-gray-300 text-sm py-2 italic"
           multiline
-          placeholder="Como queremos nos sentir e o que não pode faltar..."
+          placeholder={tl("Como queremos nos sentir e o que não pode faltar...")}
         />
       </div>
     </PageShell>
@@ -328,19 +320,19 @@ export function NoivasContagemPage(rest) {
 // ─────────────────────────────────────────────────────────────────────────
 
 const CATEGORIAS_ORCAMENTO = [
-  "Espaço / Recepção",
+  tl("Espaço / Recepção"),
   "Buffet & Bebidas",
-  "Fotografia & Vídeo",
+  tl("Fotografia & Vídeo"),
   "Vestido & Traje",
-  "Decoração & Flores",
-  "Música / Banda / DJ",
+  tl("Decoração & Flores"),
+  tl("Música / Banda / DJ"),
   "Convites & Papelaria",
   "Beleza (cabelo/make)",
-  "Lembrancinhas",
+  tl("Lembrancinhas"),
   "Bolo & Doces",
   "Cerimonial / Assessoria",
-  "Lua de mel",
-  "Imprevistos",
+  tl("Lua de mel"),
+  tl("Imprevistos"),
 ];
 
 export function NoivasOrcamentoPage({
@@ -354,8 +346,8 @@ export function NoivasOrcamentoPage({
     <PageShell {...rest}>
       <PageHeader
         logo={rest.logo}
-        titulo="Orçamento do Casamento"
-        subtitulo="Previsto x Realizado"
+        titulo={tl("Orçamento do Casamento")}
+        subtitulo={tl("Previsto x Realizado")}
         primaryColor={primaryColor}
         pageIndex={pageIndex}
         totalPaginas={totalPaginas}
@@ -372,11 +364,11 @@ export function NoivasOrcamentoPage({
             backgroundColor: primaryColor,
           }}
         >
-          <span>Categoria</span>
-          <span className="text-right">Previsto</span>
-          <span className="text-right">Realizado</span>
-          <span className="text-center">Pago</span>
-          <span className="pl-2">Fornecedor</span>
+          <span>{tl("Categoria")}</span>
+          <span className="text-right">{tl("Previsto")}</span>
+          <span className="text-right">{tl("Realizado")}</span>
+          <span className="text-center">{tl("Pago")}</span>
+          <span className="pl-2">{tl("Fornecedor")}</span>
         </div>
 
         {CATEGORIAS_ORCAMENTO.map((cat, i) => (
@@ -415,9 +407,7 @@ export function NoivasOrcamentoPage({
             minHeight: "9mm",
           }}
         >
-          <span className="text-[10px]" style={{ color: primaryColor }}>
-            Total
-          </span>
+          <span className="text-[10px]" style={{ color: primaryColor }}>{tl("Total")}</span>
           <EditableField
             fieldKey="noivas-orc-total-previsto"
             className="min-h-6 text-right text-[10px] border-l border-gray-200 pl-1"
@@ -442,55 +432,55 @@ export const CHECKLIST_NOIVAS = [
   {
     prazo: "12+ meses antes",
     itens: [
-      "Definir orçamento total e como será dividido",
-      "Escolher a data do casamento",
-      "Reservar local da cerimônia e recepção",
+      tl("Definir orçamento total e como será dividido"),
+      tl("Escolher a data do casamento"),
+      tl("Reservar local da cerimônia e recepção"),
       "Contratar assessoria / cerimonial",
-      "Montar a lista de convidados (rascunho)",
-      "Escolher o estilo e a paleta de cores",
+      tl("Montar a lista de convidados (rascunho)"),
+      tl("Escolher o estilo e a paleta de cores"),
     ],
   },
   {
     prazo: "6 a 9 meses antes",
     itens: [
-      "Contratar fotografia e vídeo",
-      "Provar e escolher buffet",
-      "Escolher e provar o vestido",
-      "Contratar música (banda/DJ)",
-      "Definir decoração e florista",
-      "Enviar save the date",
+      tl("Contratar fotografia e vídeo"),
+      tl("Provar e escolher buffet"),
+      tl("Escolher e provar o vestido"),
+      tl("Contratar música (banda/DJ)"),
+      tl("Definir decoração e florista"),
+      tl("Enviar save the date"),
     ],
   },
   {
     prazo: "3 a 5 meses antes",
     itens: [
-      "Encomendar convites oficiais",
-      "Escolher trajes dos padrinhos e madrinhas",
-      "Agendar prova de cabelo e maquiagem",
-      "Definir cardápio final com o buffet",
-      "Organizar lua de mel",
-      "Confirmar fornecedores contratados",
+      tl("Encomendar convites oficiais"),
+      tl("Escolher trajes dos padrinhos e madrinhas"),
+      tl("Agendar prova de cabelo e maquiagem"),
+      tl("Definir cardápio final com o buffet"),
+      tl("Organizar lua de mel"),
+      tl("Confirmar fornecedores contratados"),
     ],
   },
   {
-    prazo: "1 mês antes",
+    prazo: tl("1 mês antes"),
     itens: [
-      "Confirmar presença dos convidados (RSVP)",
-      "Fazer prova final do vestido/traje",
-      "Definir plano de assentos (mesas)",
-      "Acertar pagamentos pendentes",
-      "Preparar roteiro da cerimônia com o celebrante",
-      "Revisar cronograma do grande dia com a assessoria",
+      tl("Confirmar presença dos convidados (RSVP)"),
+      tl("Fazer prova final do vestido/traje"),
+      tl("Definir plano de assentos (mesas)"),
+      tl("Acertar pagamentos pendentes"),
+      tl("Preparar roteiro da cerimônia com o celebrante"),
+      tl("Revisar cronograma do grande dia com a assessoria"),
     ],
   },
   {
-    prazo: "Semana do casamento",
+    prazo: tl("Semana do casamento"),
     itens: [
-      "Confirmar horários com todos os fornecedores",
-      "Preparar kit de emergência",
-      "Entregar itens de decoração/lembrancinhas",
-      "Separar alianças e documentos",
-      "Descansar e aproveitar cada momento!",
+      tl("Confirmar horários com todos os fornecedores"),
+      tl("Preparar kit de emergência"),
+      tl("Entregar itens de decoração/lembrancinhas"),
+      tl("Separar alianças e documentos"),
+      tl("Descansar e aproveitar cada momento!"),
     ],
   },
 ];
@@ -507,7 +497,7 @@ export function NoivasChecklistPage({
     <PageShell {...rest}>
       <PageHeader
         logo={rest.logo}
-        titulo="Checklist do Casamento"
+        titulo={tl("Checklist do Casamento")}
         subtitulo={grupo.prazo}
         primaryColor={primaryColor}
         pageIndex={pageIndex}
@@ -528,7 +518,7 @@ export function NoivasChecklistPage({
                 "-",
               )}
               className="w-24 min-h-6 border-b border-gray-200 text-[10px] text-right"
-              placeholder="notas"
+              placeholder={tl("notas")}
             />
           </div>
         ))}
@@ -554,8 +544,8 @@ export function NoivasConvidadosPage({
     <PageShell {...rest}>
       <PageHeader
         logo={rest.logo}
-        titulo="Lista de Convidados"
-        subtitulo="Confirmação, mesa e observações"
+        titulo={tl("Lista de Convidados")}
+        subtitulo={tl("Confirmação, mesa e observações")}
         primaryColor={primaryColor}
         pageIndex={pageIndex}
         totalPaginas={totalPaginas}
@@ -573,11 +563,11 @@ export function NoivasConvidadosPage({
           }}
         >
           <span className="text-center">Nº</span>
-          <span>Nome</span>
-          <span className="text-center">Lado</span>
-          <span className="text-center">RSVP</span>
-          <span className="text-center">Mesa</span>
-          <span className="pl-2">Observações</span>
+          <span>{tl("Nome")}</span>
+          <span className="text-center">{tl("Lado")}</span>
+          <span className="text-center">{tl("RSVP")}</span>
+          <span className="text-center">{tl("Mesa")}</span>
+          <span className="pl-2">{tl("Observações")}</span>
         </div>
 
         {Array.from({ length: linhas }).map((_, i) => (
@@ -631,8 +621,8 @@ export function NoivasFornecedoresPage({ linhas = 12, ...rest }) {
     <PageShell {...rest}>
       <PageHeader
         logo={rest.logo}
-        titulo="Fornecedores"
-        subtitulo="Contatos, valores e status de pagamento"
+        titulo={tl("Fornecedores")}
+        subtitulo={tl("Contatos, valores e status de pagamento")}
         primaryColor={primaryColor}
       />
 
@@ -647,11 +637,11 @@ export function NoivasFornecedoresPage({ linhas = 12, ...rest }) {
             backgroundColor: primaryColor,
           }}
         >
-          <span>Categoria</span>
-          <span>Nome / Empresa</span>
-          <span>Contato</span>
-          <span className="text-right">Valor</span>
-          <span className="text-center">Sinal pago</span>
+          <span>{tl("Categoria")}</span>
+          <span>{tl("Nome / Empresa")}</span>
+          <span>{tl("Contato")}</span>
+          <span className="text-right">{tl("Valor")}</span>
+          <span className="text-center">{tl("Sinal pago")}</span>
         </div>
 
         {Array.from({ length: linhas }).map((_, i) => (
@@ -700,8 +690,8 @@ export function NoivasPadrinhosPage({ linhas = 12, ...rest }) {
     <PageShell {...rest}>
       <PageHeader
         logo={rest.logo}
-        titulo="Padrinhos & Madrinhas"
-        subtitulo="Cortejo e contatos"
+        titulo={tl("Padrinhos & Madrinhas")}
+        subtitulo={tl("Cortejo e contatos")}
         primaryColor={primaryColor}
       />
 
@@ -716,10 +706,10 @@ export function NoivasPadrinhosPage({ linhas = 12, ...rest }) {
             backgroundColor: primaryColor,
           }}
         >
-          <span>Nome</span>
-          <span>Papel</span>
-          <span>Contato</span>
-          <span className="pl-2">Traje / Observações</span>
+          <span>{tl("Nome")}</span>
+          <span>{tl("Papel")}</span>
+          <span>{tl("Contato")}</span>
+          <span className="pl-2">{tl("Traje / Observações")}</span>
         </div>
 
         {Array.from({ length: linhas }).map((_, i) => (
@@ -738,7 +728,7 @@ export function NoivasPadrinhosPage({ linhas = 12, ...rest }) {
             <EditableField
               fieldKey={`noivas-padrinho-papel-${i}`}
               className="min-h-6 text-[10px] border-l border-gray-200 pl-1"
-              placeholder="madrinha/padrinho"
+              placeholder={tl("madrinha/padrinho")}
             />
             <EditableField
               fieldKey={`noivas-padrinho-contato-${i}`}
@@ -785,8 +775,8 @@ export function NoivasCronogramaPage(rest) {
     <PageShell {...rest}>
       <PageHeader
         logo={rest.logo}
-        titulo="Cronograma do Grande Dia"
-        subtitulo="Hora a hora"
+        titulo={tl("Cronograma do Grande Dia")}
+        subtitulo={tl("Hora a hora")}
         primaryColor={primaryColor}
       />
 
@@ -825,8 +815,8 @@ export function NoivasInspiracaoPage(rest) {
     <PageShell {...rest}>
       <PageHeader
         logo={rest.logo}
-        titulo="Inspiração & Notas"
-        subtitulo="Ideias, cores, referências e recados"
+        titulo={tl("Inspiração & Notas")}
+        subtitulo={tl("Ideias, cores, referências e recados")}
         primaryColor={primaryColor}
       />
 
@@ -841,13 +831,13 @@ export function NoivasInspiracaoPage(rest) {
               fieldKey={`noivas-inspiracao-titulo-${i}`}
               className="text-xs font-semibold uppercase tracking-widest mb-2"
               style={{ color: primaryColor }}
-              placeholder="Título da ideia"
+              placeholder={tl("Título da ideia")}
             />
             <EditableField
               fieldKey={`noivas-inspiracao-texto-${i}`}
               className="flex-1 min-h-24 text-sm text-gray-600"
               multiline
-              placeholder="Anote aqui..."
+              placeholder={tl("Anote aqui...")}
             />
           </div>
         ))}

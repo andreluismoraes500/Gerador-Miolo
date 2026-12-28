@@ -8,12 +8,13 @@ import {
   BabyCrescimentoPage,
   BabyAlbumPage,
 } from "../components/layouts/BabyBookLayout";
+import { tl } from "../i18n";
 
 const NUM_MESES_CRESCIMENTO = 12;
 const NUM_PAGINAS_ALBUM = 6;
 
 export default {
-  nome: "Diário de Bebê",
+  nome: tl("Diário de Bebê"),
   layout: (props) => {
     const { printing, ...rest } = props;
 

@@ -12,11 +12,12 @@
 
 import SemDataLayout from "../components/layouts/SemDataLayout";
 import { MdEventBusy } from "react-icons/md";
+import { tl } from "../i18n";
 
 const PAGINAS_PADRAO = 31; // um mês "genérico" de folhas em branco
 
 export default {
-  nome: "Agenda Sem Data (Permanente)",
+  nome: tl("Agenda Sem Data (Permanente)"),
   layout: (props) => {
     const { printing, ...rest } = props;
 
@@ -25,17 +26,10 @@ export default {
         <div className="max-w-[210mm] mx-auto p-12 text-center flex flex-col justify-between min-h-[250mm]">
           <div className="my-auto">
             <MdEventBusy className="mx-auto text-gray-300 w-10 h-10 mb-3" />
-            <p className="text-md font-light text-gray-700">
-              Agenda <span className="font-semibold">Sem Data (Permanente)</span>
+            <p className="text-md font-light text-gray-700">{tl("Agenda")}{" "}<span className="font-semibold">{tl("Sem Data (Permanente)")}</span>
             </p>
-            <p className="text-xs text-gray-400 mt-2 max-w-xs mx-auto">
-              Cada folha tem o dia da semana, o mês e o número do dia em
-              branco para você preencher — dá pra reimprimir e reaproveitar
-              a qualquer época do ano.
-            </p>
-            <p className="text-xs text-gray-400 mt-2">
-              Tema:{" "}
-              <span className="uppercase font-bold">{props.colorTheme}</span>
+            <p className="text-xs text-gray-400 mt-2 max-w-xs mx-auto">{tl("Cada folha tem o dia da semana, o mês e o número do dia em branco para você preencher — dá pra reimprimir e reaproveitar a qualquer época do ano.")}</p>
+            <p className="text-xs text-gray-400 mt-2">{tl("Tema:{0}", { 0: " " })}<span className="uppercase font-bold">{props.colorTheme}</span>
             </p>
           </div>
         </div>

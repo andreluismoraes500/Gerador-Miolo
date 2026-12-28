@@ -2,6 +2,7 @@
 // margem vertical, linha de nome/data e número da página).
 import { PageShell } from "./NotebookShared";
 import { pautadoCfg, pautadoImg } from "../../lib/configPautado";
+import { tl } from "../../i18n";
 
 export function PautadoPage({ pageIndex = 0, totalPaginas = 1, ...rest }) {
   const c = pautadoCfg.useStore();
@@ -18,8 +19,8 @@ export function PautadoPage({ pageIndex = 0, totalPaginas = 1, ...rest }) {
       >
       {c.cabecalho && (
         <div className="flex gap-6 shrink-0 text-[10px] text-gray-500 pb-3" style={{ fontFamily: rest.fontFamily }}>
-          <div className="flex-1 flex items-end gap-1">Nome:<span className="flex-1" style={{ borderBottom: `0.25mm solid ${c.cor}` }} /></div>
-          <div className="w-40 flex items-end gap-1">Data:<span className="flex-1" style={{ borderBottom: `0.25mm solid ${c.cor}` }} /></div>
+          <div className="flex-1 flex items-end gap-1">{tl("Nome:")}<span className="flex-1" style={{ borderBottom: `0.25mm solid ${c.cor}` }} /></div>
+          <div className="w-40 flex items-end gap-1">{tl("Data:")}<span className="flex-1" style={{ borderBottom: `0.25mm solid ${c.cor}` }} /></div>
         </div>
       )}
       <div className="relative flex-1 min-h-0 overflow-hidden">

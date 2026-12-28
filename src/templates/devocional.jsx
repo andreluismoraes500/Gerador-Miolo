@@ -1,11 +1,12 @@
 // Diário Devocional: ordem e quantidade de páginas vêm de lib/configDevocional.
 import { PaginaDevocional } from "../components/layouts/DevocionalLayout";
 import { devocionalCfg, montarPaginas } from "../lib/configDevocional";
+import { tl } from "../i18n";
 
 const AMOSTRA = 10;
 
 export default {
-  nome: "Diário Devocional",
+  nome: tl("Diário Devocional"),
   layout: (props) => {
     const { printing, ...rest } = props;
     const cfg = devocionalCfg.get();
@@ -22,7 +23,7 @@ export default {
       return (
         <div className="flex flex-col gap-6">
           {amostra.map(([it, i]) => <PaginaDevocional key={i} item={it} idx={i} {...rest} />)}
-          <p className="text-center text-xs text-gray-500">Amostra de {amostra.length} tipos de página — o arquivo completo terá {paginas.length} páginas.</p>
+          <p className="text-center text-xs text-gray-500">{tl("Amostra de {0} tipos de página — o arquivo completo terá {1} páginas.", { 0: amostra.length, 1: paginas.length })}</p>
         </div>
       );
     }

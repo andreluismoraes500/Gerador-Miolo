@@ -2,6 +2,7 @@ import NumInput from "../ui/NumInput";
 import { useEffect } from "react";
 import { cssTalonario, talonarioExtras } from "../../lib/configTalonario";
 import Faixa from "../ui/Faixa";
+import { tl } from "../../i18n";
 
 // Painel "Extras": mais linhas, só pautado e letras maiores — valem para todos os modelos.
 export default function ExtrasPanel() {
@@ -27,27 +28,21 @@ export default function ExtrasPanel() {
   const num = "w-20 border border-[#d9dedc] rounded-lg px-2 py-1.5 text-sm text-center bg-white";
   return (
     <div className="rounded-xl border border-[#e3e8e6] bg-white p-4 flex flex-col gap-3 print:hidden">
-      <h3 className="text-sm font-bold text-[#24344D]">Extras (todos os modelos)</h3>
+      <h3 className="text-sm font-bold text-[#24344D]">{tl("Extras (todos os modelos)")}</h3>
 
-      <label className="flex items-center justify-between gap-3 text-sm">
-        Linhas extras para escrever
-        <NumInput min="0" max="40" className={num} value={c.linhasExtras} disabled={c.soPautado}
+      <label className="flex items-center justify-between gap-3 text-sm">{tl("Linhas extras para escrever")}<NumInput min="0" max="40" className={num} value={c.linhasExtras} disabled={c.soPautado}
           onChange={(e) => talonarioExtras.set({ linhasExtras: Math.max(0, Math.min(40, Number(e.target.value) || 0)) })} />
       </label>
 
-      <label className="flex items-center justify-between gap-3 text-sm">
-        Só pautado (mantém o cabeçalho)
-        <input type="checkbox" checked={c.soPautado} onChange={(e) => talonarioExtras.set({ soPautado: e.target.checked })} />
+      <label className="flex items-center justify-between gap-3 text-sm">{tl("Só pautado (mantém o cabeçalho)")}<input type="checkbox" checked={c.soPautado} onChange={(e) => talonarioExtras.set({ soPautado: e.target.checked })} />
       </label>
       {c.soPautado && (
-        <label className="flex items-center justify-between gap-3 text-sm">
-          Linhas da pauta
-          <NumInput min="4" max="40" className={num} value={c.linhasPauta}
+        <label className="flex items-center justify-between gap-3 text-sm">{tl("Linhas da pauta")}<NumInput min="4" max="40" className={num} value={c.linhasPauta}
             onChange={(e) => talonarioExtras.set({ linhasPauta: Math.max(4, Math.min(40, Number(e.target.value) || 18)) })} />
         </label>
       )}
 
-      <Faixa rotulo="Tamanho das letras" valor={c.escala} min={100} max={170} step={5} un="%" onChange={(v) => talonarioExtras.set({ escala: v })} />
+      <Faixa rotulo={tl("Tamanho das letras")} valor={c.escala} min={100} max={170} step={5} un="%" onChange={(v) => talonarioExtras.set({ escala: v })} />
     </div>
   );
 }

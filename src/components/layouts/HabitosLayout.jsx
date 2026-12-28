@@ -3,8 +3,9 @@ import Logo from "../Logo";
 import Watermark from "../Watermark";
 import Background from "../Background";
 import EditableField from "../EditableField";
+import { diasCurtos, tl } from "../../i18n";
 
-const DIAS = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
+const DIAS = diasCurtos(1);
 
 function HabitRow({ index }) {
   return (
@@ -73,19 +74,13 @@ export default function HabitosLayout({
             <h2
               className="text-2xl font-light tracking-[0.2em] uppercase"
               style={{ color: primaryColor }}
-            >
-              Rastreador de Hábitos
-            </h2>
+            >{tl("Rastreador de Hábitos")}</h2>
 
-            <p className="text-sm text-gray-500 mt-1">
-              Pequenas ações diárias geram grandes resultados.
-            </p>
+            <p className="text-sm text-gray-500 mt-1">{tl("Pequenas ações diárias geram grandes resultados.")}</p>
           </div>
 
           <div className="text-right">
-            <span className="text-xs uppercase tracking-widest text-gray-400">
-              Mês
-            </span>
+            <span className="text-xs uppercase tracking-widest text-gray-400">{tl("Mês")}</span>
 
             <EditableField
               fieldKey="habitos-mes"
@@ -96,9 +91,7 @@ export default function HabitosLayout({
         </div>
 
         <div className="mb-6 p-4 rounded-xl bg-gray-50 border border-gray-200">
-          <span className="text-xs uppercase tracking-widest text-gray-400">
-            Objetivo principal
-          </span>
+          <span className="text-xs uppercase tracking-widest text-gray-400">{tl("Objetivo principal")}</span>
 
           <EditableField
             fieldKey="habitos-objetivo"
@@ -115,9 +108,7 @@ export default function HabitosLayout({
 
         <div className="grid grid-cols-2 gap-6">
           <div className="p-4 rounded-xl border border-gray-200">
-            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-3">
-              Minha recompensa
-            </h3>
+            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-3">{tl("Minha recompensa")}</h3>
 
             <EditableField
               fieldKey="habitos-recompensa"
@@ -127,9 +118,7 @@ export default function HabitosLayout({
           </div>
 
           <div className="p-4 rounded-xl border border-gray-200">
-            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-3">
-              Frase motivacional
-            </h3>
+            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-3">{tl("Frase motivacional")}</h3>
 
             <EditableField
               fieldKey="habitos-motivacao"
@@ -140,9 +129,7 @@ export default function HabitosLayout({
         </div>
 
         <div className="mt-6 p-4 rounded-xl bg-gray-50 border border-gray-200">
-          <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-4">
-            Progresso semanal
-          </h3>
+          <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-4">{tl("Progresso semanal")}</h3>
 
           <div className="grid grid-cols-4 gap-4">
             {["Semana 1", "Semana 2", "Semana 3", "Semana 4"].map((semana) => (

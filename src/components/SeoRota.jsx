@@ -2,6 +2,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { IMG_SOCIAL, seoDaRota } from "../lib/seo";
+import { tl } from "../i18n";
 
 const meta = (sel, attr, valor) => {
   let el = document.head.querySelector(sel);
@@ -12,7 +13,8 @@ const meta = (sel, attr, valor) => {
 export default function SeoRota() {
   const { pathname } = useLocation();
   useEffect(() => {
-    const s = seoDaRota(pathname);
+    const s0 = seoDaRota(pathname);
+    const s = { ...s0, titulo: tl("{0} | Miolos de Agenda", { 0: tl(s0.titulo.replace(" | Miolos de Agenda", "")) }), descricao: tl(s0.descricao) };
     document.title = s.titulo;
     meta('meta[name="description"]', "content", s.descricao);
     meta('link[rel="canonical"]', "href", s.url);

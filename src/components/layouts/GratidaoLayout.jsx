@@ -3,6 +3,7 @@ import Logo from "../Logo";
 import Watermark from "../Watermark";
 import Background from "../Background";
 import EditableField from "../EditableField";
+import { tl } from "../../i18n";
 
 export default function GratidaoLayout({
   footerName,
@@ -64,9 +65,7 @@ export default function GratidaoLayout({
               <h1
                 className="text-2xl font-light tracking-[0.2em] uppercase"
                 style={{ color: primaryColor }}
-              >
-                Diário de Gratidão
-              </h1>
+              >{tl("Diário de Gratidão")}</h1>
 
               <p className="text-sm text-gray-500 capitalize mt-1">{}</p>
             </div>
@@ -78,9 +77,7 @@ export default function GratidaoLayout({
               backgroundColor: `${primaryColor}15`,
               color: primaryColor,
             }}
-          >
-            ✨ Cultive o positivo
-          </div>
+          >{tl("✨ Cultive o positivo")}</div>
         </header>
 
         <main className="flex flex-col gap-5 flex-1 min-h-0">
@@ -88,9 +85,7 @@ export default function GratidaoLayout({
             className="rounded-2xl p-5 shadow-sm border border-gray-100"
             style={{ backgroundColor: cardColor }}
           >
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-500 mb-4">
-              🌷 Coisas boas de hoje
-            </h3>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-500 mb-4">{tl("🌷 Coisas boas de hoje")}</h3>
 
             <div className="space-y-3">
               {[1, 2, 3, 4, 5, 6].map((i) => (
@@ -119,9 +114,7 @@ export default function GratidaoLayout({
             className="flex flex-col flex-[1.5] rounded-2xl p-5 shadow-sm border border-gray-100"
             style={{ backgroundColor: cardColor }}
           >
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-500 mb-4">
-              💭 Reflexão do dia
-            </h3>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-500 mb-4">{tl("💭 Reflexão do dia")}</h3>
 
             <EditableField
               fieldKey="gratidao-reflexao"
@@ -134,9 +127,7 @@ export default function GratidaoLayout({
             className="flex flex-col flex-1 rounded-2xl p-5 shadow-sm border border-gray-100"
             style={{ backgroundColor: cardColor }}
           >
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-500 mb-4">
-              🎯 Intenção para amanhã
-            </h3>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-500 mb-4">{tl("🎯 Intenção para amanhã")}</h3>
 
             <EditableField
               fieldKey="gratidao-meta"

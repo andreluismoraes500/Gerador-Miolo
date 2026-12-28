@@ -5,12 +5,13 @@ import {
   NumeroTracadoPage, NumeroQuantidadePage, SequenciaPage, AntesDepoisPage,
   OrdemCrescentePage, LiguePontosPage, CertificadoPage,
 } from "../components/layouts/caligrafia/Numeros";
+import { tl } from "../i18n";
 
 const N = Array.from({ length: 10 }, (_, i) => i);
-const capa = (rest) => <CapaMundo chip="Atividades de Caligrafia" linha1="Números" linha2="Traçados" destaque emojis={["1", "2", "3"].map((n, i) => <b key={n} style={{ color: ["#38bdf8", "#84cc16", "#fb7185"][i] }}>{n}</b>)} {...rest} />;
+const capa = (rest) => <CapaMundo chip={tl("Atividades de Caligrafia")} linha1={tl("Números")} linha2={tl("Traçados")} destaque emojis={["1", "2", "3"].map((n, i) => <b key={n} style={{ color: ["#38bdf8", "#84cc16", "#fb7185"][i] }}>{n}</b>)} {...rest} />;
 
 export default {
-  nome: "Números e Traçados",
+  nome: tl("Números e Traçados"),
   layout: (props) => {
     const { printing, ...rest } = props;
     if (!printing) return capa(rest);

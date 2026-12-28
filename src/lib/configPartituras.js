@@ -1,13 +1,14 @@
 import { criarStore } from "./storeSimples";
+import { tl } from "../i18n";
 
 export const TIPOS_PAUTA = [
-  { id: "sol", nome: "Clave de sol", sistemas: 10, altura: 22 },
-  { id: "fa", nome: "Clave de fá", sistemas: 10, altura: 22 },
-  { id: "piano", nome: "Piano (sol + fá)", sistemas: 6, altura: 37 },
-  { id: "violao", nome: "Tablatura (violão)", sistemas: 11, altura: 20 },
-  { id: "cifra", nome: "Pauta com cifra", sistemas: 8, altura: 28 },
-  { id: "canto", nome: "Pauta com letra", sistemas: 8, altura: 28 },
-  { id: "bateria", nome: "Bateria / percussão", sistemas: 10, altura: 22 },
+  { id: "sol", nome: tl("Clave de sol"), sistemas: 10, altura: 22 },
+  { id: "fa", nome: tl("Clave de fá"), sistemas: 10, altura: 22 },
+  { id: "piano", nome: tl("Piano (sol + fá)"), sistemas: 6, altura: 37 },
+  { id: "violao", nome: tl("Tablatura (violão)"), sistemas: 11, altura: 20 },
+  { id: "cifra", nome: tl("Pauta com cifra"), sistemas: 8, altura: 28 },
+  { id: "canto", nome: tl("Pauta com letra"), sistemas: 8, altura: 28 },
+  { id: "bateria", nome: tl("Bateria / percussão"), sistemas: 10, altura: 22 },
 ];
 
 export const partiturasCfg = criarStore("partituras-cfg", {

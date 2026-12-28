@@ -2,6 +2,7 @@
 import { claro, escuro } from "../../lib/cores";
 import { useEffect, useState } from "react";
 import { fitTexto, limparCacheMedida, splitPreco } from "../../lib/cartaz";
+import { tl } from "../../i18n";
 
 const MONT = "'Montserrat', sans-serif";
 
@@ -31,7 +32,7 @@ function Preco({ item, c, w, h, cor }) {
   const F = Math.max(2, Math.min(h / extra, (w * 0.98) / (1.0 + 0.6 * p.r.length)));
   return (
     <div style={{ width: mm(w), height: mm(h), display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", color: cor, fontFamily: c.fontePreco, lineHeight: 1, whiteSpace: "nowrap" }}>
-      {de && <div style={{ fontSize: mm(F * 0.24), textDecoration: "line-through", opacity: 0.85, marginBottom: mm(F * 0.06) }}>DE R$ {de.r},{de.c}</div>}
+      {de && <div style={{ fontSize: mm(F * 0.24), textDecoration: "line-through", opacity: 0.85, marginBottom: mm(F * 0.06) }}>{tl("DE R$ {0},{1}", { 0: de.r, 1: de.c })}</div>}
       <div style={{ display: "flex", alignItems: "flex-start" }}>
         <span style={{ fontSize: mm(F * 0.3), marginTop: mm(F * 0.1), marginRight: mm(F * 0.04) }}>R$</span>
         <span style={{ fontSize: mm(F) }}>{p.r}</span>
@@ -119,7 +120,7 @@ export default function Cartaz({ cfg: c, item, foto, logo, w, h }) {
       <div style={abs(fotoR, { overflow: "hidden", borderRadius: lay === "limpo" ? mm(R * 0.04) : 0, background: lay === "limpo" ? "rgba(255,255,255,.92)" : "transparent" })}>
         {foto
           ? <img src={foto} alt="" style={{ width: "100%", height: "100%", objectFit: item.fotoModo === "preencher" ? "cover" : "contain", objectPosition: pos, transform: `scale(${item.fotoZoom || 1})`, transformOrigin: pos, display: "block" }} />
-          : <div className="cz-ph" style={{ width: "100%", height: "100%", display: "grid", placeItems: "center", color: c.texto, opacity: 0.55, border: `${mm(0.5)} dashed ${c.texto}`, boxSizing: "border-box", fontSize: mm(R * 0.04), textAlign: "center" }}>FOTO DO PRODUTO</div>}
+          : <div className="cz-ph" style={{ width: "100%", height: "100%", display: "grid", placeItems: "center", color: c.texto, opacity: 0.55, border: `${mm(0.5)} dashed ${c.texto}`, boxSizing: "border-box", fontSize: mm(R * 0.04), textAlign: "center" }}>{tl("FOTO DO PRODUTO")}</div>}
       </div>
 
       {preco && ph > 0 && (estrela ? (

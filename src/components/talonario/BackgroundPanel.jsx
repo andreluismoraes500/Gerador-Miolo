@@ -5,6 +5,7 @@
 
 import { SectionTitle, Label, UploadBox } from "./TalonarioPanels";
 import Faixa from "../ui/Faixa";
+import { tl } from "../../i18n";
 
 export default function BackgroundPanel({
   activeTab,
@@ -16,11 +17,11 @@ export default function BackgroundPanel({
   const id = `tal-bg-${activeTab}`;
   return (
     <div>
-      <SectionTitle>Imagem de fundo</SectionTitle>
+      <SectionTitle>{tl("Imagem de fundo")}</SectionTitle>
       <UploadBox
         inputId={id}
-        label={background.src ? "Trocar fundo" : "Enviar imagem de fundo"}
-        hint="Cobre todo o talão, atrás do conteúdo"
+        label={background.src ? tl("Trocar fundo") : tl("Enviar imagem de fundo")}
+        hint={tl("Cobre todo o talão, atrás do conteúdo")}
         thumb={background.src}
         onFile={onUpload}
       />
@@ -30,16 +31,14 @@ export default function BackgroundPanel({
             onClick={onClear}
             className="text-[11.5px] underline mt-1"
             style={{ color: "var(--tal-stamp)" }}
-          >
-            remover fundo
-          </button>
-          <Faixa rotulo="Opacidade" valor={background.opacity} min={5} max={60} un="%" onChange={(v) => setField("opacity", v)} />
-          <Label>Ajuste</Label>
+          >{tl("remover fundo")}</button>
+          <Faixa rotulo={tl("Opacidade")} valor={background.opacity} min={5} max={60} un="%" onChange={(v) => setField("opacity", v)} />
+          <Label>{tl("Ajuste")}</Label>
           <div className="flex bg-[#f0f2f1] rounded-lg p-1 gap-1">
             {[
-              ["cover", "Cobrir"],
-              ["contain", "Centralizar"],
-              ["repeat", "Repetir"],
+              ["cover", tl("Cobrir")],
+              ["contain", tl("Centralizar")],
+              ["repeat", tl("Repetir")],
             ].map(([v, l]) => (
               <button
                 key={v}

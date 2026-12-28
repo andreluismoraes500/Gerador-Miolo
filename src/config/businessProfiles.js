@@ -1,3 +1,4 @@
+import { tl } from "../i18n";
 // src/config/businessProfiles.js
 
 // ============================================
@@ -5,10 +6,10 @@
 // ============================================
 const BASE_PROFILE = {
   id: "default",
-  nome: "Geral",
+  nome: tl("Geral"),
   icon: "📋",
-  description: "Perfil padrão para qualquer tipo de negócio",
-  slogan: "Organize sua agenda profissionalmente",
+  description: tl("Perfil padrão para qualquer tipo de negócio"),
+  slogan: tl("Organize sua agenda profissionalmente"),
 
   colors: {
     primary: "#475569",
@@ -19,19 +20,19 @@ const BASE_PROFILE = {
   },
 
   labels: {
-    hora: "Hora",
-    cliente: "Cliente",
-    servico: "Compromisso",
+    hora: tl("Hora"),
+    cliente: tl("Cliente"),
+    servico: tl("Compromisso"),
     valor: "Valor",
-    status: "Status",
+    status: tl("Status"),
   },
 
   campos: {
-    cliente: "Cliente",
-    servico: "Compromisso",
-    extra: "Observações",
+    cliente: tl("Cliente"),
+    servico: tl("Compromisso"),
+    extra: tl("Observações"),
     valor: "Valor",
-    status: "Status",
+    status: tl("Status"),
   },
 
   layout: {
@@ -49,11 +50,11 @@ const BASE_PROFILE = {
   },
 
   placeholders: {
-    cliente: "Nome do cliente",
-    servico: "Descreva o serviço",
-    extra: "Observações adicionais",
+    cliente: tl("Nome do cliente"),
+    servico: tl("Descreva o serviço"),
+    extra: tl("Observações adicionais"),
     valor: "R$ 0,00",
-    status: "Pendente / Concluído",
+    status: tl("Pendente / Concluído"),
   },
 
   keywords: ["geral", "padrão", "negócio"],
@@ -65,10 +66,10 @@ const BASE_PROFILE = {
 const ADVOGADO_PROFILE = {
   ...BASE_PROFILE,
   id: "advogado",
-  nome: "Advogado",
+  nome: tl("Advogado"),
   icon: "⚖️",
-  description: "Perfil otimizado para profissionais do direito",
-  slogan: "Organização jurídica profissional",
+  description: tl("Perfil otimizado para profissionais do direito"),
+  slogan: tl("Organização jurídica profissional"),
 
   colors: {
     primary: "#44403c",
@@ -79,27 +80,27 @@ const ADVOGADO_PROFILE = {
   },
 
   labels: {
-    hora: "Hora",
-    cliente: "Cliente",
-    servico: "Processo / Ação",
+    hora: tl("Hora"),
+    cliente: tl("Cliente"),
+    servico: tl("Processo / Ação"),
     valor: "Honorários",
-    status: "Status do Processo",
+    status: tl("Status do Processo"),
   },
 
   campos: {
-    cliente: "Cliente",
-    servico: "Processo / Ação",
-    extra: "Número do Processo",
+    cliente: tl("Cliente"),
+    servico: tl("Processo / Ação"),
+    extra: tl("Número do Processo"),
     valor: "Honorários",
-    status: "Status do Processo",
+    status: tl("Status do Processo"),
   },
 
   placeholders: {
-    cliente: "Nome do cliente",
-    servico: "Nº do processo / Descrição",
+    cliente: tl("Nome do cliente"),
+    servico: tl("Nº do processo / Descrição"),
     extra: "Ex: 0012345-67.2023",
     valor: "R$ 0,00",
-    status: "Andamento / Concluído",
+    status: tl("Andamento / Concluído"),
   },
 
   keywords: ["direito", "jurídico", "advocacia", "processo"],
@@ -111,10 +112,10 @@ const ADVOGADO_PROFILE = {
 const MEDICO_PROFILE = {
   ...BASE_PROFILE,
   id: "medico",
-  nome: "Médico",
+  nome: tl("Médico"),
   icon: "🩺",
-  description: "Perfil para profissionais da saúde",
-  slogan: "Agenda clínica profissional",
+  description: tl("Perfil para profissionais da saúde"),
+  slogan: tl("Agenda clínica profissional"),
 
   colors: {
     primary: "#0369a1",
@@ -125,25 +126,25 @@ const MEDICO_PROFILE = {
   },
 
   labels: {
-    hora: "Hora",
-    cliente: "Paciente",
+    hora: tl("Hora"),
+    cliente: tl("Paciente"),
     servico: "Procedimento / Consulta",
     valor: "Valor da Consulta",
-    status: "Status do Paciente",
+    status: tl("Status do Paciente"),
   },
 
   campos: {
-    cliente: "Paciente",
+    cliente: tl("Paciente"),
     servico: "Procedimento / Consulta",
-    extra: "Convênio",
+    extra: tl("Convênio"),
     valor: "Valor da Consulta",
-    status: "Status do Paciente",
+    status: tl("Status do Paciente"),
   },
 
   placeholders: {
-    cliente: "Nome do paciente",
-    servico: "Tipo de consulta",
-    extra: "Nome do convênio",
+    cliente: tl("Nome do paciente"),
+    servico: tl("Tipo de consulta"),
+    extra: tl("Nome do convênio"),
     valor: "R$ 0,00",
     status: "Agendado / Realizado",
   },
@@ -157,10 +158,10 @@ const MEDICO_PROFILE = {
 const MANICURE_PROFILE = {
   ...BASE_PROFILE,
   id: "manicure",
-  nome: "Manicure",
+  nome: tl("Manicure"),
   icon: "💅",
-  description: "Perfil para profissionais de beleza e estética",
-  slogan: "Agenda de atendimentos",
+  description: tl("Perfil para profissionais de beleza e estética"),
+  slogan: tl("Agenda de atendimentos"),
 
   colors: {
     primary: "#db2777",
@@ -171,25 +172,25 @@ const MANICURE_PROFILE = {
   },
 
   labels: {
-    hora: "Hora",
-    cliente: "Cliente",
-    servico: "Serviço",
+    hora: tl("Hora"),
+    cliente: tl("Cliente"),
+    servico: tl("Serviço"),
     valor: "Valor",
-    status: "Status",
+    status: tl("Status"),
   },
 
   campos: {
-    cliente: "Cliente",
-    servico: "Serviço",
-    extra: "Observações",
+    cliente: tl("Cliente"),
+    servico: tl("Serviço"),
+    extra: tl("Observações"),
     valor: "Valor",
-    status: "Status",
+    status: tl("Status"),
   },
 
   placeholders: {
-    cliente: "Nome da cliente",
+    cliente: tl("Nome da cliente"),
     servico: "Ex: Unhas, Sobrancelha",
-    extra: "Observações sobre o atendimento",
+    extra: tl("Observações sobre o atendimento"),
     valor: "R$ 0,00",
     status: "Pendente / Realizado",
   },
@@ -203,10 +204,10 @@ const MANICURE_PROFILE = {
 const PERSONAL_TRAINER_PROFILE = {
   ...BASE_PROFILE,
   id: "personalTrainer",
-  nome: "Personal Trainer",
+  nome: tl("Personal Trainer"),
   icon: "💪",
-  description: "Perfil para profissionais de educação física",
-  slogan: "Transforme vidas através do movimento",
+  description: tl("Perfil para profissionais de educação física"),
+  slogan: tl("Transforme vidas através do movimento"),
 
   colors: {
     primary: "#dc2626",
@@ -217,27 +218,27 @@ const PERSONAL_TRAINER_PROFILE = {
   },
 
   labels: {
-    hora: "Hora",
-    cliente: "Aluno",
+    hora: tl("Hora"),
+    cliente: tl("Aluno"),
     servico: "Treino / Atividade",
     valor: "Valor da Sessão",
-    status: "Progresso",
+    status: tl("Progresso"),
   },
 
   campos: {
-    cliente: "Aluno",
+    cliente: tl("Aluno"),
     servico: "Treino / Atividade",
-    extra: "Série / Carga",
+    extra: tl("Série / Carga"),
     valor: "Valor da Sessão",
-    status: "Progresso",
+    status: tl("Progresso"),
   },
 
   placeholders: {
-    cliente: "Nome do aluno",
+    cliente: tl("Nome do aluno"),
     servico: "Ex: Treino A - Superiores",
     extra: "3x12 supino, 4x10 remada",
     valor: "R$ 0,00",
-    status: "Iniciante / Intermediário / Avançado",
+    status: tl("Iniciante / Intermediário / Avançado"),
   },
 
   keywords: ["treino", "academia", "fitness", "musculação"],
@@ -249,10 +250,10 @@ const PERSONAL_TRAINER_PROFILE = {
 const PSICOLOGO_PROFILE = {
   ...BASE_PROFILE,
   id: "psicologo",
-  nome: "Psicólogo(a)",
+  nome: tl("Psicólogo(a)"),
   icon: "🧠",
-  description: "Perfil para profissionais da psicologia",
-  slogan: "Cuidando da mente e das emoções",
+  description: tl("Perfil para profissionais da psicologia"),
+  slogan: tl("Cuidando da mente e das emoções"),
 
   colors: {
     primary: "#7c3aed",
@@ -263,30 +264,30 @@ const PSICOLOGO_PROFILE = {
   },
 
   labels: {
-    hora: "Hora",
-    cliente: "Paciente",
-    servico: "Sessão / Abordagem",
+    hora: tl("Hora"),
+    cliente: tl("Paciente"),
+    servico: tl("Sessão / Abordagem"),
     valor: "Valor da Sessão",
-    status: "Evolução",
+    status: tl("Evolução"),
   },
 
   campos: {
-    cliente: "Paciente",
-    servico: "Sessão / Abordagem",
-    extra: "Tema da Sessão",
+    cliente: tl("Paciente"),
+    servico: tl("Sessão / Abordagem"),
+    extra: tl("Tema da Sessão"),
     valor: "Valor da Sessão",
-    status: "Evolução",
+    status: tl("Evolução"),
   },
 
   placeholders: {
-    cliente: "Nome do paciente",
-    servico: "Abordagem: TCC / Psicanálise",
-    extra: "Trabalhando ansiedade",
+    cliente: tl("Nome do paciente"),
+    servico: tl("Abordagem: TCC / Psicanálise"),
+    extra: tl("Trabalhando ansiedade"),
     valor: "R$ 0,00",
-    status: "Evolução positiva",
+    status: tl("Evolução positiva"),
   },
 
-  keywords: ["psicologia", "terapia", "saúde mental", "bem-estar"],
+  keywords: ["psicologia", "terapia", tl("saúde mental"), "bem-estar"],
 };
 
 // ============================================
@@ -295,10 +296,10 @@ const PSICOLOGO_PROFILE = {
 const FOTOGRAFO_PROFILE = {
   ...BASE_PROFILE,
   id: "fotografo",
-  nome: "Fotógrafo",
+  nome: tl("Fotógrafo"),
   icon: "📸",
-  description: "Perfil para fotógrafos profissionais",
-  slogan: "Capturando momentos especiais",
+  description: tl("Perfil para fotógrafos profissionais"),
+  slogan: tl("Capturando momentos especiais"),
 
   colors: {
     primary: "#1a1a2e",
@@ -309,25 +310,25 @@ const FOTOGRAFO_PROFILE = {
   },
 
   labels: {
-    hora: "Hora",
-    cliente: "Cliente",
-    servico: "Tipo de Ensaio",
+    hora: tl("Hora"),
+    cliente: tl("Cliente"),
+    servico: tl("Tipo de Ensaio"),
     valor: "Valor do Pacote",
-    status: "Status",
+    status: tl("Status"),
   },
 
   campos: {
-    cliente: "Cliente",
-    servico: "Tipo de Ensaio",
-    extra: "Local",
+    cliente: tl("Cliente"),
+    servico: tl("Tipo de Ensaio"),
+    extra: tl("Local"),
     valor: "Valor do Pacote",
-    status: "Status",
+    status: tl("Status"),
   },
 
   placeholders: {
-    cliente: "Nome do cliente",
-    servico: "Ex: Casamento, Aniversário",
-    extra: "Local do ensaio",
+    cliente: tl("Nome do cliente"),
+    servico: tl("Ex: Casamento, Aniversário"),
+    extra: tl("Local do ensaio"),
     valor: "R$ 0,00",
     status: "Agendado / Realizado",
   },
@@ -341,10 +342,10 @@ const FOTOGRAFO_PROFILE = {
 const CONSULTOR_PROFILE = {
   ...BASE_PROFILE,
   id: "consultor",
-  nome: "Consultor",
+  nome: tl("Consultor"),
   icon: "💼",
-  description: "Perfil para consultores e assessores",
-  slogan: "Consultoria profissional de resultados",
+  description: tl("Perfil para consultores e assessores"),
+  slogan: tl("Consultoria profissional de resultados"),
 
   colors: {
     primary: "#0f766e",
@@ -355,27 +356,27 @@ const CONSULTOR_PROFILE = {
   },
 
   labels: {
-    hora: "Hora",
-    cliente: "Cliente",
+    hora: tl("Hora"),
+    cliente: tl("Cliente"),
     servico: "Projeto / Consultoria",
     valor: "Valor do Projeto",
-    status: "Status",
+    status: tl("Status"),
   },
 
   campos: {
-    cliente: "Cliente",
+    cliente: tl("Cliente"),
     servico: "Projeto / Consultoria",
-    extra: "Prazo",
+    extra: tl("Prazo"),
     valor: "Valor do Projeto",
-    status: "Status",
+    status: tl("Status"),
   },
 
   placeholders: {
-    cliente: "Nome do cliente",
-    servico: "Ex: Planejamento Estratégico",
-    extra: "Prazo: 30 dias",
+    cliente: tl("Nome do cliente"),
+    servico: tl("Ex: Planejamento Estratégico"),
+    extra: tl("Prazo: 30 dias"),
     valor: "R$ 0,00",
-    status: "Em andamento / Concluído",
+    status: tl("Em andamento / Concluído"),
   },
 
   keywords: ["consultoria", "projetos", "estratégia", "negócios"],
@@ -387,10 +388,10 @@ const CONSULTOR_PROFILE = {
 const PROFESSOR_PROFILE = {
   ...BASE_PROFILE,
   id: "professor",
-  nome: "Professor",
+  nome: tl("Professor"),
   icon: "📚",
-  description: "Perfil para educadores e professores",
-  slogan: "Educação que transforma",
+  description: tl("Perfil para educadores e professores"),
+  slogan: tl("Educação que transforma"),
 
   colors: {
     primary: "#b45309",
@@ -401,24 +402,24 @@ const PROFESSOR_PROFILE = {
   },
 
   labels: {
-    hora: "Hora",
-    cliente: "Aluno",
+    hora: tl("Hora"),
+    cliente: tl("Aluno"),
     servico: "Disciplina / Aula",
     valor: "Valor da Hora",
-    status: "Status",
+    status: tl("Status"),
   },
 
   campos: {
-    cliente: "Aluno",
+    cliente: tl("Aluno"),
     servico: "Disciplina / Aula",
-    extra: "Turma",
+    extra: tl("Turma"),
     valor: "Valor da Hora",
-    status: "Status",
+    status: tl("Status"),
   },
 
   placeholders: {
-    cliente: "Nome do aluno",
-    servico: "Ex: Matemática, Português",
+    cliente: tl("Nome do aluno"),
+    servico: tl("Ex: Matemática, Português"),
     extra: "Turma A / B",
     valor: "R$ 0,00",
     status: "Pendente / Realizado",
@@ -433,10 +434,10 @@ const PROFESSOR_PROFILE = {
 const DENTISTA_PROFILE = {
   ...BASE_PROFILE,
   id: "dentista",
-  nome: "Dentista",
+  nome: tl("Dentista"),
   icon: "🦷",
-  description: "Perfil para cirurgiões-dentistas e clínicas odontológicas",
-  slogan: "Sorrisos organizados, agenda impecável",
+  description: tl("Perfil para cirurgiões-dentistas e clínicas odontológicas"),
+  slogan: tl("Sorrisos organizados, agenda impecável"),
 
   colors: {
     primary: "#0e7490",
@@ -447,27 +448,27 @@ const DENTISTA_PROFILE = {
   },
 
   labels: {
-    hora: "Hora",
-    cliente: "Paciente",
-    servico: "Procedimento",
+    hora: tl("Hora"),
+    cliente: tl("Paciente"),
+    servico: tl("Procedimento"),
     valor: "Valor do Procedimento",
-    status: "Status do Tratamento",
+    status: tl("Status do Tratamento"),
   },
 
   campos: {
-    cliente: "Paciente",
-    servico: "Procedimento",
-    extra: "Convênio / Plano",
+    cliente: tl("Paciente"),
+    servico: tl("Procedimento"),
+    extra: tl("Convênio / Plano"),
     valor: "Valor do Procedimento",
-    status: "Status do Tratamento",
+    status: tl("Status do Tratamento"),
   },
 
   placeholders: {
-    cliente: "Nome do paciente",
-    servico: "Ex: Limpeza, Canal, Restauração",
-    extra: "Nome do convênio",
+    cliente: tl("Nome do paciente"),
+    servico: tl("Ex: Limpeza, Canal, Restauração"),
+    extra: tl("Nome do convênio"),
     valor: "R$ 0,00",
-    status: "Em andamento / Concluído",
+    status: tl("Em andamento / Concluído"),
   },
 
   keywords: ["dentista", "odontologia", "dental", "ortodontia"],
@@ -479,10 +480,10 @@ const DENTISTA_PROFILE = {
 const NUTRICIONISTA_PROFILE = {
   ...BASE_PROFILE,
   id: "nutricionista",
-  nome: "Nutricionista",
+  nome: tl("Nutricionista"),
   icon: "🥗",
-  description: "Perfil para nutricionistas e consultórios de nutrição",
-  slogan: "Saúde e equilíbrio em cada consulta",
+  description: tl("Perfil para nutricionistas e consultórios de nutrição"),
+  slogan: tl("Saúde e equilíbrio em cada consulta"),
 
   colors: {
     primary: "#15803d",
@@ -493,27 +494,27 @@ const NUTRICIONISTA_PROFILE = {
   },
 
   labels: {
-    hora: "Hora",
-    cliente: "Paciente",
-    servico: "Tipo de Consulta",
+    hora: tl("Hora"),
+    cliente: tl("Paciente"),
+    servico: tl("Tipo de Consulta"),
     valor: "Valor da Consulta",
-    status: "Evolução",
+    status: tl("Evolução"),
   },
 
   campos: {
-    cliente: "Paciente",
-    servico: "Tipo de Consulta",
+    cliente: tl("Paciente"),
+    servico: tl("Tipo de Consulta"),
     extra: "Objetivo / Plano Alimentar",
     valor: "Valor da Consulta",
-    status: "Evolução",
+    status: tl("Evolução"),
   },
 
   placeholders: {
-    cliente: "Nome do paciente",
-    servico: "Ex: Retorno, Avaliação inicial",
-    extra: "Emagrecimento / Ganho de massa",
+    cliente: tl("Nome do paciente"),
+    servico: tl("Ex: Retorno, Avaliação inicial"),
+    extra: tl("Emagrecimento / Ganho de massa"),
     valor: "R$ 0,00",
-    status: "Em acompanhamento",
+    status: tl("Em acompanhamento"),
   },
 
   keywords: ["nutrição", "dieta", "alimentação", "nutricionista"],
@@ -525,10 +526,10 @@ const NUTRICIONISTA_PROFILE = {
 const BARBEIRO_PROFILE = {
   ...BASE_PROFILE,
   id: "barbeiro",
-  nome: "Barbeiro",
+  nome: tl("Barbeiro"),
   icon: "💈",
-  description: "Perfil para barbeiros e barbearias",
-  slogan: "Estilo e precisão em cada corte",
+  description: tl("Perfil para barbeiros e barbearias"),
+  slogan: tl("Estilo e precisão em cada corte"),
 
   colors: {
     primary: "#1c1917",
@@ -539,27 +540,27 @@ const BARBEIRO_PROFILE = {
   },
 
   labels: {
-    hora: "Hora",
-    cliente: "Cliente",
-    servico: "Serviço",
+    hora: tl("Hora"),
+    cliente: tl("Cliente"),
+    servico: tl("Serviço"),
     valor: "Valor",
-    status: "Status",
+    status: tl("Status"),
   },
 
   campos: {
-    cliente: "Cliente",
-    servico: "Serviço",
-    extra: "Observações",
+    cliente: tl("Cliente"),
+    servico: tl("Serviço"),
+    extra: tl("Observações"),
     valor: "Valor",
-    status: "Status",
+    status: tl("Status"),
   },
 
   placeholders: {
-    cliente: "Nome do cliente",
+    cliente: tl("Nome do cliente"),
     servico: "Ex: Corte, Barba, Sobrancelha",
-    extra: "Preferências do cliente",
+    extra: tl("Preferências do cliente"),
     valor: "R$ 0,00",
-    status: "Agendado / Concluído",
+    status: tl("Agendado / Concluído"),
   },
 
   keywords: ["barbearia", "barbeiro", "corte", "barba"],
@@ -571,10 +572,10 @@ const BARBEIRO_PROFILE = {
 const TATUADOR_PROFILE = {
   ...BASE_PROFILE,
   id: "tatuador",
-  nome: "Tatuador(a)",
+  nome: tl("Tatuador(a)"),
   icon: "🖋️",
-  description: "Perfil para tatuadores e estúdios de tatuagem",
-  slogan: "Arte que fica para sempre",
+  description: tl("Perfil para tatuadores e estúdios de tatuagem"),
+  slogan: tl("Arte que fica para sempre"),
 
   colors: {
     primary: "#18181b",
@@ -585,27 +586,27 @@ const TATUADOR_PROFILE = {
   },
 
   labels: {
-    hora: "Hora",
-    cliente: "Cliente",
-    servico: "Estilo / Tema da Tattoo",
+    hora: tl("Hora"),
+    cliente: tl("Cliente"),
+    servico: tl("Estilo / Tema da Tattoo"),
     valor: "Valor da Sessão",
-    status: "Status",
+    status: tl("Status"),
   },
 
   campos: {
-    cliente: "Cliente",
-    servico: "Estilo / Tema da Tattoo",
-    extra: "Tamanho / Local no Corpo",
+    cliente: tl("Cliente"),
+    servico: tl("Estilo / Tema da Tattoo"),
+    extra: tl("Tamanho / Local no Corpo"),
     valor: "Valor da Sessão",
-    status: "Status",
+    status: tl("Status"),
   },
 
   placeholders: {
-    cliente: "Nome do cliente",
+    cliente: tl("Nome do cliente"),
     servico: "Ex: Realismo, Fineline",
-    extra: "Ex: 15cm, antebraço",
+    extra: tl("Ex: 15cm, antebraço"),
     valor: "R$ 0,00",
-    status: "Orçado / Agendado / Concluído",
+    status: tl("Orçado / Agendado / Concluído"),
   },
 
   keywords: ["tatuagem", "tattoo", "tatuador", "estúdio"],
@@ -617,10 +618,10 @@ const TATUADOR_PROFILE = {
 const DESIGNER_SOBRANCELHAS_PROFILE = {
   ...BASE_PROFILE,
   id: "designerSobrancelhas",
-  nome: "Designer de Sobrancelhas",
+  nome: tl("Designer de Sobrancelhas"),
   icon: "✨",
-  description: "Perfil para designers de sobrancelhas e cílios",
-  slogan: "Realçando o seu melhor olhar",
+  description: tl("Perfil para designers de sobrancelhas e cílios"),
+  slogan: tl("Realçando o seu melhor olhar"),
 
   colors: {
     primary: "#9d174d",
@@ -631,24 +632,24 @@ const DESIGNER_SOBRANCELHAS_PROFILE = {
   },
 
   labels: {
-    hora: "Hora",
-    cliente: "Cliente",
-    servico: "Serviço",
+    hora: tl("Hora"),
+    cliente: tl("Cliente"),
+    servico: tl("Serviço"),
     valor: "Valor",
-    status: "Status",
+    status: tl("Status"),
   },
 
   campos: {
-    cliente: "Cliente",
-    servico: "Serviço",
-    extra: "Técnica Utilizada",
+    cliente: tl("Cliente"),
+    servico: tl("Serviço"),
+    extra: tl("Técnica Utilizada"),
     valor: "Valor",
-    status: "Status",
+    status: tl("Status"),
   },
 
   placeholders: {
-    cliente: "Nome da cliente",
-    servico: "Ex: Design, Henna, Micropigmentação",
+    cliente: tl("Nome da cliente"),
+    servico: tl("Ex: Design, Henna, Micropigmentação"),
     extra: "Ex: Fio a fio, volume russo",
     valor: "R$ 0,00",
     status: "Agendado / Realizado",
@@ -663,10 +664,10 @@ const DESIGNER_SOBRANCELHAS_PROFILE = {
 const CORRETOR_IMOVEIS_PROFILE = {
   ...BASE_PROFILE,
   id: "corretorImoveis",
-  nome: "Corretor de Imóveis",
+  nome: tl("Corretor de Imóveis"),
   icon: "🏠",
-  description: "Perfil para corretores e consultores imobiliários",
-  slogan: "Conectando pessoas ao lar ideal",
+  description: tl("Perfil para corretores e consultores imobiliários"),
+  slogan: tl("Conectando pessoas ao lar ideal"),
 
   colors: {
     primary: "#78350f",
@@ -677,27 +678,27 @@ const CORRETOR_IMOVEIS_PROFILE = {
   },
 
   labels: {
-    hora: "Hora",
-    cliente: "Cliente",
-    servico: "Tipo de Imóvel / Visita",
+    hora: tl("Hora"),
+    cliente: tl("Cliente"),
+    servico: tl("Tipo de Imóvel / Visita"),
     valor: "Valor do Imóvel",
-    status: "Status da Negociação",
+    status: tl("Status da Negociação"),
   },
 
   campos: {
-    cliente: "Cliente",
-    servico: "Tipo de Imóvel / Visita",
-    extra: "Endereço do Imóvel",
+    cliente: tl("Cliente"),
+    servico: tl("Tipo de Imóvel / Visita"),
+    extra: tl("Endereço do Imóvel"),
     valor: "Valor do Imóvel",
-    status: "Status da Negociação",
+    status: tl("Status da Negociação"),
   },
 
   placeholders: {
-    cliente: "Nome do cliente",
-    servico: "Ex: Visita, Apresentação de proposta",
-    extra: "Endereço completo do imóvel",
+    cliente: tl("Nome do cliente"),
+    servico: tl("Ex: Visita, Apresentação de proposta"),
+    extra: tl("Endereço completo do imóvel"),
     valor: "R$ 0,00",
-    status: "Em negociação / Fechado",
+    status: tl("Em negociação / Fechado"),
   },
 
   keywords: ["imóveis", "corretor", "imobiliária", "aluguel", "venda"],
@@ -709,10 +710,10 @@ const CORRETOR_IMOVEIS_PROFILE = {
 const VETERINARIO_PROFILE = {
   ...BASE_PROFILE,
   id: "veterinario",
-  nome: "Veterinário(a)",
+  nome: tl("Veterinário(a)"),
   icon: "🐾",
-  description: "Perfil para veterinários e clínicas veterinárias",
-  slogan: "Cuidando de quem não pode falar",
+  description: tl("Perfil para veterinários e clínicas veterinárias"),
+  slogan: tl("Cuidando de quem não pode falar"),
 
   colors: {
     primary: "#0d9488",
@@ -723,30 +724,30 @@ const VETERINARIO_PROFILE = {
   },
 
   labels: {
-    hora: "Hora",
+    hora: tl("Hora"),
     cliente: "Tutor / Pet",
-    servico: "Procedimento",
+    servico: tl("Procedimento"),
     valor: "Valor da Consulta",
-    status: "Status do Atendimento",
+    status: tl("Status do Atendimento"),
   },
 
   campos: {
     cliente: "Tutor / Pet",
-    servico: "Procedimento",
-    extra: "Espécie / Raça",
+    servico: tl("Procedimento"),
+    extra: tl("Espécie / Raça"),
     valor: "Valor da Consulta",
-    status: "Status do Atendimento",
+    status: tl("Status do Atendimento"),
   },
 
   placeholders: {
-    cliente: "Nome do tutor e do pet",
+    cliente: tl("Nome do tutor e do pet"),
     servico: "Ex: Consulta, Vacina, Cirurgia",
-    extra: "Ex: Cão, SRD",
+    extra: tl("Ex: Cão, SRD"),
     valor: "R$ 0,00",
     status: "Agendado / Atendido",
   },
 
-  keywords: ["veterinário", "pet", "animais", "clínica veterinária"],
+  keywords: ["veterinário", "pet", "animais", tl("clínica veterinária")],
 };
 
 // ============================================

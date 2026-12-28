@@ -16,15 +16,16 @@ import Watermark from "../Watermark";
 import Background from "../Background";
 import EditableField from "../EditableField";
 import { TEMAS } from "../../themes";
+import { tl } from "../../i18n";
 
 const DIAS_SEMANA = [
   "Domingo",
   "Segunda-feira",
-  "Terça-feira",
+  tl("Terça-feira"),
   "Quarta-feira",
   "Quinta-feira",
   "Sexta-feira",
-  "Sábado",
+  tl("Sábado"),
 ];
 
 const LINHAS_PAUTA = 17;

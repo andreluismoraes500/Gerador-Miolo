@@ -1,31 +1,32 @@
 // Cartazes de supermercado: modelos prontos, formatos e utilitários de texto/preço.
 import { criarStore } from "./storeSimples";
 import { FONTES_PAR } from "./fontes";
+import { PAPEL_CARTA, tl } from "../i18n";
 
 export const FORMATOS_CZ = { a3: ["A3 · 297 × 420", 297, 420], a4: ["A4 · 210 × 297", 210, 297], a5: ["A5 · 148 × 210", 148, 210], a6: ["A6 · 105 × 148", 105, 148] };
 export const FONTES_CZ = FONTES_PAR;
 
-export const LAYOUTS_CZ = { empilhado: "Clássico (cartão de preço)", faixa: "Faixa de preço", destaque: "Estrela de preço", limpo: "Limpo moderno" };
-export const PADROES_CZ = { liso: "Liso", raios: "Raios", bolinhas: "Bolinhas", listras: "Listras", degrade: "Degradê" };
+export const LAYOUTS_CZ = { empilhado: tl("Clássico (cartão de preço)"), faixa: tl("Faixa de preço"), destaque: tl("Estrela de preço"), limpo: tl("Limpo moderno") };
+export const PADROES_CZ = { liso: tl("Liso"), raios: tl("Raios"), bolinhas: tl("Bolinhas"), listras: tl("Listras"), degrade: tl("Degradê") };
 
 export const MODELOS_CZ = [
-  { id: "vermelho", nome: "Oferta vermelha", layout: "empilhado", fundo: "#e30613", texto: "#ffffff", destaque: "#ffd500", precoBg: "#ffd500", precoTxt: "#e30613", seloBg: "#ffd500", seloTxt: "#c4000f", padrao: "raios", fonteNome: "'Anton', sans-serif", fontePreco: "'Anton', sans-serif", seloPadrao: "OFERTA" },
-  { id: "amarelo", nome: "Amarelão atacarejo", layout: "faixa", fundo: "#ffd500", texto: "#1b1b1b", destaque: "#e30613", precoBg: "#e30613", precoTxt: "#ffffff", seloBg: "#1b1b1b", seloTxt: "#ffd500", padrao: "listras", fonteNome: "'Archivo Black', sans-serif", fontePreco: "'Archivo Black', sans-serif", seloPadrao: "SUPER OFERTA" },
-  { id: "hortifruti", nome: "Hortifruti", layout: "destaque", fundo: "#2e9b4f", texto: "#ffffff", destaque: "#ffe14d", precoBg: "#ffe14d", precoTxt: "#1f6b35", seloBg: "#e8431f", seloTxt: "#ffffff", padrao: "bolinhas", fonteNome: "'Fredoka', sans-serif", fontePreco: "'Fredoka', sans-serif", seloPadrao: "FRESQUINHO" },
-  { id: "acougue", nome: "Açougue", layout: "faixa", fundo: "#5a0f1b", texto: "#fff4e0", destaque: "#d4a63c", precoBg: "#d4a63c", precoTxt: "#3b0a12", seloBg: "#d4a63c", seloTxt: "#3b0a12", padrao: "degrade", fonteNome: "'Bebas Neue', sans-serif", fontePreco: "'Bebas Neue', sans-serif", seloPadrao: "CORTE NOBRE" },
-  { id: "padaria", nome: "Padaria", layout: "limpo", fundo: "#fff3dc", texto: "#5b3418", destaque: "#c0643a", precoBg: "#c0643a", precoTxt: "#ffffff", seloBg: "#5b3418", seloTxt: "#ffe9c2", padrao: "bolinhas", fonteNome: "'DM Serif Display', serif", fontePreco: "'DM Serif Display', serif", seloPadrao: "QUENTINHO" },
-  { id: "black", nome: "Black Friday", layout: "destaque", fundo: "#0c0c0c", texto: "#ffffff", destaque: "#f4ff3a", precoBg: "#f4ff3a", precoTxt: "#0c0c0c", seloBg: "#ff2e63", seloTxt: "#ffffff", padrao: "raios", fonteNome: "'Anton', sans-serif", fontePreco: "'Anton', sans-serif", seloPadrao: "BLACK FRIDAY" },
-  { id: "limpeza", nome: "Limpeza e higiene", layout: "empilhado", fundo: "#0a6cd6", texto: "#ffffff", destaque: "#ffffff", precoBg: "#ffffff", precoTxt: "#0a6cd6", seloBg: "#ffd500", seloTxt: "#0a3d7a", padrao: "bolinhas", fonteNome: "'Montserrat', sans-serif", fontePreco: "'Montserrat', sans-serif", seloPadrao: "LEVE MAIS" },
-  { id: "relampago", nome: "Relâmpago", layout: "destaque", fundo: "#ff7a00", texto: "#ffffff", destaque: "#2b0a5e", precoBg: "#2b0a5e", precoTxt: "#ffe14d", seloBg: "#ffe14d", seloTxt: "#2b0a5e", padrao: "raios", fonteNome: "'Archivo Black', sans-serif", fontePreco: "'Anton', sans-serif", seloPadrao: "SÓ HOJE" },
-  { id: "clean", nome: "Clean moderno", layout: "limpo", fundo: "#ffffff", texto: "#111111", destaque: "#e30613", precoBg: "#e30613", precoTxt: "#ffffff", seloBg: "#111111", seloTxt: "#ffffff", padrao: "liso", fonteNome: "'Montserrat', sans-serif", fontePreco: "'Montserrat', sans-serif", seloPadrao: "OFERTA" },
+  { id: "vermelho", nome: tl("Oferta vermelha"), layout: "empilhado", fundo: "#e30613", texto: "#ffffff", destaque: "#ffd500", precoBg: "#ffd500", precoTxt: "#e30613", seloBg: "#ffd500", seloTxt: "#c4000f", padrao: "raios", fonteNome: "'Anton', sans-serif", fontePreco: "'Anton', sans-serif", seloPadrao: tl("OFERTA") },
+  { id: "amarelo", nome: tl("Amarelão atacarejo"), layout: "faixa", fundo: "#ffd500", texto: "#1b1b1b", destaque: "#e30613", precoBg: "#e30613", precoTxt: "#ffffff", seloBg: "#1b1b1b", seloTxt: "#ffd500", padrao: "listras", fonteNome: "'Archivo Black', sans-serif", fontePreco: "'Archivo Black', sans-serif", seloPadrao: tl("SUPER OFERTA") },
+  { id: "hortifruti", nome: tl("Hortifruti"), layout: "destaque", fundo: "#2e9b4f", texto: "#ffffff", destaque: "#ffe14d", precoBg: "#ffe14d", precoTxt: "#1f6b35", seloBg: "#e8431f", seloTxt: "#ffffff", padrao: "bolinhas", fonteNome: "'Fredoka', sans-serif", fontePreco: "'Fredoka', sans-serif", seloPadrao: tl("FRESQUINHO") },
+  { id: "acougue", nome: tl("Açougue"), layout: "faixa", fundo: "#5a0f1b", texto: "#fff4e0", destaque: "#d4a63c", precoBg: "#d4a63c", precoTxt: "#3b0a12", seloBg: "#d4a63c", seloTxt: "#3b0a12", padrao: "degrade", fonteNome: "'Bebas Neue', sans-serif", fontePreco: "'Bebas Neue', sans-serif", seloPadrao: tl("CORTE NOBRE") },
+  { id: "padaria", nome: tl("Padaria"), layout: "limpo", fundo: "#fff3dc", texto: "#5b3418", destaque: "#c0643a", precoBg: "#c0643a", precoTxt: "#ffffff", seloBg: "#5b3418", seloTxt: "#ffe9c2", padrao: "bolinhas", fonteNome: "'DM Serif Display', serif", fontePreco: "'DM Serif Display', serif", seloPadrao: tl("QUENTINHO") },
+  { id: "black", nome: tl("Black Friday"), layout: "destaque", fundo: "#0c0c0c", texto: "#ffffff", destaque: "#f4ff3a", precoBg: "#f4ff3a", precoTxt: "#0c0c0c", seloBg: "#ff2e63", seloTxt: "#ffffff", padrao: "raios", fonteNome: "'Anton', sans-serif", fontePreco: "'Anton', sans-serif", seloPadrao: tl("BLACK FRIDAY") },
+  { id: "limpeza", nome: tl("Limpeza e higiene"), layout: "empilhado", fundo: "#0a6cd6", texto: "#ffffff", destaque: "#ffffff", precoBg: "#ffffff", precoTxt: "#0a6cd6", seloBg: "#ffd500", seloTxt: "#0a3d7a", padrao: "bolinhas", fonteNome: "'Montserrat', sans-serif", fontePreco: "'Montserrat', sans-serif", seloPadrao: tl("LEVE MAIS") },
+  { id: "relampago", nome: tl("Relâmpago"), layout: "destaque", fundo: "#ff7a00", texto: "#ffffff", destaque: "#2b0a5e", precoBg: "#2b0a5e", precoTxt: "#ffe14d", seloBg: "#ffe14d", seloTxt: "#2b0a5e", padrao: "raios", fonteNome: "'Archivo Black', sans-serif", fontePreco: "'Anton', sans-serif", seloPadrao: tl("SÓ HOJE") },
+  { id: "clean", nome: tl("Clean moderno"), layout: "limpo", fundo: "#ffffff", texto: "#111111", destaque: "#e30613", precoBg: "#e30613", precoTxt: "#ffffff", seloBg: "#111111", seloTxt: "#ffffff", padrao: "liso", fonteNome: "'Montserrat', sans-serif", fontePreco: "'Montserrat', sans-serif", seloPadrao: tl("OFERTA") },
 ];
 const ESTILO_INICIAL = { ...MODELOS_CZ[0] };
-export const itemNovo = (o = {}) => ({ id: Math.random().toString(36).slice(2, 9), nome: "NOME DO PRODUTO", desc: "", de: "", por: "9,99", unid: "", selo: "", obs: "", copias: 1, fotoModo: "caber", fotoZoom: 1, fotoX: 0, fotoY: 0, ...o });
+export const itemNovo = (o = {}) => ({ id: Math.random().toString(36).slice(2, 9), nome: tl("NOME DO PRODUTO"), desc: "", de: "", por: "9,99", unid: "", selo: "", obs: "", copias: 1, fotoModo: "caber", fotoZoom: 1, fotoX: 0, fotoY: 0, ...o });
 
 export const cartazCfg = criarStore("cartaz-cfg", {
-  ...ESTILO_INICIAL, modelo: "vermelho", mercado: "SUPERMERCADO BOM PREÇO", mostrarLogo: true, mostrarSelo: true, borda: true,
-  formato: "a4", orient: "retrato", papel: "a4", margem: 5, espaco: 0, guias: true,
-  itens: [itemNovo({ nome: "ARROZ TIPO 1 5KG", desc: "Pacote com 5 kg", de: "29,90", por: "24,99", unid: "un", obs: "Oferta válida enquanto durarem os estoques." })],
+  ...ESTILO_INICIAL, modelo: "vermelho", mercado: tl("SUPERMERCADO BOM PREÇO"), mostrarLogo: true, mostrarSelo: true, borda: true,
+  formato: "a4", orient: "retrato", papel: PAPEL_CARTA, margem: 5, espaco: 0, guias: true,
+  itens: [itemNovo({ nome: tl("ARROZ TIPO 1 5KG"), desc: tl("Pacote com 5 kg"), de: "29,90", por: "24,99", unid: "un", obs: "Oferta válida enquanto durarem os estoques." })],
 });
 
 export function splitPreco(v) {

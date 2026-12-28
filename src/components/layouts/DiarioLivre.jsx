@@ -13,6 +13,7 @@ import Watermark from "../Watermark";
 import Background from "../Background";
 import EditableField from "../EditableField";
 import { useAgendaConfig } from "../../context/AgendaConfigContext";
+import { tl } from "../../i18n";
 
 const HORARIOS = gerarHorarios();
 const LINHAS_NOTAS = 5;
@@ -179,9 +180,7 @@ export default function DiarioLivre({
           <p
             className="text-[10px] uppercase tracking-widest font-bold mb-1.5"
             style={{ color: primaryColor }}
-          >
-            Notas do Dia
-          </p>
+          >{tl("Notas do Dia")}</p>
           <div className="border-t" style={{ borderColor: secondary }}>
             {Array.from({ length: LINHAS_NOTAS }).map((_, i) => (
               <div

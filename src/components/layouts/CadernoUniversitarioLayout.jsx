@@ -19,6 +19,7 @@ import Background from "../Background";
 import EditableField from "../EditableField";
 import { TEMAS } from "../../themes";
 import { useAgendaData } from "../../context/AgendaDataContext";
+import { tl } from "../../i18n";
 
 // Paleta cíclica usada nas divisórias e nos detalhes de cada matéria — dá um
 // ar colorido e organizado mesmo quando o tema escolhido é mais neutro.
@@ -110,16 +111,12 @@ export function CadernoSumarioPage({ numMaterias, logo, ...rest }) {
             <h2
               className={`text-lg font-bold uppercase tracking-widest ${tema.headingFont}`}
               style={{ color: primaryColor }}
-            >
-              Sumário
-            </h2>
-            <p className="text-[10px] uppercase tracking-wide text-gray-400 font-semibold">
-              Caderno Universitário
-            </p>
+            >{tl("Sumário")}</h2>
+            <p className="text-[10px] uppercase tracking-wide text-gray-400 font-semibold">{tl("Caderno Universitário")}</p>
           </div>
         </div>
         <div className="text-right text-[10px] text-gray-400 uppercase tracking-wide">
-          <span>Ano / Semestre </span>
+          <span>{tl("Ano / Semestre")}{" "}</span>
           <EditableField
             fieldKey="caderno-sumario-periodo"
             className="inline-block min-w-[25mm] border-b border-dashed border-gray-300 text-center text-xs text-gray-700 normal-case"
@@ -144,9 +141,7 @@ export function CadernoSumarioPage({ numMaterias, logo, ...rest }) {
               className="flex-1 text-sm font-medium"
               placeholder={``}
             />
-            <span className="text-[9px] uppercase tracking-wide text-gray-400 shrink-0">
-              pág.
-            </span>
+            <span className="text-[9px] uppercase tracking-wide text-gray-400 shrink-0">{tl("pág.")}</span>
             <EditableField
               fieldKey={`caderno-sumario-pagina-${i}`}
               className="w-12 text-xs text-center border-b border-dashed border-gray-300 shrink-0"
@@ -183,12 +178,8 @@ export function CadernoContatosPage({ logo, ...rest }) {
             <h2
               className={`text-lg font-bold uppercase tracking-widest ${tema.headingFont}`}
               style={{ color: primaryColor }}
-            >
-              Contatos Úteis
-            </h2>
-            <p className="text-[10px] uppercase tracking-wide text-gray-400 font-semibold">
-              Colegas de turma e professores
-            </p>
+            >{tl("Contatos Úteis")}</h2>
+            <p className="text-[10px] uppercase tracking-wide text-gray-400 font-semibold">{tl("Colegas de turma e professores")}</p>
           </div>
         </div>
       </div>
@@ -198,9 +189,9 @@ export function CadernoContatosPage({ logo, ...rest }) {
           className="grid grid-cols-[1fr_1fr_1.2fr] gap-2 pb-1.5 mb-1 border-b-2 text-[9px] font-bold uppercase tracking-widest text-gray-500"
           style={{ borderBottomColor: secondaryColor }}
         >
-          <span>Nome</span>
-          <span>Disciplina / Turma</span>
-          <span>Contato</span>
+          <span>{tl("Nome")}</span>
+          <span>{tl("Disciplina / Turma")}</span>
+          <span>{tl("Contato")}</span>
         </div>
         {Array.from({ length: LINHAS_CONTATOS }).map((_, i) => (
           <div
@@ -249,16 +240,12 @@ export function CadernoBimestrePage({ numero, numMaterias, logo, ...rest }) {
             <h2
               className={`text-lg font-bold uppercase tracking-widest ${tema.headingFont}`}
               style={{ color: cor }}
-            >
-              {numero}º Bimestre
-            </h2>
-            <p className="text-[10px] uppercase tracking-wide text-gray-400 font-semibold">
-              Boletim e metas do período
-            </p>
+            >{tl("{0}º Bimestre", { 0: numero })}</h2>
+            <p className="text-[10px] uppercase tracking-wide text-gray-400 font-semibold">{tl("Boletim e metas do período")}</p>
           </div>
         </div>
         <div className="text-right text-[10px] text-gray-400 uppercase tracking-wide">
-          <span>Frequência </span>
+          <span>{tl("Frequência")}{" "}</span>
           <EditableField
             fieldKey={`caderno-bimestre-${numero}-frequencia`}
             className="inline-block w-10 border-b border-dashed border-gray-300 text-center text-xs text-gray-700 normal-case"
@@ -275,9 +262,7 @@ export function CadernoBimestrePage({ numero, numMaterias, logo, ...rest }) {
           <h3
             className="text-[10px] font-bold uppercase tracking-widest mb-2 border-b pb-1.5 shrink-0"
             style={{ color: cor, borderColor: secondaryColor }}
-          >
-            Notas por disciplina
-          </h3>
+          >{tl("Notas por disciplina")}</h3>
           <div className="flex-1 overflow-hidden">
             {Array.from({ length: numMaterias }).map((_, i) => (
               <div
@@ -307,9 +292,7 @@ export function CadernoBimestrePage({ numero, numMaterias, logo, ...rest }) {
             <h3
               className="text-[10px] font-bold uppercase tracking-widest mb-2 border-b pb-1.5"
               style={{ color: cor, borderColor: secondaryColor }}
-            >
-              Metas do bimestre
-            </h3>
+            >{tl("Metas do bimestre")}</h3>
             {Array.from({ length: 5 }).map((_, i) => (
               <div key={i} className="flex items-center gap-2 mb-2.5">
                 <div
@@ -331,9 +314,7 @@ export function CadernoBimestrePage({ numero, numMaterias, logo, ...rest }) {
             <h3
               className="text-[10px] font-bold uppercase tracking-widest mb-2 border-b pb-1.5"
               style={{ color: cor, borderColor: secondaryColor }}
-            >
-              Datas importantes
-            </h3>
+            >{tl("Datas importantes")}</h3>
             {Array.from({ length: 4 }).map((_, i) => (
               <div
                 key={i}
@@ -423,18 +404,14 @@ export function CadernoDivisoriaPage({
           {index != null && (
             <div className="flex gap-8 mt-3 text-xs text-gray-500">
               <div className="flex flex-col items-center gap-1">
-                <span className="uppercase tracking-widest text-[9px] text-gray-400">
-                  Professor(a)
-                </span>
+                <span className="uppercase tracking-widest text-[9px] text-gray-400">{tl("Professor(a)")}</span>
                 <EditableField
                   fieldKey={`${fieldKey}-professor`}
                   className="min-w-[45mm] text-center border-b border-dashed border-gray-300 text-sm"
                 />
               </div>
               <div className="flex flex-col items-center gap-1">
-                <span className="uppercase tracking-widest text-[9px] text-gray-400">
-                  Ano / Semestre
-                </span>
+                <span className="uppercase tracking-widest text-[9px] text-gray-400">{tl("Ano / Semestre")}</span>
                 <EditableField
                   fieldKey={`${fieldKey}-periodo`}
                   className="min-w-[35mm] text-center border-b border-dashed border-gray-300 text-sm"
@@ -467,7 +444,7 @@ export function CadernoPautadaPage({
   const cor = PALETA_DIVISORIAS[materiaIndex % PALETA_DIVISORIAS.length];
   const nomeMateria =
     getField(nomeMateriaFieldKey(materiaIndex)) ||
-    `Disciplina ${String(materiaIndex + 1).padStart(2, "0")}`;
+    tl("Disciplina {0}", { 0: String(materiaIndex + 1).padStart(2, "0") });
 
   return (
     <PageShell {...rest}>
@@ -485,9 +462,7 @@ export function CadernoPautadaPage({
           </span>
         </div>
         <div className="flex items-center gap-4 text-[10px] text-gray-400 shrink-0">
-          <span className="flex items-center gap-1">
-            Data
-            <EditableField
+          <span className="flex items-center gap-1">{tl("Data")}<EditableField
               fieldKey={`caderno-materia-${materiaIndex}-pautada-${pageIndex}-data`}
               className="inline-block w-14 border-b border-dashed border-gray-300 text-gray-700"
             />
@@ -539,9 +514,7 @@ export function CadernoQuadriculadaPage({ pageIndex, totalPaginas, ...rest }) {
         className="flex items-center justify-between border-b pb-2 mb-3 shrink-0"
         style={{ borderColor: secondaryColor }}
       >
-        <span className="text-xs font-bold uppercase tracking-widest text-gray-700">
-          Folha Quadriculada
-        </span>
+        <span className="text-xs font-bold uppercase tracking-widest text-gray-700">{tl("Folha Quadriculada")}</span>
         <span className="text-[10px] text-gray-400">
           {pageIndex + 1}/{totalPaginas}
         </span>

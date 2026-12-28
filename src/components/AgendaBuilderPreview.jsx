@@ -20,6 +20,7 @@ import { preloadTemplates, getCachedTemplate } from "../templates";
 import { useAgendaConfig } from "../context/AgendaConfigContext";
 import PlannerMensalLayout from "./layouts/PlannerMensalLayout";
 import { usePdfReadySignal } from "../hooks/usePdfReadySignal";
+import { tl } from "../i18n";
 
 // Templates que geram os dias do ANO INTEIRO (miolo diário completo).
 // Quando um destes estiver na Montagem junto com o "Planner Mensal", os dois
@@ -145,11 +146,7 @@ const AgendaBuilderPreview = React.memo(function AgendaBuilderPreview({
   if (validModules.length === 0) {
     return (
       <div className="max-w-[210mm] w-full mx-auto p-16 text-center text-[#8a8272] border-2 border-dashed border-[#D8CBA8] rounded-xl bg-[#FBF8F1]">
-        <p className="text-sm">
-          Nenhum módulo adicionado ainda.
-          <br />
-          Use o painel acima para montar sua agenda completa.
-        </p>
+        <p className="text-sm">{tl("Nenhum módulo adicionado ainda.")}<br />{tl("Use o painel acima para montar sua agenda completa.")}</p>
       </div>
     );
   }
@@ -157,14 +154,12 @@ const AgendaBuilderPreview = React.memo(function AgendaBuilderPreview({
   if (loadError) {
     return (
       <div className="max-w-[210mm] w-full mx-auto p-16 text-center text-[#8a8272] print:hidden flex flex-col items-center gap-2">
-        <p className="text-sm">Não foi possível carregar um ou mais módulos.</p>
+        <p className="text-sm">{tl("Não foi possível carregar um ou mais módulos.")}</p>
         <button
           type="button"
           onClick={() => setRetryCount((n) => n + 1)}
           className="text-xs text-[#8B6A1F] font-semibold underline underline-offset-2 hover:text-[#6B4F10]"
-        >
-          Tentar novamente
-        </button>
+        >{tl("Tentar novamente")}</button>
       </div>
     );
   }
@@ -172,7 +167,7 @@ const AgendaBuilderPreview = React.memo(function AgendaBuilderPreview({
   if (!allLoaded) {
     return (
       <div className="max-w-[210mm] w-full mx-auto p-16 text-center text-[#8a8272] print:hidden">
-        <p className="text-sm">Carregando módulos da agenda...</p>
+        <p className="text-sm">{tl("Carregando módulos da agenda...")}</p>
       </div>
     );
   }

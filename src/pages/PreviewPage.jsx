@@ -10,6 +10,7 @@ import { stickersDados, stickersUi } from "../lib/stickers";
 import { baixarPdfLeveMiolo, comAviso, esperarPaginas } from "../lib/pdfDaTela";
 import AgendaPreview from "../components/AgendaPreview";
 import AgendaBuilderPreview from "../components/AgendaBuilderPreview";
+import { tl } from "../i18n";
 
 // No celular a folha A4 (794px) é reduzida para caber na largura da tela.
 function CabeNaTela({ children, ativo }) {
@@ -72,17 +73,11 @@ export default function PreviewPage() {
             <h1
               className="text-2xl sm:text-3xl font-semibold text-[#24344D] tracking-tight"
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
-            >
-              Sua agenda está pronta
-            </h1>
-            <p className="text-sm text-[#6B6458] mt-1">
-              Confira o resultado abaixo. Se quiser ajustar algo, volte às
-              etapas anteriores — nada se perde.
-            </p>
+            >{tl("Sua agenda está pronta")}</h1>
+            <p className="text-sm text-[#6B6458] mt-1">{tl("Confira o resultado abaixo. Se quiser ajustar algo, volte às etapas anteriores — nada se perde.")}</p>
             {customName && (
               <p className="text-xs text-[#2F6B45] mt-1 flex items-center gap-1">
-                <span>✓</span>
-                Rodapé personalizado: <strong>{customName}</strong>
+                <span>✓</span>{tl("Rodapé personalizado:")}{" "}<strong>{customName}</strong>
               </p>
             )}
           </div>
@@ -92,9 +87,7 @@ export default function PreviewPage() {
               onClick={() => navigate("/config")}
               className="text-[#6B6458] hover:text-[#24344D] font-medium text-sm py-2.5 px-4 rounded-xl flex items-center gap-2 transition-all hover:bg-[#EFE4C8]"
             >
-              <MdArrowBack className="w-4 h-4" />
-              Configurações
-            </button>
+              <MdArrowBack className="w-4 h-4" />{tl("Configurações")}</button>
 
             <button
               onClick={baixarLeve}
@@ -109,9 +102,7 @@ export default function PreviewPage() {
               onClick={handlePrint}
               className="bg-[#8B2E3F] hover:bg-[#7A2837] text-[#FBF8F1] text-sm font-semibold py-2.5 px-5 rounded-xl flex items-center gap-2 transition-all shadow-[0_2px_0_0_#5E1F2B] hover:shadow-[0_1px_0_0_#5E1F2B] hover:translate-y-px active:translate-y-0.5 active:shadow-none"
             >
-              <MdPrint className="w-4 h-4" />
-              Baixar PDF (imprimir → salvar como PDF)
-            </button>
+              <MdPrint className="w-4 h-4" />{tl("Baixar PDF (imprimir → salvar como PDF)")}</button>
           </div>
         </div>
       </div>
@@ -119,7 +110,7 @@ export default function PreviewPage() {
       <div className="max-w-6xl mx-auto w-full px-5 sm:px-6 flex flex-col gap-3 print:hidden">
         <PainelStickers />
         <div className="flex flex-col gap-1 max-w-2xl">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[#8B6A1F]">Papel e lados da folha</span>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#8B6A1F]">{tl("Papel e lados da folha")}</span>
           <LadosImpressao />
         </div>
         {((builderMode && modules.some((m) => m.templateKey === "partituras")) || (!builderMode && template === "partituras")) && <PartiturasOpcoes />}

@@ -24,43 +24,45 @@ import "../styles/print.css";
 import "../styles/temas.css";
 import "../styles/layout.css";
 import SeletorTema from "../components/SeletorTema";
+import SeletorIdioma from "../components/SeletorIdioma";
 import SeoRota from "../components/SeoRota";
 import { registrarRecente } from "../lib/recentes";
+import { tl } from "../i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const NAV_ITEMS = [
-  { to: "/", label: "Início", icon: MdHome },
-  { to: "/templates", label: "Modelos", icon: MdGridView },
-  { to: "/config", label: "Configurações", icon: MdTune },
-  { to: "/preview", label: "Visualização", icon: MdVisibility },
-  { to: "/talonario", label: "Talonário", icon: MdReceiptLong },
-  { to: "/imprimir-pdf", label: "Imprimir PDF", icon: MdPictureAsPdf },
-  { to: "/numerar-pdf", label: "Numerar PDF", icon: MdPin },
-  { to: "/cartao-de-visita", label: "Cartão de visita", icon: MdBadge },
-  { to: "/bottons", label: "Bottons", icon: MdRadioButtonChecked },
-  { to: "/calendarios", label: "Calendários", icon: MdCalendarMonth },
-  { to: "/mockup-catalogo", label: "Mockup catálogo", icon: MdAutoStories },
-  { to: "/qr-code", label: "QR Code", icon: MdQrCode2 },
-  { to: "/cartazes", label: "Cartazes", icon: MdLocalOffer },
-  { to: "/encarte", label: "Encarte", icon: MdViewModule },
-  { to: "/adesivos", label: "Adesivos", icon: MdSell },
-  { to: "/passatempos", label: "Passatempos", icon: MdExtension },
-  { to: "/etiquetas", label: "Etiquetas escolares", icon: MdLabel },
-  { to: "/capas", label: "Capas", icon: MdMenuBook },
-  { to: "/embalagens", label: "Embalagens", icon: MdInventory2 },
-  { to: "/sobre", label: "Sobre", icon: MdFavorite },
-  { to: "/projetos", label: "Meus projetos", icon: MdFolderOpen },
+  { to: "/", label: tl("Início"), icon: MdHome },
+  { to: "/templates", label: tl("Modelos"), icon: MdGridView },
+  { to: "/config", label: tl("Configurações"), icon: MdTune },
+  { to: "/preview", label: tl("Visualização"), icon: MdVisibility },
+  { to: "/talonario", label: tl("Talonário"), icon: MdReceiptLong },
+  { to: "/imprimir-pdf", label: tl("Imprimir PDF"), icon: MdPictureAsPdf },
+  { to: "/numerar-pdf", label: tl("Numerar PDF"), icon: MdPin },
+  { to: "/cartao-de-visita", label: tl("Cartão de visita"), icon: MdBadge },
+  { to: "/bottons", label: tl("Bottons"), icon: MdRadioButtonChecked },
+  { to: "/calendarios", label: tl("Calendários"), icon: MdCalendarMonth },
+  { to: "/mockup-catalogo", label: tl("Mockup catálogo"), icon: MdAutoStories },
+  { to: "/qr-code", label: tl("QR Code"), icon: MdQrCode2 },
+  { to: "/cartazes", label: tl("Cartazes"), icon: MdLocalOffer },
+  { to: "/encarte", label: tl("Encarte"), icon: MdViewModule },
+  { to: "/adesivos", label: tl("Adesivos"), icon: MdSell },
+  { to: "/passatempos", label: tl("Passatempos"), icon: MdExtension },
+  { to: "/etiquetas", label: tl("Etiquetas escolares"), icon: MdLabel },
+  { to: "/capas", label: tl("Capas"), icon: MdMenuBook },
+  { to: "/embalagens", label: tl("Embalagens"), icon: MdInventory2 },
+  { to: "/sobre", label: tl("Sobre"), icon: MdFavorite },
+  { to: "/projetos", label: tl("Meus projetos"), icon: MdFolderOpen },
 ];
 
 // Menu agrupado por assunto: cada grupo abre uma lista com as ferramentas dele.
 const GRUPOS = [
-  { id: "inicio", nome: "Início", icon: MdHome, itens: ["/", "/projetos"] },
-  { id: "agenda", nome: "Agenda", icon: MdAutoStories, itens: ["/templates", "/config", "/preview", "/calendarios", "/mockup-catalogo"] },
-  { id: "papelaria", nome: "Papelaria", icon: MdMenuBook, itens: ["/capas", "/cartao-de-visita", "/qr-code", "/bottons", "/adesivos", "/etiquetas", "/passatempos", "/embalagens"] },
-  { id: "comercio", nome: "Comércio", icon: MdLocalOffer, itens: ["/talonario", "/cartazes", "/encarte"] },
-  { id: "imprimir", nome: "Imprimir PDF", curto: "Imprimir", icon: MdPictureAsPdf, itens: ["/imprimir-pdf", "/numerar-pdf"] },
-  { id: "sobre", nome: "Sobre", icon: MdFavorite, itens: ["/sobre"] },
+  { id: "inicio", nome: tl("Início"), icon: MdHome, itens: ["/", "/projetos"] },
+  { id: "agenda", nome: tl("Agenda"), icon: MdAutoStories, itens: ["/templates", "/config", "/preview", "/calendarios", "/mockup-catalogo"] },
+  { id: "papelaria", nome: tl("Papelaria"), icon: MdMenuBook, itens: ["/capas", "/cartao-de-visita", "/qr-code", "/bottons", "/adesivos", "/etiquetas", "/passatempos", "/embalagens"] },
+  { id: "comercio", nome: tl("Comércio"), icon: MdLocalOffer, itens: ["/talonario", "/cartazes", "/encarte"] },
+  { id: "imprimir", nome: tl("Imprimir PDF"), curto: tl("Imprimir"), icon: MdPictureAsPdf, itens: ["/imprimir-pdf", "/numerar-pdf"] },
+  { id: "sobre", nome: tl("Sobre"), icon: MdFavorite, itens: ["/sobre"] },
 ];
 const ITEM = Object.fromEntries(NAV_ITEMS.map((n) => [n.to, n]));
 
@@ -80,7 +82,7 @@ function MenuGrupos() {
   const on = "bg-[#24344D] text-[#F6F1E7] shadow-sm";
   const off = "text-[#6B6458] hover:bg-[#EFE4C8] hover:text-[#24344D]";
   return (
-    <nav ref={raiz} aria-label="Navegação principal" className="order-last xl:order-none w-full max-w-3xl xl:max-w-[820px] xl:flex-1 xl:w-auto mx-auto xl:mx-0 flex items-center gap-1 bg-[#F1EADB] border border-[#D8CBA8] rounded-xl p-1 shadow-inner relative">
+    <nav ref={raiz} aria-label={tl("Navegação principal")} className="order-last xl:order-none w-full max-w-3xl xl:max-w-[820px] xl:flex-1 xl:w-auto mx-auto xl:mx-0 flex items-center gap-1 bg-[#F1EADB] border border-[#D8CBA8] rounded-xl p-1 shadow-inner relative">
       {GRUPOS.map((g) => {
         const Icon = g.icon;
         const ativoGrupo = g.itens.includes(location.pathname);
@@ -203,7 +205,7 @@ export default function AppLayout() {
         <div aria-hidden="true" className="h-[3px] w-full bg-gradient-to-r from-[var(--acento)] via-[var(--ouro)] to-[var(--destaque)] opacity-90" />
         <div className="max-w-7xl 2xl:max-w-[2100px] mx-auto px-4 sm:px-6 py-2 md:py-3 flex flex-wrap xl:flex-nowrap items-center justify-center gap-x-6 gap-y-2">
           {/* Marca */}
-          <Link to="/" aria-label="Ir para o início" className="flex items-center justify-center gap-3 shrink-0">
+          <Link to="/" aria-label={tl("Ir para o início")} className="flex items-center justify-center gap-3 shrink-0">
             <div className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-[#24344D] shadow-[2px_2px_0_0_var(--ouro)]">
               <span
                 className="text-[#F6F1E7] text-base leading-none"
@@ -216,18 +218,15 @@ export default function AppLayout() {
               <p
                 className="text-xl font-semibold tracking-tight text-[#24344D]"
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              >
-                Miolos de Agenda
-              </p>
-              <span className="text-[9px] uppercase tracking-[0.15em] bg-[#EFE4C8] text-[#8B6A1F] px-2 py-0.5 font-semibold rounded-full border border-[#DEC98B]">
-                Beta
-              </span>
+              >{tl("Miolos de Agenda")}</p>
+              <span className="text-[9px] uppercase tracking-[0.15em] bg-[#EFE4C8] text-[#8B6A1F] px-2 py-0.5 font-semibold rounded-full border border-[#DEC98B]">{tl("Beta")}</span>
             </div>
           </Link>
 
           {/* Navegação entre páginas (agrupada) */}
           <MenuGrupos />
 
+          <SeletorIdioma />
           <SeletorTema />
 
           {/* Ação principal — o Talonário tem seu próprio botão de impressão
@@ -239,7 +238,7 @@ export default function AppLayout() {
               className="relative shrink-0 bg-[#8B2E3F] hover:bg-[#7A2837] text-[#FBF8F1] text-xs font-semibold py-2.5 px-4 sm:px-5 rounded-lg flex items-center gap-2 transition-all shadow-[0_2px_0_0_var(--dsombra)] hover:shadow-[0_1px_0_0_var(--dsombra)] hover:translate-y-px active:translate-y-0.5 active:shadow-none"
             >
               <MdPrint className="w-4 h-4" />
-              <span className="hidden sm:inline">Gerar Impressão / PDF</span>
+              <span className="hidden sm:inline">{tl("Gerar Impressão / PDF")}</span>
             </button>
           )}
         </div>

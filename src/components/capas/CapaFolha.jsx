@@ -1,6 +1,7 @@
 // Uma face da folha A4 da capa: arte recortada no octógono + molde (linhas/marcas).
 import { StickerLayer } from "../StickersEditor";
 import { aplicar, capasImgs, CAMINHO_FORMA, COR_MOLDE, geom, poligono, PT, tamanhoCaber } from "../../lib/capas";
+import { tl } from "../../i18n";
 
 const rgba = (hex, op) => { const h = /^#[0-9a-f]{6}$/i.test(hex) ? hex.slice(1) : "ffffff"; const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); return `rgba(${r},${g},${b},${op})`; };
 
@@ -33,7 +34,7 @@ export default function CapaFolha({ c, dados, lado = "frente", interativo = fals
   const pv = lado === "verso" && c.fundoVProprio ? "fundoV" : "fundo"; // verso pode ter fundo próprio
   const fCor = pv === "fundoV" ? c.fundoVCor : c.fundo;
   const fundoImg = c[`${pv}Img`] && capasImgs[pv];
-  const fModo = c[`${pv}Modo`], fX = c[`${pv}X`] ?? 50, fY = c[`${pv}Y`] ?? 50, fZoom = c[`${pv}Zoom`] ?? 100, fOpac = c[`${pv}Opac`] ?? 100;
+  const fModo = c[tl("{0}Modo", { 0: pv })], fX = c[`${pv}X`] ?? 50, fY = c[`${pv}Y`] ?? 50, fZoom = c[tl("{0}Zoom", { 0: pv })] ?? 100, fOpac = c[`${pv}Opac`] ?? 100;
   const cobrir = !!c.cobrirFolha;
   const A = cobrir ? { x: 0, y: 0, w: g.F.w, h: g.F.h } : { x: g.ox, y: g.oy, w: g.W, h: g.H };
 
@@ -76,7 +77,7 @@ export default function CapaFolha({ c, dados, lado = "frente", interativo = fals
             const marca = interativo && sel === i ? { outline: "0.5mm dashed #2f6fd0", outlineOffset: "1mm" } : {};
             if (it.tipo === "imagem") {
               const src = capasImgs[it.id];
-              if (!src) return interativo ? <div key={it.id} onPointerDown={(e) => iniciar(e, i)} style={{ ...base, ...marca, width: `${it.w}mm`, height: `${it.w * 0.6}mm`, border: "0.4mm dashed #999", display: "grid", placeItems: "center", fontSize: "4mm", color: "#999", background: "#ffffffaa" }}>imagem</div> : null;
+              if (!src) return interativo ? <div key={it.id} onPointerDown={(e) => iniciar(e, i)} style={{ ...base, ...marca, width: `${it.w}mm`, height: `${it.w * 0.6}mm`, border: "0.4mm dashed #999", display: "grid", placeItems: "center", fontSize: "4mm", color: "#999", background: "#ffffffaa" }}>{tl("imagem")}</div> : null;
               return <img key={it.id} src={src} alt="" draggable={false} onPointerDown={(e) => iniciar(e, i)} style={{ ...base, ...marca, width: `${it.w}mm`, height: "auto", maxHeight: `${A.h}mm`, objectFit: "contain", opacity: (it.opac ?? 100) / 100 }} />;
             }
             const txt = aplicar(it.texto, dados);

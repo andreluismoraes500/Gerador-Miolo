@@ -3,104 +3,105 @@
 import { criarStore } from "./storeSimples";
 import { PAPEIS } from "./cartaoVisita";
 import { FONTES_TODAS } from "./fontes";
+import { PAPEL_CARTA, tl } from "../i18n";
 
 export const FONTES_ET = FONTES_TODAS.map(([v, n, peso]) => [v, n, peso]);
 export const pesoFonteEt = (f) => (FONTES_ET.find((x) => x[0] === f) || [0, 0, 700])[2];
 
 export const LAYOUTS_ET = {
-  caixa: "Caixa com faixa (matéria no topo)",
-  lateral: "Bloco lateral com ícone",
-  centro: "Centralizada com moldura",
-  topo: "Faixa grande com o nome",
-  campos: "Campos: Nome / Matéria / Série",
-  exlibris: "Este livro pertence a…",
-  marcador: "Marcador vertical",
-  mini: "Mini (lápis, canetas)",
-  selo: "Selo redondo",
+  caixa: tl("Caixa com faixa (matéria no topo)"),
+  lateral: tl("Bloco lateral com ícone"),
+  centro: tl("Centralizada com moldura"),
+  topo: tl("Faixa grande com o nome"),
+  campos: tl("Campos: Nome / Matéria / Série"),
+  exlibris: tl("Este livro pertence a…"),
+  marcador: tl("Marcador vertical"),
+  mini: tl("Mini (lápis, canetas)"),
+  selo: tl("Selo redondo"),
 };
 
-export const FORMAS_ET = { ret: "Retângulo", arred: "Cantos arredondados", pilula: "Pílula", redonda: "Redonda / oval" };
+export const FORMAS_ET = { ret: tl("Retângulo"), arred: tl("Cantos arredondados"), pilula: tl("Pílula"), redonda: "Redonda / oval" };
 
 export const PADROES_ET = {
-  liso: "Liso", bolinhas: "Bolinhas", listras: "Listras", xadrez: "Xadrez", quadriculado: "Quadriculado",
-  diagonal: "Diagonais", raios: "Raios de sol", arcoiris: "Faixas coloridas",
+  liso: tl("Liso"), bolinhas: tl("Bolinhas"), listras: tl("Listras"), xadrez: tl("Xadrez"), quadriculado: tl("Quadriculado"),
+  diagonal: tl("Diagonais"), raios: tl("Raios de sol"), arcoiris: tl("Faixas coloridas"),
 };
 
 // paleta: c1 (principal), c2 (apoio), fundo, texto
 export const PALETAS_ET = [
-  { id: "oceano", nome: "Oceano", c1: "#1f5fbf", c2: "#f6b73c", fundo: "#ffffff", texto: "#14284b" },
-  { id: "ceu", nome: "Céu", c1: "#2aa7df", c2: "#ffd166", fundo: "#eaf7ff", texto: "#10405c" },
-  { id: "menta", nome: "Menta", c1: "#1f9d82", c2: "#ff9fb2", fundo: "#effaf6", texto: "#0f4a3d" },
-  { id: "rosa", nome: "Rosa algodão", c1: "#e35d8f", c2: "#ffd0e0", fundo: "#fff3f8", texto: "#6a1f3d" },
-  { id: "uva", nome: "Uva", c1: "#7b4fc4", c2: "#f3c4ff", fundo: "#f7f2ff", texto: "#34195e" },
-  { id: "coral", nome: "Coral", c1: "#f06a4d", c2: "#ffd36b", fundo: "#fff5ee", texto: "#6b2414" },
-  { id: "limao", nome: "Limão", c1: "#e6a800", c2: "#3aa655", fundo: "#fffbe6", texto: "#4a3a00" },
-  { id: "floresta", nome: "Floresta", c1: "#2f7d4f", c2: "#f2c14e", fundo: "#f1f8ee", texto: "#173d27" },
-  { id: "terra", nome: "Terra", c1: "#a8642f", c2: "#f0cf9a", fundo: "#fcf5ea", texto: "#4a2810" },
-  { id: "grafite", nome: "Grafite", c1: "#37424f", c2: "#c9a24b", fundo: "#ffffff", texto: "#1b222b" },
-  { id: "arcoiris", nome: "Arco-íris", c1: "#7b4fc4", c2: "#f9a825", fundo: "#ffffff", texto: "#2b2350" },
-  { id: "sorvete", nome: "Sorvete", c1: "#ff7aa8", c2: "#7fd8e8", fundo: "#fffaf0", texto: "#5a2a44" },
+  { id: "oceano", nome: tl("Oceano"), c1: "#1f5fbf", c2: "#f6b73c", fundo: "#ffffff", texto: "#14284b" },
+  { id: "ceu", nome: tl("Céu"), c1: "#2aa7df", c2: "#ffd166", fundo: "#eaf7ff", texto: "#10405c" },
+  { id: "menta", nome: tl("Menta"), c1: "#1f9d82", c2: "#ff9fb2", fundo: "#effaf6", texto: "#0f4a3d" },
+  { id: "rosa", nome: tl("Rosa algodão"), c1: "#e35d8f", c2: "#ffd0e0", fundo: "#fff3f8", texto: "#6a1f3d" },
+  { id: "uva", nome: tl("Uva"), c1: "#7b4fc4", c2: "#f3c4ff", fundo: "#f7f2ff", texto: "#34195e" },
+  { id: "coral", nome: tl("Coral"), c1: "#f06a4d", c2: "#ffd36b", fundo: "#fff5ee", texto: "#6b2414" },
+  { id: "limao", nome: tl("Limão"), c1: "#e6a800", c2: "#3aa655", fundo: "#fffbe6", texto: "#4a3a00" },
+  { id: "floresta", nome: tl("Floresta"), c1: "#2f7d4f", c2: "#f2c14e", fundo: "#f1f8ee", texto: "#173d27" },
+  { id: "terra", nome: tl("Terra"), c1: "#a8642f", c2: "#f0cf9a", fundo: "#fcf5ea", texto: "#4a2810" },
+  { id: "grafite", nome: tl("Grafite"), c1: "#37424f", c2: "#c9a24b", fundo: "#ffffff", texto: "#1b222b" },
+  { id: "arcoiris", nome: tl("Arco-íris"), c1: "#7b4fc4", c2: "#f9a825", fundo: "#ffffff", texto: "#2b2350" },
+  { id: "sorvete", nome: tl("Sorvete"), c1: "#ff7aa8", c2: "#7fd8e8", fundo: "#fffaf0", texto: "#5a2a44" },
 ];
 export const paleta = (id) => PALETAS_ET.find((p) => p.id === id) || PALETAS_ET[0];
 
 export const EMOJIS_ET = ["", "✏️", "📚", "🎒", "⭐", "🚀", "🦄", "🌈", "🌸", "🦋", "⚽", "🎨", "🎵", "🔬", "🌎", "🔢", "📖", "🦖", "🐥", "🐱", "🐶", "🦊", "🐼", "🍎", "🌞", "🌙", "🚗", "👑", "💡", "🏆"];
 
 export const TAMANHOS_ET = [
-  ["Mini 40 × 10 mm (lápis)", 40, 10], ["Lápis 50 × 12 mm", 50, 12], ["Pequena 50 × 20 mm", 50, 20], ["Pequena 60 × 30 mm", 60, 30],
-  ["Média 70 × 40 mm", 70, 40], ["Caderno 85 × 50 mm", 85, 50], ["Grande 90 × 55 mm", 90, 55], ["Capa 100 × 40 mm", 100, 40],
-  ["Crachá 90 × 60 mm", 90, 60], ["Redonda 35 mm", 35, 35], ["Redonda 40 mm", 40, 40], ["Redonda 50 mm", 50, 50],
+  [tl("Mini 40 × 10 mm (lápis)"), 40, 10], [tl("Lápis 50 × 12 mm"), 50, 12], ["Pequena 50 × 20 mm", 50, 20], ["Pequena 60 × 30 mm", 60, 30],
+  [tl("Média 70 × 40 mm"), 70, 40], ["Caderno 85 × 50 mm", 85, 50], ["Grande 90 × 55 mm", 90, 55], ["Capa 100 × 40 mm", 100, 40],
+  [tl("Crachá 90 × 60 mm"), 90, 60], ["Redonda 35 mm", 35, 35], ["Redonda 40 mm", 40, 40], ["Redonda 50 mm", 50, 50],
   ["Oval 50 × 35 mm", 50, 35], ["Marcador 40 × 100 mm", 40, 100], ["Marcador 35 × 90 mm", 35, 90],
 ];
 
 const M = (id, nome, grupo, layout, pal, padrao, forma, w, h, fonte, emoji, extra = {}) => ({ id, nome, grupo, layout, pal, padrao, forma, w, h, fonte, emoji, ...extra });
 const F = (n) => FONTES_ET.find((f) => f[1] === n)?.[0] || FONTES_ET[0][0];
 
-export const GRUPOS_MODELOS = ["Caderno e livro", "Lápis e pequenas", "Redondas", "Marcador e crachá", "Por matéria"];
+export const GRUPOS_MODELOS = [tl("Caderno e livro"), tl("Lápis e pequenas"), tl("Redondas"), tl("Marcador e crachá"), tl("Por matéria")];
 
 export const MODELOS_ET = [
-  M("classica", "Clássica azul", "Caderno e livro", "caixa", "oceano", "liso", "arred", 70, 40, F("Montserrat"), "✏️", { materia: "Matemática" }),
-  M("bolinhas-rosa", "Bolinhas rosa", "Caderno e livro", "caixa", "rosa", "bolinhas", "arred", 70, 40, F("Fredoka"), "🌸", { materia: "Português" }),
-  M("foguete", "Foguete", "Caderno e livro", "lateral", "ceu", "liso", "arred", 70, 40, F("Baloo 2"), "🚀"),
-  M("unicornio", "Unicórnio", "Caderno e livro", "lateral", "uva", "bolinhas", "arred", 70, 40, F("Pacifico"), "🦄"),
-  M("floral", "Floral", "Caderno e livro", "centro", "menta", "liso", "arred", 70, 40, F("Dancing Script"), "🌸"),
-  M("topo-coral", "Faixa coral", "Caderno e livro", "topo", "coral", "listras", "arred", 70, 40, F("Lilita One"), "⭐"),
-  M("futebol", "Futebol", "Caderno e livro", "topo", "floresta", "listras", "ret", 70, 40, F("Bangers"), "⚽"),
-  M("campos", "Campos escola", "Caderno e livro", "campos", "oceano", "quadriculado", "arred", 85, 50, F("Patrick Hand"), "📚"),
-  M("campos-infantil", "Campos infantil", "Caderno e livro", "campos", "limao", "bolinhas", "arred", 85, 50, F("Gochi Hand"), "🐥"),
-  M("exlibris", "Ex-libris clássico", "Caderno e livro", "exlibris", "grafite", "liso", "ret", 90, 55, F("Dancing Script"), "📚"),
-  M("exlibris-magico", "Ex-libris encantado", "Caderno e livro", "exlibris", "uva", "xadrez", "arred", 90, 55, F("Pacifico"), "🦋"),
-  M("quadriculado", "Caderno quadriculado", "Caderno e livro", "centro", "ceu", "quadriculado", "ret", 70, 40, F("Kalam"), "✏️"),
-  M("lancheira", "Lancheira", "Caderno e livro", "caixa", "menta", "bolinhas", "arred", 60, 30, F("Quicksand"), "🍎"),
-  M("capa-grafite", "Pasta / gaveta", "Caderno e livro", "lateral", "grafite", "diagonal", "ret", 100, 40, F("Poppins"), "🎒"),
+  M("classica", tl("Clássica azul"), tl("Caderno e livro"), "caixa", "oceano", "liso", "arred", 70, 40, F("Montserrat"), "✏️", { materia: tl("Matemática") }),
+  M("bolinhas-rosa", tl("Bolinhas rosa"), tl("Caderno e livro"), "caixa", "rosa", "bolinhas", "arred", 70, 40, F(tl("Fredoka")), "🌸", { materia: tl("Português") }),
+  M("foguete", tl("Foguete"), tl("Caderno e livro"), "lateral", "ceu", "liso", "arred", 70, 40, F("Baloo 2"), "🚀"),
+  M("unicornio", tl("Unicórnio"), tl("Caderno e livro"), "lateral", "uva", "bolinhas", "arred", 70, 40, F(tl("Pacifico")), "🦄"),
+  M("floral", tl("Floral"), tl("Caderno e livro"), "centro", "menta", "liso", "arred", 70, 40, F(tl("Dancing Script")), "🌸"),
+  M("topo-coral", tl("Faixa coral"), tl("Caderno e livro"), "topo", "coral", "listras", "arred", 70, 40, F(tl("Lilita One")), "⭐"),
+  M("futebol", tl("Futebol"), tl("Caderno e livro"), "topo", "floresta", "listras", "ret", 70, 40, F(tl("Bangers")), "⚽"),
+  M("campos", tl("Campos escola"), tl("Caderno e livro"), "campos", "oceano", "quadriculado", "arred", 85, 50, F(tl("Patrick Hand")), "📚"),
+  M("campos-infantil", tl("Campos infantil"), tl("Caderno e livro"), "campos", "limao", "bolinhas", "arred", 85, 50, F(tl("Gochi Hand")), "🐥"),
+  M("exlibris", tl("Ex-libris clássico"), tl("Caderno e livro"), "exlibris", "grafite", "liso", "ret", 90, 55, F(tl("Dancing Script")), "📚"),
+  M("exlibris-magico", "Ex-libris encantado", tl("Caderno e livro"), "exlibris", "uva", "xadrez", "arred", 90, 55, F(tl("Pacifico")), "🦋"),
+  M("quadriculado", tl("Caderno quadriculado"), tl("Caderno e livro"), "centro", "ceu", "quadriculado", "ret", 70, 40, F(tl("Kalam")), "✏️"),
+  M("lancheira", tl("Lancheira"), tl("Caderno e livro"), "caixa", "menta", "bolinhas", "arred", 60, 30, F(tl("Quicksand")), "🍎"),
+  M("capa-grafite", "Pasta / gaveta", tl("Caderno e livro"), "lateral", "grafite", "diagonal", "ret", 100, 40, F("Poppins"), "🎒"),
 
-  M("lapis-coral", "Lápis coral", "Lápis e pequenas", "mini", "coral", "liso", "pilula", 50, 12, F("Fredoka"), "✏️"),
-  M("lapis-arco", "Lápis arco-íris", "Lápis e pequenas", "mini", "arcoiris", "arcoiris", "pilula", 50, 12, F("Baloo 2"), "🌈"),
-  M("mini-estrela", "Mini estrela", "Lápis e pequenas", "mini", "limao", "liso", "pilula", 40, 10, F("Nunito"), "⭐"),
-  M("mini-oceano", "Mini oceano", "Lápis e pequenas", "mini", "oceano", "listras", "arred", 50, 12, F("Montserrat"), ""),
-  M("uniforme", "Uniforme / roupa", "Lápis e pequenas", "centro", "grafite", "liso", "ret", 50, 20, F("Poppins"), ""),
-  M("pequena-rosa", "Pequena sorvete", "Lápis e pequenas", "caixa", "sorvete", "bolinhas", "arred", 50, 20, F("Sniglet"), "🍦"),
+  M("lapis-coral", tl("Lápis coral"), tl("Lápis e pequenas"), "mini", "coral", "liso", "pilula", 50, 12, F(tl("Fredoka")), "✏️"),
+  M("lapis-arco", tl("Lápis arco-íris"), tl("Lápis e pequenas"), "mini", "arcoiris", "arcoiris", "pilula", 50, 12, F("Baloo 2"), "🌈"),
+  M("mini-estrela", tl("Mini estrela"), tl("Lápis e pequenas"), "mini", "limao", "liso", "pilula", 40, 10, F(tl("Nunito")), "⭐"),
+  M("mini-oceano", tl("Mini oceano"), tl("Lápis e pequenas"), "mini", "oceano", "listras", "arred", 50, 12, F("Montserrat"), ""),
+  M("uniforme", "Uniforme / roupa", tl("Lápis e pequenas"), "centro", "grafite", "liso", "ret", 50, 20, F("Poppins"), ""),
+  M("pequena-rosa", tl("Pequena sorvete"), tl("Lápis e pequenas"), "caixa", "sorvete", "bolinhas", "arred", 50, 20, F(tl("Sniglet")), "🍦"),
 
-  M("selo-azul", "Selo azul", "Redondas", "selo", "oceano", "liso", "redonda", 40, 40, F("Montserrat"), "⭐"),
-  M("selo-arco", "Selo arco-íris", "Redondas", "selo", "arcoiris", "raios", "redonda", 40, 40, F("Fredoka"), "🌈"),
-  M("selo-menta", "Selo menta (potes)", "Redondas", "selo", "menta", "bolinhas", "redonda", 50, 50, F("Quicksand"), "🍎"),
-  M("selo-pequeno", "Selo pequeno", "Redondas", "selo", "coral", "liso", "redonda", 35, 35, F("Lilita One"), ""),
-  M("oval-uva", "Oval uva", "Redondas", "selo", "uva", "liso", "redonda", 50, 35, F("Pacifico"), "🦋"),
+  M("selo-azul", tl("Selo azul"), tl("Redondas"), "selo", "oceano", "liso", "redonda", 40, 40, F("Montserrat"), "⭐"),
+  M("selo-arco", tl("Selo arco-íris"), tl("Redondas"), "selo", "arcoiris", "raios", "redonda", 40, 40, F(tl("Fredoka")), "🌈"),
+  M("selo-menta", "Selo menta (potes)", tl("Redondas"), "selo", "menta", "bolinhas", "redonda", 50, 50, F(tl("Quicksand")), "🍎"),
+  M("selo-pequeno", tl("Selo pequeno"), tl("Redondas"), "selo", "coral", "liso", "redonda", 35, 35, F(tl("Lilita One")), ""),
+  M("oval-uva", tl("Oval uva"), tl("Redondas"), "selo", "uva", "liso", "redonda", 50, 35, F(tl("Pacifico")), "🦋"),
 
-  M("marcador", "Marcador coral", "Marcador e crachá", "marcador", "coral", "listras", "arred", 40, 100, F("Fredoka"), "🔖"),
-  M("marcador-dino", "Marcador dinossauro", "Marcador e crachá", "marcador", "floresta", "diagonal", "arred", 40, 100, F("Bangers"), "🦖"),
-  M("marcador-uva", "Marcador encantado", "Marcador e crachá", "marcador", "uva", "bolinhas", "arred", 35, 90, F("Dancing Script"), "👑"),
-  M("cracha-sol", "Crachá ensolarado", "Marcador e crachá", "topo", "limao", "raios", "arred", 90, 60, F("Baloo 2"), "🌞"),
-  M("cracha-ceu", "Crachá céu", "Marcador e crachá", "lateral", "ceu", "bolinhas", "arred", 90, 60, F("Fredoka"), "🐼"),
+  M("marcador", tl("Marcador coral"), tl("Marcador e crachá"), "marcador", "coral", "listras", "arred", 40, 100, F(tl("Fredoka")), "🔖"),
+  M("marcador-dino", tl("Marcador dinossauro"), tl("Marcador e crachá"), "marcador", "floresta", "diagonal", "arred", 40, 100, F(tl("Bangers")), "🦖"),
+  M("marcador-uva", tl("Marcador encantado"), tl("Marcador e crachá"), "marcador", "uva", "bolinhas", "arred", 35, 90, F(tl("Dancing Script")), "👑"),
+  M("cracha-sol", tl("Crachá ensolarado"), tl("Marcador e crachá"), "topo", "limao", "raios", "arred", 90, 60, F("Baloo 2"), "🌞"),
+  M("cracha-ceu", tl("Crachá céu"), tl("Marcador e crachá"), "lateral", "ceu", "bolinhas", "arred", 90, 60, F(tl("Fredoka")), "🐼"),
 
-  M("mat", "Matemática", "Por matéria", "topo", "oceano", "quadriculado", "arred", 70, 40, F("Montserrat"), "🔢", { materia: "Matemática" }),
-  M("port", "Português", "Por matéria", "caixa", "coral", "liso", "arred", 70, 40, F("Poppins"), "📖", { materia: "Português" }),
-  M("cien", "Ciências", "Por matéria", "lateral", "floresta", "liso", "arred", 70, 40, F("Nunito"), "🔬", { materia: "Ciências" }),
-  M("hist", "História", "Por matéria", "caixa", "terra", "liso", "arred", 70, 40, F("Playfair Display"), "🏛️", { materia: "História" }),
-  M("geo", "Geografia", "Por matéria", "lateral", "ceu", "diagonal", "arred", 70, 40, F("Quicksand"), "🌎", { materia: "Geografia" }),
-  M("ing", "Inglês", "Por matéria", "topo", "sorvete", "listras", "arred", 70, 40, F("Fredoka"), "💬", { materia: "Inglês" }),
-  M("arte", "Artes", "Por matéria", "caixa", "arcoiris", "arcoiris", "arred", 70, 40, F("Lilita One"), "🎨", { materia: "Artes" }),
-  M("edf", "Ed. Física", "Por matéria", "topo", "limao", "listras", "arred", 70, 40, F("Bangers"), "⚽", { materia: "Ed. Física" }),
-  M("mus", "Música", "Por matéria", "lateral", "uva", "liso", "arred", 70, 40, F("Pacifico"), "🎵", { materia: "Música" }),
+  M("mat", tl("Matemática"), tl("Por matéria"), "topo", "oceano", "quadriculado", "arred", 70, 40, F("Montserrat"), "🔢", { materia: tl("Matemática") }),
+  M("port", tl("Português"), tl("Por matéria"), "caixa", "coral", "liso", "arred", 70, 40, F("Poppins"), "📖", { materia: tl("Português") }),
+  M("cien", tl("Ciências"), tl("Por matéria"), "lateral", "floresta", "liso", "arred", 70, 40, F(tl("Nunito")), "🔬", { materia: tl("Ciências") }),
+  M("hist", tl("História"), tl("Por matéria"), "caixa", "terra", "liso", "arred", 70, 40, F(tl("Playfair Display")), "🏛️", { materia: tl("História") }),
+  M("geo", tl("Geografia"), tl("Por matéria"), "lateral", "ceu", "diagonal", "arred", 70, 40, F(tl("Quicksand")), "🌎", { materia: tl("Geografia") }),
+  M("ing", tl("Inglês"), tl("Por matéria"), "topo", "sorvete", "listras", "arred", 70, 40, F(tl("Fredoka")), "💬", { materia: tl("Inglês") }),
+  M("arte", tl("Artes"), tl("Por matéria"), "caixa", "arcoiris", "arcoiris", "arred", 70, 40, F(tl("Lilita One")), "🎨", { materia: tl("Artes") }),
+  M("edf", tl("Ed. Física"), tl("Por matéria"), "topo", "limao", "listras", "arred", 70, 40, F(tl("Bangers")), "⚽", { materia: tl("Ed. Física") }),
+  M("mus", tl("Música"), tl("Por matéria"), "lateral", "uva", "liso", "arred", 70, 40, F(tl("Pacifico")), "🎵", { materia: tl("Música") }),
 ];
 
 export const etiquetasCfg = criarStore("etiquetas-cfg", {
@@ -109,7 +110,7 @@ export const etiquetasCfg = criarStore("etiquetas-cfg", {
   fonte: F("Montserrat"), maiusculas: false, borda: 0.6, emoji: "✏️",
   nomes: "", qtd: 12, nomeVazio: false, escola: "", serie: "", materia: "", rotuloMateria: true,
   pecas: {}, extras: [],
-  papel: "a4", margem: 8, espaco: 2, guias: true, orientacao: "auto",
+  papel: PAPEL_CARTA, margem: 8, espaco: 2, guias: true, orientacao: "auto",
 });
 
 export function aplicarModelo(m) {
@@ -124,13 +125,13 @@ export function aplicarModelo(m) {
 
 export const cfgDoModelo = (m, base = {}) => {
   const p = paleta(m.pal);
-  return { ...base, pecas: {}, extras: [], layout: m.layout, forma: m.forma, w: m.w, h: m.h, padrao: m.padrao, cor1: p.c1, cor2: p.c2, fundo: p.fundo, texto: p.texto, fonte: m.fonte, emoji: m.emoji, materia: m.materia ?? "", escola: "Escola Sol Nascente", serie: "5º ano B", maiusculas: false, borda: 0.6, nomeVazio: false };
+  return { ...base, pecas: {}, extras: [], layout: m.layout, forma: m.forma, w: m.w, h: m.h, padrao: m.padrao, cor1: p.c1, cor2: p.c2, fundo: p.fundo, texto: p.texto, fonte: m.fonte, emoji: m.emoji, materia: m.materia ?? "", escola: tl("Escola Sol Nascente"), serie: tl("5º ano B"), maiusculas: false, borda: 0.6, nomeVazio: false };
 };
 
 // "Nome | Matéria | Série" por linha; matéria e série são opcionais.
 export function listaItens(cfg) {
   const linhas = String(cfg.nomes || "").split("\n").map((s) => s.trim()).filter(Boolean);
-  if (!linhas.length) return [{ nome: "Nome do aluno", materia: cfg.materia, serie: cfg.serie, qtd: Math.max(1, cfg.qtd | 0) }];
+  if (!linhas.length) return [{ nome: tl("Nome do aluno"), materia: cfg.materia, serie: cfg.serie, qtd: Math.max(1, cfg.qtd | 0) }];
   return linhas.map((l) => {
     const [nome, mat, ser] = l.split("|").map((s) => s.trim());
     return { nome, materia: mat || cfg.materia, serie: ser || cfg.serie, qtd: Math.max(1, cfg.qtd | 0) };
@@ -184,5 +185,5 @@ export function ajustar(txt, W, H, fator = 0.54, linhasMax = 2) {
   return dois > um ? { size: Math.max(dois, 1.2), linhas: [melhor.l1, melhor.l2] } : { size: Math.max(um, 1.2), linhas: [t] };
 }
 
-export const PECAS_ET = { nome: "Nome", mat: "Matéria / 1ª linha", sub: "Série e escola", esc: "Escola", rotulo: "Texto “Este livro pertence a”", emoji: "Ícone" };
+export const PECAS_ET = { nome: tl("Nome"), mat: tl("Matéria / 1ª linha"), sub: tl("Série e escola"), esc: tl("Escola"), rotulo: tl("Texto “Este livro pertence a”"), emoji: tl("Ícone") };
 export const novoIdEt = () => Math.random().toString(36).slice(2, 9);

@@ -3,18 +3,19 @@ import Logo from "../Logo";
 import Watermark from "../Watermark";
 import Background from "../Background";
 import EditableField from "../EditableField";
+import { tl } from "../../i18n";
 
 const DIAS = [
-  "Segunda",
-  "Terça",
-  "Quarta",
-  "Quinta",
-  "Sexta",
-  "Sábado",
+  tl("Segunda"),
+  tl("Terça"),
+  tl("Quarta"),
+  tl("Quinta"),
+  tl("Sexta"),
+  tl("Sábado"),
   "Domingo",
 ];
 
-const COLUNAS = ["Tema", "Plataforma", "Formato", "Objetivo"];
+const COLUNAS = [tl("Tema"), tl("Plataforma"), tl("Formato"), tl("Objetivo")];
 
 export default function ConteudoLayout({
   footerName,
@@ -55,19 +56,13 @@ export default function ConteudoLayout({
             <h2
               className="text-2xl font-light tracking-[0.2em] uppercase"
               style={{ color: primaryColor }}
-            >
-              Planner de Conteúdo
-            </h2>
+            >{tl("Planner de Conteúdo")}</h2>
 
-            <p className="text-sm text-gray-500 mt-1">
-              Organize sua estratégia e mantenha consistência nas publicações.
-            </p>
+            <p className="text-sm text-gray-500 mt-1">{tl("Organize sua estratégia e mantenha consistência nas publicações.")}</p>
           </div>
 
           <div className="w-40">
-            <span className="text-xs uppercase tracking-widest text-gray-400">
-              Semana de
-            </span>
+            <span className="text-xs uppercase tracking-widest text-gray-400">{tl("Semana de")}</span>
 
             <EditableField
               fieldKey="conteudo-periodo"
@@ -130,9 +125,7 @@ export default function ConteudoLayout({
             <h3
               className="text-sm font-semibold uppercase tracking-[0.2em] mb-4"
               style={{ color: primaryColor }}
-            >
-              Banco de ideias
-            </h3>
+            >{tl("Banco de ideias")}</h3>
 
             {[...Array(6)].map((_, i) => (
               <div
@@ -146,16 +139,14 @@ export default function ConteudoLayout({
             <h3
               className="text-sm font-semibold uppercase tracking-[0.2em] mb-4"
               style={{ color: primaryColor }}
-            >
-              Métricas para acompanhar
-            </h3>
+            >{tl("Métricas para acompanhar")}</h3>
 
             {[
-              "Alcance",
-              "Curtidas",
-              "Comentários",
-              "Compartilhamentos",
-              "Cliques",
+              tl("Alcance"),
+              tl("Curtidas"),
+              tl("Comentários"),
+              tl("Compartilhamentos"),
+              tl("Cliques"),
             ].map((item) => (
               <div key={item} className="flex items-center gap-3 mb-3">
                 <div className="w-4 h-4 rounded border border-gray-300" />

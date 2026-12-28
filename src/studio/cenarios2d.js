@@ -1,14 +1,15 @@
+import { tl } from "../i18n";
 // Cenários 2D desenhados em canvas (fotografia de mesa / fundos).
 export const CENARIOS_2D = [
-  { id: "madeira", nome: "Mesa de madeira", a: "#b98a5a", b: "#8a5f37" },
-  { id: "branca", nome: "Mesa branca", a: "#ffffff", b: "#e9ebee" },
-  { id: "marmore", nome: "Mármore", a: "#f4f4f2", b: "#d5d7da" },
-  { id: "bege", nome: "Fundo bege", a: "#efe3d0", b: "#d9c4a3" },
-  { id: "minimal", nome: "Minimalista", a: "#f7f7f5", b: "#e6e6e2" },
-  { id: "floral", nome: "Floral", a: "#fcebee", b: "#f3c4cf" },
-  { id: "profissional", nome: "Profissional", a: "#2b3445", b: "#151a24" },
-  { id: "escritorio", nome: "Escritório", a: "#6a5240", b: "#35271c" },
-  { id: "papelaria", nome: "Papelaria", a: "#fdf6ee", b: "#ecd9c6" },
+  { id: "madeira", nome: tl("Mesa de madeira"), a: "#b98a5a", b: "#8a5f37" },
+  { id: "branca", nome: tl("Mesa branca"), a: "#ffffff", b: "#e9ebee" },
+  { id: "marmore", nome: tl("Mármore"), a: "#f4f4f2", b: "#d5d7da" },
+  { id: "bege", nome: tl("Fundo bege"), a: "#efe3d0", b: "#d9c4a3" },
+  { id: "minimal", nome: tl("Minimalista"), a: "#f7f7f5", b: "#e6e6e2" },
+  { id: "floral", nome: tl("Floral"), a: "#fcebee", b: "#f3c4cf" },
+  { id: "profissional", nome: tl("Profissional"), a: "#2b3445", b: "#151a24" },
+  { id: "escritorio", nome: tl("Escritório"), a: "#6a5240", b: "#35271c" },
+  { id: "papelaria", nome: tl("Papelaria"), a: "#fdf6ee", b: "#ecd9c6" },
 ];
 
 function rnd(seed) { let s = seed; return () => ((s = (s * 16807) % 2147483647) / 2147483647); }

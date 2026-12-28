@@ -5,6 +5,7 @@ import {
   PageShell, useVisual, Cabecalho, Secao, TituloColorido,
   FONTE_INFANTIL, FONTE_CURSIVA, PALETA_INFANTIL, METRICAS_CURSIVA,
 } from "./base";
+import { tl } from "../../../i18n";
 
 const P = PALETA_INFANTIL;
 // ordem de cores do material: azul, rosa, verde, laranja, roxo
@@ -121,14 +122,14 @@ export function SilabaPage({ item, ...rest }) {
   const c = item.c;
   return (
     <PageShell {...rest}>
-      <Cabecalho titulo="Sílabas e Palavras" logo={rest.logo} primaryColor={primaryColor} />
-      <Secao n={1}>Sílabas com {c} maiúsculo.</Secao>
+      <Cabecalho titulo={tl("Sílabas e Palavras")} logo={rest.logo} primaryColor={primaryColor} />
+      <Secao n={1}>{tl("Sílabas com {0} maiúsculo.", { 0: c })}</Secao>
       <BlocoSilabas consoante={c} maiuscula />
-      <Secao n={2}>Sílabas com {c.toLowerCase()} minúsculo.</Secao>
+      <Secao n={2}>{tl("Sílabas com {0} minúsculo.", { 0: c.toLowerCase() })}</Secao>
       <BlocoSilabas consoante={c} maiuscula={false} />
-      <Secao n={3}>Junte a consoante com as vogais.</Secao>
+      <Secao n={3}>{tl("Junte a consoante com as vogais.")}</Secao>
       <Tabela consoante={c} />
-      <Secao n={4}>Palavras para treinar.</Secao>
+      <Secao n={4}>{tl("Palavras para treinar.")}</Secao>
       <Palavras lista={item.palavras} />
     </PageShell>
   );
@@ -136,23 +137,23 @@ export function SilabaPage({ item, ...rest }) {
 
 // ───── Leitura com lacunas ─────
 export const LEITURAS = [
-  { titulo: "Um dia na escola", emoji: "🏫", banco: ["ca+der+no", "lá+pis", "pro+fes+so+ra", "mo+chi+la", "ja+ne+la"],
-    linhas: ["Léo guardou o ____ na ____.", "A ____ escreveu na lousa.", "Pela ____ entrava um vento gostoso.", "Na hora do recreio, todos comeram ____."],
+  { titulo: tl("Um dia na escola"), emoji: "🏫", banco: ["ca+der+no", tl("lá+pis"), "pro+fes+so+ra", "mo+chi+la", "ja+ne+la"],
+    linhas: [tl("Léo guardou o ____ na ____."), tl("A ____ escreveu na lousa."), tl("Pela ____ entrava um vento gostoso."), tl("Na hora do recreio, todos comeram ____.")],
     palavras: ["janela", "livro", "escola", "mochila"] },
-  { titulo: "No jardim", emoji: "🌼", banco: ["flor", "bor+bo+le+ta", "ja+ti+lho", "go+ta", "ár+vo+re"],
-    linhas: ["Uma ____ amarela pousou na ____.", "A ____ de chuva caiu na folha.", "Mamãe regou o ____ ao lado da ____."],
+  { titulo: tl("No jardim"), emoji: "🌼", banco: ["flor", "bor+bo+le+ta", "ja+ti+lho", "go+ta", "ár+vo+re"],
+    linhas: [tl("Uma ____ amarela pousou na ____."), tl("A ____ de chuva caiu na folha."), tl("Mamãe regou o ____ ao lado da ____.")],
     palavras: ["jardim", "cenoura", "coelho", "flores"] },
-  { titulo: "Passeio no mar", emoji: "🌊", banco: ["ba+lei+a", "bar+co", "pei+xe", "o+ce+a+no", "a+rei+a"],
-    linhas: ["O ____ navegava pelo ____ azul.", "Uma ____ saltou nas ondas.", "Na ____, as crianças fizeram um castelo.", "Um ____ colorido nadou perto."],
+  { titulo: tl("Passeio no mar"), emoji: "🌊", banco: ["ba+lei+a", "bar+co", "pei+xe", "o+ce+a+no", "a+rei+a"],
+    linhas: [tl("O ____ navegava pelo ____ azul."), tl("Uma ____ saltou nas ondas."), tl("Na ____, as crianças fizeram um castelo."), tl("Um ____ colorido nadou perto.")],
     palavras: ["baleia", "barco", "peixe", "oceano"] },
-  { titulo: "A festa surpresa", emoji: "🎉", banco: ["bo+lo", "ba+lão", "pre+sen+te", "fes+ta", "cha+péu"],
-    linhas: ["Hoje é dia de ____ na casa da vovó.", "Na mesa há um ____ grande de chocolate.", "Cada criança ganhou um ____ colorido.", "No fim, abriram o ____ com uma fita."],
+  { titulo: tl("A festa surpresa"), emoji: "🎉", banco: ["bo+lo", "ba+lão", "pre+sen+te", "fes+ta", tl("cha+péu")],
+    linhas: [tl("Hoje é dia de ____ na casa da vovó."), tl("Na mesa há um ____ grande de chocolate."), tl("Cada criança ganhou um ____ colorido."), tl("No fim, abriram o ____ com uma fita.")],
     palavras: ["fada", "bolo", "balão", "festa"] },
-  { titulo: "Na fazenda", emoji: "🐮", banco: ["va+ca", "ca+va+lo", "ga+li+nha", "ce+lei+ro", "por+co"],
-    linhas: ["A ____ deu leite fresquinho.", "O ____ correu pelo campo.", "A ____ botou um ovo na palha.", "O ____ guardou o milho."],
+  { titulo: tl("Na fazenda"), emoji: "🐮", banco: ["va+ca", "ca+va+lo", "ga+li+nha", "ce+lei+ro", "por+co"],
+    linhas: ["A ____ deu leite fresquinho.", tl("O ____ correu pelo campo."), tl("A ____ botou um ovo na palha."), "O ____ guardou o milho."],
     palavras: ["cavalo", "bota", "gato", "cabana"] },
-  { titulo: "Dia de inverno", emoji: "⛄", banco: ["ca+sa+co", "co+ber+tor", "lu+vas", "so+pa", "ne+ve"],
-    linhas: ["Hoje o tempo está muito ____.", "Mamãe fez ____ quentinha.", "Vesti o ____ e as ____.", "Depois, todos pegaram um ____ para se aquecer."],
+  { titulo: tl("Dia de inverno"), emoji: "⛄", banco: ["ca+sa+co", "co+ber+tor", "lu+vas", "so+pa", "ne+ve"],
+    linhas: [tl("Hoje o tempo está muito ____."), tl("Mamãe fez ____ quentinha."), "Vesti o ____ e as ____.", tl("Depois, todos pegaram um ____ para se aquecer.")],
     palavras: ["cachorro", "porta", "sopa", "cobertor"] },
 ];
 
@@ -160,8 +161,8 @@ export function LeituraPage({ item, ...rest }) {
   const { primaryColor } = useVisual(rest.colorTheme, rest.customColors, rest.fontFamily);
   return (
     <PageShell {...rest}>
-      <Cabecalho titulo="Sílabas e Palavras" logo={rest.logo} primaryColor={primaryColor} />
-      <Secao n={1}>Use as sílabas corretas e complete o texto.</Secao>
+      <Cabecalho titulo={tl("Sílabas e Palavras")} logo={rest.logo} primaryColor={primaryColor} />
+      <Secao n={1}>{tl("Use as sílabas corretas e complete o texto.")}</Secao>
       <div className="shrink-0 rounded-2xl text-center" style={{ border: "0.4mm solid #93c5fd", background: "#eff6ff", padding: "2mm 3mm", fontFamily: FONTE_CURSIVA, fontSize: "4.4mm", lineHeight: 1.7, color: AZUL }}>
         {item.banco.map((b, i) => <span key={b}>{i > 0 && <span style={{ color: "#93c5fd", margin: "0 2.5mm" }}>|</span>}{b.replaceAll("+", " + ")}</span>)}
       </div>
@@ -177,7 +178,7 @@ export function LeituraPage({ item, ...rest }) {
           </div>
         ))}
       </div>
-      <Secao n={2}>Leia as palavras e separe corretamente as sílabas.</Secao>
+      <Secao n={2}>{tl("Leia as palavras e separe corretamente as sílabas.")}</Secao>
       <div className="grid grid-cols-2 gap-x-6 gap-y-1 shrink-0">
         {item.palavras.map((p, i) => (
           <div key={p} className="flex items-end gap-2" style={{ borderBottom: "0.3mm solid #93c5fd" }}>
@@ -208,8 +209,8 @@ export function CapaMundo({ chip, linha1, linha2, destaque, emojis, ...rest }) {
           {emojis.map((e, i) => <span key={i} style={{ transform: `rotate(${(i - 1) * 6}deg)` }}>{e}</span>)}
         </div>
         <div className="mt-auto flex flex-col items-center w-full gap-1" style={{ maxWidth: "110mm" }}>
-          <div className="rounded-full font-bold" style={{ background: primaryColor, color: "#fff", fontSize: "5mm", padding: "1.5mm 9mm" }}>Caderno de Caligrafia</div>
-          <div className="flex items-end gap-2 w-full mt-3"><span className="font-bold" style={{ color: AZUL, fontSize: "5mm" }}>Nome:</span><span className="flex-1" style={{ borderBottom: "0.4mm solid #64748b", height: "7mm" }} /></div>
+          <div className="rounded-full font-bold" style={{ background: primaryColor, color: "#fff", fontSize: "5mm", padding: "1.5mm 9mm" }}>{tl("Caderno de Caligrafia")}</div>
+          <div className="flex items-end gap-2 w-full mt-3"><span className="font-bold" style={{ color: AZUL, fontSize: "5mm" }}>{tl("Nome:")}</span><span className="flex-1" style={{ borderBottom: "0.4mm solid #64748b", height: "7mm" }} /></div>
         </div>
       </div>
     </PageShell>

@@ -9,6 +9,7 @@ import { useState, useCallback, useEffect, useMemo, useRef } from "react";
 import toast from "react-hot-toast";
 import { usePersistedState } from "./usePersistedState";
 import { aguardarImagens } from "../lib/configImpressao";
+import { tl } from "../i18n";
 
 // Paleta padrão de cada aba — usada como ponto de partida e como opção de
 // "restaurar cor padrão" nas configurações.
@@ -224,7 +225,7 @@ export function useTalonarioBuilder() {
   const [receita, setReceita] = useState(() => ({
       titulo: "",
       categoria: "",
-      dificuldade: "Fácil",
+      dificuldade: tl("Fácil"),
       porcoes: "",
       tempoPreparo: "",
       tempoCoccao: "",
@@ -292,7 +293,7 @@ export function useTalonarioBuilder() {
 
   // ---------------- Entrega ----------------
   const [entrega, setEntrega] = useState(() => ({
-    empresa: "", rotuloTel: "TELEFONE", telefone: "", endereco: "", titulo: "PEDIDO",
+    empresa: "", rotuloTel: "TELEFONE", telefone: "", endereco: "", titulo: tl("PEDIDO"),
     caixas: true, recebedor: true, numStart: 1, numEnd: 100, prefix: "", digits: 6, linhas: 14, rodape: "", numerar: true,
   }));
   const setEntregaField = useCallback((key, value) => {
@@ -335,7 +336,7 @@ export function useTalonarioBuilder() {
 
   // ---------------- Bingo ----------------
   const [bingo, setBingo] = useState(() => ({
-      titulo: "Noite de Bingo",
+      titulo: tl("Noite de Bingo"),
       subtitulo: "",
       quantidade: 4,
       freeSpace: true,
@@ -397,7 +398,7 @@ export function useTalonarioBuilder() {
       setLogos((l) => ({ ...l, [who]: dataUrl }));
     } catch (err) {
       console.error("[useTalonarioBuilder] Erro ao ler logo:", err);
-      toast.error("Não foi possível carregar essa imagem.");
+      toast.error(tl("Não foi possível carregar essa imagem."));
     }
   }, []);
   const clearLogo = useCallback((who) => {
@@ -502,7 +503,7 @@ export function useTalonarioBuilder() {
           [activeTab]: { ...(b[activeTab] || {}), src },
         }));
       } catch {
-        toast.error("Não foi possível carregar essa imagem.");
+        toast.error(tl("Não foi possível carregar essa imagem."));
       }
     },
     [activeTab, setBackgrounds],
@@ -605,7 +606,7 @@ export function useTalonarioBuilder() {
       if (
         total > 800 &&
         !window.confirm(
-          `Você está prestes a gerar ${total} páginas. Isso pode demorar. Deseja continuar?`,
+          tl("Você está prestes a gerar {0} páginas. Isso pode demorar. Deseja continuar?", { 0: total }),
         )
       ) {
         return;
@@ -618,7 +619,7 @@ export function useTalonarioBuilder() {
         if (
           total > 800 &&
           !window.confirm(
-            `Você está prestes a gerar ${total} vias. Isso pode demorar. Deseja continuar?`,
+            tl("Você está prestes a gerar {0} vias. Isso pode demorar. Deseja continuar?", { 0: total }),
           )
         ) {
           return;
@@ -639,7 +640,7 @@ export function useTalonarioBuilder() {
       if (
         total > 800 &&
         !window.confirm(
-          `Você está prestes a gerar ${total} ordens de serviço. Isso pode demorar. Deseja continuar?`,
+          tl("Você está prestes a gerar {0} ordens de serviço. Isso pode demorar. Deseja continuar?", { 0: total }),
         )
       ) {
         return;
@@ -655,7 +656,7 @@ export function useTalonarioBuilder() {
       if (
         total > 800 &&
         !window.confirm(
-          `Você está prestes a gerar ${total} recibos. Isso pode demorar. Deseja continuar?`,
+          tl("Você está prestes a gerar {0} recibos. Isso pode demorar. Deseja continuar?", { 0: total }),
         )
       ) {
         return;
@@ -673,7 +674,7 @@ export function useTalonarioBuilder() {
       if (
         total > 800 &&
         !window.confirm(
-          `Você está prestes a gerar ${total} comandas. Isso pode demorar. Deseja continuar?`,
+          tl("Você está prestes a gerar {0} comandas. Isso pode demorar. Deseja continuar?", { 0: total }),
         )
       ) {
         return;
@@ -688,7 +689,7 @@ export function useTalonarioBuilder() {
         return;
       }
       const { start, total } = entregaRange;
-      if (total > 800 && !window.confirm(`Você está prestes a gerar ${total} pedidos. Isso pode demorar. Deseja continuar?`)) {
+      if (total > 800 && !window.confirm(tl("Você está prestes a gerar {0} pedidos. Isso pode demorar. Deseja continuar?", { 0: total }))) {
         return;
       }
       setPrintBatch({ tab: "entrega", items: Array.from({ length: total }, (_, i) => start + i) });
@@ -701,7 +702,7 @@ export function useTalonarioBuilder() {
       if (
         total > 800 &&
         !window.confirm(
-          `Você está prestes a gerar ${total} fichas de reserva. Isso pode demorar. Deseja continuar?`,
+          tl("Você está prestes a gerar {0} fichas de reserva. Isso pode demorar. Deseja continuar?", { 0: total }),
         )
       ) {
         return;
@@ -719,7 +720,7 @@ export function useTalonarioBuilder() {
       if (
         total > 800 &&
         !window.confirm(
-          `Você está prestes a gerar ${total} vale-presentes. Isso pode demorar. Deseja continuar?`,
+          tl("Você está prestes a gerar {0} vale-presentes. Isso pode demorar. Deseja continuar?", { 0: total }),
         )
       ) {
         return;
@@ -736,7 +737,7 @@ export function useTalonarioBuilder() {
       if (
         bingoCards.length > 100 &&
         !window.confirm(
-          `Você está prestes a gerar ${bingoCards.length} cartelas. Isso pode demorar. Deseja continuar?`,
+          tl("Você está prestes a gerar {0} cartelas. Isso pode demorar. Deseja continuar?", { 0: bingoCards.length }),
         )
       ) {
         return;

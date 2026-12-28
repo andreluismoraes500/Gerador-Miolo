@@ -3,14 +3,15 @@ import Logo from "../Logo";
 import Watermark from "../Watermark";
 import Background from "../Background";
 import EditableField from "../EditableField";
+import { tl } from "../../i18n";
 
 const CATEGORIAS = [
-  "Hortifruti",
-  "Mercearia",
-  "Carnes e frios",
-  "Limpeza",
-  "Higiene",
-  "Outros",
+  tl("Hortifruti"),
+  tl("Mercearia"),
+  tl("Carnes e frios"),
+  tl("Limpeza"),
+  tl("Higiene"),
+  tl("Outros"),
 ];
 
 function ShoppingItem({ fieldKey }) {
@@ -81,19 +82,13 @@ export default function ComprasLayout({
             <h2
               className="text-2xl font-light tracking-[0.2em] uppercase"
               style={{ color: primaryColor }}
-            >
-              Lista de Compras
-            </h2>
+            >{tl("Lista de Compras")}</h2>
 
-            <p className="text-sm text-gray-500 mt-1">
-              Organize as compras da casa por categoria.
-            </p>
+            <p className="text-sm text-gray-500 mt-1">{tl("Organize as compras da casa por categoria.")}</p>
           </div>
 
           <div className="w-32">
-            <span className="text-xs uppercase tracking-widest text-gray-400">
-              Data
-            </span>
+            <span className="text-xs uppercase tracking-widest text-gray-400">{tl("Data")}</span>
 
             <EditableField
               fieldKey="compras-data"
@@ -115,9 +110,7 @@ export default function ComprasLayout({
 
         <div className="grid grid-cols-2 gap-6 mt-6">
           <div className="p-4 rounded-xl border border-gray-200 bg-gray-50">
-            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-2">
-              Orçamento estimado
-            </h3>
+            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-2">{tl("Orçamento estimado")}</h3>
 
             <EditableField
               fieldKey="compras-orcamento"
@@ -126,9 +119,7 @@ export default function ComprasLayout({
           </div>
 
           <div className="p-4 rounded-xl border border-gray-200 bg-gray-50">
-            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-2">
-              Onde comprar
-            </h3>
+            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-2">{tl("Onde comprar")}</h3>
 
             <EditableField
               fieldKey="compras-mercado"

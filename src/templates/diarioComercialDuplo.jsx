@@ -4,9 +4,10 @@
 // A data selecionada é o primeiro dia da folha; o segundo dia é o seguinte.
 
 import DoisDiasComercial from "../components/layouts/DoisDiasComercial";
+import { tl } from "../i18n";
 
 export default {
-  nome: "Diário Comercial (2 dias por página)",
+  nome: tl("Diário Comercial (2 dias por página)"),
   layout: (props) => {
     const { selectedDate, ...rest } = props;
     const [y, m, d] = selectedDate.split("-").map(Number);

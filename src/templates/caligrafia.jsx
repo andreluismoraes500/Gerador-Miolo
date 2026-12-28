@@ -53,6 +53,7 @@ import {
   MotoraFormasPage,
   MotoraLabirintosPage,
 } from "../components/layouts/caligrafia/Motora";
+import { tl } from "../i18n";
 
 // Liga/desliga seções do caderno.
 const SECOES = {
@@ -168,7 +169,7 @@ function montarPaginas(rest) {
 }
 
 export default {
-  nome: "Guia de Caligrafia",
+  nome: tl("Guia de Caligrafia"),
   layout: (props) => {
     const { printing, ...rest } = props;
 

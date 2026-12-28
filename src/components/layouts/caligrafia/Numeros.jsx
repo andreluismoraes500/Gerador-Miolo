@@ -31,10 +31,11 @@ import {
   LiguePontos,
   FIGURAS_PONTOS,
 } from "./graficos";
+import { tl } from "../../../i18n";
 
 export const EXTENSO = [
-  "Zero", "Um", "Dois", "Três", "Quatro", "Cinco",
-  "Seis", "Sete", "Oito", "Nove", "Dez",
+  tl("Zero"), "Um", tl("Dois"), tl("Três"), tl("Quatro"), tl("Cinco"),
+  tl("Seis"), tl("Sete"), tl("Oito"), tl("Nove"), tl("Dez"),
 ];
 export const NUMEROS_TRACADOS = Array.from({ length: 11 }, (_, n) => n);
 
@@ -47,7 +48,7 @@ const C_ROXO = PALETA_INFANTIL[5].ink;
 const VERDE = "#65a30d";
 const AZUL = "#1e3a8a";
 
-const plural = (n) => (n === 1 ? "elemento" : "elementos");
+const plural = (n) => (n === 1 ? tl("elemento") : tl("elementos"));
 
 // Pauta de dígitos (Fredoka) — `n` dígitos por linha
 function PautaDigitos({ texto, modo = "pontos", qtd, h = 14.5, fs = 16 }) {
@@ -144,7 +145,7 @@ export function NumeroTracadoPage({ numero, ...rest }) {
 
   return (
     <PageShell {...rest}>
-      <Cabecalho titulo="Números e Traçados" selo="PARTE 1" logo={rest.logo} primaryColor={primaryColor} />
+      <Cabecalho titulo={tl("Números e Traçados")} selo="PARTE 1" logo={rest.logo} primaryColor={primaryColor} />
 
       {/* topo: medalhão + extenso + quantos tem */}
       <div className="flex items-center gap-4 shrink-0 mb-1">
@@ -153,47 +154,41 @@ export function NumeroTracadoPage({ numero, ...rest }) {
           <span className="font-bold leading-none" style={{ color: VERDE, fontFamily: FONTE_INFANTIL, fontSize: "11mm" }}>
             {EXTENSO[numero].toUpperCase()}
           </span>
-          <Balao>Cubra o número tracejado com atenção e depois escreva sozinho.</Balao>
+          <Balao>{tl("Cubra o número tracejado com atenção e depois escreva sozinho.")}</Balao>
         </div>
         <div
           className="ml-auto rounded-2xl px-3 py-2 flex flex-col items-center gap-1"
           style={{ border: `2px dashed ${VERDE}`, minWidth: "50mm", minHeight: "24mm" }}
         >
-          <span className="text-[9px] font-bold uppercase" style={{ color: VERDE, fontFamily: FONTE_INFANTIL }}>
-            Quantos tem?
-          </span>
+          <span className="text-[9px] font-bold uppercase" style={{ color: VERDE, fontFamily: FONTE_INFANTIL }}>{tl("Quantos tem?")}</span>
           {numero === 0 ? (
-            <span className="text-[9px] text-gray-400 italic pt-2" style={{ fontFamily: FONTE_INFANTIL }}>
-              nenhum por aqui!
-            </span>
+            <span className="text-[9px] text-gray-400 italic pt-2" style={{ fontFamily: FONTE_INFANTIL }}>{tl("nenhum por aqui!")}</span>
           ) : (
             <GrupoCheio qtd={numero} tipo="estrela" size="6.5mm" />
           )}
         </div>
       </div>
 
-      <Secao n={1}>Cubra o número.</Secao>
+      <Secao n={1}>{tl("Cubra o número.")}</Secao>
       <PautaDigitos texto={texto} />
 
-      <Secao n={2}>Agora, escreva o número {numero} sozinho.</Secao>
+      <Secao n={2}>{tl("Agora, escreva o número {0} sozinho.", { 0: numero })}</Secao>
       <div className="flex flex-col gap-1 shrink-0">
         <PautaEmBranco />
         <PautaEmBranco />
       </div>
 
-      <Secao n={3}>
-        Vamos contar? Pinte {numero} {plural(numero)}.
-      </Secao>
+      <Secao n={3}>{tl("Vamos contar? Pinte {0} {1}.", { 0: numero, 1: plural(numero) })}</Secao>
       <CaixaFormas tipos={tipos} />
 
-      <Secao n={4}>Vamos treinar? Cubra os traçados.</Secao>
+      <Secao n={4}>{tl("Vamos treinar? Cubra os traçados.")}</Secao>
       <svg viewBox="0 0 176 32" style={{ width: "100%", display: "block" }} className="shrink-0">
         <Tracejado d={caminhos.zigzag(8, 168, 6, 3.5, 24)} inicio={[3, 6]} fim={[173, 6]} />
         <Tracejado d={caminhos.onda(8, 168, 17, 3.2, 8)} inicio={[3, 17]} fim={[173, 17]} />
         <Tracejado d={caminhos.degraus(8, 168, 27, 3, 16)} inicio={[3, 27]} fim={[173, 27]} />
       </svg>
 
-      <Secao n={5}>Pinte os desenhos.</Secao>
+      <Secao n={5}>{tl("Pinte os desenhos.")}</Secao>
       <TresDesenhos numero={numero} />
     </PageShell>
   );
@@ -219,7 +214,7 @@ export function NumeroQuantidadePage({ numero, ...rest }) {
 
   return (
     <PageShell {...rest}>
-      <Cabecalho titulo="Números e Traçados" selo="PARTE 2" logo={rest.logo} primaryColor={primaryColor} />
+      <Cabecalho titulo={tl("Números e Traçados")} selo="PARTE 2" logo={rest.logo} primaryColor={primaryColor} />
 
       <div className="flex items-center gap-4 shrink-0 mb-1">
         <Medalhao numero={numero} cor="#2563eb" />
@@ -227,25 +222,21 @@ export function NumeroQuantidadePage({ numero, ...rest }) {
           {EXTENSO[numero].toUpperCase()}
         </span>
         <div className="ml-2">
-          <Balao>
-            O número {numero} representa {numero === 0 ? "a ausência de quantidade" : `${EXTENSO[numero].toLowerCase()} ${plural(numero)}`}.
-          </Balao>
+          <Balao>{tl("O número {0} representa {1}.", { 0: numero, 1: numero === 0 ? "a ausência de quantidade" : `${EXTENSO[numero].toLowerCase()} ${plural(numero)}` })}</Balao>
         </div>
       </div>
 
       <div className="flex gap-4 shrink-0 items-start">
         {/* coluna esquerda */}
         <div className="flex-1 flex flex-col min-w-0">
-          <Secao n={1}>Pinte a quantidade.</Secao>
+          <Secao n={1}>{tl("Pinte a quantidade.")}</Secao>
           <p className="text-[9px] text-gray-500 mb-1">
-            {numero === 0 ? "Não pinte nenhum elemento." : `Pinte ${numero} ${plural(numero)}.`}
+            {numero === 0 ? tl("Não pinte nenhum elemento.") : `Pinte ${numero} ${plural(numero)}.`}
           </p>
           <CaixaFormas tipos={tiposPinte} size="8mm" />
 
-          <Secao n={3}>Circule a quantidade correta.</Secao>
-          <p className="text-[9px] text-gray-500 mb-1">
-            Circule o conjunto que tem {numero} {plural(numero)}.
-          </p>
+          <Secao n={3}>{tl("Circule a quantidade correta.")}</Secao>
+          <p className="text-[9px] text-gray-500 mb-1">{tl("Circule o conjunto que tem {0} {1}.", { 0: numero, 1: plural(numero) })}</p>
           <div className="flex flex-col gap-1.5">
             {opCircule.map((q, i) => (
               <div
@@ -261,10 +252,8 @@ export function NumeroQuantidadePage({ numero, ...rest }) {
 
         {/* coluna direita */}
         <div className="flex-1 flex flex-col min-w-0">
-          <Secao n={2}>Ligue o número à quantidade.</Secao>
-          <p className="text-[9px] text-gray-500 mb-1">
-            Ligue o número {numero} ao conjunto que tem {numero} {plural(numero)}.
-          </p>
+          <Secao n={2}>{tl("Ligue o número à quantidade.")}</Secao>
+          <p className="text-[9px] text-gray-500 mb-1">{tl("Ligue o número {0} ao conjunto que tem {1} {2}.", { 0: numero, 1: numero, 2: plural(numero) })}</p>
           <div className="flex items-center gap-2">
             <div
               className="flex items-center justify-center rounded-xl font-bold shrink-0"
@@ -296,13 +285,13 @@ export function NumeroQuantidadePage({ numero, ...rest }) {
         </div>
       </div>
 
-      <Secao n={4}>Cubra e escreva o número.</Secao>
+      <Secao n={4}>{tl("Cubra e escreva o número.")}</Secao>
       <div className="flex flex-col gap-1 shrink-0">
         <PautaDigitos texto={texto} qtd={texto.length > 1 ? 5 : 9} />
         <PautaEmBranco />
       </div>
 
-      <Secao n={5}>Pinte os desenhos.</Secao>
+      <Secao n={5}>{tl("Pinte os desenhos.")}</Secao>
       <TresDesenhos numero={numero + 4} altura="24mm" />
 
     </PageShell>
@@ -340,7 +329,7 @@ function LinhaSequencia({ de, ate, ocultos, cor, titulo }) {
   return (
     <div className="shrink-0 rounded-2xl px-3 py-2" style={{ border: `2px solid ${cor}55` }}>
       <p className="text-[9px] font-bold mb-1.5" style={{ color: cor, fontFamily: FONTE_INFANTIL }}>
-        {titulo ?? `Complete a sequência de ${de} a ${ate}.`}
+        {titulo ?? tl("Complete a sequência de {0} a {1}.", { 0: de, 1: ate })}
       </p>
       <div className="flex items-center justify-between gap-1">
         {valores.map((v, i) => (
@@ -388,15 +377,13 @@ export function SequenciaPage(rest) {
   const vagoes = [C[1].ink, "#facc15", "#4ade80", "#a78bfa", "#f472b6"];
   return (
     <PageShell {...rest}>
-      <Cabecalho titulo="Números e Traçados" selo="PARTE 3" logo={rest.logo} primaryColor={primaryColor} />
-      <Secao n={1}>Complete os números que faltam.</Secao>
+      <Cabecalho titulo={tl("Números e Traçados")} selo="PARTE 3" logo={rest.logo} primaryColor={primaryColor} />
+      <Secao n={1}>{tl("Complete os números que faltam.")}</Secao>
       <div className="flex flex-col gap-2 shrink-0">
         <LinhaSequencia de={0} ate={10} ocultos={[1, 3, 5, 6, 8, 10]} cor={C[0].ink} />
         <LinhaSequencia de={10} ate={20} ocultos={[1, 3, 5, 6, 8, 10]} cor={C[3].ink} />
         <div className="rounded-2xl px-3 py-2 flex flex-col gap-2" style={{ border: `2px solid ${C[4].ink}55` }}>
-          <p className="text-[9px] font-bold" style={{ color: C[4].ink, fontFamily: FONTE_INFANTIL }}>
-            Complete os números que faltam nos trenzinhos.
-          </p>
+          <p className="text-[9px] font-bold" style={{ color: C[4].ink, fontFamily: FONTE_INFANTIL }}>{tl("Complete os números que faltam nos trenzinhos.")}</p>
           <Trem inicio={1} fim={5} ocultos={[1, 3]} cores={vagoes} />
           <Trem inicio={6} fim={10} ocultos={[1, 3]} cores={vagoes.slice().reverse()} />
         </div>
@@ -405,7 +392,7 @@ export function SequenciaPage(rest) {
         <LinhaSequencia de={40} ate={50} ocultos={[1, 3, 4, 6, 7, 9]} cor={C[4].ink} />
       </div>
       <div className="mt-auto pt-2">
-        <Dica>Cada número é especial! Complete com atenção.</Dica>
+        <Dica>{tl("Cada número é especial! Complete com atenção.")}</Dica>
       </div>
     </PageShell>
   );
@@ -439,18 +426,16 @@ export function AntesDepoisPage(rest) {
   const numeros = Array.from({ length: 21 }, (_, i) => i + 1);
   return (
     <PageShell {...rest}>
-      <Cabecalho titulo="Números e Traçados" faixa="Antes e Depois" selo="PARTE 3" logo={rest.logo} primaryColor={primaryColor} />
-      <Secao n={2}>Escreva o número que vem antes e depois.</Secao>
-      <p className="text-[9px] text-gray-500 mb-1.5 shrink-0">
-        Para cada número, escreva o que vem antes (à esquerda) e o que vem depois (à direita).
-      </p>
+      <Cabecalho titulo={tl("Números e Traçados")} faixa={tl("Antes e Depois")} selo="PARTE 3" logo={rest.logo} primaryColor={primaryColor} />
+      <Secao n={2}>{tl("Escreva o número que vem antes e depois.")}</Secao>
+      <p className="text-[9px] text-gray-500 mb-1.5 shrink-0">{tl("Para cada número, escreva o que vem antes (à esquerda) e o que vem depois (à direita).")}</p>
       <div className="grid grid-cols-3 gap-2 shrink-0">
         {numeros.map((n, i) => (
           <CartaoAntesDepois key={n} n={n} i={i} />
         ))}
       </div>
       <div className="mt-auto pt-2">
-        <Dica>Cada número tem um vizinho antes e um depois!</Dica>
+        <Dica>{tl("Cada número tem um vizinho antes e um depois!")}</Dica>
       </div>
     </PageShell>
   );
@@ -484,17 +469,17 @@ export function OrdemCrescentePage(rest) {
   const { primaryColor } = useVisual(rest.colorTheme, rest.customColors, rest.fontFamily);
   return (
     <PageShell {...rest}>
-      <Cabecalho titulo="Números e Traçados" faixa="Ordem Crescente" selo="PARTE 3" logo={rest.logo} primaryColor={primaryColor} />
-      <Secao n={3}>Escreva os números em ordem crescente (do menor para o maior).</Secao>
+      <Cabecalho titulo={tl("Números e Traçados")} faixa={tl("Ordem Crescente")} selo="PARTE 3" logo={rest.logo} primaryColor={primaryColor} />
+      <Secao n={3}>{tl("Escreva os números em ordem crescente (do menor para o maior).")}</Secao>
       <div className="flex flex-col gap-2.5 shrink-0">
-        <ExercicioOrdem titulo="De 1 a 5" valores={faixa(1, 5)} cor={C_ROSA} seed={3} />
-        <ExercicioOrdem titulo="De 1 a 10" valores={faixa(1, 10)} cor={C_VERDE} seed={8} formato="redonda" />
-        <ExercicioOrdem titulo="De 5 a 10" valores={faixa(5, 10)} cor={C_AZUL} seed={5} />
-        <ExercicioOrdem titulo="De 10 a 15" valores={faixa(10, 15)} cor={C_LARANJA} seed={12} />
-        <ExercicioOrdem titulo="Desafio especial: de 11 a 20" valores={faixa(11, 20)} cor={C_ROXO} seed={21} formato="redonda" />
+        <ExercicioOrdem titulo={tl("De 1 a 5")} valores={faixa(1, 5)} cor={C_ROSA} seed={3} />
+        <ExercicioOrdem titulo={tl("De 1 a 10")} valores={faixa(1, 10)} cor={C_VERDE} seed={8} formato="redonda" />
+        <ExercicioOrdem titulo={tl("De 5 a 10")} valores={faixa(5, 10)} cor={C_AZUL} seed={5} />
+        <ExercicioOrdem titulo={tl("De 10 a 15")} valores={faixa(10, 15)} cor={C_LARANJA} seed={12} />
+        <ExercicioOrdem titulo={tl("Desafio especial: de 11 a 20")} valores={faixa(11, 20)} cor={C_ROXO} seed={21} formato="redonda" />
       </div>
       <div className="mt-auto pt-2">
-        <Dica>Dica para a família: estimule a criança a contar em voz alta antes de escrever os números.</Dica>
+        <Dica>{tl("Dica para a família: estimule a criança a contar em voz alta antes de escrever os números.")}</Dica>
       </div>
     </PageShell>
   );
@@ -507,8 +492,8 @@ export function LiguePontosPage(rest) {
   const cores = [C_VERDE, C_LARANJA, C_ROSA, C_AZUL];
   return (
     <PageShell {...rest}>
-      <Cabecalho titulo="Números e Traçados" faixa="Ligue os pontos de 1 a 10" selo="PARTE 3" logo={rest.logo} primaryColor={primaryColor} />
-      <Secao n={4}>Ligue os pontos na ordem dos números e descubra os desenhos!</Secao>
+      <Cabecalho titulo={tl("Números e Traçados")} faixa={tl("Ligue os pontos de 1 a 10")} selo="PARTE 3" logo={rest.logo} primaryColor={primaryColor} />
+      <Secao n={4}>{tl("Ligue os pontos na ordem dos números e descubra os desenhos!")}</Secao>
       <div className="grid grid-cols-2 gap-3 shrink-0">
         {FIGURAS_PONTOS.map((fig, i) => (
           <div key={fig.nome} className="rounded-2xl p-2" style={{ border: `2px dashed ${cores[i]}` }}>
@@ -520,7 +505,7 @@ export function LiguePontosPage(rest) {
         ))}
       </div>
       <div className="mt-auto pt-2">
-        <Dica>Concentre-se, conte e conecte os pontos na ordem certa!</Dica>
+        <Dica>{tl("Concentre-se, conte e conecte os pontos na ordem certa!")}</Dica>
       </div>
     </PageShell>
   );
@@ -530,7 +515,7 @@ export function LiguePontosPage(rest) {
 // CERTIFICADO
 // ─────────────────────────────────────────────────────────────────────────
 
-export function CertificadoPage({ titulo = "Caderno de Caligrafia", ...rest }) {
+export function CertificadoPage({ titulo = tl("Caderno de Caligrafia"), ...rest }) {
   const { primaryColor } = useVisual(rest.colorTheme, rest.customColors, rest.fontFamily);
   const linha = (rotulo) => (
     <div className="flex items-end gap-2 mb-4">
@@ -541,11 +526,9 @@ export function CertificadoPage({ titulo = "Caderno de Caligrafia", ...rest }) {
   return (
     <PageShell {...rest}>
       <div className="flex-1 flex flex-col items-center justify-center text-center px-6">
-        <p className="text-[11px] tracking-[0.3em] uppercase text-gray-400 mb-2" style={{ fontFamily: FONTE_INFANTIL }}>
-          Certificado de conclusão
-        </p>
+        <p className="text-[11px] tracking-[0.3em] uppercase text-gray-400 mb-2" style={{ fontFamily: FONTE_INFANTIL }}>{tl("Certificado de conclusão")}</p>
         <h1 className="font-bold leading-none mb-6" style={{ fontFamily: FONTE_INFANTIL, fontSize: "24mm" }}>
-          {[..."PARABÉNS!"].map((c, i) => (
+          {[...tl("PARABÉNS!")].map((c, i) => (
             <span key={i} style={{ color: PALETA_INFANTIL[i % 6].ink }}>{c}</span>
           ))}
         </h1>
@@ -559,17 +542,13 @@ export function CertificadoPage({ titulo = "Caderno de Caligrafia", ...rest }) {
             fill="#3b82f6"
           />
         </svg>
-        <p className="text-base font-bold mb-8" style={{ color: AZUL, fontFamily: FONTE_INFANTIL }}>
-          Você concluiu o {titulo}!
-        </p>
+        <p className="text-base font-bold mb-8" style={{ color: AZUL, fontFamily: FONTE_INFANTIL }}>{tl("Você concluiu o {0}!", { 0: titulo })}</p>
         <div className="w-full max-w-[140mm] text-left rounded-3xl px-6 pt-5 pb-1" style={{ border: "2px dashed #3b82f6" }}>
-          {linha("Nome da criança:")}
-          {linha("Data:")}
-          {linha("Assinatura do responsável ou professor:")}
+          {linha(tl("Nome da criança:"))}
+          {linha(tl("Data:"))}
+          {linha(tl("Assinatura do responsável ou professor:"))}
         </div>
-        <p className="mt-6 text-sm font-bold" style={{ color: "#16a34a", fontFamily: FONTE_INFANTIL }}>
-          Continue praticando e aprendendo todos os dias! 💚
-        </p>
+        <p className="mt-6 text-sm font-bold" style={{ color: "#16a34a", fontFamily: FONTE_INFANTIL }}>{tl("Continue praticando e aprendendo todos os dias! 💚")}</p>
       </div>
     </PageShell>
   );

@@ -2,6 +2,7 @@
 // semanas com hábitos e balanço mensal. Usa a mesma base da Agenda Anual Completa (estilo Planner).
 import { PaginaAnual } from "../components/layouts/AgendaAnualLayout";
 import { agendaAnualCfg, montarPaginasAnual, ESTILOS } from "../lib/configAgendaAnual";
+import { tl } from "../i18n";
 
 export const cfgPlanner = () => {
   const c = agendaAnualCfg.get();
@@ -9,7 +10,7 @@ export const cfgPlanner = () => {
 };
 
 export default {
-  nome: "Planner Datado (wire-o)",
+  nome: tl("Planner Datado (wire-o)"),
   layout: (props) => {
     const { printing, ...rest } = props;
     const cfg = cfgPlanner();
@@ -23,7 +24,7 @@ export default {
       return (
         <div className="flex flex-col gap-6">
           {amostra.map((it, i) => <PaginaAnual key={i} item={it} cfg={cfg} {...rest} />)}
-          <p className="text-center text-xs text-gray-500">Amostra de {amostra.length} tipos de página — o arquivo completo terá {paginas.length} páginas.</p>
+          <p className="text-center text-xs text-gray-500">{tl("Amostra de {0} tipos de página — o arquivo completo terá {1} páginas.", { 0: amostra.length, 1: paginas.length })}</p>
         </div>
       );
     }

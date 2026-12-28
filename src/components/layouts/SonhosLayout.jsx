@@ -3,6 +3,7 @@ import Logo from "../Logo";
 import Watermark from "../Watermark";
 import Background from "../Background";
 import EditableField from "../EditableField";
+import { tl } from "../../i18n";
 
 export default function SonhosLayout({
   footerName,
@@ -50,19 +51,13 @@ export default function SonhosLayout({
             <h2
               className="text-2xl font-light tracking-[0.2em] uppercase"
               style={{ color: primaryColor }}
-            >
-              Diário de Sonhos
-            </h2>
+            >{tl("Diário de Sonhos")}</h2>
 
-            <p className="text-sm text-gray-500 mt-1">
-              Registre o que sua mente criou enquanto você dormia.
-            </p>
+            <p className="text-sm text-gray-500 mt-1">{tl("Registre o que sua mente criou enquanto você dormia.")}</p>
           </div>
 
           <div className="w-32">
-            <span className="text-xs uppercase tracking-widest text-gray-400">
-              Data
-            </span>
+            <span className="text-xs uppercase tracking-widest text-gray-400">{tl("Data")}</span>
 
             <EditableField
               fieldKey="sonhos-data"
@@ -73,18 +68,14 @@ export default function SonhosLayout({
 
         <div className="grid grid-cols-2 gap-4 mb-5">
           <div className="p-3 rounded-xl border border-gray-200">
-            <span className="text-[10px] uppercase tracking-widest text-gray-400">
-              Como acordei
-            </span>
+            <span className="text-[10px] uppercase tracking-widest text-gray-400">{tl("Como acordei")}</span>
             <EditableField
               fieldKey="sonhos-humor"
               className="w-full min-h-6 text-sm border-b border-gray-200"
             />
           </div>
           <div className="p-3 rounded-xl border border-gray-200">
-            <span className="text-[10px] uppercase tracking-widest text-gray-400">
-              Foi um sonho recorrente?
-            </span>
+            <span className="text-[10px] uppercase tracking-widest text-gray-400">{tl("Foi um sonho recorrente?")}</span>
             <EditableField
               fieldKey="sonhos-recorrente"
               className="w-full min-h-6 text-sm border-b border-gray-200"
@@ -96,9 +87,7 @@ export default function SonhosLayout({
           <h3
             className="text-sm font-semibold uppercase tracking-[0.15em] mb-3"
             style={{ color: primaryColor }}
-          >
-            O que aconteceu no sonho
-          </h3>
+          >{tl("O que aconteceu no sonho")}</h3>
 
           <EditableField
             fieldKey="sonhos-descricao"
@@ -109,9 +98,7 @@ export default function SonhosLayout({
 
         <div className="grid grid-cols-2 gap-6 mt-5">
           <div className="p-4 rounded-xl border border-gray-200">
-            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-3">
-              Símbolos e palavras-chave
-            </h3>
+            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-3">{tl("Símbolos e palavras-chave")}</h3>
 
             <div className="flex flex-wrap gap-2">
               {[...Array(6)].map((_, i) => (
@@ -125,9 +112,7 @@ export default function SonhosLayout({
           </div>
 
           <div className="p-4 rounded-xl border border-gray-200">
-            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-2">
-              Possível significado / reflexão
-            </h3>
+            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-2">{tl("Possível significado / reflexão")}</h3>
 
             <EditableField
               fieldKey="sonhos-reflexao"

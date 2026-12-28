@@ -1,10 +1,11 @@
 // Mockup de agenda desenhado em canvas 2D: capa fechada em 3/4 e folhas abertas, com wire-o/espiral e elástico.
 import { criarStore } from "./storeSimples";
+import { tl } from "../i18n";
 
 export const FIOS = [
-  { nome: "Branco", cor: "#f4f4f2" }, { nome: "Prata", cor: "#c4c8ce" }, { nome: "Dourado", cor: "#d4a63c" }, { nome: "Rosé gold", cor: "#d9a08f" },
-  { nome: "Cobre", cor: "#b8693a" }, { nome: "Preto", cor: "#26272b" }, { nome: "Azul", cor: "#2f6fd0" }, { nome: "Rosa", cor: "#e86a9a" },
-  { nome: "Vermelho", cor: "#c9243a" }, { nome: "Verde", cor: "#3f9a6a" }, { nome: "Roxo", cor: "#7b5cc4" }, { nome: "Laranja", cor: "#ef8a2f" },
+  { nome: tl("Branco"), cor: "#f4f4f2" }, { nome: tl("Prata"), cor: "#c4c8ce" }, { nome: tl("Dourado"), cor: "#d4a63c" }, { nome: tl("Rosé gold"), cor: "#d9a08f" },
+  { nome: tl("Cobre"), cor: "#b8693a" }, { nome: tl("Preto"), cor: "#26272b" }, { nome: tl("Azul"), cor: "#2f6fd0" }, { nome: tl("Rosa"), cor: "#e86a9a" },
+  { nome: tl("Vermelho"), cor: "#c9243a" }, { nome: tl("Verde"), cor: "#3f9a6a" }, { nome: tl("Roxo"), cor: "#7b5cc4" }, { nome: tl("Laranja"), cor: "#ef8a2f" },
 ];
 export const FORMATOS = {
   a6: ["A6 · 105 × 148", 105, 148], a5: ["A5 · 148 × 210", 148, 210], c14: ["14 × 20 cm", 140, 200],
@@ -126,7 +127,7 @@ export function texturaFolha(cfg, tipo, img, wmm, hmm) {
     ctx.strokeStyle = claro(acento, 0.35); ctx.lineWidth = 2;
     [0.34, 0.41, 0.48].forEach((y) => { ctx.beginPath(); ctx.moveTo(W * 0.12, H * y); ctx.lineTo(W * 0.88, H * y); ctx.stroke(); });
     ctx.fillStyle = "#777"; ctx.font = `${W * 0.032}px 'Montserrat', sans-serif`;
-    ctx.fillText("Telefone:", W * 0.12, H * 0.56); ctx.fillText("E-mail:", W * 0.12, H * 0.64);
+    ctx.fillText(tl("Telefone:"), W * 0.12, H * 0.56); ctx.fillText("E-mail:", W * 0.12, H * 0.64);
     [0.57, 0.65].forEach((y) => { ctx.beginPath(); ctx.moveTo(W * 0.32, H * y); ctx.lineTo(W * 0.88, H * y); ctx.stroke(); });
   }
   return c;

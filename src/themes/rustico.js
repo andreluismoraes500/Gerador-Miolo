@@ -1,5 +1,6 @@
+import { tl } from "../i18n";
 export default {
-  nome: "Rústico",
+  nome: tl("Rústico"),
   border: "border-amber-300",
   text: "text-amber-700",
   headerBorder: "border-amber-900",

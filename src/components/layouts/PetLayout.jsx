@@ -3,6 +3,7 @@ import Logo from "../Logo";
 import Watermark from "../Watermark";
 import Background from "../Background";
 import EditableField from "../EditableField";
+import { tl } from "../../i18n";
 
 function PetCard({
   icon,
@@ -108,12 +109,9 @@ export default function PetLayout({
               <h1
                 className="text-2xl font-light uppercase tracking-[0.2em]"
                 style={{ color: primaryColor }}
-              >
-                Diário do Pet
-              </h1>
+              >{tl("Diário do Pet")}</h1>
 
-              <p className="mt-1 text-sm text-gray-500">
-                Cuidados e acompanhamento {}
+              <p className="mt-1 text-sm text-gray-500">{tl("Cuidados e acompanhamento")}{" "}{}
               </p>
             </div>
           </div>
@@ -124,16 +122,14 @@ export default function PetLayout({
               backgroundColor: `${primaryColor}15`,
               color: primaryColor,
             }}
-          >
-            🐾 Amor em cada cuidado
-          </div>
+          >{tl("🐾 Amor em cada cuidado")}</div>
         </div>
 
         <main className="flex flex-col gap-5 flex-1">
           <div className="grid grid-cols-2 gap-4">
             <PetCard
               icon="🐶"
-              title="Nome do Pet"
+              title={tl("Nome do Pet")}
               fieldKey="pet-nome"
               placeholder=""
               primaryColor={primaryColor}
@@ -141,7 +137,7 @@ export default function PetLayout({
 
             <PetCard
               icon="🎂"
-              title="Idade"
+              title={tl("Idade")}
               fieldKey="pet-idade"
               placeholder=""
               primaryColor={primaryColor}
@@ -149,7 +145,7 @@ export default function PetLayout({
 
             <PetCard
               icon="⚖️"
-              title="Peso"
+              title={tl("Peso")}
               fieldKey="pet-peso"
               placeholder=""
               primaryColor={primaryColor}
@@ -157,7 +153,7 @@ export default function PetLayout({
 
             <PetCard
               icon="🍖"
-              title="Alimentação"
+              title={tl("Alimentação")}
               fieldKey="pet-alimentacao"
               placeholder=""
               primaryColor={primaryColor}
@@ -166,7 +162,7 @@ export default function PetLayout({
 
             <PetCard
               icon="💊"
-              title="Medicação"
+              title={tl("Medicação")}
               fieldKey="pet-medicacao"
               placeholder=""
               primaryColor={primaryColor}
@@ -175,7 +171,7 @@ export default function PetLayout({
 
             <PetCard
               icon="💉"
-              title="Vacinas"
+              title={tl("Vacinas")}
               fieldKey="pet-vacinas"
               placeholder=""
               primaryColor={primaryColor}
@@ -198,13 +194,9 @@ export default function PetLayout({
               </div>
 
               <div>
-                <h3 className="text-sm font-semibold text-gray-700">
-                  Observações Veterinárias
-                </h3>
+                <h3 className="text-sm font-semibold text-gray-700">{tl("Observações Veterinárias")}</h3>
 
-                <p className="text-xs text-gray-400">
-                  Sintomas, comportamento e recomendações
-                </p>
+                <p className="text-xs text-gray-400">{tl("Sintomas, comportamento e recomendações")}</p>
               </div>
             </div>
 

@@ -3,6 +3,7 @@ import Logo from "../Logo";
 import Watermark from "../Watermark";
 import Background from "../Background";
 import EditableField from "../EditableField";
+import { tl } from "../../i18n";
 
 function BookRow({ index, primaryColor }) {
   return (
@@ -71,19 +72,13 @@ export default function LeituraLayout({
             <h2
               className="text-2xl font-light tracking-[0.2em] uppercase"
               style={{ color: primaryColor }}
-            >
-              Controle de Leitura
-            </h2>
+            >{tl("Controle de Leitura")}</h2>
 
-            <p className="text-sm text-gray-500 mt-1">
-              Acompanhe seus livros lidos, em andamento e desejados.
-            </p>
+            <p className="text-sm text-gray-500 mt-1">{tl("Acompanhe seus livros lidos, em andamento e desejados.")}</p>
           </div>
 
           <div className="w-24">
-            <span className="text-xs uppercase tracking-widest text-gray-400">
-              Ano
-            </span>
+            <span className="text-xs uppercase tracking-widest text-gray-400">{tl("Ano")}</span>
 
             <EditableField
               fieldKey="leitura-ano"
@@ -96,9 +91,7 @@ export default function LeituraLayout({
           <h3
             className="text-sm font-semibold uppercase tracking-[0.15em] mb-3"
             style={{ color: primaryColor }}
-          >
-            Lendo agora
-          </h3>
+          >{tl("Lendo agora")}</h3>
 
           <div className="grid grid-cols-2 gap-4">
             <EditableField
@@ -114,18 +107,10 @@ export default function LeituraLayout({
 
         <div className="p-4 rounded-xl border border-gray-200 flex-1">
           <div className="grid grid-cols-[1fr_110px_60px_70px] gap-3 mb-1">
-            <span className="text-[10px] uppercase text-gray-400">
-              Título e autor
-            </span>
-            <span className="text-[10px] uppercase text-gray-400 text-center">
-              Gênero
-            </span>
-            <span className="text-[10px] uppercase text-gray-400 text-center">
-              Págs.
-            </span>
-            <span className="text-[10px] uppercase text-gray-400 text-center">
-              Nota
-            </span>
+            <span className="text-[10px] uppercase text-gray-400">{tl("Título e autor")}</span>
+            <span className="text-[10px] uppercase text-gray-400 text-center">{tl("Gênero")}</span>
+            <span className="text-[10px] uppercase text-gray-400 text-center">{tl("Págs.")}</span>
+            <span className="text-[10px] uppercase text-gray-400 text-center">{tl("Nota")}</span>
           </div>
 
           {[...Array(9)].map((_, index) => (
@@ -135,9 +120,7 @@ export default function LeituraLayout({
 
         <div className="grid grid-cols-2 gap-6 mt-6">
           <div className="p-4 rounded-xl border border-gray-200">
-            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-3">
-              Próximos da lista de desejos
-            </h3>
+            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-3">{tl("Próximos da lista de desejos")}</h3>
 
             {[...Array(3)].map((_, i) => (
               <div key={i} className="flex items-center gap-2 mb-2.5">
@@ -148,9 +131,7 @@ export default function LeituraLayout({
           </div>
 
           <div className="p-4 rounded-xl border border-gray-200">
-            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-2">
-              Frase favorita do mês
-            </h3>
+            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-2">{tl("Frase favorita do mês")}</h3>
 
             <EditableField
               fieldKey="leitura-frase-favorita"
