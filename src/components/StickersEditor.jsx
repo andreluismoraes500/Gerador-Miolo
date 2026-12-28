@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { toast } from "react-hot-toast";
-import { EMOJIS, WASHI, adicionar, atualizar, limitar, limparTudo, remover, repetirEmTodas, copiarParaVerso, paginaPar, trazerParaFrente, enviarParaTras, stickersDados, stickersUi } from "../lib/stickers";
+import { EMOJIS, WASHI, adicionar, atualizar, limitar, limparTudo, escopoDe, remover, repetirEmTodas, copiarParaVerso, paginaPar, trazerParaFrente, enviarParaTras, stickersDados, stickersUi } from "../lib/stickers";
 import { tl } from "../i18n";
 
 function Visual({ s }) {
@@ -239,8 +239,9 @@ export function StickerPortaisTal({ ativo, tab }) {
   return hosts.map((h, i) => createPortal(<StickerLayer pagina={`tal-${tab}`} relativo />, h, `st-${i}`));
 }
 
-export function PainelStickers({ talonario = false, prefixo = "", semRepetir = false }) {
-  const { itens } = stickersDados.useStore();
+export function PainelStickers({ talonario = false, prefixo = "", semRepetir = false, escopo = "miolo" }) {
+  const { itens: todosItens } = stickersDados.useStore();
+  const itens = todosItens.filter((i) => escopoDe(i.pagina) === (talonario ? "tal" : escopo));
   const { editando, armado, sel } = stickersUi.useStore();
   const arquivo = useRef(null);
   const atual = itens.find((i) => i.id === sel);
@@ -379,7 +380,7 @@ export function PainelStickers({ talonario = false, prefixo = "", semRepetir = f
       )}
 
       {itens.length > 0 && (
-        <button type="button" onClick={() => { if (window.confirm(tl("Remover todos os stickers?"))) limparTudo(); }} className="self-start text-[11px] text-[#8B2E3F] underline">{tl("Remover todos os stickers ({0})", { 0: itens.length })}</button>
+        <button type="button" onClick={() => { if (window.confirm(tl("Remover todos os stickers?"))) limparTudo(talonario ? "tal" : escopo); }} className="self-start text-[11px] text-[#8B2E3F] underline">{tl("Remover todos os stickers ({0})", { 0: itens.length })}</button>
       )}
     </div>
   );

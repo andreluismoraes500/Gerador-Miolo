@@ -242,7 +242,7 @@ export default function EmbalagensPage() {
             <button type="button" onClick={copiarParaTodas} className="self-start text-xs underline font-semibold text-[#24344D]">{tl("Copiar esta arte para todas as peças")}</button>
           </Painel>
 
-          <PainelStickers prefixo="" semRepetir />
+          <PainelStickers prefixo="" semRepetir escopo="emb" />
           <p className="text-[11px] text-[#6B6458] -mt-2">{tl("Os stickers aparecem em todos os moldes da folha, na mesma posição.")}</p>
 
           <Painel titulo={tl("✂️ Linhas de corte e dobra")} aberto={false}>

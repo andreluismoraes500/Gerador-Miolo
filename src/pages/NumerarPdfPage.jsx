@@ -496,7 +496,7 @@ export default function NumerarPdfPage() {
               <p className="text-[11px] text-[#6B6458]">{tl("As páginas originais ficam intactas (continuam nítidas); o texto é gravado por cima em alta resolução. Seus carimbos ficam salvos neste navegador.")}</p>
             </Bloco>
             <NavEtapas etapa={etapa} setEtapa={setEtapa} total={PASSOS.length} />
-            <PainelStickers prefixo="num-" semRepetir />
+            <PainelStickers prefixo="num-" semRepetir escopo="num" />
             <StickerRepetir total={total} />
           </div>
 

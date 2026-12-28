@@ -128,7 +128,7 @@ const AgendaPreview = React.memo(function AgendaPreview({
   };
 
   if (!printing) {
-    const temStickers = stickersItens.length > 0;
+    const temStickers = stickersItens.some((i) => typeof i.pagina === "number");
     const amostra = paginasAmostra(currentTemplate, layoutProps);
     if (amostra.length > 0) {
       return (
