@@ -290,7 +290,7 @@ export default function CapasPage() {
                 <button type="button" onClick={remover} className="inline-flex items-center gap-1 text-[#8B2E3F]"><MdDeleteOutline />{" "}{tl("Excluir")}</button>
               </div>
             )}
-            <PainelStickers prefixo="capa" />
+            <PainelStickers prefixo="capa" escopo="capa" />
           </Etapa>
 
           <Etapa n={2} atual={etapa} titulo={tl("🎨 3. Fundo da capa")} dica={tl("Escolha uma cor ou envie uma imagem de fundo e ajuste o zoom e a posição.")}>

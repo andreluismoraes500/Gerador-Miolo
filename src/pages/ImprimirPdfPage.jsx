@@ -189,7 +189,7 @@ export default function ImprimirPdfPage() {
                   <Faixa rotulo={tl("Giro")} valor={cfg.marcaGiro} min={-90} max={90} un="°" onChange={(v) => pdfCfg.set({ marcaGiro: v })} />
                 </div>}
               </div>
-              <PainelStickers prefixo="pdf-" />
+              <PainelStickers prefixo="pdf-" escopo="pdf" />
             </div>
             <p className="text-[11px] text-[#8B6A1F]">{tl("{0} página(s){1} → {2} folha(s) {3}. Na caixa de impressão do navegador, deixe", { 0: escolhidas.length, 1: rep > 1 ? ` × ${rep} cópias seguidas = ${sequencia.length} páginas` : "", 2: folhas, 3: f.id === "a4" ? "A4" : f.nome.toLowerCase() })}{" "}<b>{tl("escala 100%")}</b> e <b>{tl("margens: nenhuma")}</b>.
             </p>

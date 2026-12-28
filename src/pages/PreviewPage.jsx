@@ -123,7 +123,7 @@ export default function PreviewPage() {
         {((builderMode && modules.some((m) => m.templateKey === "plannerDatado")) || (!builderMode && template === "plannerDatado")) && <AgendaAnualOpcoes fixo />}
       </div>
 
-      <StickerPortais ativo={printing && (editando || stickersItens.length > 0)} />
+      <StickerPortais ativo={printing && (editando || stickersItens.some((i) => typeof i.pagina === "number"))} />
       <div className="max-w-6xl mx-auto w-full px-2 sm:px-6 pb-12 flex justify-center print:p-0 print:max-w-none">
         <CabeNaTela ativo={!printing}>
         {builderMode ? (

@@ -49,8 +49,11 @@ export function remover(id) {
   if (stickersUi.get().sel === id) stickersUi.set({ sel: null });
 }
 
-export function limparTudo() {
-  stickersDados.set({ itens: [] });
+// Cada ferramenta tem o seu escopo: stickers do Numerar PDF não aparecem (nem contam) no miolo, e vice-versa.
+export const escopoDe = (pagina) => (typeof pagina === "number" ? "miolo" : (/^(num|pdf|tal|emb|capa)/.exec(String(pagina)) || [, "outro"])[1]);
+
+export function limparTudo(escopo) {
+  stickersDados.set({ itens: escopo ? stickersDados.get().itens.filter((i) => escopoDe(i.pagina) !== escopo) : [] });
   stickersUi.set({ sel: null });
 }
 
