@@ -62,7 +62,7 @@ function PreviaSticker({ s }) {
 //   dentro da página. A posição só é gravada ao soltar, o que deixa o arraste leve mesmo com centenas de páginas.
 // - `relativo` (talonário): o tamanho acompanha a largura da camada em relação à de quando o sticker foi
 //   colocado, para ele manter a proporção quando o talão aparece menor/maior (celular, prévia, impressão).
-export function StickerLayer({ pagina, relativo = false }) {
+export function StickerLayer({ pagina, relativo = false, fundoPassa = false }) {
   const { itens } = stickersDados.useStore();
   const { editando, armado, sel } = stickersUi.useStore();
   const ref = useRef(null);
@@ -130,7 +130,7 @@ export function StickerLayer({ pagina, relativo = false }) {
     <div
       ref={ref}
       onPointerDown={clicarFundo}
-      style={{ position: "absolute", inset: 0, pointerEvents: editando ? "auto" : "none", cursor: editando && armado ? "crosshair" : "default" }}
+      style={{ position: "absolute", inset: 0, pointerEvents: editando && (armado || !fundoPassa) ? "auto" : "none", cursor: editando && armado ? "crosshair" : "default" }}
     >
       {meus.map((s) => {
         const pos = arrasto && arrasto.id === s.id ? arrasto : s;

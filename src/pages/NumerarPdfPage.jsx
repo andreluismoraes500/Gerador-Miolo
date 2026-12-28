@@ -521,8 +521,8 @@ export default function NumerarPdfPage() {
                         style={{ left: k.fx * larg + im.ox, top: k.fy * altura + im.oy, width: im.w, height: im.h, opacity: (k.opac / 100) * (im.fantasma ? 0.35 : 1), outlineOffset: -1 }} />
                     ); })}
                   {/* stickers: camada do tamanho real da página (mm), reduzida para caber na prévia */}
-                  <div style={{ position: "absolute", left: 0, top: 0, width: `${wMm}mm`, height: `${hMm}mm`, transformOrigin: "0 0", transform: `scale(${larg / (wMm * 3.7795)})` }}>
-                    <StickerLayer pagina={`num-${pag - 1}`} />
+                  <div style={{ position: "absolute", left: 0, top: 0, width: `${wMm}mm`, height: `${hMm}mm`, pointerEvents: "none", transformOrigin: "0 0", transform: `scale(${larg / (wMm * 3.7795)})` }}>
+                    <StickerLayer pagina={`num-${pag - 1}`} fundoPassa />
                   </div>
                 </div>
               ) : <div className="py-24 text-sm text-[#6B6458]">{tl("Carregando página…")}</div>}
