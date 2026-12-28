@@ -1,6 +1,7 @@
 // Passatempos: gerador de Sudoku (4×4, 6×6 e 9×9, 5 níveis, solução única) e de Caça-palavras.
 // Tudo é sorteado no navegador a partir de uma semente: "Gerar novos" só troca a semente.
 import { TEMAS_CACA, TODOS_TEMAS, normalizar } from "./palavrasCaca.js";
+import { tl } from "../i18n";
 
 /* ---------- aleatório com semente ---------- */
 export function mulberry32(a) {
@@ -20,7 +21,7 @@ export const novaSemente = () => Math.floor(Math.random() * 4294967295);
 const embaralhar = (arr, rng) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i -= 1) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 /* ---------- Sudoku ---------- */
-export const NIVEIS_SUDOKU = { iniciante: "Iniciante", facil: "Fácil", medio: "Médio", dificil: "Difícil", especialista: "Especialista" };
+export const NIVEIS_SUDOKU = { iniciante: tl("Iniciante"), facil: tl("Fácil"), medio: tl("Médio"), dificil: tl("Difícil"), especialista: tl("Especialista") };
 export const ORDEM_NIVEIS = Object.keys(NIVEIS_SUDOKU);
 export const TAMANHOS_SUDOKU = { 4: "4 × 4 (crianças)", 6: "6 × 6 (fácil de começar)", 9: "9 × 9 (clássico)" };
 const CAIXA = { 4: [2, 2], 6: [2, 3], 9: [3, 3] }; // [altura, largura] da caixa
@@ -138,7 +139,7 @@ export function gerarSudoku(n, nivel, seed) {
 }
 
 /* ---------- Caça-palavras ---------- */
-export const NIVEIS_CACA = { facil: "Fácil (→ e ↓)", medio: "Médio (+ diagonais)", dificil: "Difícil (todas as direções)" };
+export const NIVEIS_CACA = { facil: tl("Fácil (→ e ↓)"), medio: tl("Médio (+ diagonais)"), dificil: tl("Difícil (todas as direções)") };
 const DIRS = {
   facil: [[0, 1], [1, 0]],
   medio: [[0, 1], [1, 0], [1, 1], [-1, 1]],

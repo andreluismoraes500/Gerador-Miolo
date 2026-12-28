@@ -51,10 +51,11 @@ export const PAPEL_PADRAO = CFG.papel;   // "a4" | "letter"
 export const PRIMEIRO_DIA_SEMANA = CFG.semana; // 0 = domingo, 1 = segunda
 
 let DICT = null;
+export let PACOTE = null; // palavras do caça-palavras/cruzadas no idioma (null = português, que fica nos arquivos de lib)
 // carrega só o dicionário do idioma em uso (chamar antes de importar o resto do app)
 export async function prepararIdioma() {
-  if (IDIOMA === "en") DICT = (await import("./en.json")).default;
-  else if (IDIOMA === "es") DICT = (await import("./es.json")).default;
+  if (IDIOMA === "en") { DICT = (await import("./en.json")).default; PACOTE = (await import("./palavras_en.js")).default; }
+  else if (IDIOMA === "es") { DICT = (await import("./es.json")).default; PACOTE = (await import("./palavras_es.js")).default; }
 }
 export function tl(texto, vars) {
   let r = texto;

@@ -3,7 +3,8 @@ const T = (id, nome, emoji, txt) => ({
   id, nome, emoji,
   itens: txt.trim().split("\n").map((l) => l.trim()).filter(Boolean).map((l) => { const i = l.indexOf("="); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }),
 });
-export const TEMAS_DICAS = [
+import { PACOTE } from "../i18n";
+const TEMAS_DICAS_PT = [
   T("animais", "Animais", "🐘", `
 Elefante=Maior animal terrestre, tem tromba
 Girafa=Tem o pescoço mais comprido
@@ -326,3 +327,4 @@ Pomba=Ave que trouxe um ramo de oliveira a Noé
 Anjo=Mensageiro de Deus
 Estrela=Guiou os magos até Belém`),
 ];
+export const TEMAS_DICAS = PACOTE ? PACOTE.dicas : TEMAS_DICAS_PT;

@@ -95,7 +95,7 @@ export default function PreviewPage() {
               className="border-2 border-[#24344D] text-[#24344D] bg-white text-sm font-semibold py-2.5 px-5 rounded-xl flex items-center gap-2 disabled:opacity-60"
             >
               <MdDownload className="w-4 h-4" />
-              {leve ? `Gerando PDF leve… ${leve}` : "PDF leve (recomendado)"}
+              {leve ? tl("Gerando PDF leve… {0}", { 0: leve }) : tl("PDF leve (recomendado)")}
             </button>
 
             <button

@@ -26,7 +26,7 @@ import { staggerIn, popHover } from "../utils/gsapAnimations";
 import { TEMPLATE_KEYS } from "../templates/manifest";
 import { BUSINESS_PROFILES } from "../config/businessProfiles";
 import { TEMAS } from "../themes";
-import { tl as tlx } from "../i18n";
+import { tl as tlx, CFG } from "../i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -451,6 +451,28 @@ export default function SobrePage() {
         </div>
       </div>
 
+      {CFG.feriados !== "BR" ? (<>
+      {/* ── Apoio via PayPal (internacional) ────────────────────── */}
+      <div className="bg-[#FBF8F1] border border-[#D8CBA8] rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 shadow-sm">
+        <div className="w-32 sm:w-36 rounded-xl overflow-hidden border border-[#D8CBA8] shrink-0 bg-white">
+          <img
+            src={`${import.meta.env.BASE_URL}paypal-qr.jpg`}
+            alt={tlx("QR Code para apoiar via PayPal")}
+            loading="lazy"
+            className="w-full h-auto object-contain"
+          />
+        </div>
+        <div className="flex-1 text-center sm:text-left flex flex-col gap-2">
+          <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] font-semibold text-[#8B6A1F] justify-center sm:justify-start">
+            <MdFavorite className="w-3 h-3" />{tlx("Apoie com PayPal")}</span>
+          <h3
+            className="text-lg font-semibold text-[#24344D]"
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+          >{tlx("Mora fora do Brasil? Você também pode contribuir pelo PayPal.")}</h3>
+          <p className="text-xs text-[#6B6458] leading-relaxed">{tlx("Aponte a câmera do celular para o QR Code com o app do PayPal. É opcional: o gerador continua gratuito para todos.")}</p>
+        </div>
+      </div>
+
       {/* ── Apoio via PIX (leve, opcional, sem pressão) ─────────── */}
       <div
         ref={pixCardRef}
@@ -494,6 +516,74 @@ export default function SobrePage() {
           </button>
         </div>
       </div>
+
+      </>) : (<>
+      {/* ── Apoio via PIX (leve, opcional, sem pressão) ─────────── */}
+      <div
+        ref={pixCardRef}
+        className="bg-[#FBF8F1] border border-[#D8CBA8] rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 shadow-sm"
+      >
+        {qrOk && (
+          <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-xl overflow-hidden border border-[#D8CBA8] shrink-0 bg-white flex items-center justify-center">
+            <img
+              src={PIX_QR_SRC}
+              onError={() => setQrOk(false)}
+              alt={tlx("QR Code para apoiar via PIX")}
+              className="w-full h-full object-contain"
+            />
+          </div>
+        )}
+        <div className="flex-1 text-center sm:text-left flex flex-col gap-2">
+          <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] font-semibold text-[#8B6A1F] justify-center sm:justify-start">
+            <MdFavorite className="w-3 h-3" />{tlx("Gostou do projeto?")}</span>
+          <h3
+            className="text-lg font-semibold text-[#24344D]"
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+          >{tlx("Um PIX é sempre bem-vindo, mas o principal é você aproveitar as agendas.")}</h3>
+          <p className="text-xs text-[#6B6458] leading-relaxed">{tlx("Escaneie o QR Code ou copie a chave abaixo se quiser deixar um agradecimento por trás do projeto.")}</p>
+          <button
+            ref={pixButtonRef}
+            onClick={handleCopyPix}
+            className="mt-1 self-center sm:self-start w-full sm:w-auto max-w-full inline-flex items-center gap-2 bg-[#EFE4C8] hover:bg-[#E5D6AC] text-[#8B6A1F] text-xs font-semibold py-2 px-3.5 rounded-lg border border-[#DEC98B] transition-colors"
+          >
+            <MdQrCode2 className="w-4 h-4 shrink-0" />
+            <span className="font-mono break-all text-left">{CHAVE_PIX}</span>
+            <span className="relative w-3.5 h-3.5 inline-block shrink-0">
+              <MdContentCopy
+                ref={copyIconRef}
+                className="w-3.5 h-3.5 absolute inset-0"
+              />
+              <MdCheck
+                ref={checkIconRef}
+                className="w-3.5 h-3.5 absolute inset-0 opacity-0 text-[#3F7D4F]"
+              />
+            </span>
+          </button>
+        </div>
+      </div>
+
+      {/* ── Apoio via PayPal (internacional) ────────────────────── */}
+      <div className="bg-[#FBF8F1] border border-[#D8CBA8] rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 shadow-sm">
+        <div className="w-32 sm:w-36 rounded-xl overflow-hidden border border-[#D8CBA8] shrink-0 bg-white">
+          <img
+            src={`${import.meta.env.BASE_URL}paypal-qr.jpg`}
+            alt={tlx("QR Code para apoiar via PayPal")}
+            loading="lazy"
+            className="w-full h-auto object-contain"
+          />
+        </div>
+        <div className="flex-1 text-center sm:text-left flex flex-col gap-2">
+          <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] font-semibold text-[#8B6A1F] justify-center sm:justify-start">
+            <MdFavorite className="w-3 h-3" />{tlx("Apoie com PayPal")}</span>
+          <h3
+            className="text-lg font-semibold text-[#24344D]"
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+          >{tlx("Mora fora do Brasil? Você também pode contribuir pelo PayPal.")}</h3>
+          <p className="text-xs text-[#6B6458] leading-relaxed">{tlx("Aponte a câmera do celular para o QR Code com o app do PayPal. É opcional: o gerador continua gratuito para todos.")}</p>
+        </div>
+      </div>
+
+      </>)}
 
       {/* ── Chamada para ação ────────────────────────────────────── */}
       <div className="relative overflow-hidden bg-[#24344D] rounded-2xl p-8 sm:p-12 text-center flex flex-col items-center gap-4 shadow-[0_2px_0_0_#111B2B]">

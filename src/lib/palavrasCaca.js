@@ -1,8 +1,10 @@
-import { BANCO_PALAVRAS } from "./palavrasBanco.js";
+import { BANCO_PALAVRAS as BANCO_PT } from "./palavrasBanco.js";
+import { PACOTE } from "../i18n";
+const BANCO_PALAVRAS = PACOTE ? PACOTE.banco.split(" ") : BANCO_PT;
 // Temas de palavras para o caça-palavras (todas sem espaços; acentos aparecem na lista, mas não na grade).
 export const normalizar = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z]/g, "").toUpperCase();
 const T = (id, nome, emoji, txt) => ({ id, nome, emoji, palavras: txt.split(/\s+/).filter(Boolean) });
-export const TEMAS_CACA = [
+const TEMAS_CACA_PT = [
   T("animais", "Animais", "🐘", "Elefante Girafa Leão Tigre Zebra Macaco Cavalo Coelho Tartaruga Golfinho Baleia Tubarão Cachorro Gato Pinguim Canguru Jacaré Onça Papagaio Coruja Águia Borboleta Formiga Abelha Cobra Sapo Urso Raposa Lobo Hipopótamo Rinoceronte Camelo Ovelha Porco Galinha Pato Peixe Camarão Aranha"),
   T("frutas", "Frutas", "🍎", "Maçã Banana Laranja Uva Morango Abacaxi Melancia Manga Pêra Pêssego Limão Mamão Goiaba Caju Acerola Cereja Kiwi Ameixa Coco Jabuticaba Maracujá Melão Tangerina Framboesa Abacate Figo Amora Pitanga Graviola Carambola"),
   T("escola", "Escola", "🎒", "Caderno Lápis Borracha Mochila Professor Aluno Livro Régua Caneta Estojo Quadro Giz Recreio Merenda Biblioteca Tarefa Prova Lição Sala Carteira Apontador Cola Tesoura Mapa Globo Leitura Escrita Matemática História Geografia Ciências Português Inglês Artes Diretor Uniforme Boletim Folha Pasta Sino"),
@@ -24,13 +26,14 @@ export const TEMAS_CACA = [
   T("paises", "Países e lugares", "🌎", "Brasil Argentina Chile Peru Colômbia Uruguai Paraguai Bolívia Equador Venezuela México Canadá Portugal Espanha França Itália Alemanha Inglaterra Japão China Índia Rússia Egito Israel Grécia Austrália Angola Moçambique Suíça Holanda Noruega Suécia Turquia Marrocos Cuba Jamaica Haiti Panamá Irlanda"),
   T("dinossauros", "Dinossauros", "🦖", "Tiranossauro Triceratops Velociraptor Estegossauro Braquiossauro Diplodoco Anquilossauro Espinossauro Pterodáctilo Alossauro Fóssil Jurássico Cretáceo Triássico Extinção Meteoro Ovo Garra Dente Pescoço Cauda Chifre Escama Herbívoro Carnívoro Pegada Esqueleto Paleontólogo Ossos Vulcão Pântano Samambaia Planta"),
 ];
+export const TEMAS_CACA = PACOTE ? PACOTE.caca : TEMAS_CACA_PT;
 
 // Temas montados a partir do banco de ~10 mil palavras: cada jogo sorteia palavras diferentes.
 const faixa = (a, b) => BANCO_PALAVRAS.filter((x) => x.length >= a && x.length <= b);
 export const TEMAS_BANCO = [
-  { id: "geral", nome: "Mistura geral · 10 mil palavras", emoji: "🎲", banco: true, minGrade: 0, palavras: BANCO_PALAVRAS },
-  { id: "curtas", nome: "Palavras curtas (4 a 6 letras)", emoji: "🔹", banco: true, minGrade: 0, palavras: faixa(4, 6) },
-  { id: "medias", nome: "Palavras médias (7 a 9 letras)", emoji: "🔷", banco: true, minGrade: 12, palavras: faixa(7, 9) },
-  { id: "longas", nome: "Palavras longas (10 a 13 letras)", emoji: "💠", banco: true, minGrade: 14, palavras: faixa(10, 13) },
+  { id: "geral", nome: PACOTE ? PACOTE.rotulos.geral : "Mistura geral · 10 mil palavras", emoji: "🎲", banco: true, minGrade: 0, palavras: BANCO_PALAVRAS },
+  { id: "curtas", nome: PACOTE ? PACOTE.rotulos.curtas : "Palavras curtas (4 a 6 letras)", emoji: "🔹", banco: true, minGrade: 0, palavras: faixa(4, 6) },
+  { id: "medias", nome: PACOTE ? PACOTE.rotulos.medias : "Palavras médias (7 a 9 letras)", emoji: "🔷", banco: true, minGrade: 12, palavras: faixa(7, 9) },
+  { id: "longas", nome: PACOTE ? PACOTE.rotulos.longas : "Palavras longas (10 a 13 letras)", emoji: "💠", banco: true, minGrade: 14, palavras: faixa(10, 13) },
 ];
 export const TODOS_TEMAS = [...TEMAS_CACA, ...TEMAS_BANCO];
