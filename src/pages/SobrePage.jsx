@@ -26,6 +26,7 @@ import { staggerIn, popHover } from "../utils/gsapAnimations";
 import { TEMPLATE_KEYS } from "../templates/manifest";
 import { BUSINESS_PROFILES } from "../config/businessProfiles";
 import { TEMAS } from "../themes";
+import { tl as tlx } from "../i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -305,7 +306,7 @@ export default function SobrePage() {
   }
 
   const heroTitleWords =
-    "Uma agenda em branco vira exatamente a agenda que você precisa.".split(
+    tlx("Uma agenda em branco vira exatamente a agenda que você precisa.").split(
       " ",
     );
 
@@ -320,9 +321,7 @@ export default function SobrePage() {
           ref={heroBadgeRef}
           className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.15em] font-semibold bg-[#EFE4C8] text-[#8B6A1F] px-3 py-1 rounded-full border border-[#DEC98B]"
         >
-          <MdAutoAwesome className="w-3 h-3" />
-          Sobre o Miolos de Agenda
-        </span>
+          <MdAutoAwesome className="w-3 h-3" />{tlx("Sobre o Miolos de Agenda")}</span>
 
         <h1
           ref={heroTitleRef}
@@ -343,39 +342,15 @@ export default function SobrePage() {
         <p
           ref={heroSubRef}
           className="text-sm sm:text-base text-[#6B6458] max-w-2xl leading-relaxed"
-        >
-          O Miolos de Agenda é um ateliê digital de agendas e planners: você
-          escolhe o miolo, ajusta cada detalhe na tela e sai daqui com um PDF
-          pronto pra imprimir — sem instalar nada, sem entender de design, sem
-          complicação.
-        </p>
+        >{tlx("O Miolos de Agenda é um ateliê digital de agendas e planners: você escolhe o miolo, ajusta cada detalhe na tela e sai daqui com um PDF pronto pra imprimir — sem instalar nada, sem entender de design, sem complicação.")}</p>
       </div>
 
       {/* ── O que é, contado como história ──────────────────────── */}
       <div className="bg-[#FBF8F1]/80 border border-[#D8CBA8] rounded-2xl p-6 sm:p-10 shadow-sm">
         <div className="max-w-2xl mx-auto flex flex-col gap-5 text-sm sm:text-[15px] text-[#3A362E] leading-relaxed">
-          <p>
-            Toda agenda começa do mesmo jeito por aqui: uma folha em branco na
-            tela. A partir daí, o Miolos de Agenda entra em ação — dezenas de
-            layouts prontos, cada um pensado pixel a pixel pra funcionar tanto
-            na tela quanto no papel impresso, com grades que se alinham
-            certinho na hora do corte e da encadernação.
-          </p>
-          <p>
-            Não é um gerador genérico. Tem miolo para quem vive de agenda de
-            horários — advogados, psicólogos, manicures, personal trainers,
-            fotógrafos, dentistas — e tem miolo para quem só quer organizar a
-            própria vida: diário, hábitos, finanças, estudos, sono, leitura,
-            metas, viagens. Cada um com sua própria lógica de grade, e não uma
-            adaptação forçada de um modelo único.
-          </p>
-          <p>
-            No fim, você monta a agenda do seu jeito: escolhe o modelo, ajusta
-            cores e tipografia, decide o que aparece em cada página, coloca
-            seu nome ou o da sua marca no rodapé — e exporta um PDF em alta
-            resolução, calibrado para sair impresso do jeito que apareceu na
-            tela.
-          </p>
+          <p>{tlx("Toda agenda começa do mesmo jeito por aqui: uma folha em branco na tela. A partir daí, o Miolos de Agenda entra em ação — dezenas de layouts prontos, cada um pensado pixel a pixel pra funcionar tanto na tela quanto no papel impresso, com grades que se alinham certinho na hora do corte e da encadernação.")}</p>
+          <p>{tlx("Não é um gerador genérico. Tem miolo para quem vive de agenda de horários — advogados, psicólogos, manicures, personal trainers, fotógrafos, dentistas — e tem miolo para quem só quer organizar a própria vida: diário, hábitos, finanças, estudos, sono, leitura, metas, viagens. Cada um com sua própria lógica de grade, e não uma adaptação forçada de um modelo único.")}</p>
+          <p>{tlx("No fim, você monta a agenda do seu jeito: escolhe o modelo, ajusta cores e tipografia, decide o que aparece em cada página, coloca seu nome ou o da sua marca no rodapé — e exporta um PDF em alta resolução, calibrado para sair impresso do jeito que apareceu na tela.")}</p>
         </div>
       </div>
 
@@ -389,19 +364,19 @@ export default function SobrePage() {
             statRef={statTemplatesRef}
             suffix="+"
             value={totalTemplates}
-            label="Modelos de miolo"
+            label={tlx("Modelos de miolo")}
           />
           <StatBlock
             statRef={statPerfisRef}
             suffix=""
             value={totalPerfis}
-            label="Perfis de negócio"
+            label={tlx("Perfis de negócio")}
           />
           <StatBlock
             statRef={statTemasRef}
             suffix=""
             value={totalTemas}
-            label="Temas visuais"
+            label={tlx("Temas visuais")}
           />
         </div>
       </div>
@@ -412,43 +387,20 @@ export default function SobrePage() {
           <h2
             className="text-2xl font-semibold text-[#24344D] tracking-tight"
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-          >
-            O que dá pra fazer aqui
-          </h2>
-          <p className="text-sm text-[#6B6458] mt-1.5">
-            Do modelo em branco à agenda pronta, sem sair da tela.
-          </p>
+          >{tlx("O que dá pra fazer aqui")}</h2>
+          <p className="text-sm text-[#6B6458] mt-1.5">{tlx("Do modelo em branco à agenda pronta, sem sair da tela.")}</p>
         </div>
 
         <div
           ref={cardsWrapRef}
           className="grid grid-cols-1 sm:grid-cols-3 gap-4"
         >
-          <FeatureCard icon={MdGridView} title="Dezenas de layouts">
-            Diários, semanais, mensais, anuais, planners temáticos e agendas
-            comerciais — cada um com grade própria, feita para o que ele se
-            propõe a organizar.
-          </FeatureCard>
-          <FeatureCard icon={MdBusinessCenter} title="Perfis de negócio">
-            Campos, cores e vocabulário se adaptam à sua área: o que aparece
-            numa agenda de advogado não é o que aparece na de uma manicure.
-          </FeatureCard>
-          <FeatureCard icon={MdPalette} title="Temas e identidade visual">
-            Paletas prontas ou cores personalizadas, tipografia, capa e
-            rodapé — pra a agenda sair com a sua cara ou a da sua marca.
-          </FeatureCard>
-          <FeatureCard icon={MdTune} title="Ajuste fino de verdade">
-            Escolha a data de início, o que cada página mostra, a ordem dos
-            módulos — o controle é seu, não um pacote fechado.
-          </FeatureCard>
-          <FeatureCard icon={MdPictureAsPdf} title="PDF pronto pra imprimir">
-            Exportação calibrada milímetro a milímetro para sair correta na
-            impressão, sem margens tortas ou grade desalinhada.
-          </FeatureCard>
-          <FeatureCard icon={MdAutoAwesome} title="Sempre em construção">
-            Novos modelos e ajustes continuam entrando — o catálogo de hoje
-            não é o catálogo definitivo.
-          </FeatureCard>
+          <FeatureCard icon={MdGridView} title={tlx("Dezenas de layouts")}>{tlx("Diários, semanais, mensais, anuais, planners temáticos e agendas comerciais — cada um com grade própria, feita para o que ele se propõe a organizar.")}</FeatureCard>
+          <FeatureCard icon={MdBusinessCenter} title={tlx("Perfis de negócio")}>{tlx("Campos, cores e vocabulário se adaptam à sua área: o que aparece numa agenda de advogado não é o que aparece na de uma manicure.")}</FeatureCard>
+          <FeatureCard icon={MdPalette} title={tlx("Temas e identidade visual")}>{tlx("Paletas prontas ou cores personalizadas, tipografia, capa e rodapé — pra a agenda sair com a sua cara ou a da sua marca.")}</FeatureCard>
+          <FeatureCard icon={MdTune} title={tlx("Ajuste fino de verdade")}>{tlx("Escolha a data de início, o que cada página mostra, a ordem dos módulos — o controle é seu, não um pacote fechado.")}</FeatureCard>
+          <FeatureCard icon={MdPictureAsPdf} title={tlx("PDF pronto pra imprimir")}>{tlx("Exportação calibrada milímetro a milímetro para sair correta na impressão, sem margens tortas ou grade desalinhada.")}</FeatureCard>
+          <FeatureCard icon={MdAutoAwesome} title={tlx("Sempre em construção")}>{tlx("Novos modelos e ajustes continuam entrando — o catálogo de hoje não é o catálogo definitivo.")}</FeatureCard>
         </div>
       </div>
 
@@ -458,9 +410,7 @@ export default function SobrePage() {
           <h2
             className="text-2xl font-semibold text-[#24344D] tracking-tight"
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-          >
-            Da tela ao papel, em três passos
-          </h2>
+          >{tlx("Da tela ao papel, em três passos")}</h2>
         </div>
 
         <div className="relative">
@@ -484,28 +434,19 @@ export default function SobrePage() {
           <div className="relative flex flex-col sm:flex-row gap-8 sm:gap-4">
             <StepNode
               n={1}
-              title="Escolha o miolo"
+              title={tlx("Escolha o miolo")}
               stepRef={(el) => (stepNodeRefs.current[0] = el)}
-            >
-              Navegue pelos modelos e pelo perfil de negócio que mais combina
-              com o que você precisa organizar.
-            </StepNode>
+            >{tlx("Navegue pelos modelos e pelo perfil de negócio que mais combina com o que você precisa organizar.")}</StepNode>
             <StepNode
               n={2}
-              title="Personalize"
+              title={tlx("Personalize")}
               stepRef={(el) => (stepNodeRefs.current[1] = el)}
-            >
-              Ajuste data, cores, tema e o que aparece em cada página, vendo o
-              resultado em tempo real.
-            </StepNode>
+            >{tlx("Ajuste data, cores, tema e o que aparece em cada página, vendo o resultado em tempo real.")}</StepNode>
             <StepNode
               n={3}
-              title="Baixe o PDF"
+              title={tlx("Baixe o PDF")}
               stepRef={(el) => (stepNodeRefs.current[2] = el)}
-            >
-              Exporte em alta resolução, pronto pra imprimir e encadernar do
-              jeito que você quiser.
-            </StepNode>
+            >{tlx("Exporte em alta resolução, pronto pra imprimir e encadernar do jeito que você quiser.")}</StepNode>
           </div>
         </div>
       </div>
@@ -520,27 +461,19 @@ export default function SobrePage() {
             <img
               src={PIX_QR_SRC}
               onError={() => setQrOk(false)}
-              alt="QR Code para apoiar via PIX"
+              alt={tlx("QR Code para apoiar via PIX")}
               className="w-full h-full object-contain"
             />
           </div>
         )}
         <div className="flex-1 text-center sm:text-left flex flex-col gap-2">
           <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] font-semibold text-[#8B6A1F] justify-center sm:justify-start">
-            <MdFavorite className="w-3 h-3" />
-            Gostou do projeto?
-          </span>
+            <MdFavorite className="w-3 h-3" />{tlx("Gostou do projeto?")}</span>
           <h3
             className="text-lg font-semibold text-[#24344D]"
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
-          >
-            Um PIX é sempre bem-vindo, mas o principal é você aproveitar as
-            agendas.
-          </h3>
-          <p className="text-xs text-[#6B6458] leading-relaxed">
-            Escaneie o QR Code ou copie a chave abaixo se quiser deixar um
-            agradecimento por trás do projeto.
-          </p>
+          >{tlx("Um PIX é sempre bem-vindo, mas o principal é você aproveitar as agendas.")}</h3>
+          <p className="text-xs text-[#6B6458] leading-relaxed">{tlx("Escaneie o QR Code ou copie a chave abaixo se quiser deixar um agradecimento por trás do projeto.")}</p>
           <button
             ref={pixButtonRef}
             onClick={handleCopyPix}
@@ -567,23 +500,14 @@ export default function SobrePage() {
         <h2
           className="text-2xl sm:text-3xl font-semibold text-[#F6F1E7] tracking-tight max-w-xl"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
-        >
-          Sua agenda ainda é só uma ideia. Vamos colocar no papel?
-        </h2>
-        <p className="text-sm text-[#D8CBA8] max-w-lg leading-relaxed">
-          Escolha um modelo, personalize do seu jeito e baixe um PDF pronto
-          pra imprimir em poucos minutos.
-        </p>
+        >{tlx("Sua agenda ainda é só uma ideia. Vamos colocar no papel?")}</h2>
+        <p className="text-sm text-[#D8CBA8] max-w-lg leading-relaxed">{tlx("Escolha um modelo, personalize do seu jeito e baixe um PDF pronto pra imprimir em poucos minutos.")}</p>
         <button
           onClick={() => navigate("/preview")}
           className="mt-2 bg-[#B8933D] hover:bg-[#A5822F] text-[#24344D] font-semibold text-sm py-3 px-6 rounded-xl flex items-center gap-2 transition-all shadow-[0_2px_0_0_#7A6220] hover:shadow-[0_1px_0_0_#7A6220] hover:translate-y-px active:translate-y-0.5 active:shadow-none"
-        >
-          Começar minha agenda
-          <MdArrowForward className="w-4 h-4" />
+        >{tlx("Começar minha agenda")}<MdArrowForward className="w-4 h-4" />
         </button>
-        <p className="text-[11px] text-[#8B96A8] mt-1">
-          Miolos de Agenda — idealizado por {CREATOR_NAME}.
-        </p>
+        <p className="text-[11px] text-[#8B96A8] mt-1">{tlx("Miolos de Agenda — idealizado por {0}.", { 0: CREATOR_NAME })}</p>
       </div>
     </div>
   );

@@ -5,21 +5,9 @@ import Logo from "../Logo";
 import { getFeriado, getComemorativa } from "../../utils/agendaUtils";
 import Watermark from "../Watermark";
 import Background from "../Background";
+import { diasCurtos, nomesMeses, tl } from "../../i18n";
 
-const NOMES_MESES = [
-  "Janeiro",
-  "Fevereiro",
-  "Março",
-  "Abril",
-  "Maio",
-  "Junho",
-  "Julho",
-  "Agosto",
-  "Setembro",
-  "Outubro",
-  "Novembro",
-  "Dezembro",
-];
+const NOMES_MESES = nomesMeses();
 
 export default function PlannerMensalLayout({
   ano,
@@ -79,12 +67,8 @@ export default function PlannerMensalLayout({
               <h2
                 className={`text-2xl font-light tracking-widest uppercase ${tema.headingFont}`}
                 style={{ color: primaryColor }}
-              >
-                PLANNER MENSAL
-              </h2>
-              <p className="text-xl font-medium text-gray-600 mt-1">
-                {nomeMes} de {ano}
-              </p>
+              >{tl("PLANNER MENSAL")}</h2>
+              <p className="text-xl font-medium text-gray-600 mt-1">{tl("{0} de {1}", { 0: nomeMes, 1: ano })}</p>
             </div>
           </div>
           <div className="text-right">
@@ -98,7 +82,7 @@ export default function PlannerMensalLayout({
         </div>
 
         <div className="flex-1 grid grid-cols-7 gap-px bg-gray-200 p-px mb-8">
-          {["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"].map((dia, idx) => (
+          {diasCurtos(0).map((dia, idx) => (
             <div
               key={idx}
               className={`bg-white py-2 text-center text-xs font-bold uppercase tracking-widest border-b-2 ${idx === 0 || idx === 6 ? "text-red-500" : ""}`}
@@ -145,9 +129,7 @@ export default function PlannerMensalLayout({
             <h3
               className={`font-bold uppercase tracking-widest text-sm mb-4 flex items-center gap-2 ${tema.text}`}
               style={{ color: primaryColor }}
-            >
-              🎯 METAS DO MÊS
-            </h3>
+            >{tl("🎯 METAS DO MÊS")}</h3>
             {[...Array(6)].map((_, i) => (
               <div key={i} className="flex items-center gap-3 mb-3">
                 <div
@@ -165,9 +147,7 @@ export default function PlannerMensalLayout({
             <h3
               className={`font-bold uppercase tracking-widest text-sm mb-4 flex items-center gap-2 ${tema.text}`}
               style={{ color: primaryColor }}
-            >
-              📝 NOTAS & REFLEXÕES
-            </h3>
+            >{tl("📝 NOTAS & REFLEXÕES")}</h3>
             {[...Array(8)].map((_, i) => (
               <div
                 key={i}

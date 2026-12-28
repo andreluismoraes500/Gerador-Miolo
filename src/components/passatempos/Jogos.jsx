@@ -1,5 +1,6 @@
 // Peças visuais dos passatempos: grade de sudoku, caça-palavras e a folha com cabeçalho.
 import { caixaSudoku, NIVEIS_SUDOKU, ORDEM_NIVEIS } from "../../lib/passatempos";
+import { tl } from "../../i18n";
 
 export const estrelas = (nivel) => { const k = ORDEM_NIVEIS.indexOf(nivel) + 1; return "★".repeat(k) + "☆".repeat(5 - k); };
 
@@ -74,7 +75,7 @@ export function FolhaPa({ W, H, cfg, pal, titulo, sub, num, children }) {
         </div>
         {cfg.cabecalho && (
           <div style={{ display: "flex", flexDirection: "column", gap: `${3 * f}mm`, width: `${W * 0.42}mm`, fontSize: `${3.4 * f}mm`, fontWeight: 700 }}>
-            {["Nome:", "Data:"].map((t) => <div key={t} style={{ display: "flex", gap: `${1.5 * f}mm`, borderBottom: `0.35mm solid ${pal.c1}`, paddingBottom: "0.4mm" }}>{t}</div>)}
+            {[tl("Nome:"), tl("Data:")].map((t) => <div key={t} style={{ display: "flex", gap: `${1.5 * f}mm`, borderBottom: `0.35mm solid ${pal.c1}`, paddingBottom: "0.4mm" }}>{t}</div>)}
           </div>
         )}
       </div>
@@ -125,7 +126,7 @@ export function DicasCruzada({ jogo, pal, f }) {
       ))}
     </div>
   );
-  return <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: `${6 * f}mm`, width: "100%" }}><Bloco titulo="→ Horizontais" itens={col("H")} /><Bloco titulo="↓ Verticais" itens={col("V")} /></div>;
+  return <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: `${6 * f}mm`, width: "100%" }}><Bloco titulo={tl("→ Horizontais")} itens={col("H")} /><Bloco titulo={tl("↓ Verticais")} itens={col("V")} /></div>;
 }
 
 // Modo "encaixe": sem dicas, só a lista das palavras, agrupadas por tamanho.
@@ -137,7 +138,7 @@ export function ListaEncaixe({ jogo, pal, f }) {
     <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: `${2 * f}mm ${4 * f}mm`, width: "100%" }}>
       {grupos.map((g) => (
         <div key={g.n} style={{ fontSize: `${3.3 * f}mm`, color: "#1f2937" }}>
-          <div style={{ fontWeight: 900, color: pal.c2, borderBottom: `0.3mm solid ${pal.c1}`, marginBottom: `${0.8 * f}mm` }}>{g.n} letras</div>
+          <div style={{ fontWeight: 900, color: pal.c2, borderBottom: `0.3mm solid ${pal.c1}`, marginBottom: `${0.8 * f}mm` }}>{tl("{0} letras", { 0: g.n })}</div>
           {g.v.map((p) => <div key={p.resp} style={{ fontWeight: 700, lineHeight: 1.35 }}>{p.exibir.toUpperCase()}</div>)}
         </div>
       ))}

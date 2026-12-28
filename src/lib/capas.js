@@ -2,6 +2,7 @@
 import { criarStore } from "./storeSimples";
 import { emLargura } from "./cartaz";
 import { FONTES_PAR } from "./fontes";
+import { tl } from "../i18n";
 
 export const A4 = { w: 210, h: 297 };
 export const folhaDe = (c) => (c.orient === "paisagem" ? { w: 297, h: 210 } : A4);
@@ -12,13 +13,13 @@ export const FONTES_CAPA2 = FONTES_PAR;
 
 export const idNovo = () => Math.random().toString(36).slice(2, 9);
 export const itemTexto = (p = {}) => ({
-  id: idNovo(), tipo: "texto", texto: "Texto", fonte: "'Montserrat', sans-serif", tam: 24, cor: "#24344D",
+  id: idNovo(), tipo: "texto", texto: tl("Texto"), fonte: "'Montserrat', sans-serif", tam: 24, cor: "#24344D",
   x: 50, y: 50, larg: 80, alinh: "center", negrito: false, italico: false, caixaAlta: false, esp: 0, caber: false, quebra: true, fundoForma: "nenhum", fundoCor: "#ffffff", fundoOp: 100, fundoPad: 4, fundoBorda: 0, fundoBordaCor: "#24344D", ...p,
 });
 export const itemImagem = (p = {}) => ({ id: idNovo(), tipo: "imagem", x: 50, y: 25, w: 60, opac: 100, ...p });
 
 export const ITENS_PADRAO = () => [
-  itemTexto({ texto: "AGENDA", fonte: "'Montserrat', sans-serif", tam: 18, cor: "#8B6A1F", y: 30, negrito: true, esp: 4 }),
+  itemTexto({ texto: tl("AGENDA"), fonte: "'Montserrat', sans-serif", tam: 18, cor: "#8B6A1F", y: 30, negrito: true, esp: 4 }),
   itemTexto({ texto: "{nome}", fonte: "'DM Serif Display', serif", tam: 44, cor: "#24344D", y: 50, caber: true }),
   itemTexto({ texto: "2027", fonte: "'Montserrat', sans-serif", tam: 20, cor: "#24344D", y: 70, esp: 3 }),
 ];
@@ -28,7 +29,7 @@ export const CAPA_CFG_PADRAO = {
   molde: "linhas", corMolde: COR_MOLDE, moldeFrente: true, verso: "molde", intercalar: true,
   cobrirFolha: false, fundo: "#ffffff", fundoImg: false, fundoModo: "cobrir", fundoOpac: 100, fundoZoom: 100, fundoX: 50, fundoY: 50,
   itens: ITENS_PADRAO(), itensVerso: [], selVerso: 0,
-  fundoVProprio: false, fundoVCor: "#ffffff", fundoVImg: false, fundoVModo: "cobrir", fundoVOpac: 100, fundoVZoom: 100, fundoVX: 50, fundoVY: 50, csv: "Maria Souza\nJoão Pereira\nAna Clara Lima", sel: 0, usarCsv: true, saida: "a4", virar: "longa",
+  fundoVProprio: false, fundoVCor: "#ffffff", fundoVImg: false, fundoVModo: "cobrir", fundoVOpac: 100, fundoVZoom: 100, fundoVX: 50, fundoVY: 50, csv: tl("Maria Souza\nJoão Pereira\nAna Clara Lima"), sel: 0, usarCsv: true, saida: "a4", virar: "longa",
 };
 export const capasCfg = criarStore("capas-cfg", CAPA_CFG_PADRAO);
 
@@ -45,7 +46,7 @@ export function geom(c) {
 }
 export const poligono = (pts) => pts.map(([x, y]) => `${x},${y}`).join(" ");
 
-const semAcento = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+const semAcento = (s) => s.normalize(tl("NFD")).replace(/[̀-ͯ]/g, "");
 export const chave = (h) => semAcento(String(h)).toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || "nome";
 
 // CSV básico: 1ª linha = cabeçalho (nome, turma…); separador , ; ou tab; aceita aspas
@@ -85,12 +86,12 @@ export function tamanhoCaber(txt, it, larguraMm) {
 
 // Formas de fundo do texto (SVG em 100×100, esticado até a caixa). `extra` = respiro extra embaixo (mm).
 export const FORMAS_TEXTO = [
-  ["nenhum", "Sem fundo"], ["retangulo", "Retângulo"], ["arredondado", "Arredondado"], ["pilula", "Pílula"], ["oval", "Oval"],
-  ["nuvem", "Nuvem"], ["balao", "Balão de fala"], ["estrela", "Explosão"], ["onda", "Faixa ondulada"], ["fita", "Fita"],
-  ["coracao", "Coração"], ["losango", "Losango"], ["hexagono", "Hexágono"], ["octogono", "Octógono"], ["selo", "Selo"],
-  ["flor", "Flor"], ["estrela5", "Estrela"], ["etiqueta", "Etiqueta"], ["seta", "Seta"], ["bandeira", "Bandeira"],
-  ["cupom", "Cupom"], ["arco", "Arco"], ["pergaminho", "Pergaminho"], ["cartela", "Cartela"], ["folha", "Folha"],
-  ["gota", "Gota"], ["circulo", "Círculo"], ["bolhas", "Bolhas"], ["recorte", "Cantos cortados"], ["moldura", "Moldura vazada"],
+  ["nenhum", tl("Sem fundo")], ["retangulo", tl("Retângulo")], ["arredondado", tl("Arredondado")], ["pilula", tl("Pílula")], ["oval", tl("Oval")],
+  ["nuvem", tl("Nuvem")], ["balao", tl("Balão de fala")], ["estrela", tl("Explosão")], ["onda", tl("Faixa ondulada")], ["fita", tl("Fita")],
+  ["coracao", tl("Coração")], ["losango", tl("Losango")], ["hexagono", tl("Hexágono")], ["octogono", tl("Octógono")], ["selo", tl("Selo")],
+  ["flor", tl("Flor")], ["estrela5", tl("Estrela")], ["etiqueta", tl("Etiqueta")], ["seta", tl("Seta")], ["bandeira", tl("Bandeira")],
+  ["cupom", tl("Cupom")], ["arco", tl("Arco")], ["pergaminho", tl("Pergaminho")], ["cartela", tl("Cartela")], ["folha", tl("Folha")],
+  ["gota", tl("Gota")], ["circulo", tl("Círculo")], ["bolhas", tl("Bolhas")], ["recorte", tl("Cantos cortados")], ["moldura", tl("Moldura vazada")],
 ];
 function scallop(nx, ny) {
   const x0 = 9, x1 = 91, y0 = 14, y1 = 86; let d = `M${x0} ${y0}`;

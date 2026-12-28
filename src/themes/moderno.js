@@ -1,5 +1,6 @@
+import { tl } from "../i18n";
 export default {
-  nome: "Moderno",
+  nome: tl("Moderno"),
   border: "border-zinc-200",
   text: "text-zinc-600",
   headerBorder: "border-zinc-800",

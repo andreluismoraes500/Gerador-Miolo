@@ -4,6 +4,7 @@ import { TEMAS } from "../themes";
 import { BUSINESS_PROFILES } from "../config/businessProfiles";
 import { getVersiculoAleatorio } from "../utils/versiculos";
 import { rodapeCfg } from "../lib/rodapeCfg";
+import { tl } from "../i18n";
 
 export default function Footer({
   name,
@@ -42,9 +43,7 @@ export default function Footer({
           style={{
             color: customColors.primary || temaBase.accent || "#9ca3af",
           }}
-        >
-          Desenho de Miolo por: {displayName}
-        </p>}
+        >{tl("Desenho de Miolo por: {0}", { 0: displayName })}</p>}
       </div>
     );
   }

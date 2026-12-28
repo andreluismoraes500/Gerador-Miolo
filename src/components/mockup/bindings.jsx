@@ -1,35 +1,36 @@
+import { tl } from "../../i18n";
 // src/components/mockup/bindings.jsx
 //
 // Peças em SVG puro das encadernações usadas no Mockup. Tudo vetorial:
 // sem imagens externas, então o download em PNG/SVG sai nítido.
 
 export const TIPOS_ENCADERNACAO = [
-  { id: "wireo", nome: "Wire-o", desc: "Argola dupla de metal, abre 360°" },
-  { id: "espiral", nome: "Espiral", desc: "Espiral contínua, clássica de caderno" },
-  { id: "argolas", nome: "Fichário", desc: "Argolas com placa, páginas removíveis" },
-  { id: "brochura", nome: "Brochura", desc: "Lombada colada, acabamento de livro" },
-  { id: "costura", nome: "Costura", desc: "Lombada costurada, premium" },
-  { id: "discos", nome: "Agenda infinita", desc: "Discos em furos de cogumelo, reposicione as folhas" },
-  { id: "grampo", nome: "Grampo canoa", desc: "Dois grampos na dobra, ideal p/ poucas folhas" },
-  { id: "bloco", nome: "Bloco colado", desc: "Colado no topo, folhas destacáveis" },
+  { id: "wireo", nome: tl("Wire-o"), desc: tl("Argola dupla de metal, abre 360°") },
+  { id: "espiral", nome: tl("Espiral"), desc: tl("Espiral contínua, clássica de caderno") },
+  { id: "argolas", nome: tl("Fichário"), desc: tl("Argolas com placa, páginas removíveis") },
+  { id: "brochura", nome: tl("Brochura"), desc: tl("Lombada colada, acabamento de livro") },
+  { id: "costura", nome: tl("Costura"), desc: tl("Lombada costurada, premium") },
+  { id: "discos", nome: tl("Agenda infinita"), desc: tl("Discos em furos de cogumelo, reposicione as folhas") },
+  { id: "grampo", nome: tl("Grampo canoa"), desc: tl("Dois grampos na dobra, ideal p/ poucas folhas") },
+  { id: "bloco", nome: tl("Bloco colado"), desc: tl("Colado no topo, folhas destacáveis") },
 ];
 
 export const METAIS = {
-  prata: { nome: "Prata", base: "#8f98a3", luz: "#f4f6f8" },
-  dourado: { nome: "Dourado", base: "#b8933d", luz: "#f6e3a6" },
-  preto: { nome: "Preto", base: "#262a31", luz: "#6b7280" },
-  rose: { nome: "Rosé", base: "#c98b88", luz: "#fbe0dc" },
-  branco: { nome: "Branco", base: "#d3d8df", luz: "#ffffff" },
+  prata: { nome: tl("Prata"), base: "#8f98a3", luz: "#f4f6f8" },
+  dourado: { nome: tl("Dourado"), base: "#b8933d", luz: "#f6e3a6" },
+  preto: { nome: tl("Preto"), base: "#262a31", luz: "#6b7280" },
+  rose: { nome: tl("Rosé"), base: "#c98b88", luz: "#fbe0dc" },
+  branco: { nome: tl("Branco"), base: "#d3d8df", luz: "#ffffff" },
 };
 
 export const TIPOS_ANELADOS = ["wireo", "espiral", "argolas", "discos"];
 
 export const FUROS = [
-  { id: "auto", nome: "Automático" },
-  { id: "quadrado", nome: "Quadrado" },
-  { id: "redondo", nome: "Redondo" },
-  { id: "oblongo", nome: "Oblongo" },
-  { id: "cogumelo", nome: "Cogumelo" },
+  { id: "auto", nome: tl("Automático") },
+  { id: "quadrado", nome: tl("Quadrado") },
+  { id: "redondo", nome: tl("Redondo") },
+  { id: "oblongo", nome: tl("Oblongo") },
+  { id: "cogumelo", nome: tl("Cogumelo") },
 ];
 
 function clarearHex(hex, f) {
@@ -40,7 +41,7 @@ function clarearHex(hex, f) {
 
 // Metal por id ou cor personalizada (#rrggbb).
 export function metalDe(metal) {
-  if (/^#[0-9a-f]{6}$/i.test(metal || "")) return { nome: "Personalizada", base: metal, luz: clarearHex(metal, 0.6) };
+  if (/^#[0-9a-f]{6}$/i.test(metal || "")) return { nome: tl("Personalizada"), base: metal, luz: clarearHex(metal, 0.6) };
   return METAIS[metal] || METAIS.prata;
 }
 

@@ -8,6 +8,7 @@ import { useAgendaConfig } from "../context/AgendaConfigContext";
 import { usePersistedState } from "./usePersistedState";
 import { useBusinessProfile } from "./useBusinessProfile";
 import { getBusinessProfile } from "../config/businessProfiles";
+import { tl } from "../i18n";
 
 function formatLocalDate(year, month, day) {
   const pad = (n) => String(n).padStart(2, "0");
@@ -91,7 +92,7 @@ export function useAgendaSettings() {
           setDiaSemanaColor,
         );
         setColorTheme(getThemeId());
-        toast.success(`Perfil alterado para ${newProfile.nome}`);
+        toast.success(tl("Perfil alterado para {0}", { 0: newProfile.nome }));
       }
     },
     [
@@ -128,11 +129,11 @@ export function useAgendaSettings() {
         setDiaSemanaColor(theme.colors.diaSemana || theme.colors.primary);
         setMesColor(theme.colors.mes || theme.colors.secondary);
         if (theme.labels) {
-          setColunaHora(theme.labels.hora || "Hora");
-          setColunaCliente(theme.labels.cliente || "Cliente");
-          setColunaServico(theme.labels.servico || "Serviço");
-          setColunaValor(theme.labels.valor || "Valor");
-          setColunaStatus(theme.labels.status || "Status");
+          setColunaHora(theme.labels.hora || tl("Hora"));
+          setColunaCliente(theme.labels.cliente || tl("Cliente"));
+          setColunaServico(theme.labels.servico || tl("Serviço"));
+          setColunaValor(theme.labels.valor || tl("Valor"));
+          setColunaStatus(theme.labels.status || tl("Status"));
         }
       } else {
         setPrimaryColor("#1e293b");
@@ -182,7 +183,7 @@ export function useAgendaSettings() {
       const reader = new FileReader();
       reader.onloadend = () => {
         setLogo(reader.result);
-        toast.success("Logo enviado!");
+        toast.success(tl("Logo enviado!"));
       };
       reader.readAsDataURL(file);
     },
@@ -191,7 +192,7 @@ export function useAgendaSettings() {
 
   const handleRemoveLogo = useCallback(() => {
     removeLogo();
-    toast("Logo removido", { icon: "🗑️" });
+    toast(tl("Logo removido"), { icon: "🗑️" });
   }, [removeLogo]);
 
   const handleWatermarkUpload = useCallback(
@@ -201,7 +202,7 @@ export function useAgendaSettings() {
       const reader = new FileReader();
       reader.onloadend = () => {
         setWatermarkSrc(reader.result);
-        toast.success("Marca d'água enviada!");
+        toast.success(tl("Marca d'água enviada!"));
       };
       reader.readAsDataURL(file);
     },
@@ -210,7 +211,7 @@ export function useAgendaSettings() {
 
   const handleRemoveWatermark = useCallback(() => {
     setWatermarkSrc(null);
-    toast("Marca d'água removida", { icon: "🗑️" });
+    toast(tl("Marca d'água removida"), { icon: "🗑️" });
   }, [setWatermarkSrc]);
 
   const handleBackgroundUpload = useCallback(
@@ -220,7 +221,7 @@ export function useAgendaSettings() {
       const reader = new FileReader();
       reader.onloadend = () => {
         setBackgroundSrc(reader.result);
-        toast.success("Fundo enviado!");
+        toast.success(tl("Fundo enviado!"));
       };
       reader.readAsDataURL(file);
     },
@@ -229,7 +230,7 @@ export function useAgendaSettings() {
 
   const handleRemoveBackground = useCallback(() => {
     removeBackground();
-    toast("Fundo removido", { icon: "🗑️" });
+    toast(tl("Fundo removido"), { icon: "🗑️" });
   }, [removeBackground]);
 
   const footerName =

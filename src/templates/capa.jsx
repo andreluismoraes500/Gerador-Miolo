@@ -1,9 +1,10 @@
 // src/templates/capa.jsx
 
 import CapaLayout from "../components/layouts/CapaLayout";
+import { tl } from "../i18n";
 
 export default {
-  nome: "Capa",
+  nome: tl("Capa"),
   layout: (props) => {
     const conteudo = <CapaLayout {...props} />;
     if (!props.printing) return conteudo;

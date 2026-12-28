@@ -1,5 +1,6 @@
+import { tl } from "../i18n";
 export default {
-  nome: "Comercial",
+  nome: tl("Comercial"),
   border: "border-blue-200",
   text: "text-blue-600",
   headerBorder: "border-blue-800",

@@ -22,6 +22,7 @@ import {
   getTemplatesPorCategoria,
 } from "../templates/manifest";
 import { BUILDER_PRESETS } from "../hooks/useAgendaBuilder";
+import { tl } from "../i18n";
 
 // Templates que geram várias páginas sozinhos — vale avisar o usuário.
 const MULTI_PAGE_TEMPLATES = new Set([
@@ -106,12 +107,8 @@ export default function BuilderPanel({ builder }) {
         {/* Cabeçalho */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-sm font-bold text-[#24344D] flex items-center gap-2">
-              📚 Montagem da Agenda Completa
-            </h2>
-            <p className="text-[11px] text-[#8B6A1F] mt-0.5">
-              Empilhe os módulos na ordem desejada. Ao imprimir, tudo sai como um único PDF contínuo.
-            </p>
+            <h2 className="text-sm font-bold text-[#24344D] flex items-center gap-2">{tl("📚 Montagem da Agenda Completa")}</h2>
+            <p className="text-[11px] text-[#8B6A1F] mt-0.5">{tl("Empilhe os módulos na ordem desejada. Ao imprimir, tudo sai como um único PDF contínuo.")}</p>
           </div>
 
           {modules.length > 0 && (
@@ -119,18 +116,14 @@ export default function BuilderPanel({ builder }) {
               onClick={clearModules}
               className="text-[11px] text-[#8B2E3F] hover:text-[#6E2432] flex items-center gap-1 hover:bg-[#8B2E3F]/10 px-2.5 py-1.5 rounded-md transition"
             >
-              <MdDeleteSweep className="w-4 h-4" />
-              Limpar tudo
-            </button>
+              <MdDeleteSweep className="w-4 h-4" />{tl("Limpar tudo")}</button>
           )}
         </div>
 
         {/* Presets rápidos */}
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[10px] font-bold uppercase tracking-wider text-[#8B6A1F] flex items-center gap-1">
-            <MdAutoAwesome className="w-3.5 h-3.5" />
-            Começar com:
-          </span>
+            <MdAutoAwesome className="w-3.5 h-3.5" />{tl("Começar com:")}</span>
           {Object.entries(BUILDER_PRESETS).map(([id, preset]) => {
             const Icon = PRESET_ICONS[id] ?? MdStars;
             return (
@@ -148,9 +141,7 @@ export default function BuilderPanel({ builder }) {
 
         {/* Adicionar módulo */}
         <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[#D8CBA8]/70">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[#8B6A1F] whitespace-nowrap">
-            Adicionar módulo:
-          </span>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#8B6A1F] whitespace-nowrap">{tl("Adicionar módulo:")}</span>
           <select
             value={selectedToAdd}
             onChange={(e) => setSelectedToAdd(e.target.value)}
@@ -161,7 +152,7 @@ export default function BuilderPanel({ builder }) {
                 {g.itens.map((opt) => (
                   <option key={opt.key} value={opt.key}>
                     {opt.nome}
-                    {MULTI_PAGE_TEMPLATES.has(opt.key) ? " (várias páginas)" : ""}
+                    {MULTI_PAGE_TEMPLATES.has(opt.key) ? tl(" (várias páginas)") : ""}
                   </option>
                 ))}
               </optgroup>
@@ -171,29 +162,20 @@ export default function BuilderPanel({ builder }) {
             onClick={() => addModule(selectedToAdd)}
             className="bg-[#24344D] hover:bg-[#1B2740] text-[#F6F1E7] font-medium text-xs py-1.5 px-3.5 rounded-lg flex items-center gap-1.5 transition"
           >
-            <MdAdd className="w-4 h-4" />
-            Adicionar
-          </button>
+            <MdAdd className="w-4 h-4" />{tl("Adicionar")}</button>
         </div>
 
         {mesclagemAtiva && (
           <div className="text-[11px] text-[#1B5E3F] bg-[#E4F3EA] border border-[#B7DEC7] rounded-lg px-3 py-2 flex items-start gap-2">
             <span>✅</span>
             <span>
-              <strong>Mesclagem automática ativa:</strong> como você tem o{" "}
-              <strong>Planner Mensal</strong> junto com um módulo anual, o planner de cada mês vai
-              sair sozinho, sempre antes do dia 1 daquele mês (janeiro antes do dia 1/jan,
-              fevereiro logo após 31/jan e antes do dia 1/fev, e assim por diante). Não é preciso
-              adicionar o Planner Mensal 12 vezes.
-            </span>
+              <strong>{tl("Mesclagem automática ativa:")}</strong>{" "}{tl("como você tem o{0}", { 0: " " })}<strong>{tl("Planner Mensal")}</strong>{" "}{tl("junto com um módulo anual, o planner de cada mês vai sair sozinho, sempre antes do dia 1 daquele mês (janeiro antes do dia 1/jan, fevereiro logo após 31/jan e antes do dia 1/fev, e assim por diante). Não é preciso adicionar o Planner Mensal 12 vezes.")}</span>
           </div>
         )}
 
         {/* Lista de módulos escolhidos */}
         {modules.length === 0 ? (
-          <div className="text-center text-xs text-[#8a8272] border border-dashed border-[#D8CBA8] rounded-lg py-6 bg-[#FBF8F1]/60">
-            Nenhum módulo ainda. Escolha um preset ou adicione módulos manualmente acima.
-          </div>
+          <div className="text-center text-xs text-[#8a8272] border border-dashed border-[#D8CBA8] rounded-lg py-6 bg-[#FBF8F1]/60">{tl("Nenhum módulo ainda. Escolha um preset ou adicione módulos manualmente acima.")}</div>
         ) : (
           <ol className="flex flex-col gap-1.5">
             {modules.map((mod, idx) => {
@@ -217,7 +199,7 @@ export default function BuilderPanel({ builder }) {
                 >
                   <span
                     className="text-[#8B6A1F] cursor-grab active:cursor-grabbing shrink-0 touch-none"
-                    title="Arrastar para reordenar"
+                    title={tl("Arrastar para reordenar")}
                   >
                     <MdDragIndicator className="w-4 h-4" />
                   </span>
@@ -227,16 +209,14 @@ export default function BuilderPanel({ builder }) {
                   <span className="text-xs font-medium text-[#24344D] flex-1">
                     {def.nome}
                     {MULTI_PAGE_TEMPLATES.has(mod.templateKey) && (
-                      <span className="ml-2 text-[9px] uppercase tracking-wide text-[#8B6A1F] bg-[#EFE4C8] px-1.5 py-0.5 rounded-full border border-[#DEC98B]">
-                        várias páginas
-                      </span>
+                      <span className="ml-2 text-[9px] uppercase tracking-wide text-[#8B6A1F] bg-[#EFE4C8] px-1.5 py-0.5 rounded-full border border-[#DEC98B]">{tl("várias páginas")}</span>
                     )}
                   </span>
                   <div className="flex items-center gap-1 shrink-0">
                     <button
                       onClick={() => removeModule(mod.uid)}
                       className="p-1.5 rounded-md text-[#8B2E3F] hover:bg-[#8B2E3F]/10 transition"
-                      title="Remover módulo"
+                      title={tl("Remover módulo")}
                     >
                       <MdDelete className="w-4 h-4" />
                     </button>

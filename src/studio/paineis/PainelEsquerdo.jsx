@@ -6,10 +6,11 @@ import { CENARIOS_2D } from "../cenarios2d";
 import { PRODUTOS_2D } from "../editor2d/ProdutoNode";
 import { MODELOS } from "../modelos";
 import { Chip } from "./Ui";
+import { tl } from "../../i18n";
 
 export const ABAS = [
-  ["produtos", "Produtos", Boxes], ["modelos", "Modelos", LayoutTemplate], ["cenarios", "Cenários", Layers],
-  ["materiais", "Materiais", Palette], ["acessorios", "Acessórios", Flower2], ["uploads", "Uploads", Upload],
+  ["produtos", "Produtos", Boxes], ["modelos", tl("Modelos"), LayoutTemplate], ["cenarios", tl("Cenários"), Layers],
+  ["materiais", tl("Materiais"), Palette], ["acessorios", tl("Acessórios"), Flower2], ["uploads", "Uploads", Upload],
 ];
 
 function Miniatura({ m }) {
@@ -40,7 +41,7 @@ export default function PainelEsquerdo({ aba, modo, s3, setS3, set2d, uploads, o
     ) : (
       <div className="st-grade">
         {PRODUTOS_2D.map((p) => <button key={p.id} className="st-card" onClick={() => aoAdd("produto", p)}>{p.nome}</button>)}
-        <p className="st-dica st-span">Dica: envie uma arte em “Uploads” e clique nela com o produto selecionado para aplicar na capa.</p>
+        <p className="st-dica st-span">{tl("Dica: envie uma arte em “Uploads” e clique nela com o produto selecionado para aplicar na capa.")}</p>
       </div>
     );
   }
@@ -54,7 +55,7 @@ export default function PainelEsquerdo({ aba, modo, s3, setS3, set2d, uploads, o
               <b>{m.nome}</b>
               <small>{m.categoria} · {m.produto} · {m.tipo.toUpperCase()}</small>
               <p>{m.desc}</p>
-              <button className="st-btn st-btn--primario" onClick={() => aoModelo(m)}>Personalizar</button>
+              <button className="st-btn st-btn--primario" onClick={() => aoModelo(m)}>{tl("Personalizar")}</button>
             </div>
           </article>
         ))}
@@ -67,7 +68,7 @@ export default function PainelEsquerdo({ aba, modo, s3, setS3, set2d, uploads, o
         {Object.entries(CENAS).map(([k, c]) => (
           <button key={k} className={`st-cena ${s3.cena === k ? "on" : ""}`} style={{ background: `linear-gradient(135deg, ${c.a}, ${c.b})`, color: c.escuro ? "#fff" : "#1e293b" }} onClick={() => proxy({ cena: k })}>{c.nome}</button>
         ))}
-        <label className="st-cena st-cena--cor">Cor própria<input type="color" value={/^#/.test(s3.cena) ? s3.cena : cenaDe(s3.cena).b} onChange={(e) => proxy({ cena: e.target.value })} /></label>
+        <label className="st-cena st-cena--cor">{tl("Cor própria")}<input type="color" value={/^#/.test(s3.cena) ? s3.cena : cenaDe(s3.cena).b} onChange={(e) => proxy({ cena: e.target.value })} /></label>
       </div>
     ) : (
       <div className="st-grade">
@@ -80,47 +81,47 @@ export default function PainelEsquerdo({ aba, modo, s3, setS3, set2d, uploads, o
   if (aba === "materiais") {
     return modo === "3d" ? (
       <div className="st-lista">
-        <h4>Material da capa</h4>
+        <h4>{tl("Material da capa")}</h4>
         <div className="st-grade">{Object.entries(MATERIAIS).map(([k, m]) => <button key={k} className={`st-card ${s3.mat === k ? "on" : ""}`} onClick={() => proxy({ mat: k })}>{m.nome}</button>)}</div>
-        <h4>Acabamento metálico</h4>
+        <h4>{tl("Acabamento metálico")}</h4>
         <div className="st-chips">{Object.entries(METAIS3D).map(([k, m]) => <Chip key={k} titulo={m.nome} cor={m.color} on={s3.metal === k} onClick={() => proxy({ metal: k })} />)}</div>
-        <h4>Cor da capa</h4>
+        <h4>{tl("Cor da capa")}</h4>
         <div className="st-chips">
           {["#1e293b", "#7b2d3a", "#1f3a33", "#c2557a", "#e98aa6", "#f4f4f1", "#b99366", "#2f6fd0", "#3a3f48"].map((c) => <Chip key={c} cor={c} titulo={c} on={s3.corCapa === c} onClick={() => proxy({ corCapa: c })} />)}
         </div>
       </div>
     ) : (
       <div className="st-lista">
-        <h4>Cor do objeto selecionado</h4>
+        <h4>{tl("Cor do objeto selecionado")}</h4>
         <div className="st-chips">
           {["#1e293b", "#7b2d3a", "#1f3a33", "#c2557a", "#e98aa6", "#f4f4f1", "#b99366", "#2f6fd0", "#f6c453", "#6aa86f"].map((c) => (
             <Chip key={c} cor={c} titulo={c} onClick={() => set2d((l) => ({ ...l, elementos: l.elementos.map((e) => (selecao.includes(e.id) ? (e.tipo === "acessorio" ? { ...e, c } : e.tipo === "texto" ? { ...e, cor: c } : e.tipo === "produto" ? { ...e, cor: c } : e) : e)) }))} />
           ))}
         </div>
-        <p className="st-dica">Selecione um objeto na tela e clique numa cor.</p>
+        <p className="st-dica">{tl("Selecione um objeto na tela e clique numa cor.")}</p>
       </div>
     );
   }
   if (aba === "acessorios") {
     return modo === "3d" ? (
       <div className="st-lista">
-        <h4>Objetos na cena (até 8)</h4>
+        <h4>{tl("Objetos na cena (até 8)")}</h4>
         <div className="st-grade">
           {Object.entries(ACESSORIOS_3D).map(([k, n]) => {
             const on = (s3.acessorios3d || []).includes(k);
             return <button key={k} className={`st-card ${on ? "on" : ""}`} onClick={() => proxy({ acessorios3d: on ? s3.acessorios3d.filter((x) => x !== k) : [...(s3.acessorios3d || []), k] })}>{n}</button>;
           })}
         </div>
-        <h4>Da agenda</h4>
+        <h4>{tl("Da agenda")}</h4>
         <div className="st-grade">
-          {[["elastico", "Elástico"], ["fita", "Fita marcadora"], ["caneta", "Caneta presa"], ["cantos", "Cantos arredondados"]].map(([k, n]) => (
+          {[["elastico", tl("Elástico")], ["fita", tl("Fita marcadora")], ["caneta", "Caneta presa"], ["cantos", tl("Cantos arredondados")]].map(([k, n]) => (
             <button key={k} className={`st-card ${s3[k] ? "on" : ""}`} onClick={() => proxy({ [k]: !s3[k] })}>{n}</button>
           ))}
         </div>
       </div>
     ) : (
       <div className="st-lista">
-        <button className="st-btn" onClick={() => aoAdd("texto")}>+ Adicionar texto</button>
+        <button className="st-btn" onClick={() => aoAdd("texto")}>{tl("+ Adicionar texto")}</button>
         {CATEGORIAS.map((c) => (
           <div key={c}>
             <h4>{c}</h4>
@@ -132,15 +133,15 @@ export default function PainelEsquerdo({ aba, modo, s3, setS3, set2d, uploads, o
   }
   return (
     <div className="st-lista">
-      <label className="st-btn st-btn--primario st-upload"><ImagePlus size={15} /> Enviar imagens<input type="file" accept="image/*" multiple hidden onChange={(e) => { onUpload([...e.target.files]); e.target.value = ""; }} /></label>
+      <label className="st-btn st-btn--primario st-upload"><ImagePlus size={15} />{" "}{tl("Enviar imagens")}<input type="file" accept="image/*" multiple hidden onChange={(e) => { onUpload([...e.target.files]); e.target.value = ""; }} /></label>
       <div className="st-grade st-grade--3">
         {uploads.map((u, i) => (
-          <button key={i} className="st-item" title={modo === "3d" ? "Usar como capa" : "Adicionar / aplicar na capa"} onClick={() => aoAdd("upload", u)}>
+          <button key={i} className="st-item" title={modo === "3d" ? "Usar como capa" : tl("Adicionar / aplicar na capa")} onClick={() => aoAdd("upload", u)}>
             <img alt={u.nome} src={u.src} /><span>{u.nome}</span>
           </button>
         ))}
       </div>
-      {!uploads.length && <p className="st-dica">Nenhuma imagem enviada. No 3D, a imagem vira a capa/arte do produto; no 2D, vira um objeto (ou a capa do produto selecionado).</p>}
+      {!uploads.length && <p className="st-dica">{tl("Nenhuma imagem enviada. No 3D, a imagem vira a capa/arte do produto; no 2D, vira um objeto (ou a capa do produto selecionado).")}</p>}
     </div>
   );
 }

@@ -3,8 +3,9 @@ import Logo from "../Logo";
 import Watermark from "../Watermark";
 import Background from "../Background";
 import EditableField from "../EditableField";
+import { diasCurtos, tl } from "../../i18n";
 
-const DIAS = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
+const DIAS = diasCurtos(1);
 
 function SleepBar({ dia, index, primaryColor }) {
   return (
@@ -77,19 +78,13 @@ export default function SonoLayout({
             <h2
               className="text-2xl font-light tracking-[0.2em] uppercase"
               style={{ color: primaryColor }}
-            >
-              Sono &amp; Bem-estar Mental
-            </h2>
+            >{tl("Sono & Bem-estar Mental")}</h2>
 
-            <p className="text-sm text-gray-500 mt-1">
-              Acompanhe seu descanso e sua saúde emocional durante a semana.
-            </p>
+            <p className="text-sm text-gray-500 mt-1">{tl("Acompanhe seu descanso e sua saúde emocional durante a semana.")}</p>
           </div>
 
           <div className="w-32">
-            <span className="text-xs uppercase tracking-widest text-gray-400">
-              Semana
-            </span>
+            <span className="text-xs uppercase tracking-widest text-gray-400">{tl("Semana")}</span>
 
             <EditableField
               fieldKey="sono-semana"
@@ -104,9 +99,7 @@ export default function SonoLayout({
               <h3
                 className="text-sm font-semibold uppercase tracking-[0.15em] mb-4"
                 style={{ color: primaryColor }}
-              >
-                Horas de sono por dia
-              </h3>
+              >{tl("Horas de sono por dia")}</h3>
 
               <div className="flex justify-between px-2">
                 {DIAS.map((dia, index) => (
@@ -124,9 +117,7 @@ export default function SonoLayout({
               <h3
                 className="text-sm font-semibold uppercase tracking-[0.15em] mb-4"
                 style={{ color: primaryColor }}
-              >
-                Rotina de desligar a mente
-              </h3>
+              >{tl("Rotina de desligar a mente")}</h3>
 
               <div className="space-y-3">
                 <CheckItem fieldKey="sono-rotina-1" />
@@ -143,9 +134,7 @@ export default function SonoLayout({
               <h3
                 className="text-sm font-semibold uppercase tracking-[0.15em] mb-3"
                 style={{ color: primaryColor }}
-              >
-                Qualidade do sono
-              </h3>
+              >{tl("Qualidade do sono")}</h3>
 
               <div className="flex justify-between">
                 {[1, 2, 3, 4, 5].map((n) => (
@@ -156,18 +145,14 @@ export default function SonoLayout({
                   />
                 ))}
               </div>
-              <p className="text-[10px] text-gray-400 mt-2">
-                1 = péssima · 5 = ótima
-              </p>
+              <p className="text-[10px] text-gray-400 mt-2">{tl("1 = péssima · 5 = ótima")}</p>
             </div>
 
             <div className="p-4 rounded-xl border border-gray-200">
               <h3
                 className="text-sm font-semibold uppercase tracking-[0.15em] mb-3"
                 style={{ color: primaryColor }}
-              >
-                Humor ao acordar
-              </h3>
+              >{tl("Humor ao acordar")}</h3>
 
               <EditableField
                 fieldKey="sono-humor-acordar"
@@ -179,9 +164,7 @@ export default function SonoLayout({
               <h3
                 className="text-sm font-semibold uppercase tracking-[0.15em] mb-3"
                 style={{ color: primaryColor }}
-              >
-                O que pesou na mente hoje
-              </h3>
+              >{tl("O que pesou na mente hoje")}</h3>
 
               <EditableField
                 fieldKey="sono-pensamentos"
@@ -193,9 +176,7 @@ export default function SonoLayout({
         </div>
 
         <div className="mt-6 p-4 rounded-xl bg-gray-50 border border-gray-200">
-          <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-2">
-            Uma coisa boa que aconteceu hoje
-          </h3>
+          <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-2">{tl("Uma coisa boa que aconteceu hoje")}</h3>
 
           <EditableField
             fieldKey="sono-coisa-boa"

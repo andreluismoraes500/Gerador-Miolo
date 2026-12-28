@@ -5,6 +5,7 @@ import {
   BUSINESS_PROFILES,
 } from "../config/businessProfiles";
 import { usePersistedState } from "./usePersistedState";
+import { tl } from "../i18n";
 
 export function useBusinessProfile(initialProfileId = "default") {
   // IMPORTANTE: a chave precisa começar com "agenda-" — é esse prefixo que
@@ -76,11 +77,11 @@ export function useBusinessProfile(initialProfileId = "default") {
         }
       }
       if (targetProfile.labels) {
-        setColunaHora(targetProfile.labels.hora || "Hora");
-        setColunaCliente(targetProfile.labels.cliente || "Cliente");
-        setColunaServico(targetProfile.labels.servico || "Serviço");
-        setColunaValor(targetProfile.labels.valor || "Valor");
-        setColunaStatus(targetProfile.labels.status || "Status");
+        setColunaHora(targetProfile.labels.hora || tl("Hora"));
+        setColunaCliente(targetProfile.labels.cliente || tl("Cliente"));
+        setColunaServico(targetProfile.labels.servico || tl("Serviço"));
+        setColunaValor(targetProfile.labels.valor || tl("Valor"));
+        setColunaStatus(targetProfile.labels.status || tl("Status"));
       }
     },
     [profile],

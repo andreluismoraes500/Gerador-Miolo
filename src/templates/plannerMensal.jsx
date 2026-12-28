@@ -1,7 +1,8 @@
 import PlannerMensalLayout from "../components/layouts/PlannerMensalLayout";
+import { tl } from "../i18n";
 
 export default {
-  nome: "Planner Mensal",
+  nome: tl("Planner Mensal"),
   layout: (props) => {
     const { selectedDate, printing, ...rest } = props;
     const [y, m] = selectedDate.split("-").map(Number);

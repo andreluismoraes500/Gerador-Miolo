@@ -18,6 +18,7 @@ import Background from "../Background";
 import { BusinessProfileContext } from "../../context/BusinessProfileContext";
 import EditableField from "../EditableField";
 import { useAgendaConfig } from "../../context/AgendaConfigContext";
+import { tl } from "../../i18n";
 
 export default function DiaCompleto({
   data,
@@ -44,7 +45,7 @@ export default function DiaCompleto({
   const perfil = propBusinessProfile ||
     contextProfile ||
     getBusinessProfile(businessType) || {
-      campos: { cliente: "Cliente", servico: "Serviço" },
+      campos: { cliente: tl("Cliente"), servico: tl("Serviço") },
     };
 
   const bgColor = customColors.background || "#ffffff";
@@ -76,9 +77,9 @@ export default function DiaCompleto({
   const TABLE_BUDGET_MM = 205;
   const rowHeightMm = Math.min(7.75, TABLE_BUDGET_MM / HORARIOS.length);
 
-  const clienteLabel = perfil.campos?.cliente || "Cliente";
-  const servicoLabel = perfil.campos?.servico || "Serviço";
-  const extraLabel = perfil.campos?.extra || "Observações";
+  const clienteLabel = perfil.campos?.cliente || tl("Cliente");
+  const servicoLabel = perfil.campos?.servico || tl("Serviço");
+  const extraLabel = perfil.campos?.extra || tl("Observações");
 
   return (
     <div
@@ -180,9 +181,7 @@ export default function DiaCompleto({
                       borderRightColor: secondaryColor,
                       color: horaColor,
                     }}
-                  >
-                    Até
-                  </th>
+                  >{tl("Até")}</th>
                 )}
                 <th
                   className={`${mostrarHoraFim ? "w-[28%]" : "w-[30%]"} pb-2 text-black border-r ${tema.border} px-2`}
@@ -225,9 +224,7 @@ export default function DiaCompleto({
                       className={`w-4 h-4 mb-0.5`}
                       style={{ color: primaryColor }}
                     />
-                    <span className="text-[7px] font-bold tracking-tight">
-                      DINHEIRO
-                    </span>
+                    <span className="text-[7px] font-bold tracking-tight">{tl("DINHEIRO")}</span>
                   </div>
                 </th>
                 <th
@@ -242,9 +239,7 @@ export default function DiaCompleto({
                       className={`w-4 h-4 font-bold mb-0.5`}
                       style={{ color: primaryColor }}
                     />
-                    <span className="text-[7px] font-bold tracking-tight">
-                      CARTÃO
-                    </span>
+                    <span className="text-[7px] font-bold tracking-tight">{tl("CARTÃO")}</span>
                   </div>
                 </th>
                 <th
@@ -256,9 +251,7 @@ export default function DiaCompleto({
                       className={`w-3.5 h-3.5 mb-0.5`}
                       style={{ color: primaryColor }}
                     />
-                    <span className="text-[7px] font-bold tracking-tight">
-                      PIX
-                    </span>
+                    <span className="text-[7px] font-bold tracking-tight">{tl("PIX")}</span>
                   </div>
                 </th>
               </tr>
@@ -362,9 +355,7 @@ export default function DiaCompleto({
           style={{ borderTopColor: primaryColor }}
         >
           <div className="flex items-baseline gap-1.5">
-            <span className="text-[8px] uppercase tracking-widest font-bold text-gray-500">
-              Total Entrada
-            </span>
+            <span className="text-[8px] uppercase tracking-widest font-bold text-gray-500">{tl("Total Entrada")}</span>
             <EditableField
               fieldKey={`${diaKey}-total-entrada`}
               className="w-16 text-[11px] text-right border-b"
@@ -374,9 +365,7 @@ export default function DiaCompleto({
           </div>
 
           <div className="flex items-baseline gap-1.5">
-            <span className="text-[8px] uppercase tracking-widest font-bold text-gray-500">
-              Total Saída
-            </span>
+            <span className="text-[8px] uppercase tracking-widest font-bold text-gray-500">{tl("Total Saída")}</span>
             <EditableField
               fieldKey={`${diaKey}-total-saida`}
               className="w-16 text-[11px] text-right border-b"
@@ -389,9 +378,7 @@ export default function DiaCompleto({
             <span
               className="text-[8.5px] uppercase tracking-widest font-extrabold"
               style={{ color: primaryColor }}
-            >
-              Total do Dia
-            </span>
+            >{tl("Total do Dia")}</span>
             <EditableField
               fieldKey={`${diaKey}-total-dia`}
               className="w-20 text-[13px] text-right font-bold border-b-2"

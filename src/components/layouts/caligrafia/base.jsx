@@ -13,6 +13,7 @@ import {
 import { ADV_CURSIVA, PONTOS_CURSIVA, CAUDA_CURSIVA } from "./pontosCursiva";
 import { CONTORNOS_CURSIVA } from "./contornosCursiva";
 import "./fonte-cursiva.css";
+import { tl } from "../../../i18n";
 
 export { PageShell, useVisual, FONTE_INFANTIL, PALETA_INFANTIL };
 
@@ -265,12 +266,12 @@ export function CaixaDados({ cor = AZUL_ESCURO }) {
       style={{ borderColor: "#93c5fd", fontFamily: FONTE_INFANTIL }}
     >
       <div className="flex gap-6">
-        <Campo rotulo="Nome" peso={3} cor={cor} />
-        <Campo rotulo="Data" peso={1.3} cor={cor} />
+        <Campo rotulo={tl("Nome")} peso={3} cor={cor} />
+        <Campo rotulo={tl("Data")} peso={1.3} cor={cor} />
       </div>
       <div className="flex gap-6">
-        <Campo rotulo="Professor" peso={3} cor={cor} />
-        <Campo rotulo="Turma" peso={1.3} cor={cor} />
+        <Campo rotulo={tl("Professor")} peso={3} cor={cor} />
+        <Campo rotulo={tl("Turma")} peso={1.3} cor={cor} />
       </div>
     </div>
   );

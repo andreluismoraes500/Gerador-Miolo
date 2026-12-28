@@ -1,38 +1,41 @@
 // Carimbos sequenciais sobre um PDF: letras, números, dias da semana, meses, datas, listas…
 // Cada "carimbo" escreve um texto que muda de página em página, na posição/tamanho/cor escolhidos.
 
-export const SEMANA = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
-export const MESES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+import { stickerParaPng, desenharCentro } from "./pdfLeve";
+import { CFG, IDIOMA, nomesDias, nomesMeses, tl } from "../i18n";
+
+export const SEMANA = nomesDias();
+export const MESES = nomesMeses();
 
 export const TIPOS_SEQ = [
-  { id: "letras", nome: "Letras (A, B, C…)" },
-  { id: "letrasMin", nome: "Letras minúsculas (a, b, c…)" },
-  { id: "numeros", nome: "Números (1, 2, 3…)" },
-  { id: "romanos", nome: "Números romanos (I, II, III…)" },
-  { id: "semana", nome: "Dias da semana" },
-  { id: "meses", nome: "Meses do ano" },
-  { id: "datas", nome: "Datas (dia a dia, semana…)" },
-  { id: "lista", nome: "Minha lista (um item por linha)" },
-  { id: "fixo", nome: "Texto fixo (igual em todas)" },
+  { id: "letras", nome: tl("Letras (A, B, C…)") },
+  { id: "letrasMin", nome: tl("Letras minúsculas (a, b, c…)") },
+  { id: "numeros", nome: tl("Números (1, 2, 3…)") },
+  { id: "romanos", nome: tl("Números romanos (I, II, III…)") },
+  { id: "semana", nome: tl("Dias da semana") },
+  { id: "meses", nome: tl("Meses do ano") },
+  { id: "datas", nome: tl("Datas (dia a dia, semana…)") },
+  { id: "lista", nome: tl("Minha lista (um item por linha)") },
+  { id: "fixo", nome: tl("Texto fixo (igual em todas)") },
 ];
 
-export const FORMATOS_DATA = [
-  ["dd/mm/aaaa", "05/01/2027"],
-  ["dd/mm", "05/01"],
-  ["dd.mm.aa", "05.01.27"],
-  ["ddd dd/mm", "Ter 05/01"],
-  ["dddd, dd 'de' mmmm", "Terça-feira, 05 de Janeiro"],
-  ["dd 'de' mmmm", "05 de Janeiro"],
-  ["dd mmm", "05 Jan"],
-  ["mmmm 'de' aaaa", "Janeiro de 2027"],
-  ["dd", "05"],
-];
+// formatos de data por país (os "tokens" são sempre dd, mm, aaaa…; só o desenho muda). Os exemplos vêm de formatarData().
+const LISTA_FORMATOS = IDIOMA === "en"
+  ? (CFG.locale === "en-US" || CFG.locale === "en-CA"
+    ? ["mm/dd/aaaa", "mm/dd", "mm.dd.aa", "ddd mm/dd", "dddd, mmmm dd", "mmmm dd", "mmm dd", "mmmm aaaa", "dd"]
+    : ["dd/mm/aaaa", "dd/mm", "dd.mm.aa", "ddd dd/mm", "dddd dd mmmm", "dd mmmm", "dd mmm", "mmmm aaaa", "dd"])
+  : IDIOMA === "es"
+    ? ["dd/mm/aaaa", "dd/mm", "dd.mm.aa", "ddd dd/mm", tl("dddd, dd 'de' mmmm"), tl("dd 'de' mmmm"), "dd mmm", tl("mmmm 'de' aaaa"), "dd"]
+    : ["dd/mm/aaaa", "dd/mm", "dd.mm.aa", "ddd dd/mm", tl("dddd, dd 'de' mmmm"), tl("dd 'de' mmmm"), "dd mmm", tl("mmmm 'de' aaaa"), "dd"];
+export const FORMATO_PADRAO = LISTA_FORMATOS[0];
+export const FORMATO_EXTENSO = LISTA_FORMATOS[4];
+export const FORMATOS_DATA = LISTA_FORMATOS.map((f) => [f, null]); // exemplo preenchido abaixo (precisa de formatarData)
 
 export const CARIMBO_BASE = {
   id: "", nome: "", ativo: true,
   tipo: "letras", inicio: 1, passo: 1, zeros: 0, continua: false,
   diaIni: 1, soUteis: false, forma: "completo",
-  dataIni: "", anoInteiro: false, ano: new Date().getFullYear() + 1, dataSemFds: false, dataPasso: 1, dataUn: "dia", dataFmt: "dd/mm/aaaa",
+  dataIni: "", anoInteiro: false, ano: new Date().getFullYear() + 1, dataSemFds: false, dataPasso: 1, dataUn: "dia", dataFmt: FORMATO_PADRAO,
   lista: "", texto: "", prefixo: "", sufixo: "",
   fx: 0.12, fy: 0.95, align: "center",
   fonte: "'Playfair Display', serif", peso: 700, italico: false, negrito: false, tam: 36, cor: "#e8636a", rot: 0, opac: 100,
@@ -47,14 +50,14 @@ let contador = 0;
 export const novoId = () => `c${Date.now().toString(36)}${(contador++).toString(36)}`;
 
 export const MODELOS_RAPIDOS = [
-  { nome: "Alfabeto A–Z", c: { tipo: "letras", nome: "Alfabeto", fx: 0.14, fy: 0.945 } },
-  { nome: "Números 1, 2, 3…", c: { tipo: "numeros", nome: "Números", fx: 0.5, fy: 0.96, fonte: "'Montserrat', sans-serif", peso: 600, tam: 18, cor: "#6b5b4b" } },
-  { nome: "Dias da semana", c: { tipo: "semana", nome: "Dia da semana", fx: 0.5, fy: 0.07, tam: 28, soUteis: false } },
-  { nome: "Meses do ano", c: { tipo: "meses", nome: "Mês", fx: 0.5, fy: 0.07, tam: 30 } },
-  { nome: "Ano inteiro (todas as datas)", c: { tipo: "datas", nome: "Ano inteiro", anoInteiro: true, fx: 0.5, fy: 0.07, tam: 22, fonte: "'Montserrat', sans-serif", peso: 600, dataFmt: "dddd, dd 'de' mmmm" } },
-  { nome: "Datas", c: { tipo: "datas", nome: "Data", fx: 0.5, fy: 0.07, tam: 22, fonte: "'Montserrat', sans-serif", peso: 600, dataFmt: "dddd, dd 'de' mmmm" } },
-  { nome: "Minha lista", c: { tipo: "lista", nome: "Lista", lista: "Pessoal\nTrabalho\nEstudos\nCasa", fx: 0.5, fy: 0.07, tam: 26 } },
-  { nome: "Texto fixo", c: { tipo: "fixo", nome: "Texto", texto: "Meu texto", fx: 0.5, fy: 0.5, tam: 40, opac: 40 } },
+  { nome: tl("Alfabeto A–Z"), c: { tipo: "letras", nome: tl("Alfabeto"), fx: 0.14, fy: 0.945 } },
+  { nome: tl("Números 1, 2, 3…"), c: { tipo: "numeros", nome: tl("Números"), fx: 0.5, fy: 0.96, fonte: "'Montserrat', sans-serif", peso: 600, tam: 18, cor: "#6b5b4b" } },
+  { nome: tl("Dias da semana"), c: { tipo: "semana", nome: tl("Dia da semana"), fx: 0.5, fy: 0.07, tam: 28, soUteis: false } },
+  { nome: tl("Meses do ano"), c: { tipo: "meses", nome: tl("Mês"), fx: 0.5, fy: 0.07, tam: 30 } },
+  { nome: tl("Ano inteiro (todas as datas)"), c: { tipo: "datas", nome: tl("Ano inteiro"), anoInteiro: true, fx: 0.5, fy: 0.07, tam: 22, fonte: "'Montserrat', sans-serif", peso: 600, dataFmt: FORMATO_EXTENSO } },
+  { nome: tl("Datas"), c: { tipo: "datas", nome: tl("Data"), fx: 0.5, fy: 0.07, tam: 22, fonte: "'Montserrat', sans-serif", peso: 600, dataFmt: FORMATO_EXTENSO } },
+  { nome: tl("Minha lista"), c: { tipo: "lista", nome: tl("Lista"), lista: "Pessoal\nTrabalho\nEstudos\nCasa", fx: 0.5, fy: 0.07, tam: 26 } },
+  { nome: tl("Texto fixo"), c: { tipo: "fixo", nome: tl("Texto"), texto: tl("Meu texto"), fx: 0.5, fy: 0.5, tam: 40, opac: 40 } },
 ];
 
 export function criarCarimbo(parc = {}) {
@@ -126,6 +129,8 @@ export function formatarData(d, fmt) {
   }
   return out;
 }
+
+FORMATOS_DATA.forEach((x) => { x[1] = formatarData(new Date(2027, 0, 5, 12), x[0]); });
 
 // valor do carimbo para o k-ésimo item da sequência (0, 1, 2…)
 export function valorCarimbo(c, k) {
@@ -269,7 +274,7 @@ export function diasDoAno(ano, semFds = false) {
   return n;
 }
 
-export async function gerarPdfNumerado({ bytes, carimbos, saida: saida0 = SAIDA_PADRAO, recolor = null, opacidadePdf = 100, onProgresso }) {
+export async function gerarPdfNumerado({ bytes, carimbos, saida: saida0 = SAIDA_PADRAO, recolor = null, opacidadePdf = 100, stickers = [], onProgresso }) {
   const { PDFDocument, degrees } = await import("pdf-lib");
   let pdf = await PDFDocument.load(bytes, { ignoreEncryption: true });
   const saida = saida0.modo === "original" && recolor ? { modo: "ciclar", total: pdf.getPageCount(), base: 1 } : saida0;
@@ -326,6 +331,13 @@ export async function gerarPdfNumerado({ bytes, carimbos, saida: saida0 = SAIDA_
     cache.set(k, o);
     return o;
   };
+  const MM_PT = 72 / 25.4;
+  const stCache = new Map();
+  const stickerEmb = async (st) => {
+    const k = `${st.tipo}|${st.v}|${st.tam}`;
+    if (!stCache.has(k)) { const r = await stickerParaPng(st); stCache.set(k, { ...r, img: await pdf.embedPng(r.bytes) }); }
+    return stCache.get(k);
+  };
   let feitas = 0;
   for (let i = 0; i < total; i++) {
     const page = pgs[i];
@@ -343,6 +355,14 @@ export async function gerarPdfNumerado({ bytes, carimbos, saida: saida0 = SAIDA_
       const x = ux - ((o.w / 2) * Math.cos(t) - (o.h / 2) * Math.sin(t));
       const y = uy - ((o.w / 2) * Math.sin(t) + (o.h / 2) * Math.cos(t));
       page.drawImage(o.img, { x, y, width: o.w, height: o.h, rotate: degrees(R), opacity: Math.max(0, Math.min(1, (c.opac ?? 100) / 100)) });
+    }
+    // stickers desta página (posição em % da página como se vê; tamanho em mm reais)
+    for (const st of stickers.filter((t) => t.pagina === `num-${i}`)) {
+      const e = await stickerEmb(st);
+      const vx = (st.x / 100) * Wv, vy = (st.y / 100) * Hv;
+      const ux = R === 0 ? vx : R === 90 ? vy : R === 180 ? W - vx : Hv - vy;
+      const uy = R === 0 ? H - vy : R === 90 ? vx : R === 180 ? vy : Wv - vx;
+      desenharCentro(page, e.img, ux, uy, e.wmm * MM_PT, e.hmm * MM_PT, (st.rot || 0) - R, 1);
     }
     if (++feitas % 4 === 0) { onProgresso?.(feitas / total); await new Promise((r) => setTimeout(r)); }
   }

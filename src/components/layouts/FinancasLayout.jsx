@@ -3,6 +3,7 @@ import Logo from "../Logo";
 import Watermark from "../Watermark";
 import Background from "../Background";
 import EditableField from "../EditableField";
+import { tl } from "../../i18n";
 
 function FinancialLine({ fieldKey }) {
   return (
@@ -63,19 +64,13 @@ export default function FinancasLayout({
             <h2
               className="text-2xl font-light tracking-[0.2em] uppercase"
               style={{ color: primaryColor }}
-            >
-              Planejamento Financeiro
-            </h2>
+            >{tl("Planejamento Financeiro")}</h2>
 
-            <p className="text-sm text-gray-500 mt-1">
-              Organize suas finanças e alcance seus objetivos.
-            </p>
+            <p className="text-sm text-gray-500 mt-1">{tl("Organize suas finanças e alcance seus objetivos.")}</p>
           </div>
 
           <div className="w-32">
-            <span className="text-xs uppercase tracking-widest text-gray-400">
-              Mês
-            </span>
+            <span className="text-xs uppercase tracking-widest text-gray-400">{tl("Mês")}</span>
 
             <EditableField
               fieldKey="financas-mes"
@@ -86,9 +81,9 @@ export default function FinancasLayout({
 
         <div className="grid grid-cols-3 gap-4 mb-6">
           {[
-            { title: "Receitas", key: "resumo-receitas" },
-            { title: "Despesas", key: "resumo-despesas" },
-            { title: "Saldo", key: "resumo-saldo" },
+            { title: tl("Receitas"), key: "resumo-receitas" },
+            { title: tl("Despesas"), key: "resumo-despesas" },
+            { title: tl("Saldo"), key: "resumo-saldo" },
           ].map((item) => (
             <div
               key={item.key}
@@ -111,9 +106,7 @@ export default function FinancasLayout({
             <h3
               className="text-sm font-semibold uppercase tracking-widest mb-4"
               style={{ color: primaryColor }}
-            >
-              Receitas
-            </h3>
+            >{tl("Receitas")}</h3>
 
             <div className="space-y-3">
               {[1, 2, 3, 4, 5].map((i) => (
@@ -126,9 +119,7 @@ export default function FinancasLayout({
             <h3
               className="text-sm font-semibold uppercase tracking-widest mb-4"
               style={{ color: primaryColor }}
-            >
-              Despesas Fixas
-            </h3>
+            >{tl("Despesas Fixas")}</h3>
 
             <div className="space-y-3">
               {[1, 2, 3, 4, 5].map((i) => (
@@ -141,9 +132,7 @@ export default function FinancasLayout({
             <h3
               className="text-sm font-semibold uppercase tracking-widest mb-4"
               style={{ color: primaryColor }}
-            >
-              Despesas Variáveis
-            </h3>
+            >{tl("Despesas Variáveis")}</h3>
 
             <div className="space-y-3">
               {[1, 2, 3, 4, 5].map((i) => (
@@ -153,9 +142,7 @@ export default function FinancasLayout({
           </div>
 
           <div className="p-4 rounded-xl border border-gray-200">
-            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-3">
-              Meta financeira do mês
-            </h3>
+            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-3">{tl("Meta financeira do mês")}</h3>
 
             <EditableField
               fieldKey="financas-meta"
@@ -165,9 +152,7 @@ export default function FinancasLayout({
           </div>
 
           <div className="p-4 rounded-xl border border-gray-200">
-            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-3">
-              Observações
-            </h3>
+            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-3">{tl("Observações")}</h3>
 
             <EditableField
               fieldKey="financas-observacoes"

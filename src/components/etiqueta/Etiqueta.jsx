@@ -1,6 +1,7 @@
 // Uma etiqueta escolar desenhada em milímetros (w × h). O desenho muda conforme cfg.layout.
 import { createContext, useContext } from "react";
 import { ajustar, fundoPadrao, pesoFonteEt } from "../../lib/etiquetas";
+import { tl } from "../../i18n";
 
 const APOIO = "'Nunito', 'Quicksand', sans-serif";
 const EMOJI_FONTE = "'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif";
@@ -64,18 +65,18 @@ function Nome({ cfg, id, nome, x, y, w, h, cor, alin = "center", linhas = 2 }) {
 // Desenho dos adornos do tipo "forma" (viewBox 24 × 24)
 function burst(n, r1, r2) { let d = ""; for (let i = 0; i < n * 2; i += 1) { const r = i % 2 ? r2 : r1, a = (Math.PI * i) / n - Math.PI / 2; d += `${i ? "L" : "M"}${(12 + r * Math.cos(a)).toFixed(2)} ${(12 + r * Math.sin(a)).toFixed(2)}`; } return `${d}Z`; }
 export const FORMAS_ADORNO = {
-  estrela: { nome: "Estrela", d: "M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" },
-  coracao: { nome: "Coração", d: "M12 21s-8-5.3-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.7-8 11-8 11z" },
-  bola: { nome: "Bola", d: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z" },
-  nuvem: { nome: "Nuvem", d: "M7 19a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 17.8 8.6 4.8 4.8 0 0 1 18 19z" },
-  raio: { nome: "Raio", d: "M13.5 2L4 14h6.2l-1.2 8L20 9.5h-6.3z" },
-  lua: { nome: "Lua", d: "M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" },
-  gota: { nome: "Gota", d: "M12 2s7 7.2 7 12a7 7 0 0 1-14 0c0-4.8 7-12 7-12z" },
-  losango: { nome: "Losango", d: "M12 2l9 10-9 10-9-10z" },
-  sol: { nome: "Sol", d: `${burst(12, 11, 7.6)}` },
-  selo: { nome: "Selo", d: `${burst(16, 11, 9.6)}` },
-  flor: { nome: "Flor", flor: true },
-  arco: { nome: "Arco-íris", arco: true },
+  estrela: { nome: tl("Estrela"), d: "M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" },
+  coracao: { nome: tl("Coração"), d: "M12 21s-8-5.3-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.7-8 11-8 11z" },
+  bola: { nome: tl("Bola"), d: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z" },
+  nuvem: { nome: tl("Nuvem"), d: "M7 19a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 17.8 8.6 4.8 4.8 0 0 1 18 19z" },
+  raio: { nome: tl("Raio"), d: "M13.5 2L4 14h6.2l-1.2 8L20 9.5h-6.3z" },
+  lua: { nome: tl("Lua"), d: "M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" },
+  gota: { nome: tl("Gota"), d: "M12 2s7 7.2 7 12a7 7 0 0 1-14 0c0-4.8 7-12 7-12z" },
+  losango: { nome: tl("Losango"), d: "M12 2l9 10-9 10-9-10z" },
+  sol: { nome: tl("Sol"), d: `${burst(12, 11, 7.6)}` },
+  selo: { nome: tl("Selo"), d: `${burst(16, 11, 9.6)}` },
+  flor: { nome: tl("Flor"), flor: true },
+  arco: { nome: tl("Arco-íris"), arco: true },
 };
 function Forma({ k, cor, tam }) {
   const f = FORMAS_ADORNO[k] || FORMAS_ADORNO.estrela;
@@ -175,11 +176,11 @@ export default function Etiqueta({ cfg, it, guia, ed }) {
     );
   } else if (layout === "campos") {
     const hh = h * 0.24, rh = (h - hh - py * 0.8) / 3;
-    const linhas = [["Nome:", nomeTxt], ["Matéria:", mat], ["Série:", it.serie]];
+    const linhas = [[tl("Nome:"), nomeTxt], [tl("Matéria:"), mat], [tl("Série:"), it.serie]];
     corpo = (
       <>
         <div style={{ position: "absolute", left: 0, top: 0, width: `${w}mm`, height: `${hh}mm`, background: c1 }} />
-        <Apoio id="esc" txt={cfg.escola || "Meu material escolar"} x={px} y={0} w={iw - hh} h={hh} cor="#fff" up ls={0.12} max={hh * 0.46} alin="left" />
+        <Apoio id="esc" txt={cfg.escola || tl("Meu material escolar")} x={px} y={0} w={iw - hh} h={hh} cor="#fff" up ls={0.12} max={hh * 0.46} alin="left" />
         {emoji && <Emo style={{ position: "absolute", right: `${px}mm`, top: 0, height: `${hh}mm`, display: "flex", alignItems: "center", fontSize: `${hh * 0.62}mm` }}>{emoji}</Emo>}
         {linhas.map(([rot, val], i) => {
           const y = hh + py * 0.5 + i * rh;
@@ -200,7 +201,7 @@ export default function Etiqueta({ cfg, it, guia, ed }) {
         <div style={{ position: "absolute", inset: `${m * 0.05}mm`, border: `0.3mm solid ${c1}`, borderRadius: raio ? `${m * 0.1}mm` : 0 }} />
         <div style={{ position: "absolute", inset: `${m * 0.08}mm`, border: `0.15mm solid ${c2}`, borderRadius: raio ? `${m * 0.08}mm` : 0 }} />
         {emoji && <Emo style={{ position: "absolute", left: 0, top: `${h * 0.1}mm`, width: `${w}mm`, textAlign: "center", fontSize: `${h * 0.15}mm`, lineHeight: 1 }}>{emoji}</Emo>}
-        <Apoio id="rotulo" txt="Este livro pertence a" x={px} y={h * 0.27} w={iw} h={h * 0.09} cor={c1} it peso={600} max={h * 0.075} />
+        <Apoio id="rotulo" txt={tl("Este livro pertence a")} x={px} y={h * 0.27} w={iw} h={h * 0.09} cor={c1} it peso={600} max={h * 0.075} />
         <Nome id="nome" {...ctx} nome={it.nome} x={px} y={h * 0.37} w={iw} h={h * 0.34} cor={tx} />
         <div style={{ position: "absolute", left: `${w * 0.22}mm`, top: `${h * 0.74}mm`, width: `${w * 0.56}mm`, height: "0.3mm", background: c1 }} />
         <Apoio id="sub" txt={juntar(mat, sub)} x={px} y={h * 0.77} w={iw} h={h * 0.1} cor={tx} peso={600} max={h * 0.07} />

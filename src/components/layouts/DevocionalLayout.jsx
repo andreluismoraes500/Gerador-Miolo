@@ -6,6 +6,7 @@ import Watermark from "../Watermark";
 import Background from "../Background";
 import EditableField from "../EditableField";
 import { CAP_POR_LINHA, MESES, PALETAS, devocionalCfg, diasDoMes, feriadosDoAno } from "../../lib/configDevocional";
+import { iniciaisDias, tl } from "../../i18n";
 
 /* ---------- Peças ---------- */
 function Shell({ children, p, titulo, fonteTitulo, props, semTitulo }) {
@@ -58,7 +59,7 @@ export function Capa({ cfg, p, ...props }) {
       </div>
       <Banda p={p} className="self-center" style={{ fontSize: "4mm", padding: "1.2mm 6mm", borderRadius: "3mm" }}>{cfg.frase}</Banda>
       <div className="mt-6 text-center">
-        <Banda p={p} className="mx-auto w-40 mb-1" style={{ fontSize: "4mm" }}>Pertence à:</Banda>
+        <Banda p={p} className="mx-auto w-40 mb-1" style={{ fontSize: "4mm" }}>{tl("Pertence à:")}</Banda>
         <div className="mx-auto w-4/5 border-2 rounded-xl px-4 py-2 text-center" style={{ borderColor: p.banda, fontSize: "5mm", color: p.titulo }}>
           <EditableField fieldKey="dev-capa-nome" className="w-full" />
         </div>
@@ -77,16 +78,16 @@ export function Dados({ cfg, p, ...props }) {
   return (
     <Shell p={p} props={props} semTitulo>
       <div className="flex flex-col gap-5 flex-1 min-h-0" style={{ paddingTop: "8mm" }}>
-        {grupo("Dados Pessoais", [["Nome:", "n"], ["Endereço:", "e"], ["Telefone:", "t"], ["E-mail:", "m"]], "pes")}
-        {grupo("Dados Comerciais", [["Empresa:", "n"], ["Endereço:", "e"], ["Telefone:", "t"], ["E-mail:", "m"]], "com")}
+        {grupo(tl("Dados Pessoais"), [[tl("Nome:"), "n"], [tl("Endereço:"), "e"], [tl("Telefone:"), "t"], ["E-mail:", "m"]], "pes")}
+        {grupo(tl("Dados Comerciais"), [["Empresa:", "n"], [tl("Endereço:"), "e"], [tl("Telefone:"), "t"], ["E-mail:", "m"]], "com")}
         <div className="flex flex-col gap-1.5">
-          <h3 className="text-center" style={{ fontFamily: cfg.fonteTitulo, color: p.titulo, fontSize: "6mm" }}>Informações Importantes</h3>
+          <h3 className="text-center" style={{ fontFamily: cfg.fonteTitulo, color: p.titulo, fontSize: "6mm" }}>{tl("Informações Importantes")}</h3>
           <div className="grid grid-cols-2 gap-1.5">
-            {[["Data de nasc.:", "dn"], ["Tipo sanguíneo:", "ts"], ["CPF:", "cpf"], ["RG:", "rg"], ["Em caso de emergência:", "em"], ["Alergias:", "al"]].map(([r, k]) => <Campo key={k} p={p} k={`inf-${k}`} rotulo={r} />)}
+            {[[tl("Data de nasc.:"), "dn"], [tl("Tipo sanguíneo:"), "ts"], ["CPF:", "cpf"], ["RG:", "rg"], [tl("Em caso de emergência:"), "em"], ["Alergias:", "al"]].map(([r, k]) => <Campo key={k} p={p} k={`inf-${k}`} rotulo={r} />)}
           </div>
         </div>
         <div className="flex flex-col flex-1 min-h-0">
-          <Banda p={p} className="self-center w-40">Anotações</Banda>
+          <Banda p={p} className="self-center w-40">{tl("Anotações")}</Banda>
           <div className="flex-1 border rounded-md" style={{ borderColor: p.banda, backgroundImage: `linear-gradient(${p.banda} 1px, transparent 1px), linear-gradient(90deg, ${p.banda} 1px, transparent 1px)`, backgroundSize: "6mm 6mm" }} />
         </div>
       </div>
@@ -96,7 +97,7 @@ export function Dados({ cfg, p, ...props }) {
 
 export function Anotacoes({ cfg, p, estilo, ...props }) {
   return (
-    <Shell p={p} props={props} titulo="Anotações" fonteTitulo={cfg.fonteTitulo}>
+    <Shell p={p} props={props} titulo={tl("Anotações")} fonteTitulo={cfg.fonteTitulo}>
       {estilo === "pontilhado"
         ? <div className="flex-1 rounded-lg" style={{ border: `2px solid ${p.banda}`, backgroundImage: `radial-gradient(${p.flor[1]}99 1px, transparent 1.2px)`, backgroundSize: "6mm 6mm" }} />
         : <Linhas p={p} n={26} />}
@@ -111,7 +112,7 @@ function MesCal({ ano, mes, p, fer }) {
     <div className="flex flex-col">
       <Banda p={p} className="font-semibold text-[14px]" style={{ fontSize: undefined, padding: "0.4mm 1mm" }}>{MESES[mes]}</Banda>
       <div className="grid grid-cols-7 text-center font-bold mt-0.5 text-[11px]" style={{ color: p.destaque }}>
-        {["D", "S", "T", "Q", "Q", "S", "S"].map((d, i) => <span key={i} style={{ color: i === 0 ? p.destaque : p.linha }}>{d}</span>)}
+        {iniciaisDias(0).map((d, i) => <span key={i} style={{ color: i === 0 ? p.destaque : p.linha }}>{d}</span>)}
       </div>
       <div className="grid grid-cols-7 text-center">
         {cel.map((d, i) => (
@@ -124,7 +125,7 @@ function MesCal({ ano, mes, p, fer }) {
 export function Calendario({ cfg, p, ano, ...props }) {
   const fer = feriadosDoAno(ano);
   return (
-    <Shell p={p} props={props} titulo={`Calendário ${ano}`} fonteTitulo={cfg.fonteTitulo}>
+    <Shell p={p} props={props} titulo={tl("Calendário {0}", { 0: ano })} fonteTitulo={cfg.fonteTitulo}>
       <div className="grid grid-cols-3 gap-x-4 gap-y-3 shrink-0">
         {MESES.map((_, m) => <MesCal key={m} ano={ano} mes={m} p={p} fer={fer} />)}
       </div>
@@ -143,22 +144,22 @@ export function DevocionalDia({ cfg, p, idx, ...props }) {
     <Shell p={p} props={props} semTitulo>
       <div className="flex flex-col flex-1 min-h-0 gap-2">
         <div className="flex gap-3 shrink-0" style={{ height: "30mm" }}>
-          <div className="flex-1 flex flex-col"><Banda p={p}>Passagem do Dia</Banda><Linhas p={p} n={2} /></div>
+          <div className="flex-1 flex flex-col"><Banda p={p}>{tl("Passagem do Dia")}</Banda><Linhas p={p} n={2} /></div>
           <div className="flex-1 flex flex-col items-center">
-            <h2 style={{ fontFamily: cfg.fonteTitulo, color: p.titulo, fontSize: "9mm", lineHeight: 1 }}>Devocional</h2>
-            <div className="flex gap-1 mt-1">{["D", "S", "T", "Q", "Q", "S", "S"].map((d, i) => <span key={i} className="rounded-full border flex items-center justify-center" style={{ width: "5mm", height: "5mm", fontSize: "2.4mm", borderColor: p.flor[1], color: p.linha, background: p.banda }}>{d}</span>)}</div>
-            <Banda p={p} className="w-full mt-auto">Versículo Chave</Banda>
+            <h2 style={{ fontFamily: cfg.fonteTitulo, color: p.titulo, fontSize: "9mm", lineHeight: 1 }}>{tl("Devocional")}</h2>
+            <div className="flex gap-1 mt-1">{iniciaisDias(0).map((d, i) => <span key={i} className="rounded-full border flex items-center justify-center" style={{ width: "5mm", height: "5mm", fontSize: "2.4mm", borderColor: p.flor[1], color: p.linha, background: p.banda }}>{d}</span>)}</div>
+            <Banda p={p} className="w-full mt-auto">{tl("Versículo Chave")}</Banda>
           </div>
         </div>
-        {[["O que aprendi:", 7, 3], ["Aplicação:", 7, 3]].map(([t, n, f]) => (
+        {[[tl("O que aprendi:"), 7, 3], [tl("Aplicação:"), 7, 3]].map(([t, n, f]) => (
           <div key={t} className="flex flex-col" style={{ flex: f }}><Banda p={p}>{t}</Banda><Linhas p={p} n={n} /></div>
         ))}
         <div className="flex flex-col" style={{ flex: 2 }}>
-          <Banda p={p}>Orar por:</Banda>
+          <Banda p={p}>{tl("Orar por:")}</Banda>
           <div className="flex gap-3 flex-1"><Linhas p={p} n={3} /><Linhas p={p} n={3} /></div>
         </div>
         <div className="flex gap-3 shrink-0" style={{ height: "26mm" }}>
-          {["Motivos para agradecer", "Motivos para pedir perdão"].map((t) => (
+          {[tl("Motivos para agradecer"), tl("Motivos para pedir perdão")].map((t) => (
             <div key={t} className="flex-1 flex flex-col"><Banda p={p}>{t}</Banda><div className="flex-1" style={{ background: p.banda, borderRadius: "1mm" }} /></div>
           ))}
         </div>
@@ -170,16 +171,16 @@ export function DevocionalDia({ cfg, p, idx, ...props }) {
 export function Gratidao({ cfg, p, ...props }) {
   const bloco = () => (
     <div className="flex flex-col flex-1 min-h-0 gap-2">
-      <div className="flex flex-col" style={{ flex: 3 }}><Banda p={p} className="!text-left">Gratidão por:</Banda><Linhas p={p} n={7} /></div>
+      <div className="flex flex-col" style={{ flex: 3 }}><Banda p={p} className="!text-left">{tl("Gratidão por:")}</Banda><Linhas p={p} n={7} /></div>
       <div className="flex gap-3 shrink-0" style={{ height: "24mm" }}>
-        {["Gratidão gera:", "Preciso ter mais gratidão por:"].map((t) => (
+        {[tl("Gratidão gera:"), tl("Preciso ter mais gratidão por:")].map((t) => (
           <div key={t} className="flex-1 flex flex-col"><Banda p={p}>{t}</Banda><div className="flex-1" style={{ background: p.banda, borderRadius: "1mm" }} /></div>
         ))}
       </div>
     </div>
   );
   return (
-    <Shell p={p} props={props} titulo="Gratidão" fonteTitulo={cfg.fonteTitulo}>
+    <Shell p={p} props={props} titulo={tl("Gratidão")} fonteTitulo={cfg.fonteTitulo}>
       <div className="flex flex-col flex-1 min-h-0 gap-3">{bloco()}{bloco()}</div>
     </Shell>
   );
@@ -190,18 +191,18 @@ export function Jejum({ cfg, p, ...props }) {
   const bloco = (inverso) => (
     <div className={`flex gap-3 flex-1 min-h-0 ${inverso ? "flex-row-reverse" : ""}`}>
       <div className="flex flex-col gap-1 shrink-0" style={{ width: "26mm" }}>
-        {["Data Início", "Data Término"].map((t) => (
+        {[tl("Data Início"), tl("Data Término")].map((t) => (
           <div key={t} className="flex flex-col items-center gap-1"><Banda p={p} className="w-full" style={{ fontSize: "2.8mm" }}>{t}</Banda><div className="flex gap-1">{[0, 1, 2].map(bola)}</div></div>
         ))}
       </div>
       <div className="flex-1 flex flex-col rounded-md p-2" style={{ background: p.banda }}>
-        <p className="text-center" style={{ fontSize: "3.2mm", color: p.linha }}>Propósito</p>
+        <p className="text-center" style={{ fontSize: "3.2mm", color: p.linha }}>{tl("Propósito")}</p>
         <Linhas p={p} n={4} />
       </div>
     </div>
   );
   return (
-    <Shell p={p} props={props} titulo="Jejum" fonteTitulo={cfg.fonteTitulo}>
+    <Shell p={p} props={props} titulo={tl("Jejum")} fonteTitulo={cfg.fonteTitulo}>
       <div className="flex flex-col flex-1 min-h-0 gap-4">{[0, 1, 2, 3].map((i) => <div key={i} className="flex-1 flex min-h-0">{bloco(i % 2 === 1)}</div>)}</div>
     </Shell>
   );
@@ -209,10 +210,10 @@ export function Jejum({ cfg, p, ...props }) {
 
 export function Oracao({ cfg, p, ...props }) {
   return (
-    <Shell p={p} props={props} titulo="Pedidos de Oração" fonteTitulo={cfg.fonteTitulo}>
+    <Shell p={p} props={props} titulo={tl("Pedidos de Oração")} fonteTitulo={cfg.fonteTitulo}>
       <div className="flex flex-col flex-1 min-h-0">
         <div className="grid shrink-0 gap-1" style={{ gridTemplateColumns: "14mm 1fr 1fr" }}>
-          {["Data", "Pedido", "Resposta"].map((t) => <Banda key={t} p={p}>{t}</Banda>)}
+          {[tl("Data"), tl("Pedido"), tl("Resposta")].map((t) => <Banda key={t} p={p}>{t}</Banda>)}
         </div>
         <div className="flex flex-col flex-1 min-h-0">
           {Array.from({ length: 26 }).map((_, i) => (
@@ -228,13 +229,13 @@ export function Oracao({ cfg, p, ...props }) {
 
 export function Versiculos({ cfg, p, ...props }) {
   return (
-    <Shell p={p} props={props} titulo="Versículos Preferidos" fonteTitulo={cfg.fonteTitulo}>
+    <Shell p={p} props={props} titulo={tl("Versículos Preferidos")} fonteTitulo={cfg.fonteTitulo}>
       <div className="flex flex-col flex-1 min-h-0 gap-4">
         {[0, 1].map((i) => (
           <div key={i} className="flex flex-col flex-1 min-h-0 gap-1">
-            <Banda p={p}>Versículo</Banda>
+            <Banda p={p}>{tl("Versículo")}</Banda>
             <div className="rounded-md" style={{ background: p.banda, flex: 3 }} />
-            <p className="text-center" style={{ fontSize: "3.3mm", color: p.linha }}>O que aprendi com este versículo:</p>
+            <p className="text-center" style={{ fontSize: "3.3mm", color: p.linha }}>{tl("O que aprendi com este versículo:")}</p>
             <Linhas p={p} n={4} className="flex-[2]" />
           </div>
         ))}
@@ -245,7 +246,7 @@ export function Versiculos({ cfg, p, ...props }) {
 
 export function Leitura({ cfg, p, pagina, parte, partes, ...props }) {
   return (
-    <Shell p={p} props={props} titulo="Controle de Leitura" fonteTitulo={cfg.fonteTitulo}>
+    <Shell p={p} props={props} titulo={tl("Controle de Leitura")} fonteTitulo={cfg.fonteTitulo}>
       <div className="flex flex-col flex-1 min-h-0 overflow-hidden" style={{ gap: "1.5mm" }}>
         {pagina.itens.map((it, i) =>
           it.secao ? (

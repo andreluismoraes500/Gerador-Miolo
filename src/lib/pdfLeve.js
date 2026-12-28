@@ -2,6 +2,7 @@
 // Evita os arquivos gigantes que o navegador gera ao "imprimir" páginas de imagem.
 import { PDFDocument, BlendMode, rgb, degrees, popGraphicsState, pushGraphicsState, clip, endPath, moveTo, lineTo, closePath } from "pdf-lib";
 import { FORMATOS, impressao, margemWire, folhasDoLado } from "./configImpressao";
+import { tl } from "../i18n";
 
 const PT = 72 / 25.4;
 
@@ -19,7 +20,7 @@ async function imagemParaPng(src, maxLado = 1600) {
   cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
   return { bytes: await canvasPng(cv), w: im.naturalWidth, h: im.naturalHeight };
 }
-async function stickerParaPng(st) {
+export async function stickerParaPng(st) {
   if (st.tipo === "img") { const r = await imagemParaPng(st.v, Math.max(200, st.tam * PX_MM)); return { bytes: r.bytes, wmm: st.tam, hmm: (st.tam * r.h) / r.w }; }
   if (st.tipo === "washi") {
     const wmm = st.tam * 3, hmm = st.tam * 0.6, cv = nova(wmm * PX_MM, hmm * PX_MM), g = cv.getContext("2d");
@@ -44,7 +45,7 @@ async function textoParaPng(texto, cor, tamMm) {
 }
 const hexRgb = (h) => { const m = /^#?([0-9a-f]{6})$/i.exec(h || ""); const n = m ? parseInt(m[1], 16) : 0xffffff; return rgb(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255); };
 // Desenha uma imagem centrada em (cx,cy) (pt), com largura/altura (pt) e giro horário em graus (como no CSS).
-function desenharCentro(page, img, cx, cy, w, h, rotCss, opacity = 1) {
+export function desenharCentro(page, img, cx, cy, w, h, rotCss, opacity = 1) {
   const a = (-rotCss * Math.PI) / 180, c = Math.cos(a), sn = Math.sin(a);
   page.drawImage(img, { x: cx - (w / 2) * c + (h / 2) * sn, y: cy - (w / 2) * sn - (h / 2) * c, width: w, height: h, rotate: degrees(-rotCss), opacity });
 }
@@ -60,7 +61,7 @@ export async function gerarPdfLeve({ paginas, formato = "a4", lados = "ambos", a
   const folhas = folhasDoLado(lista.length, f0, lados);
 
   const doc = await PDFDocument.create();
-  doc.setTitle("Miolo para impressão");
+  doc.setTitle(tl("Miolo para impressão"));
   const embutidas = new Map();
   const embutir = async (k) => { // a mesma imagem é embutida uma vez só, mesmo repetida várias vezes
     const src = lista[k];

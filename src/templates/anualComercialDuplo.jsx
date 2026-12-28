@@ -7,9 +7,10 @@
 import { MdCalendarToday } from "react-icons/md";
 import DoisDiasComercial from "../components/layouts/DoisDiasComercial";
 import { gerarDiasDoAno } from "../utils/agendaUtils";
+import { tl } from "../i18n";
 
 export default {
-  nome: "Anual Comercial (2 dias por página)",
+  nome: tl("Anual Comercial (2 dias por página)"),
   layout: (props) => {
     const { selectedDate, printing, apenasMes, ...rest } = props;
     const [y] = selectedDate.split("-").map(Number);
@@ -39,14 +40,8 @@ export default {
         <div className="max-w-[210mm] mx-auto p-12 text-center">
           <div>
             <MdCalendarToday className="mx-auto text-gray-300 w-10 h-10 mb-3" />
-            <p className="text-md font-light text-gray-700">
-              Miolo de Agenda Anual Comercial (2 dias/página) — Ano {y}
-            </p>
-            <p className="text-xs text-gray-400 mt-2">
-              Tema:{" "}
-              <span className="uppercase font-bold">{props.colorTheme}</span>
-              . Sem grade de horário fixa e sem colunas de pagamento.
-            </p>
+            <p className="text-md font-light text-gray-700">{tl("Miolo de Agenda Anual Comercial (2 dias/página) — Ano {0}", { 0: y })}</p>
+            <p className="text-xs text-gray-400 mt-2">{tl("Tema:{0}", { 0: " " })}<span className="uppercase font-bold">{props.colorTheme}</span>{tl(". Sem grade de horário fixa e sem colunas de pagamento.")}</p>
           </div>
         </div>
       );

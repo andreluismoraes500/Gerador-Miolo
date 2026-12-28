@@ -5,6 +5,7 @@ import { TEMAS } from "../../themes";
 import Logo from "../Logo";
 import Watermark from "../Watermark";
 import Background from "../Background";
+import { tl } from "../../i18n";
 
 export default function SemanalLayout({
   footerName,
@@ -27,11 +28,11 @@ export default function SemanalLayout({
 
   const todosOsDias = [
     "Segunda-feira",
-    "Terça-feira",
+    tl("Terça-feira"),
     "Quarta-feira",
     "Quinta-feira",
     "Sexta-feira",
-    "Sábado",
+    tl("Sábado"),
     "Domingo",
   ];
 
@@ -62,12 +63,8 @@ export default function SemanalLayout({
                 <h2
                   className={`text-[15px] font-semibold tracking-widest text-gray-900 uppercase ${tema.headingFont}`}
                   style={{ color: primaryColor }}
-                >
-                  Planejamento Semanal
-                </h2>
-                <p className="text-[10px] uppercase tracking-wide text-gray-400 font-sans font-semibold">
-                  Foco & Visão de Todo o Período
-                </p>
+                >{tl("Planejamento Semanal")}</h2>
+                <p className="text-[10px] uppercase tracking-wide text-gray-400 font-sans font-semibold">{tl("Foco & Visão de Todo o Período")}</p>
               </div>
             </div>
           </div>
@@ -107,9 +104,7 @@ export default function SemanalLayout({
             className={`border border-dashed ${tema.border} rounded-sm p-2.5 flex flex-col justify-between min-h-[46mm] ${tema.bgLight}`}
             style={{ borderColor: secondaryColor }}
           >
-            <span className="text-[11px] font-bold uppercase tracking-widest text-gray-400 font-sans border-b pb-1 border-gray-200">
-              Lembretes
-            </span>
+            <span className="text-[11px] font-bold uppercase tracking-widest text-gray-400 font-sans border-b pb-1 border-gray-200">{tl("Lembretes")}</span>
             <div className="flex-1 mt-1.5 flex flex-col justify-evenly">
               <div className="border-b border-dashed border-gray-200 w-full h-4"></div>
               <div className="border-b border-dashed border-gray-200 w-full h-4"></div>
@@ -127,9 +122,7 @@ export default function SemanalLayout({
               className={`w-3.5 h-3.5`}
               style={{ color: primaryColor }}
             />
-            <span className="text-[10px] font-bold uppercase tracking-widest text-gray-800 font-sans">
-              Prioridades da Semana & Objetivos Principais
-            </span>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-gray-800 font-sans">{tl("Prioridades da Semana & Objetivos Principais")}</span>
           </div>
           <div className="flex-1 grid grid-cols-2 gap-x-6 gap-y-1 mt-2">
             {[...Array(4)].map((_, idx) => (

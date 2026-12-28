@@ -9,6 +9,7 @@ import { talonarioExtras } from "../../lib/configTalonario";
 import { useState } from "react";
 import { talCab } from "../../lib/talCabecalho";
 import { BINGO_LETTERS } from "../../hooks/useTalonarioBuilder";
+import { tl } from "../../i18n";
 
 // Linhas para escrever à mão (e modo "só pautado"), controlados no painel
 // "Extras" do talonário — ver lib/configTalonario.js.
@@ -38,7 +39,7 @@ function LogoImg({ logo, base = 64, className = "", limitH = 180 }) {
   let w = (base * (Number(c.logoTam) || 100)) / 100;
   if (w * razao > limitH) w = limitH / razao; // respeita a altura máxima sem deixar "caixa" vazia
   return (
-    <img src={logo} alt="Logo" className={`object-contain shrink-0 ${className}`}
+    <img src={logo} alt={tl("Logo")} className={`object-contain shrink-0 ${className}`}
       onLoad={(e) => setRazao((e.currentTarget.naturalHeight || 1) / (e.currentTarget.naturalWidth || 1))}
       style={{ width: w, height: "auto", maxWidth: "none", maxHeight: "none", marginLeft: Number(c.logoX) || 0, marginTop: Number(c.logoY) || 0 }} />
   );
@@ -138,13 +139,13 @@ export function PedidoCard({
         className="flex border-t-[1.3px]"
         style={{ borderColor: "var(--tal-accent)" }}
       >
-        <Campo label="Nome / Razão Social" flex={1} />
+        <Campo label={tl("Nome / Razão Social")} flex={1} />
       </div>,
     );
   }
   const r2 = [];
-  if (campos.endereco) r2.push(<Campo key="end" label="Endereço" flex={2.4} />);
-  if (campos.tel) r2.push(<Campo key="tel" label="Telefone" flex={1} />);
+  if (campos.endereco) r2.push(<Campo key="end" label={tl("Endereço")} flex={2.4} />);
+  if (campos.tel) r2.push(<Campo key="tel" label={tl("Telefone")} flex={1} />);
   if (r2.length)
     rows.push(
       <div
@@ -163,16 +164,16 @@ export function PedidoCard({
         className="flex border-t-[1.3px]"
         style={{ borderColor: "var(--tal-accent)" }}
       >
-        <Campo label="Município" flex={1.6} />
-        <Campo label="UF" flex={0.6} />
-        <Campo label="CEP" flex={1} />
+        <Campo label={tl("Município")} flex={1.6} />
+        <Campo label={tl("UF")} flex={0.6} />
+        <Campo label={tl("CEP")} flex={1} />
       </div>,
     );
   }
   const r4 = [];
-  if (campos.cnpj) r4.push(<Campo key="cnpj" label="CNPJ / CPF" flex={1.6} />);
+  if (campos.cnpj) r4.push(<Campo key="cnpj" label={tl("CNPJ / CPF")} flex={1.6} />);
   if (campos.insc)
-    r4.push(<Campo key="insc" label="Insc. Estadual" flex={1} />);
+    r4.push(<Campo key="insc" label={tl("Insc. Estadual")} flex={1} />);
   if (r4.length)
     rows.push(
       <div
@@ -190,7 +191,7 @@ export function PedidoCard({
         className="flex border-t-[1.3px]"
         style={{ borderColor: "var(--tal-accent)" }}
       >
-        <Campo label="E-mail" flex={1} />
+        <Campo label={tl("E-mail")} flex={1} />
       </div>,
     );
   }
@@ -237,9 +238,7 @@ export function PedidoCard({
                 fontFamily: "'Cormorant Garamond', serif",
                 color: "var(--tal-ink-soft)",
               }}
-            >
-              Pedido de Venda
-            </div>
+            >{tl("Pedido de Venda")}</div>
             {numerar && (
               <div
                 className="inline-block font-bold text-2xl rounded-lg px-3 py-1 mt-0.5"
@@ -253,9 +252,7 @@ export function PedidoCard({
                 Nº {numStr}
               </div>
             )}
-            <div className="text-[11.5px] text-(--tal-ink-soft) mt-1.5">
-              Data ____ / ____ / ______
-            </div>
+            <div className="text-[11.5px] text-(--tal-ink-soft) mt-1.5">{tl("Data ____ / ____ / ______")}</div>
           </div>
         </div>
 
@@ -264,7 +261,7 @@ export function PedidoCard({
         <table className="w-full border-collapse mt-3.5 text-xs">
           <thead>
             <tr>
-              {["Quant.", "Descrição", "Unitário", "Total"].map((h) => (
+              {["Quant.", tl("Descrição"), tl("Unitário"), tl("Total")].map((h) => (
                 <th
                   key={h}
                   className="text-white font-semibold text-[11px] uppercase tracking-wide py-1.5 px-1.5"
@@ -310,9 +307,7 @@ export function PedidoCard({
             {rodape ? (
               rodape
             ) : (
-              <span className="italic text-[#c3cac8]">
-                assinatura / carimbo
-              </span>
+              <span className="italic text-[#c3cac8]">{tl("assinatura / carimbo")}</span>
             )}
           </div>
           <div
@@ -323,9 +318,7 @@ export function PedidoCard({
               color: "var(--tal-accent-dark)",
               fontFamily: "'Cormorant Garamond', serif",
             }}
-          >
-            TOTAL
-          </div>
+          >{tl("TOTAL")}</div>
         </div>
 
         <div
@@ -381,17 +374,17 @@ export function OrdemServicoCard({
             {contato && <p className="m-0 mt-1 text-[11px] font-semibold whitespace-pre-line" style={{ color: "var(--tal-ink)" }}>{contato}</p>}
           </LogoTexto>
           <div className="text-right shrink-0">
-            <div className="text-[11px] uppercase tracking-[1.5px]" style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, color: "var(--tal-ink-soft)" }}>Ordem de Serviço</div>
+            <div className="text-[11px] uppercase tracking-[1.5px]" style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 700, color: "var(--tal-ink-soft)" }}>{tl("Ordem de Serviço")}</div>
             {numerar && (
               <div className="inline-block font-bold text-2xl rounded-lg px-3 py-1 mt-0.5" style={{ fontFamily: "'Space Mono', monospace", color: "var(--tal-stamp)", border: "2px solid var(--tal-stamp)", transform: "rotate(-2deg)" }}>Nº {numStr}</div>
             )}
-            <div className="text-[11.5px] text-(--tal-ink-soft) mt-1.5">Data ____ / ____ / ______</div>
+            <div className="text-[11.5px] text-(--tal-ink-soft) mt-1.5">{tl("Data ____ / ____ / ______")}</div>
           </div>
         </div>
 
         {/* Cliente */}
         <div style={{ border: bd, borderRadius: 12, padding: "4px 12px" }}>
-          {[["Cliente:", "Fone:", 62], ["Endereço:", null, 0], ["Cidade:", "CPF/CNPJ:", 48]].map(([a, b, w], i) => (
+          {[[tl("Cliente:"), tl("Fone:"), 62], [tl("Endereço:"), null, 0], [tl("Cidade:"), "CPF/CNPJ:", 48]].map(([a, b, w], i) => (
             <div key={i} className="flex items-end gap-2 text-[12px] font-bold" style={{ height: 25, color: "var(--tal-accent-dark)" }}>
               <span>{a}</span><span style={{ flex: w || 1, borderBottom: "1.3px solid var(--tal-ink)", height: 14 }} />
               {b && <><span>{b}</span><span style={{ flex: 100 - w, borderBottom: "1.3px solid var(--tal-ink)", height: 14 }} /></>}
@@ -402,21 +395,21 @@ export function OrdemServicoCard({
         {/* Equipamento / veículo e defeito relatado */}
         <div style={{ border: bd, borderRadius: 12, padding: "4px 12px", background: tint }}>
           <div className="flex items-end gap-2 text-[12px] font-bold" style={{ height: 25, color: "var(--tal-accent-dark)" }}>
-            <span>Equipamento / Veículo:</span><span style={{ flex: 50, borderBottom: "1.3px solid var(--tal-ink)", height: 14 }} />
-            <span>Marca / Modelo:</span><span style={{ flex: 50, borderBottom: "1.3px solid var(--tal-ink)", height: 14 }} />
+            <span>{tl("Equipamento / Veículo:")}</span><span style={{ flex: 50, borderBottom: "1.3px solid var(--tal-ink)", height: 14 }} />
+            <span>{tl("Marca / Modelo:")}</span><span style={{ flex: 50, borderBottom: "1.3px solid var(--tal-ink)", height: 14 }} />
           </div>
           <div className="flex items-end gap-2 text-[12px] font-bold" style={{ height: 25, color: "var(--tal-accent-dark)" }}>
-            <span>Série / Placa:</span><span style={{ flex: 40, borderBottom: "1.3px solid var(--tal-ink)", height: 14 }} />
-            <span>Previsão de entrega:</span><span style={{ flex: 40, borderBottom: "1.3px solid var(--tal-ink)", height: 14 }} />
+            <span>{tl("Série / Placa:")}</span><span style={{ flex: 40, borderBottom: "1.3px solid var(--tal-ink)", height: 14 }} />
+            <span>{tl("Previsão de entrega:")}</span><span style={{ flex: 40, borderBottom: "1.3px solid var(--tal-ink)", height: 14 }} />
           </div>
-          <div className="text-[12px] font-bold" style={{ color: "var(--tal-accent-dark)", paddingTop: 5 }}>Defeito relatado / serviço solicitado:</div>
+          <div className="text-[12px] font-bold" style={{ color: "var(--tal-accent-dark)", paddingTop: 5 }}>{tl("Defeito relatado / serviço solicitado:")}</div>
           {[0, 1].map((i) => <div key={i} style={{ height: 22, borderBottom: "1.3px solid var(--tal-ink)" }} />)}
         </div>
 
         {/* Tabela */}
         <div style={{ border: bd, borderRadius: 14, overflow: "hidden" }}>
           <div className="grid text-[11.5px] font-bold uppercase tracking-wide" style={{ gridTemplateColumns: "11% 1fr 18% 18%", background: "var(--tal-accent)", color: "#fff" }}>
-            {["Qnt.", "Peças / serviços executados", "Valor unit.", "Total"].map((h, i) => (
+            {["Qnt.", tl("Peças / serviços executados"), "Valor unit.", tl("Total")].map((h, i) => (
               <div key={h} style={{ padding: "5px 6px", textAlign: i === 0 || i > 1 ? "center" : "left" }}>{h}</div>
             ))}
           </div>
@@ -430,18 +423,17 @@ export function OrdemServicoCard({
         {/* Observações + pagamento e total */}
         <div className="flex gap-2 flex-1" style={{ minHeight: 92 }}>
           <div className="flex-[1.3] flex flex-col" style={{ border: bd, borderRadius: 12, padding: "5px 10px" }}>
-            <span className="text-[10px] font-bold uppercase tracking-wide" style={{ color: "var(--tal-accent-dark)" }}>Observações</span>
-            {garantia && <span className="text-[10.5px] text-(--tal-ink-soft) mt-0.5">Garantia: {garantia}</span>}
+            <span className="text-[10px] font-bold uppercase tracking-wide" style={{ color: "var(--tal-accent-dark)" }}>{tl("Observações")}</span>
+            {garantia && <span className="text-[10.5px] text-(--tal-ink-soft) mt-0.5">{tl("Garantia: {0}", { 0: garantia })}</span>}
             {rodape && <span className="text-[10px] italic text-(--tal-ink-soft) mt-0.5">{rodape}</span>}
           </div>
           <div className="flex-1 flex flex-col gap-1">
-            {["Entrada", "Restante", "À vista"].map((x) => (
+            {[tl("Entrada"), tl("Restante"), tl("À vista")].map((x) => (
               <div key={x} className="flex items-end gap-1.5 text-[11.5px] font-bold" style={{ color: "var(--tal-accent-dark)" }}>
                 {x}:<span style={{ flex: 1, borderBottom: "1.3px solid var(--tal-ink)", height: 13 }} />
               </div>
             ))}
-            <div className="flex items-center justify-between mt-auto font-bold text-[15px]" style={{ background: "var(--tal-accent)", color: "#fff", borderRadius: 10, padding: "5px 10px", minHeight: 32 }}>
-              TOTAL<span style={{ flex: 1, margin: "0 0 0 10px", borderBottom: "1.5px solid rgba(255,255,255,.85)", height: 14 }} />
+            <div className="flex items-center justify-between mt-auto font-bold text-[15px]" style={{ background: "var(--tal-accent)", color: "#fff", borderRadius: 10, padding: "5px 10px", minHeight: 32 }}>{tl("TOTAL")}<span style={{ flex: 1, margin: "0 0 0 10px", borderBottom: "1.5px solid rgba(255,255,255,.85)", height: 14 }} />
             </div>
           </div>
         </div>
@@ -508,9 +500,7 @@ export function ReciboCard({
                 fontFamily: "'Cormorant Garamond', serif",
                 color: "var(--tal-ink-soft)",
               }}
-            >
-              Recibo
-            </div>
+            >{tl("Recibo")}</div>
             {numerar && (
               <div
                 className="inline-block font-bold text-2xl rounded-lg px-3 py-1 mt-0.5"
@@ -531,20 +521,20 @@ export function ReciboCard({
           className="flex"
           style={{ borderTop: "1.3px solid var(--tal-accent)" }}
         >
-          <Campo label="Valor (R$)" flex={0.8} />
-          <Campo label="Data" flex={1} />
+          <Campo label={tl("Valor (R$)")} flex={0.8} />
+          <Campo label={tl("Data")} flex={1} />
         </div>
         <div
           className="flex"
           style={{ borderTop: "1.3px solid var(--tal-accent)" }}
         >
-          <Campo label="Recebi de" flex={1} />
+          <Campo label={tl("Recebi de")} flex={1} />
         </div>
         <div
           className="flex"
           style={{ borderTop: "1.3px solid var(--tal-accent)" }}
         >
-          <Campo label="A quantia de (por extenso)" flex={1} />
+          <Campo label={tl("A quantia de (por extenso)")} flex={1} />
         </div>
         <div
           className="flex border-b-[1.3px]"
@@ -553,18 +543,16 @@ export function ReciboCard({
             borderColor: "var(--tal-accent)",
           }}
         >
-          <Campo label="Referente a" flex={1} />
+          <Campo label={tl("Referente a")} flex={1} />
         </div>
 
         <div className="flex justify-between items-end mt-8 pt-3">
           <div className="text-[11px] text-(--tal-ink-soft)">
-            {referenteA ? `Padrão: ${referenteA}` : ""}
+            {referenteA ? tl("Padrão: {0}", { 0: referenteA }) : ""}
           </div>
           <div className="text-center">
             <div className="w-52 border-t border-gray-400 mb-1" />
-            <span className="text-[10.5px] text-(--tal-ink-soft)">
-              assinatura de quem recebeu
-            </span>
+            <span className="text-[10.5px] text-(--tal-ink-soft)">{tl("assinatura de quem recebeu")}</span>
           </div>
         </div>
 
@@ -649,15 +637,15 @@ export function ComandaCard({
             borderBottom: "1.3px solid var(--tal-accent)",
           }}
         >
-          <Campo label="Mesa / Comanda" flex={1} />
-          <Campo label="Garçom(ete)" flex={1} />
-          <Campo label="Nº de pessoas" flex={0.8} />
+          <Campo label={tl("Mesa / Comanda")} flex={1} />
+          <Campo label={tl("Garçom(ete)")} flex={1} />
+          <Campo label={tl("Nº de pessoas")} flex={0.8} />
         </div>
 
         <table className="w-full border-collapse mt-3.5 text-xs">
           <thead>
             <tr>
-              {["Qtd.", "Item", "Observações"].map((h) => (
+              {["Qtd.", tl("Item"), tl("Observações")].map((h) => (
                 <th
                   key={h}
                   className="text-white font-semibold text-[11px] uppercase tracking-wide py-1.5 px-1.5"
@@ -772,15 +760,15 @@ export function ReservaCard({
           className="flex"
           style={{ borderTop: "1.3px solid var(--tal-accent)" }}
         >
-          <Campo label="Cliente" flex={2} />
-          <Campo label="Telefone" flex={1} />
+          <Campo label={tl("Cliente")} flex={2} />
+          <Campo label={tl("Telefone")} flex={1} />
         </div>
         <div
           className="flex"
           style={{ borderTop: "1.3px solid var(--tal-accent)" }}
         >
-          <Campo label="Serviço / motivo" flex={1.4} />
-          <Campo label="Profissional" flex={1} />
+          <Campo label={tl("Serviço / motivo")} flex={1.4} />
+          <Campo label={tl("Profissional")} flex={1} />
         </div>
         <div
           className="flex border-b-[1.3px]"
@@ -789,18 +777,16 @@ export function ReservaCard({
             borderColor: "var(--tal-accent)",
           }}
         >
-          <Campo label="Data" flex={1} />
-          <Campo label="Horário" flex={1} />
-          <Campo label="Confirmado?" flex={1} />
+          <Campo label={tl("Data")} flex={1} />
+          <Campo label={tl("Horário")} flex={1} />
+          <Campo label={tl("Confirmado?")} flex={1} />
         </div>
 
         <div className="mt-3">
           <span
             className="block text-[9.5px] font-bold uppercase tracking-wide mb-1"
             style={{ color: "var(--tal-accent-dark)" }}
-          >
-            Observações
-          </span>
+          >{tl("Observações")}</span>
           <div
             className="w-full"
             style={{
@@ -813,9 +799,7 @@ export function ReservaCard({
         </div>
 
         {politica && (
-          <div className="mt-3 text-[10.5px] text-(--tal-ink-soft)">
-            Política de cancelamento: {politica}
-          </div>
+          <div className="mt-3 text-[10.5px] text-(--tal-ink-soft)">{tl("Política de cancelamento: {0}", { 0: politica })}</div>
         )}
         {rodape && (
           <div className="mt-1.5 text-[10.5px] text-(--tal-ink-soft)">
@@ -883,30 +867,22 @@ export function ValePresenteCard({
               border: "2px solid var(--tal-stamp)",
               transform: "rotate(-2deg)",
             }}
-          >
-            Código {numStr}
-          </div>
+          >{tl("Código {0}", { 0: numStr })}</div>
         )}
 
         <div className="mt-5 flex justify-center gap-6">
           <div className="text-left">
-            <span className="block text-[9.5px] uppercase tracking-widest text-(--tal-ink-soft)">
-              De
-            </span>
+            <span className="block text-[9.5px] uppercase tracking-widest text-(--tal-ink-soft)">{tl("De")}</span>
             <div className="w-40 border-b border-gray-400 h-6" />
           </div>
           <div className="text-left">
-            <span className="block text-[9.5px] uppercase tracking-widest text-(--tal-ink-soft)">
-              Para
-            </span>
+            <span className="block text-[9.5px] uppercase tracking-widest text-(--tal-ink-soft)">{tl("Para")}</span>
             <div className="w-40 border-b border-gray-400 h-6" />
           </div>
         </div>
 
         <div className="mt-4">
-          <span className="block text-[9.5px] uppercase tracking-widest text-(--tal-ink-soft) mb-1">
-            Valor
-          </span>
+          <span className="block text-[9.5px] uppercase tracking-widest text-(--tal-ink-soft) mb-1">{tl("Valor")}</span>
           <div className="w-40 mx-auto border-b border-gray-400 h-7" />
         </div>
 
@@ -914,9 +890,7 @@ export function ValePresenteCard({
           {mensagemPadrao}
         </p>
 
-        <p className="mt-4 text-[10.5px] text-(--tal-ink-soft)">
-          Válido até: {validade || "____/____/______"}
-        </p>
+        <p className="mt-4 text-[10.5px] text-(--tal-ink-soft)">{tl("Válido até: {0}", { 0: validade || "____/____/______" })}</p>
         <ExtrasTalonario />
       </div>
     </div>
@@ -1009,7 +983,7 @@ export function ReceituarioCard({
           className="flex gap-4.5 mb-4 py-2 px-3 text-[11px] rounded-lg"
           style={{ border: "1.3px solid var(--tal-accent)" }}
         >
-          {["Paciente", "Idade", "Data"].map((l) => (
+          {[tl("Paciente"), tl("Idade"), tl("Data")].map((l) => (
             <div key={l} className="flex-1">
               <span
                 className="block font-bold text-[9.5px] uppercase tracking-wide"
@@ -1150,7 +1124,7 @@ export function ReceitaCard({
         </div>
 
         {/* pauta — ingredientes (marcação: quadradinho de checagem) */}
-        <SectionMark>Ingredientes</SectionMark>
+        <SectionMark>{tl("Ingredientes")}</SectionMark>
         <div className="mb-3.5">
           {Array.from({ length: linhasIngredientes }).map((_, i) => (
             <div
@@ -1172,7 +1146,7 @@ export function ReceitaCard({
         </div>
 
         {/* pauta — modo de preparo (marcação: número do passo) */}
-        <SectionMark>Modo de preparo</SectionMark>
+        <SectionMark>{tl("Modo de preparo")}</SectionMark>
         <div className="flex-1">
           {Array.from({ length: linhasPreparo }).map((_, i) => (
             <div
@@ -1473,7 +1447,7 @@ export function BingoCard({
                           letterSpacing: isFree ? "0.4px" : "normal",
                         }}
                       >
-                        {isFree ? "Livre" : value}
+                        {isFree ? tl("Livre") : value}
                       </td>
                     );
                   })}
@@ -1517,15 +1491,15 @@ export function EntregaCard({ empresa, logo, rotuloTel, telefone, endereco, titu
         </div>
 
         <div className="mt-2.5 flex flex-col" style={{ border: bd, borderRadius: 10, padding: "4px 10px 6px" }}>
-          {linha(<span style={rotulo}>Cliente:</span>)}
-          {linha(<><span style={rotulo}>Endereço:</span><span className="flex-1" /><span style={rotulo}>Fone:</span><span style={{ width: "30%" }} /></>)}
-          {linha(<><span style={rotulo}>Cidade:</span><span className="flex-1" />{caixas && <><span style={rotulo}>Qtde. de caixas:</span><span style={{ width: 56, height: 17, border: "1.3px solid var(--tal-accent)", borderRadius: 4, marginBottom: 2 }} /></>}</>, { borderBottom: "none" })}
+          {linha(<span style={rotulo}>{tl("Cliente:")}</span>)}
+          {linha(<><span style={rotulo}>{tl("Endereço:")}</span><span className="flex-1" /><span style={rotulo}>{tl("Fone:")}</span><span style={{ width: "30%" }} /></>)}
+          {linha(<><span style={rotulo}>{tl("Cidade:")}</span><span className="flex-1" />{caixas && <><span style={rotulo}>{tl("Qtde. de caixas:")}</span><span style={{ width: 56, height: 17, border: "1.3px solid var(--tal-accent)", borderRadius: 4, marginBottom: 2 }} /></>}</>, { borderBottom: "none" })}
         </div>
 
         <table className="w-full border-collapse mt-2.5 text-xs" style={{ border: bd }}>
           <thead>
             <tr>
-              {[["Quant.", "11%"], ["Discriminação da mercadoria", "auto"], ["P. unit.", "15%"], ["Preço total", "17%"]].map(([h, w]) => (
+              {[["Quant.", "11%"], [tl("Discriminação da mercadoria"), "auto"], ["P. unit.", "15%"], [tl("Preço total"), "17%"]].map(([h, w]) => (
                 <th key={h} className="font-semibold text-[9.5px] uppercase tracking-wide py-1 px-1" style={{ width: w, color: "var(--tal-accent-dark)", background: "var(--tal-light)", border: "1px solid var(--tal-accent)" }}>{h}</th>
               ))}
             </tr>
@@ -1539,11 +1513,11 @@ export function EntregaCard({ empresa, logo, rotuloTel, telefone, endereco, titu
 
         <div className="mt-3 flex items-end gap-4" style={{ border: bd, borderRadius: 10, padding: "8px 12px" }}>
           <div className="flex-1 flex flex-col gap-3">
-            <div className="text-center text-[9.5px] text-(--tal-ink-soft)" style={{ borderTop: "1px solid var(--tal-accent)", paddingTop: 2 }}>Assinatura do vendedor</div>
-            {recebedor && <div className="text-center text-[9.5px] text-(--tal-ink-soft)" style={{ borderTop: "1px solid var(--tal-accent)", paddingTop: 2 }}>Cliente (conferiu as caixas)  ·  Data: ___/___/_____</div>}
+            <div className="text-center text-[9.5px] text-(--tal-ink-soft)" style={{ borderTop: "1px solid var(--tal-accent)", paddingTop: 2 }}>{tl("Assinatura do vendedor")}</div>
+            {recebedor && <div className="text-center text-[9.5px] text-(--tal-ink-soft)" style={{ borderTop: "1px solid var(--tal-accent)", paddingTop: 2 }}>{tl("Cliente (conferiu as caixas)  ·  Data: ___/___/_____")}</div>}
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <span className="font-extrabold text-[12px] uppercase" style={{ color: "var(--tal-accent-dark)" }}>Valor total R$</span>
+            <span className="font-extrabold text-[12px] uppercase" style={{ color: "var(--tal-accent-dark)" }}>{tl("Valor total R$")}</span>
             <span style={{ width: 96, height: 28, border: "1.5px solid var(--tal-accent)", borderRadius: 5 }} />
           </div>
         </div>

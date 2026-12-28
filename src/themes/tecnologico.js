@@ -1,5 +1,6 @@
+import { tl } from "../i18n";
 export default {
-  nome: "Cyber Tech Evolution",
+  nome: tl("Cyber Tech Evolution"),
   border: "border-cyan-500/30 shadow-[0_0_15px_rgba(6,182,212,0.15)]",
   text: "text-slate-300",
   headerBorder: "border-cyan-500/50 shadow-[0_4px_20px_rgba(6,182,212,0.2)]",

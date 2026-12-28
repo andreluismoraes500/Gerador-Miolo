@@ -2,6 +2,7 @@
 import { memo, useId } from "react";
 import { AREA_TXT, ajustar, caminho, ehLacre, larguraLivre, pesoFonte } from "../../lib/adesivo";
 import { emLargura } from "../../lib/cartaz";
+import { tl } from "../../i18n";
 
 function Padrao({ id, item, cw, ch }) {
   const c2 = item.fundo2;
@@ -159,7 +160,7 @@ function Adesivo({ forma, w, h, sangria = 1, item, foto, guia = false, corGuia =
             <image href={foto.src} x={area.x} y={area.y} width={area.w} height={area.h} preserveAspectRatio={inteira ? "xMidYMid meet" : "xMidYMid slice"} transform={imgT} />
           </g>
         )}
-        {lay !== "texto" && !temImg && !lacre && <text className="print:invisible" x={area.x + area.w / 2} y={area.y + area.h / 2} textAnchor="middle" fontSize={Math.min(w, h) * 0.1} fill="#9a9a9a" style={{ fontFamily: "sans-serif", fontWeight: 700 }}>SUA IMAGEM</text>}
+        {lay !== "texto" && !temImg && !lacre && <text className="print:invisible" x={area.x + area.w / 2} y={area.y + area.h / 2} textAnchor="middle" fontSize={Math.min(w, h) * 0.1} fill="#9a9a9a" style={{ fontFamily: "sans-serif", fontWeight: 700 }}>{tl("SUA IMAGEM")}</text>}
         {lacre && <Lacre forma={forma} cw={cw} ch={ch} b={b} w={w} h={h} item={item} foto={foto} uid={uid} lay={lay} />}
         {blocos.map((bl) => bl.linhas.map((ln, i) => (
           <text key={`${bl.k}${i}`} x={cx} y={bl.y + i * bl.fs * 1.08 + (bl.fs * 1.08 - bl.fs) / 2 + bl.fs * 0.8} textAnchor="middle" fontSize={bl.fs} fill={bl.cor} style={{ fontFamily: bl.fonte, fontWeight: pesoFonte(bl.fonte) }}>{ln}</text>

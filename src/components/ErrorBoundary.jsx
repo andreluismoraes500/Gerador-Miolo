@@ -11,6 +11,7 @@
 // página quebre, dá pra continuar usando o resto do app sem precisar de F5.
 
 import { Component } from "react";
+import { tl } from "../i18n";
 
 export class ErrorBoundary extends Component {
   constructor(props) {
@@ -31,28 +32,19 @@ export class ErrorBoundary extends Component {
     if (this.state.hasError) {
       return (
         <div className="max-w-md mx-auto my-16 p-8 text-center bg-[#FBF8F1] border border-[#D8CBA8] rounded-2xl flex flex-col items-center gap-3">
-          <p className="text-sm font-semibold text-[#24344D]">
-            Algo deu errado ao carregar esta página.
-          </p>
-          <p className="text-xs text-[#6B6458]">
-            Isso pode acontecer se a página estiver em atualização. Tente
-            novamente ou recarregue.
-          </p>
+          <p className="text-sm font-semibold text-[#24344D]">{tl("Algo deu errado ao carregar esta página.")}</p>
+          <p className="text-xs text-[#6B6458]">{tl("Isso pode acontecer se a página estiver em atualização. Tente novamente ou recarregue.")}</p>
           <div className="flex gap-3 mt-1">
             <button
               type="button"
               onClick={() => this.setState({ hasError: false })}
               className="text-xs font-semibold text-[#8B6A1F] underline underline-offset-2 hover:text-[#6B4F10]"
-            >
-              Tentar novamente
-            </button>
+            >{tl("Tentar novamente")}</button>
             <button
               type="button"
               onClick={() => window.location.reload()}
               className="text-xs font-semibold text-[#8B6A1F] underline underline-offset-2 hover:text-[#6B4F10]"
-            >
-              Recarregar página
-            </button>
+            >{tl("Recarregar página")}</button>
           </div>
         </div>
       );

@@ -3,6 +3,7 @@ import Logo from "../Logo";
 import Watermark from "../Watermark";
 import Background from "../Background";
 import EditableField from "../EditableField";
+import { tl } from "../../i18n";
 
 function WishRow({ index, primaryColor }) {
   return (
@@ -31,7 +32,7 @@ function WishRow({ index, primaryColor }) {
             style={{ width: "0%", backgroundColor: primaryColor }}
           />
         </div>
-        <span className="text-[10px] text-gray-400">guardado</span>
+        <span className="text-[10px] text-gray-400">{tl("guardado")}</span>
       </div>
     </div>
   );
@@ -76,19 +77,13 @@ export default function WishlistLayout({
             <h2
               className="text-2xl font-light tracking-[0.2em] uppercase"
               style={{ color: primaryColor }}
-            >
-              Wishlist &amp; Metas de Compra
-            </h2>
+            >{tl("Wishlist & Metas de Compra")}</h2>
 
-            <p className="text-sm text-gray-500 mt-1">
-              O que você quer conquistar e quanto falta para chegar lá.
-            </p>
+            <p className="text-sm text-gray-500 mt-1">{tl("O que você quer conquistar e quanto falta para chegar lá.")}</p>
           </div>
 
           <div className="w-24">
-            <span className="text-xs uppercase tracking-widest text-gray-400">
-              Ano
-            </span>
+            <span className="text-xs uppercase tracking-widest text-gray-400">{tl("Ano")}</span>
 
             <EditableField
               fieldKey="wishlist-ano"
@@ -99,16 +94,10 @@ export default function WishlistLayout({
 
         <div className="p-4 rounded-xl border border-gray-200 flex-1">
           <div className="grid grid-cols-[1fr_90px_70px_1fr] gap-3 mb-1">
-            <span className="text-[10px] uppercase text-gray-400">Item</span>
-            <span className="text-[10px] uppercase text-gray-400 text-center">
-              Preço
-            </span>
-            <span className="text-[10px] uppercase text-gray-400 text-center">
-              Prioridade
-            </span>
-            <span className="text-[10px] uppercase text-gray-400">
-              Progresso
-            </span>
+            <span className="text-[10px] uppercase text-gray-400">{tl("Item")}</span>
+            <span className="text-[10px] uppercase text-gray-400 text-center">{tl("Preço")}</span>
+            <span className="text-[10px] uppercase text-gray-400 text-center">{tl("Prioridade")}</span>
+            <span className="text-[10px] uppercase text-gray-400">{tl("Progresso")}</span>
           </div>
 
           {[...Array(9)].map((_, index) => (
@@ -118,9 +107,7 @@ export default function WishlistLayout({
 
         <div className="grid grid-cols-2 gap-6 mt-6">
           <div className="p-4 rounded-xl border border-gray-200 bg-gray-50">
-            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-2">
-              Guardando dinheiro para
-            </h3>
+            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-2">{tl("Guardando dinheiro para")}</h3>
 
             <EditableField
               fieldKey="wishlist-destaque"
@@ -129,9 +116,7 @@ export default function WishlistLayout({
           </div>
 
           <div className="p-4 rounded-xl border border-gray-200 bg-gray-50">
-            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-2">
-              Quanto já economizei este mês
-            </h3>
+            <h3 className="text-xs uppercase tracking-widest text-gray-400 mb-2">{tl("Quanto já economizei este mês")}</h3>
 
             <EditableField
               fieldKey="wishlist-economia-mes"

@@ -4,9 +4,10 @@
 // Registra um dia por página, com horários + espaço para notas.
 
 import DiarioLivre from "../components/layouts/DiarioLivre";
+import { tl } from "../i18n";
 
 export default {
-  nome: "Diário Livre",
+  nome: tl("Diário Livre"),
   layout: (props) => {
     const { selectedDate, ...rest } = props;
     const [y, m, d] = selectedDate.split("-").map(Number);

@@ -14,6 +14,7 @@ import Watermark from "../Watermark";
 import Background from "../Background";
 import EditableField from "../EditableField";
 import { TIPOS_PAUTA, partiturasCfg, alturaSistema, sistemasPorFolha } from "../../lib/configPartituras";
+import { tl } from "../../i18n";
 
 const FONTE_TITULO = "'Cormorant Garamond', serif";
 const FONTE_MUSICAL = "'Noto Music', serif";
@@ -146,9 +147,7 @@ export function PartiturasCapaPage(rest) {
             𝄞
           </span>
 
-          <p className="text-xs uppercase tracking-[0.35em] text-gray-400 mb-3">
-            Manuscrito musical
-          </p>
+          <p className="text-xs uppercase tracking-[0.35em] text-gray-400 mb-3">{tl("Manuscrito musical")}</p>
 
           <h1
             className="text-4xl font-semibold mb-8"
@@ -157,14 +156,10 @@ export function PartiturasCapaPage(rest) {
               fontFamily: FONTE_TITULO,
               fontSize: "18mm",
             }}
-          >
-            Caderno de Partituras
-          </h1>
+          >{tl("Caderno de Partituras")}</h1>
 
           <div className="w-64 mx-auto mb-4">
-            <span className="text-[10px] uppercase tracking-widest text-gray-400">
-              Nome do(a) músico(a) / compositor(a)
-            </span>
+            <span className="text-[10px] uppercase tracking-widest text-gray-400">{tl("Nome do(a) músico(a) / compositor(a)")}</span>
             <EditableField
               fieldKey="partituras-nome"
               className="w-full min-h-8 border-b-2 text-center text-sm py-1"
@@ -173,9 +168,7 @@ export function PartiturasCapaPage(rest) {
           </div>
 
           <div className="w-64 mx-auto">
-            <span className="text-[10px] uppercase tracking-widest text-gray-400">
-              Instrumento
-            </span>
+            <span className="text-[10px] uppercase tracking-widest text-gray-400">{tl("Instrumento")}</span>
             <EditableField
               fieldKey="partituras-instrumento"
               className="w-full min-h-8 border-b text-center text-sm py-1"
@@ -183,9 +176,7 @@ export function PartiturasCapaPage(rest) {
             />
           </div>
 
-          <p className="text-xs text-gray-500 mt-8 max-w-xs mx-auto leading-relaxed">
-            Pauta em branco pronta para suas composições, arranjos e estudos.
-          </p>
+          <p className="text-xs text-gray-500 mt-8 max-w-xs mx-auto leading-relaxed">{tl("Pauta em branco pronta para suas composições, arranjos e estudos.")}</p>
         </div>
       </div>
     </PageShell>
@@ -281,7 +272,7 @@ function Sistema({ tipo, cor, altura, so = false }) {
     <div className="relative w-full shrink-0" style={{ height: h }}>
       {extraTopo && (
         <div className="absolute left-[16mm] right-0 border-b border-dotted" style={{ top: "17%", borderColor: cor, opacity: 0.5 }}>
-          <span className="absolute -top-3 left-0 text-[7px] uppercase tracking-widest text-gray-400">cifra</span>
+          <span className="absolute -top-3 left-0 text-[7px] uppercase tracking-widest text-gray-400">{tl("cifra")}</span>
         </div>
       )}
       <Linhas n={5} h="9mm" cor={cor} top={topo} />
@@ -290,7 +281,7 @@ function Sistema({ tipo, cor, altura, so = false }) {
       <Barra x="calc(100% - 1px)" h="9mm" cor={cor} top={topo} w="1.5px" />
       {extraBase && (
         <div className="absolute left-[16mm] right-0 border-b border-dotted" style={{ top: "88%", borderColor: cor, opacity: 0.5 }}>
-          <span className="absolute -top-3 left-0 text-[7px] uppercase tracking-widest text-gray-400">letra</span>
+          <span className="absolute -top-3 left-0 text-[7px] uppercase tracking-widest text-gray-400">{tl("letra")}</span>
         </div>
       )}
     </div>
@@ -316,9 +307,7 @@ export function PartiturasPautaPage({
         <div className="flex items-center gap-2">
           <Logo src={rest.logo} />
           <span className="text-[10px] uppercase tracking-widest text-gray-400">
-            {notasDeco && <span style={{ fontFamily: FONTE_MUSICAL, color: primaryColor }} className="mr-1 text-xs">♪♫</span>}
-            Caderno de Partituras · {cfg.nome}
-          </span>
+            {notasDeco && <span style={{ fontFamily: FONTE_MUSICAL, color: primaryColor }} className="mr-1 text-xs">♪♫</span>}{tl("Caderno de Partituras · {0}", { 0: cfg.nome })}</span>
         </div>
         <span className="text-[10px] text-gray-400">
           {notasDeco && <span style={{ fontFamily: FONTE_MUSICAL, color: primaryColor }} className="mr-1">♬</span>}
@@ -328,9 +317,9 @@ export function PartiturasPautaPage({
 
       {comCampos && (
         <div className="grid grid-cols-4 gap-4 mb-4 shrink-0">
-          <CampoLabel label="Título" fieldKey="partituras-titulo" className="col-span-2" />
-          <CampoLabel label="Compositor(a)" fieldKey="partituras-compositor" />
-          <CampoLabel label="Tom / Andamento" fieldKey="partituras-tom" />
+          <CampoLabel label={tl("Título")} fieldKey="partituras-titulo" className="col-span-2" />
+          <CampoLabel label={tl("Compositor(a)")} fieldKey="partituras-compositor" />
+          <CampoLabel label={tl("Tom / Andamento")} fieldKey="partituras-tom" />
         </div>
       )}
 

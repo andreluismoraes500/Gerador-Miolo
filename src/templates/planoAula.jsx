@@ -1,4 +1,5 @@
 import { singlePageTemplate } from "./singlePageTemplate";
 import PlanoAulaLayout from "../components/layouts/PlanoAulaLayout";
+import { tl } from "../i18n";
 
-export default singlePageTemplate("Plano de Aula", PlanoAulaLayout);
+export default singlePageTemplate(tl("Plano de Aula"), PlanoAulaLayout);

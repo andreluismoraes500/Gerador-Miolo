@@ -3,6 +3,7 @@ import Logo from "../Logo";
 import Watermark from "../Watermark";
 import Background from "../Background";
 import EditableField from "../EditableField";
+import { tl } from "../../i18n";
 
 const DISCIPLINAS_PADRAO = ["", "", "", "", "", "", "", "", "", ""];
 
@@ -74,30 +75,22 @@ export default function BoletimLayout({
             <h2
               className="text-3xl font-light tracking-[0.25em] uppercase"
               style={{ color: primaryColor }}
-            >
-              Boletim Escolar
-            </h2>
-            <p className="text-sm text-gray-500 mt-1.5 font-light">
-              Registro de desempenho e frequência do aluno.
-            </p>
+            >{tl("Boletim Escolar")}</h2>
+            <p className="text-sm text-gray-500 mt-1.5 font-light">{tl("Registro de desempenho e frequência do aluno.")}</p>
           </div>
         </div>
 
         {/* Dados do aluno */}
         <div className="grid grid-cols-2 gap-4 mb-4">
           <div className="bg-gray-50 rounded-lg p-3 border border-gray-200">
-            <span className="text-[10px] uppercase tracking-widest text-gray-500 font-medium">
-              Escola
-            </span>
+            <span className="text-[10px] uppercase tracking-widest text-gray-500 font-medium">{tl("Escola")}</span>
             <EditableField
               fieldKey="boletim-escola"
               className="w-full min-h-7 mt-1 text-sm font-medium text-gray-800"
             />
           </div>
           <div className="bg-gray-50 rounded-lg p-3 border border-gray-200">
-            <span className="text-[10px] uppercase tracking-widest text-gray-500 font-medium">
-              Ano Letivo
-            </span>
+            <span className="text-[10px] uppercase tracking-widest text-gray-500 font-medium">{tl("Ano Letivo")}</span>
             <EditableField
               fieldKey="boletim-ano-letivo"
               className="w-full min-h-7 mt-1 text-sm font-medium text-gray-800"
@@ -107,27 +100,21 @@ export default function BoletimLayout({
 
         <div className="grid grid-cols-3 gap-4 mb-8">
           <div className="bg-gray-50 rounded-lg p-3 border border-gray-200">
-            <span className="text-[10px] uppercase tracking-widest text-gray-500 font-medium">
-              Aluno(a)
-            </span>
+            <span className="text-[10px] uppercase tracking-widest text-gray-500 font-medium">{tl("Aluno(a)")}</span>
             <EditableField
               fieldKey="boletim-aluno"
               className="w-full min-h-7 mt-1 text-sm font-medium text-gray-800"
             />
           </div>
           <div className="bg-gray-50 rounded-lg p-3 border border-gray-200">
-            <span className="text-[10px] uppercase tracking-widest text-gray-500 font-medium">
-              Turma
-            </span>
+            <span className="text-[10px] uppercase tracking-widest text-gray-500 font-medium">{tl("Turma")}</span>
             <EditableField
               fieldKey="boletim-turma"
               className="w-full min-h-7 mt-1 text-sm font-medium text-gray-800"
             />
           </div>
           <div className="bg-gray-50 rounded-lg p-3 border border-gray-200">
-            <span className="text-[10px] uppercase tracking-widest text-gray-500 font-medium">
-              Professor(a)
-            </span>
+            <span className="text-[10px] uppercase tracking-widest text-gray-500 font-medium">{tl("Professor(a)")}</span>
             <EditableField
               fieldKey="boletim-professor"
               className="w-full min-h-7 mt-1 text-sm font-medium text-gray-800"
@@ -141,14 +128,14 @@ export default function BoletimLayout({
             className="grid grid-cols-[1.8fr_0.7fr_0.7fr_0.7fr_0.7fr_0.8fr_0.8fr_1fr] items-center text-[10px] font-semibold uppercase tracking-wider text-white py-3"
             style={{ backgroundColor: primaryColor }}
           >
-            <span className="pl-3">Disciplina</span>
-            <span className="text-center">1º Bim</span>
-            <span className="text-center">2º Bim</span>
-            <span className="text-center">3º Bim</span>
-            <span className="text-center">4º Bim</span>
-            <span className="text-center">Média</span>
-            <span className="text-center">Freq. %</span>
-            <span className="text-center">Situação</span>
+            <span className="pl-3">{tl("Disciplina")}</span>
+            <span className="text-center">{tl("1º Bim")}</span>
+            <span className="text-center">{tl("2º Bim")}</span>
+            <span className="text-center">{tl("3º Bim")}</span>
+            <span className="text-center">{tl("4º Bim")}</span>
+            <span className="text-center">{tl("Média")}</span>
+            <span className="text-center">{tl("Freq. %")}</span>
+            <span className="text-center">{tl("Situação")}</span>
           </div>
 
           {DISCIPLINAS_PADRAO.map((nome, index) => (
@@ -159,9 +146,7 @@ export default function BoletimLayout({
         {/* Observações e assinaturas */}
         <div className="grid grid-cols-2 gap-6">
           <div className="p-5 rounded-xl border border-gray-200 bg-white shadow-sm">
-            <h3 className="text-[11px] uppercase tracking-widest text-gray-500 font-semibold mb-4">
-              Observações do professor
-            </h3>
+            <h3 className="text-[11px] uppercase tracking-widest text-gray-500 font-semibold mb-4">{tl("Observações do professor")}</h3>
             <EditableField
               fieldKey="boletim-observacoes"
               className="w-full min-h-24 text-sm text-gray-700 leading-relaxed"
@@ -171,13 +156,11 @@ export default function BoletimLayout({
 
           <div className="p-5 rounded-xl border border-gray-200 bg-white shadow-sm flex flex-col justify-between">
             <div>
-              <h3 className="text-[11px] uppercase tracking-widest text-gray-500 font-semibold mb-4">
-                Situação final
-              </h3>
+              <h3 className="text-[11px] uppercase tracking-widest text-gray-500 font-semibold mb-4">{tl("Situação final")}</h3>
               <EditableField
                 fieldKey="boletim-situacao-final"
                 className="w-full min-h-9 text-sm font-semibold text-gray-800 border-b border-gray-300"
-                placeholder="Aprovado(a) / Reprovado(a)"
+                placeholder={tl("Aprovado(a) / Reprovado(a)")}
               />
             </div>
 
@@ -187,18 +170,14 @@ export default function BoletimLayout({
                   fieldKey="boletim-assinatura-professor"
                   className="min-h-9 border-b border-gray-400 text-xs text-gray-700 font-medium"
                 />
-                <span className="text-[9px] text-gray-400 uppercase tracking-widest mt-1.5 block">
-                  Professor(a)
-                </span>
+                <span className="text-[9px] text-gray-400 uppercase tracking-widest mt-1.5 block">{tl("Professor(a)")}</span>
               </div>
               <div className="text-center">
                 <EditableField
                   fieldKey="boletim-assinatura-coordenacao"
                   className="min-h-9 border-b border-gray-400 text-xs text-gray-700 font-medium"
                 />
-                <span className="text-[9px] text-gray-400 uppercase tracking-widest mt-1.5 block">
-                  Coordenação
-                </span>
+                <span className="text-[9px] text-gray-400 uppercase tracking-widest mt-1.5 block">{tl("Coordenação")}</span>
               </div>
             </div>
           </div>

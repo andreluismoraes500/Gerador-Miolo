@@ -1,7 +1,8 @@
+import { tl } from "../i18n";
 export const CAPA_ESTILOS = {
   classico: {
     id: "classico",
-    nome: "Clássico",
+    nome: tl("Clássico"),
     container: "text-center flex flex-col items-center justify-center h-full",
     nomeClasse: "font-serif text-5xl tracking-widest uppercase",
     subClasse: "text-sm uppercase tracking-[0.3em] font-sans",
@@ -10,7 +11,7 @@ export const CAPA_ESTILOS = {
   },
   moderno: {
     id: "moderno",
-    nome: "Moderno",
+    nome: tl("Moderno"),
     container: "flex items-center justify-center h-full",
     nomeClasse: "font-sans text-7xl font-light tracking-[0.2em] uppercase",
     subClasse: "text-base font-light tracking-[0.4em]",
@@ -19,7 +20,7 @@ export const CAPA_ESTILOS = {
   },
   caligrafia: {
     id: "caligrafia",
-    nome: "Caligrafia",
+    nome: tl("Caligrafia"),
     container: "text-center flex flex-col items-center justify-center h-full",
     nomeClasse: "font-cursive text-6xl italic",
     subClasse: "text-sm font-serif tracking-widest",
@@ -28,7 +29,7 @@ export const CAPA_ESTILOS = {
   },
   minimalista: {
     id: "minimalista",
-    nome: "Minimalista",
+    nome: tl("Minimalista"),
     container: "flex items-start justify-start h-full pl-16 flex-col",
     nomeClasse: "font-sans text-5xl font-light tracking-[0.1em]",
     subClasse: "text-xs uppercase tracking-[0.4em] mt-4",
@@ -37,7 +38,7 @@ export const CAPA_ESTILOS = {
   },
   vintage: {
     id: "vintage",
-    nome: "Vintage",
+    nome: tl("Vintage"),
     container:
       "text-center flex flex-col items-center justify-center h-full border-4 border-double border-amber-700 p-12",
     nomeClasse: "font-serif text-5xl tracking-widest italic",
@@ -49,7 +50,7 @@ export const CAPA_ESTILOS = {
   },
   elegante: {
     id: "elegante",
-    nome: "Elegante",
+    nome: tl("Elegante"),
     container:
       "text-center flex flex-col items-center justify-center h-full bg-gradient-to-b from-gray-50 to-white",
     nomeClasse: "font-serif text-6xl tracking-[0.3em] uppercase italic",
@@ -62,7 +63,7 @@ export const CAPA_ESTILOS = {
   },
   clean: {
     id: "clean",
-    nome: "Clean",
+    nome: tl("Clean"),
     container: "text-center flex flex-col items-center justify-center h-full",
     nomeClasse: "font-sans text-5xl font-light tracking-[0.3em] uppercase",
     subClasse: "text-sm font-light italic mt-6 tracking-wider",
@@ -72,7 +73,7 @@ export const CAPA_ESTILOS = {
   },
   destaque: {
     id: "destaque",
-    nome: "Destaque Japonês",
+    nome: tl("Destaque Japonês"),
     container:
       "relative flex flex-col items-center justify-center h-full text-center overflow-visible",
     nomeClasse:

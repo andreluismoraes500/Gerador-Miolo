@@ -2,6 +2,7 @@
 // folhas de treino (sempre novas) e gabarito. Tudo gerado por código.
 import { PageShell, useVisual, TituloColorido, FONTE_INFANTIL } from "./caligrafia/base";
 import { OPERACOES, respostaTexto, gerarProblemas, temVaiUm, temEmp } from "../../lib/configMatematica";
+import { tl } from "../../i18n";
 
 const AZUL = "#1e3a8a";
 const S = (v) => String(v);
@@ -55,7 +56,7 @@ function Chave({ p, cor, resolvida, tam = "7mm" }) {
       <div style={{ borderLeft: `0.6mm solid ${cor}` }}>
         <div style={{ borderBottom: `0.6mm solid ${cor}`, padding: "0 3mm" }}><Digitos s={p.b} tam={tam} /></div>
         <div style={{ padding: "0 3mm", minHeight: "1.2em" }}>{resolvida ? <Digitos s={p.res} cor={cor} tam={tam} /> : null}</div>
-        {p.resto > 0 && <div style={{ fontSize: "3mm", color: "#64748b", padding: "0.5mm 3mm" }}>resto: {resolvida ? <b style={{ color: cor }}>{p.resto}</b> : "___"}</div>}
+        {p.resto > 0 && <div style={{ fontSize: "3mm", color: "#64748b", padding: "0.5mm 3mm" }}>{tl("resto:")}{" "}{resolvida ? <b style={{ color: cor }}>{p.resto}</b> : "___"}</div>}
       </div>
     </div>
   );
@@ -140,13 +141,13 @@ function Questao({ p, fmt, cor, resolvida }) {
     return <div className="flex items-center justify-center gap-2"><Digitos s={p.a} /><Caixa w="10mm" h="10mm" cor={cor}>{resolvida ? <span style={{ color: cor, fontSize: "7mm" }}>{sinal}</span> : null}</Caixa><Digitos s={p.b} /></div>;
   }
   if (fmt === "du") return (
-    <div className="flex items-center justify-center gap-1.5 whitespace-nowrap" style={{ fontSize: "5mm", fontWeight: 700 }}><Digitos s={p.n} tam="7mm" /><Sinal cor={cor}>=</Sinal><Caixa w="9mm" h="9mm" cor={cor}>{resolvida ? Math.floor(p.n / 10) : null}</Caixa><span style={{ fontSize: "3.6mm", color: "#475569" }}>dez.</span><span style={{ color: cor }}>+</span><Caixa w="9mm" h="9mm" cor={cor}>{resolvida ? p.n % 10 : null}</Caixa><span style={{ fontSize: "3.6mm", color: "#475569" }}>unid.</span></div>
+    <div className="flex items-center justify-center gap-1.5 whitespace-nowrap" style={{ fontSize: "5mm", fontWeight: 700 }}><Digitos s={p.n} tam="7mm" /><Sinal cor={cor}>=</Sinal><Caixa w="9mm" h="9mm" cor={cor}>{resolvida ? Math.floor(p.n / 10) : null}</Caixa><span style={{ fontSize: "3.6mm", color: "#475569" }}>{tl("dez.")}</span><span style={{ color: cor }}>+</span><Caixa w="9mm" h="9mm" cor={cor}>{resolvida ? p.n % 10 : null}</Caixa><span style={{ fontSize: "3.6mm", color: "#475569" }}>{tl("unid.")}</span></div>
   );
   if (fmt === "falta") return <div className="flex items-center justify-center whitespace-nowrap">{p.txt.map((t, i) => (t === "□" ? <Caixa key={i} w="1.7em" h="1.25em" cor={cor}>{resolvida ? <span style={{ color: cor }}>{p.res}</span> : null}</Caixa> : ["+", "−", "×", "÷", "="].includes(t) ? <Sinal key={i} cor={cor}>{t}</Sinal> : <Digitos key={i} s={t} tam="7.2mm" />))}</div>;
   if (fmt === "prob") return (
     <div className="flex flex-col gap-1.5 w-full px-2" style={{ fontSize: "4.1mm", lineHeight: 1.35, fontFamily: FONTE_INFANTIL }}>
       <div style={{ fontWeight: 600 }}>{p.txt}</div>
-      <div className="flex items-end gap-6"><span className="flex items-end gap-1 flex-1">Conta: {resolvida ? <b style={{ color: cor }}>{p.conta} = {p.res}</b> : <span className="flex-1" style={{ borderBottom: "0.35mm solid #94a3b8", height: "6mm" }} />}</span><span className="flex items-end gap-1" style={{ flex: "0 0 40%" }}>Resposta: {resolvida ? <b style={{ color: cor }}>{p.res}</b> : <span className="flex-1" style={{ borderBottom: "0.35mm solid #94a3b8", height: "6mm" }} />}</span></div>
+      <div className="flex items-end gap-6"><span className="flex items-end gap-1 flex-1">{tl("Conta:")}{" "}{resolvida ? <b style={{ color: cor }}>{p.conta} = {p.res}</b> : <span className="flex-1" style={{ borderBottom: "0.35mm solid #94a3b8", height: "6mm" }} />}</span><span className="flex items-end gap-1" style={{ flex: "0 0 40%" }}>{tl("Resposta:")}{" "}{resolvida ? <b style={{ color: cor }}>{p.res}</b> : <span className="flex-1" style={{ borderBottom: "0.35mm solid #94a3b8", height: "6mm" }} />}</span></div>
     </div>
   );
   return null;
@@ -162,7 +163,7 @@ function Topo({ op, nivel, sub, ...rest }) {
         <span className="shrink-0 flex items-center justify-center text-white font-bold rounded-2xl" style={{ background: O.cor, width: "14mm", height: "14mm", fontSize: O.sim.length > 2 ? "5.2mm" : "9mm", boxShadow: `0 1mm 0 ${O.cor}55` }}>{O.sim}</span>
         <div className="flex-1 min-w-0">
           <div className="font-bold leading-tight" style={{ color: O.cor, fontSize: O.nome.length > 28 ? "5.4mm" : "7.4mm" }}>{O.nome}</div>
-          <div className="text-[10pt] font-semibold truncate" style={{ color: "#475569" }}><span className="rounded-full px-2 py-0.5 mr-1.5 text-white" style={{ background: primaryColor || O.cor }}>{O.rotulo || "Nível"} {nivel}</span>{N.nome}</div>
+          <div className="text-[10pt] font-semibold truncate" style={{ color: "#475569" }}><span className="rounded-full px-2 py-0.5 mr-1.5 text-white" style={{ background: primaryColor || O.cor }}>{O.rotulo || tl("Nível")} {nivel}</span>{N.nome}</div>
         </div>
         {sub && <span className="font-bold rounded-full px-3 py-1 text-[10pt] shrink-0" style={{ background: O.bg, color: O.cor, border: `0.4mm solid ${O.cor}55` }}>{sub}</span>}
       </div>
@@ -171,7 +172,7 @@ function Topo({ op, nivel, sub, ...rest }) {
 }
 const CamposTreino = ({ cor }) => (
   <div className="shrink-0 grid grid-cols-4 gap-2 mb-2 text-[8.5pt] font-bold" style={{ fontFamily: FONTE_INFANTIL, color: "#475569" }}>
-    {[["Nome", 2], ["Data", 1], ["Tempo", 1]].map(([t, sp]) => (
+    {[[tl("Nome"), 2], [tl("Data"), 1], [tl("Tempo"), 1]].map(([t, sp]) => (
       <div key={t} className="flex items-end gap-1" style={{ gridColumn: `span ${sp}`, borderBottom: `0.35mm solid ${cor}88`, paddingBottom: "0.5mm" }}>{t}:</div>
     ))}
   </div>
@@ -185,18 +186,18 @@ export function MatCapa({ cfg, item, ...rest }) {
     <PageShell {...rest}>
       <div className="flex-1 flex flex-col items-center text-center relative overflow-hidden" style={{ fontFamily: FONTE_INFANTIL, background: `linear-gradient(180deg, ${O.bg}, #fff 55%)`, padding: "12mm 10mm 8mm" }}>
         {["1:7%:6%:16", "2:84%:5%:13", "3:90%:44%:11", "4:5%:50%:12", "5:80%:78%:14", "6:9%:80%:11"].map((s) => { const [n, l, t, z] = s.split(":"); return <span key={s} style={{ position: "absolute", left: l, top: t, fontSize: `${z}mm`, fontWeight: 800, color: O.cor, opacity: 0.16 }}>{n}</span>; })}
-        <span className="rounded-full font-bold" style={{ background: "#fff", color: O.cor, border: `0.5mm solid ${O.cor}66`, fontSize: "5.4mm", padding: "1.4mm 8mm", marginTop: "4mm" }}>Treino por níveis</span>
-        <div style={{ marginTop: "9mm" }}><TituloColorido texto="Matemática" tamanho="19mm" /></div>
+        <span className="rounded-full font-bold" style={{ background: "#fff", color: O.cor, border: `0.5mm solid ${O.cor}66`, fontSize: "5.4mm", padding: "1.4mm 8mm", marginTop: "4mm" }}>{tl("Treino por níveis")}</span>
+        <div style={{ marginTop: "9mm" }}><TituloColorido texto={tl("Matemática")} tamanho="19mm" /></div>
         <div className="flex items-center gap-3" style={{ marginTop: "7mm" }}>
           <span className="flex items-center justify-center text-white font-bold rounded-3xl" style={{ background: O.cor, width: "26mm", height: "26mm", fontSize: O.sim.length > 2 ? "9mm" : "17mm", boxShadow: `0 1.6mm 0 ${O.cor}55` }}>{O.sim}</span>
           <span className="font-bold text-left" style={{ color: O.cor, fontSize: O.nome.length > 28 ? "6.4mm" : O.nome.length > 11 ? "9.5mm" : "13mm", lineHeight: 1.05, maxWidth: "100mm" }}>{O.nome}</span>
         </div>
         {O.desc && <div style={{ marginTop: "5mm", fontSize: "4mm", color: "#475569", maxWidth: "112mm", lineHeight: 1.4 }}>{O.desc}</div>}
         <div className="bg-white rounded-2xl text-left" style={{ marginTop: "7mm", border: `0.5mm solid ${O.cor}44`, padding: "4mm 6mm", fontSize: "4mm", lineHeight: 1.7, width: "100%", maxWidth: "112mm" }}>
-          <div className="font-bold mb-0.5" style={{ color: O.cor, fontSize: "4.6mm" }}>Trilha de {item.de === item.ate ? "1" : item.ate - item.de + 1} {O.rotulo ? "tópico" : "nível"}{item.de === item.ate ? "" : O.rotulo ? "s" : "s"}</div>
+          <div className="font-bold mb-0.5" style={{ color: O.cor, fontSize: "4.6mm" }}>{tl("Trilha de {0} {1}{2}", { 0: item.de === item.ate ? "1" : item.ate - item.de + 1, 1: O.rotulo ? "tópico" : "nível", 2: item.de === item.ate ? "" : O.rotulo ? "s" : "s" })}</div>
           {lista.map(([i, n]) => <div key={i} className="flex items-center gap-2"><span className="rounded-full text-white font-bold inline-flex items-center justify-center shrink-0" style={{ background: O.cor, width: "5.6mm", height: "5.6mm", fontSize: "3.2mm" }}>{i}</span><span className="truncate">{n}</span></div>)}
         </div>
-        <div className="mt-auto w-full flex items-end gap-2" style={{ maxWidth: "112mm", fontSize: "5mm", fontWeight: 700, color: AZUL }}>Nome:<span className="flex-1" style={{ borderBottom: "0.4mm solid #64748b", height: "7mm" }} /></div>
+        <div className="mt-auto w-full flex items-end gap-2" style={{ maxWidth: "112mm", fontSize: "5mm", fontWeight: 700, color: AZUL }}>{tl("Nome:")}<span className="flex-1" style={{ borderBottom: "0.4mm solid #64748b", height: "7mm" }} /></div>
       </div>
     </PageShell>
   );
@@ -230,7 +231,7 @@ function Visual({ ex, cor, bg, op }) {
   if (ex.k === "pit") return (
     <div className="flex items-center gap-6">
       <svg viewBox="0 0 60 50" style={{ width: "50mm" }}><polygon points="8,44 52,44 8,8" fill="#fff" stroke={cor} strokeWidth="1.4" /><rect x="8" y="39" width="5" height="5" fill="none" stroke={cor} strokeWidth="0.8" /><text x="30" y="49" textAnchor="middle" fontSize="5" fontWeight="800">b</text><text x="3" y="28" fontSize="5" fontWeight="800">a</text><text x="34" y="22" fontSize="5" fontWeight="800" fill={cor}>h</text></svg>
-      <div style={{ fontSize: "7mm", fontWeight: 800, lineHeight: 1.6 }}>a² + b² = <span style={{ color: cor }}>h²</span><div style={{ fontSize: "4.4mm", fontWeight: 600 }}>h é a hipotenusa<br />(o lado maior)</div></div>
+      <div style={{ fontSize: "7mm", fontWeight: 800, lineHeight: 1.6 }}>a² + b² = <span style={{ color: cor }}>h²</span><div style={{ fontSize: "4.4mm", fontWeight: 600 }}>{tl("h é a hipotenusa")}<br />{tl("(o lado maior)")}</div></div>
     </div>
   );
   if (ex.k === "pontos") {
@@ -259,7 +260,7 @@ function Visual({ ex, cor, bg, op }) {
     <div className="flex flex-col items-center gap-2"><div className="flex gap-3 flex-wrap justify-center">{Array.from({ length: ex.a }).map((_, i) => <span key={i} className="rounded-2xl p-2" style={{ border: `0.5mm solid ${cor}88`, background: "#fff" }}><Bolinhas n={ex.b} cor={cor} tam="4.2mm" /></span>)}</div><div style={fs}>{ex.a} × {ex.b} = <span style={{ color: cor }}>{ex.a * ex.b}</span></div></div>
   );
   if (ex.k === "repartir") return (
-    <div className="flex flex-col items-center gap-2"><Bolinhas n={ex.a} cor={cor} tam="4.2mm" /><div style={{ fontSize: "5mm" }}>↓ repartir em {ex.b} grupos</div><div className="flex gap-3">{Array.from({ length: ex.b }).map((_, i) => <span key={i} className="rounded-2xl p-2" style={{ border: `0.5mm solid ${cor}88`, background: "#fff" }}><Bolinhas n={ex.a / ex.b} cor={cor} tam="4.2mm" /></span>)}</div><div style={fs}>{ex.a} ÷ {ex.b} = <span style={{ color: cor }}>{ex.a / ex.b}</span></div></div>
+    <div className="flex flex-col items-center gap-2"><Bolinhas n={ex.a} cor={cor} tam="4.2mm" /><div style={{ fontSize: "5mm" }}>{tl("↓ repartir em {0} grupos", { 0: ex.b })}</div><div className="flex gap-3">{Array.from({ length: ex.b }).map((_, i) => <span key={i} className="rounded-2xl p-2" style={{ border: `0.5mm solid ${cor}88`, background: "#fff" }}><Bolinhas n={ex.a / ex.b} cor={cor} tam="4.2mm" /></span>)}</div><div style={fs}>{ex.a} ÷ {ex.b} = <span style={{ color: cor }}>{ex.a / ex.b}</span></div></div>
   );
   if (ex.k === "tab") return (
     <div className="grid grid-cols-5 gap-x-3 gap-y-0.5 justify-items-start" style={{ fontSize: "5.3mm", fontWeight: 700 }}>
@@ -267,21 +268,21 @@ function Visual({ ex, cor, bg, op }) {
     </div>
   );
   if (ex.k === "chave") { const q = Math.floor(ex.a / ex.b), r = ex.a % ex.b; return <div className="flex justify-center"><Chave p={{ a: ex.a, b: ex.b, res: q, resto: r }} cor={cor} resolvida tam="11mm" /></div>; }
-  if (ex.k === "fracao") return <div className="flex items-center justify-center gap-6"><FracDesenho n={ex.n} d={ex.d} forma="c" cor={cor} tam={34} /><Fr n={ex.n} d={ex.d} cor={cor} tam="13mm" /><div style={{ fontSize: "4.4mm", lineHeight: 1.5 }}><b style={{ color: cor }}>{ex.n}</b> partes pintadas<br /><b>{ex.d}</b> partes iguais no total</div></div>;
+  if (ex.k === "fracao") return <div className="flex items-center justify-center gap-6"><FracDesenho n={ex.n} d={ex.d} forma="c" cor={cor} tam={34} /><Fr n={ex.n} d={ex.d} cor={cor} tam="13mm" /><div style={{ fontSize: "4.4mm", lineHeight: 1.5 }}><b style={{ color: cor }}>{ex.n}</b>{" "}{tl("partes pintadas")}<br /><b>{ex.d}</b>{" "}{tl("partes iguais no total")}</div></div>;
   if (ex.k === "somafr") { const sub = ex.op === "−"; return (
     <div className="flex flex-col items-center gap-2"><div className="flex items-center gap-2 flex-wrap justify-center"><FracDesenho n={ex.a} d={ex.d} forma="b" cor={cor} tam={20} /><span style={{ ...fs, color: cor }}>{sub ? "−" : "+"}</span><FracDesenho n={ex.b} d={ex.d} forma="b" cor="#f59e0b" tam={20} /></div><div className="flex items-center"><Fr n={ex.a} d={ex.d} tam="9mm" /><Sinal cor={cor} tam="9mm">{sub ? "−" : "+"}</Sinal><Fr n={ex.b} d={ex.d} tam="9mm" /><Sinal cor={cor} tam="9mm">=</Sinal><Fr n={sub ? ex.a - ex.b : ex.a + ex.b} d={ex.d} cor={cor} tam="9mm" /></div></div>); }
   if (ex.k === "equiv") return (
-    <div className="flex flex-col items-center gap-2"><div className="flex items-center gap-4"><FracDesenho n={ex.reduz ? ex.n : ex.n} d={ex.d} forma="b" cor={cor} tam={20} /><span style={fs}>=</span><FracDesenho n={ex.n * ex.m} d={ex.d * ex.m} forma="b" cor="#f59e0b" tam={20} /></div><div className="flex items-center"><Fr n={ex.reduz ? ex.n * ex.m : ex.n} d={ex.reduz ? ex.d * ex.m : ex.d} tam="9mm" /><Sinal cor={cor} tam="9mm">=</Sinal><Fr n={ex.reduz ? ex.n : ex.n * ex.m} d={ex.reduz ? ex.d : ex.d * ex.m} cor={cor} tam="9mm" /><span style={{ fontSize: "4.6mm", marginLeft: "5mm", color: cor, fontWeight: 700 }}>{ex.reduz ? "÷" : "×"} {ex.m} em cima e embaixo</span></div></div>
+    <div className="flex flex-col items-center gap-2"><div className="flex items-center gap-4"><FracDesenho n={ex.reduz ? ex.n : ex.n} d={ex.d} forma="b" cor={cor} tam={20} /><span style={fs}>=</span><FracDesenho n={ex.n * ex.m} d={ex.d * ex.m} forma="b" cor="#f59e0b" tam={20} /></div><div className="flex items-center"><Fr n={ex.reduz ? ex.n * ex.m : ex.n} d={ex.reduz ? ex.d * ex.m : ex.d} tam="9mm" /><Sinal cor={cor} tam="9mm">=</Sinal><Fr n={ex.reduz ? ex.n : ex.n * ex.m} d={ex.reduz ? ex.d : ex.d * ex.m} cor={cor} tam="9mm" /><span style={{ fontSize: "4.6mm", marginLeft: "5mm", color: cor, fontWeight: 700 }}>{tl("{0} {1} em cima e embaixo", { 0: ex.reduz ? "÷" : "×", 1: ex.m })}</span></div></div>
   );
   if (ex.k === "reta") return <div className="flex justify-center"><Reta de={ex.de} ate={ex.ate} cor={cor} /></div>;
-  if (ex.k === "pulo") return <div className="flex flex-col items-center gap-1"><Reta cor={cor} p={ex.p} /><div style={{ ...fs, color: cor }}>de {ex.p} em {ex.p}</div></div>;
+  if (ex.k === "pulo") return <div className="flex flex-col items-center gap-1"><Reta cor={cor} p={ex.p} /><div style={{ ...fs, color: cor }}>{tl("de {0} em {1}", { 0: ex.p, 1: ex.p })}</div></div>;
   if (ex.k === "comp") return (
-    <div className="flex flex-col items-center gap-2"><div className="flex items-center gap-4" style={{ fontSize: "13mm", fontWeight: 800 }}><span>{ex.a}</span><span style={{ color: cor }}>{ex.a < ex.b ? "<" : ">"}</span><span>{ex.b}</span></div><div style={{ fontSize: "4.4mm" }}>A boca do sinal sempre abre para o número <b style={{ color: cor }}>maior</b>.</div></div>
+    <div className="flex flex-col items-center gap-2"><div className="flex items-center gap-4" style={{ fontSize: "13mm", fontWeight: 800 }}><span>{ex.a}</span><span style={{ color: cor }}>{ex.a < ex.b ? "<" : ">"}</span><span>{ex.b}</span></div><div style={{ fontSize: "4.4mm" }}>{tl("A boca do sinal sempre abre para o número")}{" "}<b style={{ color: cor }}>{tl("maior")}</b>.</div></div>
   );
   if (ex.k === "valor") { const d = Math.floor(ex.n / 10), u = ex.n % 10; return (
-    <div className="flex items-end justify-center gap-8"><div className="text-center"><div className="flex gap-1.5 justify-center">{Array.from({ length: d }).map((_, i) => <span key={i} style={{ width: "4mm", height: "22mm", background: cor, borderRadius: "1mm", display: "inline-block", backgroundImage: "repeating-linear-gradient(0deg, transparent 0 2mm, #ffffff77 2mm 2.3mm)" }} />)}</div><div style={{ ...fs, marginTop: "2mm" }}>{d} dezenas</div></div><div className="text-center"><div className="flex gap-1 flex-wrap justify-center" style={{ width: "26mm" }}>{Array.from({ length: u }).map((_, i) => <span key={i} style={{ width: "4mm", height: "4mm", background: "#f59e0b", borderRadius: "0.8mm", display: "inline-block" }} />)}</div><div style={{ ...fs, marginTop: "2mm" }}>{u} unidades</div></div></div>); }
+    <div className="flex items-end justify-center gap-8"><div className="text-center"><div className="flex gap-1.5 justify-center">{Array.from({ length: d }).map((_, i) => <span key={i} style={{ width: "4mm", height: "22mm", background: cor, borderRadius: "1mm", display: "inline-block", backgroundImage: "repeating-linear-gradient(0deg, transparent 0 2mm, #ffffff77 2mm 2.3mm)" }} />)}</div><div style={{ ...fs, marginTop: "2mm" }}>{tl("{0} dezenas", { 0: d })}</div></div><div className="text-center"><div className="flex gap-1 flex-wrap justify-center" style={{ width: "26mm" }}>{Array.from({ length: u }).map((_, i) => <span key={i} style={{ width: "4mm", height: "4mm", background: "#f59e0b", borderRadius: "0.8mm", display: "inline-block" }} />)}</div><div style={{ ...fs, marginTop: "2mm" }}>{tl("{0} unidades", { 0: u })}</div></div></div>); }
   if (ex.k === "falta") return <div className="flex flex-col items-center gap-2" style={fs}><div className="flex items-center"><Digitos s={7} tam="11mm" /><Sinal cor={cor} tam="11mm">+</Sinal><Caixa w="14mm" h="14mm" cor={cor}><span style={{ color: cor, fontSize: "9mm" }}>?</span></Caixa><Sinal cor={cor} tam="11mm">=</Sinal><Digitos s={12} tam="11mm" /></div><div style={{ color: cor }}>12 − 7 = 5 &nbsp;✔</div></div>;
-  if (ex.k === "prob") return <div className="rounded-2xl text-center" style={{ fontSize: "5mm", lineHeight: 1.6, border: `0.5mm dashed ${cor}`, padding: "4mm", background: "#fff" }}>“Ana tinha <b style={{ color: cor }}>8</b> balas e ganhou mais <b style={{ color: cor }}>5</b>. <u>Com quantas ficou?</u>”<br /><b>8 + 5 = 13</b> → Resposta: <b style={{ color: cor }}>13 balas</b></div>;
+  if (ex.k === "prob") return <div className="rounded-2xl text-center" style={{ fontSize: "5mm", lineHeight: 1.6, border: `0.5mm dashed ${cor}`, padding: "4mm", background: "#fff" }}>{tl("“Ana tinha")}{" "}<b style={{ color: cor }}>8</b>{" "}{tl("balas e ganhou mais")}{" "}<b style={{ color: cor }}>5</b>. <u>{tl("Com quantas ficou?")}</u>”<br /><b>8 + 5 = 13</b>{" "}{tl("→ Resposta:")}{" "}<b style={{ color: cor }}>{tl("13 balas")}</b></div>;
   return null;
 }
 
@@ -291,7 +292,7 @@ export function MatExplica({ cfg, item, ...rest }) {
   const colPrat = Math.min(3, COLS[N.fmt] || 3);
   return (
     <PageShell {...rest}>
-      <Topo op={{ id: cfg.operacao }} nivel={item.nivel} sub="Como fazer" {...rest} />
+      <Topo op={{ id: cfg.operacao }} nivel={item.nivel} sub={tl("Como fazer")} {...rest} />
       <div className="flex flex-col flex-1 min-h-0 gap-2.5" style={{ fontFamily: FONTE_INFANTIL }}>
         <div className="rounded-3xl flex items-center justify-center" style={{ background: O.bg, border: `0.5mm solid ${O.cor}44`, padding: "5mm", minHeight: "62mm", flex: "1 1 62mm" }}><Visual ex={N.ex} cor={O.cor} bg={O.bg} /></div>
         <div className="flex flex-col gap-1.5 shrink-0">
@@ -302,9 +303,9 @@ export function MatExplica({ cfg, item, ...rest }) {
             </div>
           ))}
         </div>
-        <div className="shrink-0 flex items-center gap-2 rounded-2xl" style={{ background: "#fef9c3", border: "0.4mm dashed #f59e0b", padding: "2mm 4mm", fontSize: "3.9mm", color: "#78350f" }}><span style={{ fontSize: "6mm" }}>💡</span><span><b>Dica:</b> {N.dica}</span></div>
+        <div className="shrink-0 flex items-center gap-2 rounded-2xl" style={{ background: "#fef9c3", border: "0.4mm dashed #f59e0b", padding: "2mm 4mm", fontSize: "3.9mm", color: "#78350f" }}><span style={{ fontSize: "6mm" }}>💡</span><span><b>{tl("Dica:")}</b> {N.dica}</span></div>
         <div className="shrink-0 rounded-3xl" style={{ border: `0.5mm solid ${O.cor}`, padding: "2.5mm 4mm 3.5mm" }}>
-          <div className="font-bold" style={{ color: O.cor, fontSize: "4.4mm", marginBottom: "1.5mm" }}>Agora é a sua vez! ✏️</div>
+          <div className="font-bold" style={{ color: O.cor, fontSize: "4.4mm", marginBottom: "1.5mm" }}>{tl("Agora é a sua vez! ✏️")}</div>
           <div className="grid gap-3 items-center justify-items-center" style={{ gridTemplateColumns: `repeat(${["seq", "prob", "tb"].includes(N.fmt) ? 1 : colPrat}, 1fr)` }}>{prat.slice(0, ["seq", "prob", "tb"].includes(N.fmt) ? 1 : colPrat).map((p, i) => <Questao key={i} p={p} fmt={N.fmt} cor={O.cor} />)}</div>
         </div>
       </div>
@@ -316,7 +317,7 @@ export function MatTreino({ cfg, item, ...rest }) {
   const O = OPERACOES[cfg.operacao], N = O.niveis[item.nivel - 1], cols = COLS[N.fmt] || 2;
   return (
     <PageShell {...rest}>
-      <Topo op={{ id: cfg.operacao }} nivel={item.nivel} sub={`Folha ${item.k + 1}`} {...rest} />
+      <Topo op={{ id: cfg.operacao }} nivel={item.nivel} sub={tl("Folha {0}", { 0: item.k + 1 })} {...rest} />
       <CamposTreino cor={O.cor} />
       <div className="grid flex-1 min-h-0" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, gridAutoRows: "1fr", gap: "1.6mm", fontFamily: FONTE_INFANTIL }}>
         {item.probs.map((p, i) => (
@@ -327,7 +328,7 @@ export function MatTreino({ cfg, item, ...rest }) {
         ))}
       </div>
       <div className="shrink-0 mt-2 flex items-center justify-between rounded-2xl" style={{ background: O.bg, border: `0.4mm solid ${O.cor}44`, padding: "1.6mm 4mm", fontSize: "3.6mm", fontFamily: FONTE_INFANTIL, color: O.cor, fontWeight: 700 }}>
-        <span>Acertei ____ de {item.probs.length}</span><span>⭐ ⭐ ⭐</span>
+        <span>{tl("Acertei ____ de {0}", { 0: item.probs.length })}</span><span>⭐ ⭐ ⭐</span>
       </div>
     </PageShell>
   );
@@ -339,12 +340,12 @@ export function MatGabarito({ cfg, item, ...rest }) {
     <PageShell {...rest}>
       <div className="shrink-0 mb-3 flex items-center gap-3" style={{ fontFamily: FONTE_INFANTIL }}>
         <span className="flex items-center justify-center text-white font-bold rounded-2xl" style={{ background: O.cor, width: "12mm", height: "12mm", fontSize: "6mm" }}>✓</span>
-        <div className="font-bold" style={{ color: O.cor, fontSize: "7mm" }}>Gabarito · {O.nome}{item.parte > 1 ? ` (parte ${item.parte})` : ""}</div>
+        <div className="font-bold" style={{ color: O.cor, fontSize: "7mm" }}>{tl("Gabarito · {0}{1}", { 0: O.nome, 1: item.parte > 1 ? ` (parte ${item.parte})` : "" })}</div>
       </div>
       <div className="grid grid-cols-2 gap-2.5 flex-1 min-h-0 content-start" style={{ fontFamily: FONTE_INFANTIL }}>
         {item.folhas.map((f, k) => (
           <div key={k} className="rounded-2xl" style={{ border: `0.4mm solid ${O.cor}55`, padding: "2mm 3mm", background: O.bg }}>
-            <div className="font-bold mb-1" style={{ color: O.cor, fontSize: "3.8mm" }}>{O.rotulo || "Nível"} {f.nivel} · Folha {f.k + 1}</div>
+            <div className="font-bold mb-1" style={{ color: O.cor, fontSize: "3.8mm" }}>{tl("{0} {1} · Folha {2}", { 0: O.rotulo || "Nível", 1: f.nivel, 2: f.k + 1 })}</div>
             <div style={{ fontSize: "3.3mm", lineHeight: 1.65, columnCount: 2, columnGap: "4mm" }}>
               {f.probs.map((p, i) => <div key={i} style={{ breakInside: "avoid" }}><b style={{ color: O.cor }}>{i + 1}.</b> {respostaTexto(p)}</div>)}
             </div>

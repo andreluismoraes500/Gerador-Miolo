@@ -3,6 +3,7 @@ import Logo from "../Logo";
 import Watermark from "../Watermark";
 import Background from "../Background";
 import EditableField from "../EditableField";
+import { tl } from "../../i18n";
 
 const TRIMESTRES = [
   "1º Trimestre",
@@ -79,19 +80,13 @@ export default function MetasLayout({
             <h2
               className="text-2xl font-light tracking-[0.2em] uppercase"
               style={{ color: primaryColor }}
-            >
-              Mapa de Metas Anuais
-            </h2>
+            >{tl("Mapa de Metas Anuais")}</h2>
 
-            <p className="text-sm text-gray-500 mt-1">
-              Defina objetivos claros e acompanhe sua evolução ao longo do ano.
-            </p>
+            <p className="text-sm text-gray-500 mt-1">{tl("Defina objetivos claros e acompanhe sua evolução ao longo do ano.")}</p>
           </div>
 
           <div className="w-24">
-            <span className="text-xs uppercase tracking-widest text-gray-400">
-              Ano
-            </span>
+            <span className="text-xs uppercase tracking-widest text-gray-400">{tl("Ano")}</span>
 
             <EditableField
               fieldKey="metas-ano"
@@ -105,9 +100,7 @@ export default function MetasLayout({
             <h3
               className="text-sm font-semibold uppercase tracking-[0.2em] mb-4"
               style={{ color: primaryColor }}
-            >
-              Meu grande objetivo do ano
-            </h3>
+            >{tl("Meu grande objetivo do ano")}</h3>
 
             <EditableField
               fieldKey="metas-objetivo-principal"
@@ -120,9 +113,7 @@ export default function MetasLayout({
             <h3
               className="text-sm font-semibold uppercase tracking-[0.2em] mb-4"
               style={{ color: primaryColor }}
-            >
-              Indicadores de sucesso
-            </h3>
+            >{tl("Indicadores de sucesso")}</h3>
 
             {[1, 2, 3].map((item) => (
               <div
@@ -149,9 +140,7 @@ export default function MetasLayout({
             <h3
               className="text-sm font-semibold uppercase tracking-[0.2em] mb-4"
               style={{ color: primaryColor }}
-            >
-              Recompensas e celebrações
-            </h3>
+            >{tl("Recompensas e celebrações")}</h3>
 
             {[1, 2, 3].map((item) => (
               <div
@@ -165,9 +154,7 @@ export default function MetasLayout({
             <h3
               className="text-sm font-semibold uppercase tracking-[0.2em] mb-4"
               style={{ color: primaryColor }}
-            >
-              Reflexão anual
-            </h3>
+            >{tl("Reflexão anual")}</h3>
 
             {[1, 2, 3, 4].map((item) => (
               <div

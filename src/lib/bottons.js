@@ -1,11 +1,12 @@
 // Bottons: folha com várias imagens em quadrados (com guia circular de corte).
 import { criarStore } from "./storeSimples";
 import { PAPEIS } from "./cartaoVisita";
+import { PAPEL_CARTA } from "../i18n";
 
 export const DIAMETROS = [25, 32, 35, 38, 45, 50, 55, 58, 75];
 
 export const bottonsCfg = criarStore("bottons-cfg", {
-  diametro: 38, dobra: 9.5, papel: "a4", margem: 8, espaco: 2, guias: true, guiaVisivel: true, orientacao: "auto",
+  diametro: 38, dobra: 9.5, papel: PAPEL_CARTA, margem: 8, espaco: 2, guias: true, guiaVisivel: true, orientacao: "auto",
 });
 
 export function calcularBottons(cfg, total) {

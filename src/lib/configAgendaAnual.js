@@ -2,34 +2,35 @@
 // do ano escolhido, semanas, feriados e a lista de páginas.
 import { criarStore } from "./storeSimples";
 import { feriadosDoAno } from "./configDevocional";
+import { IDIOMA, nomesDias, nomesMeses, iniciaisDias, tl } from "../i18n";
 
 export const ESTILOS = {
-  classica: { nome: "Clássica (hora a hora)", cor: "#e0a800", semana: 0 },
-  pop: { nome: "Pop Color", cor: "#ff5d8f", semana: 0 },
-  planner: { nome: "Planner semanal e mensal", cor: "#6f86b5", semana: 1 },
-  linhas: { nome: "Dia com linhas (A5) — sáb. e dom. juntos", cor: "#4a4a55", semana: 1 },
-  joy: { nome: "Joy (gratidão, prioridades e lateral)", cor: "#e8638b", semana: 0 },
-  agendamento: { nome: "Agendamento datado A5 (azul)", cor: "#2f6fb5", semana: 1 },
-  aurora: { nome: "Aurora (foco, manhã/tarde/noite, bem-estar)", cor: "#5f8f7e", semana: 1 },
-  professor: { nome: "Professor (aulas, turmas, lembretes e correções)", cor: "#c4493f", semana: 1 },
-  estudante: { nome: "Estudante (metas, matérias, revisão e simulados)", cor: "#5b5bd6", semana: 1 },
-  bemestar: { nome: "Bem-estar (hábitos, humor e autocuidado)", cor: "#8e6bb8", semana: 1 },
-  negocios: { nome: "Negócios (metas, clientes, caixa e conteúdo)", cor: "#0e6b6b", semana: 1 },
-  executiva: { nome: "Executiva (6h–22h, mini calendário, Notas e Importante)", cor: "#0f4a8f", semana: 1 },
+  classica: { nome: tl("Clássica (hora a hora)"), cor: "#e0a800", semana: 0 },
+  pop: { nome: tl("Pop Color"), cor: "#ff5d8f", semana: 0 },
+  planner: { nome: tl("Planner semanal e mensal"), cor: "#6f86b5", semana: 1 },
+  linhas: { nome: tl("Dia com linhas (A5) — sáb. e dom. juntos"), cor: "#4a4a55", semana: 1 },
+  joy: { nome: tl("Joy (gratidão, prioridades e lateral)"), cor: "#e8638b", semana: 0 },
+  agendamento: { nome: tl("Agendamento datado A5 (azul)"), cor: "#2f6fb5", semana: 1 },
+  aurora: { nome: tl("Aurora (foco, manhã/tarde/noite, bem-estar)"), cor: "#5f8f7e", semana: 1 },
+  professor: { nome: tl("Professor (aulas, turmas, lembretes e correções)"), cor: "#c4493f", semana: 1 },
+  estudante: { nome: tl("Estudante (metas, matérias, revisão e simulados)"), cor: "#5b5bd6", semana: 1 },
+  bemestar: { nome: tl("Bem-estar (hábitos, humor e autocuidado)"), cor: "#8e6bb8", semana: 1 },
+  negocios: { nome: tl("Negócios (metas, clientes, caixa e conteúdo)"), cor: "#0e6b6b", semana: 1 },
+  executiva: { nome: tl("Executiva (6h–22h, mini calendário, Notas e Importante)"), cor: "#0f4a8f", semana: 1 },
 };
 
 // Modelos prontos: um clique ajusta estilo, dias por página, horários e páginas especiais.
 export const MODELOS_PRONTOS = [
-  { id: "classica1", nome: "Clássica", desc: "Amarela, com horário (7h–19h). Escolha 1 ou 2 dias por página nos ajustes", cfg: { estilo: "classica", cor: "#e0a800", semanaComeca: 0, diasPorPagina: 1, horaIni: 7, horaFim: 19, mesesContinuos: false, anotacoesMes: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
-  { id: "joy", nome: "Joy 1dpp", desc: "Domingo, gratidão do dia, lateral, mês e controle financeiro", cfg: { estilo: "joy", cor: "#e8638b", semanaComeca: 0, diasPorPagina: 1, horaIni: 7, horaFim: 19, financeiro: true, mesesContinuos: false, anotacoesMes: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 0, anotacoesFim: 1 } },
-  { id: "popcont", nome: "Pop Color 2dpp", desc: "Meses contínuos, 2 dias por página, horário 7h–13h, contatos", cfg: { estilo: "pop", cor: "#ff5d8f", semanaComeca: 0, diasPorPagina: 2, horaIni: 7, horaFim: 13, mesesContinuos: true, anotacoesMes: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 3, contatosModelo: "lista", contatosPos: "fim", anotacoesIni: 1, anotacoesFim: 2 } },
-  { id: "agendamento", nome: "Agendamento datado A5 – azul", desc: "Segunda a domingo, horários, clientes, financeiro do dia e do mês, análise mensal", cfg: { estilo: "agendamento", cor: "#2f6fb5", semanaComeca: 1, diasPorPagina: 1, extrasPlanner: false, mesesContinuos: false, anotacoesMes: false, calendarios: 0, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
-  { id: "executiva", nome: "Executiva azul 1dpp", desc: "Segunda a sexta 1 dia por página, sáb. e dom. juntos, 6h–22h, estação, semana, mini calendário, Notas e Importante", cfg: { estilo: "executiva", cor: "#0f4a8f", semanaComeca: 1, diasPorPagina: 1, horaIni: 6, horaFim: 22, fimSemanaJunto: true, gradeMensal: true, mesesContinuos: false, anotacoesMes: false, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
-  { id: "aurora", nome: "Aurora sálvia", desc: "Foco do dia, manhã/tarde/noite, água, humor e gratidão. 1 ou 2 dias por página nos ajustes", cfg: { estilo: "aurora", cor: "#5f8f7e", semanaComeca: 1, diasPorPagina: 1, mesesContinuos: false, anotacoesMes: false, gradeMensal: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
-  { id: "professor", nome: "Professor maçã", desc: "Aulas, lembretes, correções, presença, notas, horário e dias letivos. 1 ou 2 dias por página nos ajustes", cfg: { estilo: "professor", cor: "#c4493f", semanaComeca: 1, diasPorPagina: 2, incluirSabado: false, presencaPorMes: 1, notasPorBim: 1, gradeMensal: true, extrasPlanner: false, anotacoesMes: false, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
-  { id: "estudante", nome: "Estudante índigo", desc: "Metas do ano, matérias, provas, dia com blocos de estudo e pomodoros, revisão espaçada e simulados. 1 ou 2 dias por página nos ajustes", cfg: { estilo: "estudante", cor: "#5b5bd6", semanaComeca: 1, diasPorPagina: 1, mesesContinuos: false, anotacoesMes: false, gradeMensal: true, extrasPlanner: false, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
-  { id: "bemestar", nome: "Bem-estar lilás", desc: "Intenções, roda da vida, humor do ano, hábitos do mês e dia com humor, água, sono e gratidão. 1 ou 2 dias por página nos ajustes", cfg: { estilo: "bemestar", cor: "#8e6bb8", semanaComeca: 1, diasPorPagina: 1, mesesContinuos: false, anotacoesMes: false, gradeMensal: true, extrasPlanner: false, calendarios: 2, planejamentoAnual: false, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
-  { id: "negocios", nome: "Negócios petróleo", desc: "Visão do negócio, metas trimestrais, fluxo de caixa, calendário de conteúdo e dia com prioridades e clientes. 1 ou 2 dias por página nos ajustes", cfg: { estilo: "negocios", cor: "#0e6b6b", semanaComeca: 1, diasPorPagina: 1, incluirSabado: true, mesesContinuos: false, anotacoesMes: false, gradeMensal: true, extrasPlanner: false, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
+  { id: "classica1", nome: tl("Clássica"), desc: tl("Amarela, com horário (7h–19h). Escolha 1 ou 2 dias por página nos ajustes"), cfg: { estilo: "classica", cor: "#e0a800", semanaComeca: 0, diasPorPagina: 1, horaIni: 7, horaFim: 19, mesesContinuos: false, anotacoesMes: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
+  { id: "joy", nome: tl("Joy 1dpp"), desc: tl("Domingo, gratidão do dia, lateral, mês e controle financeiro"), cfg: { estilo: "joy", cor: "#e8638b", semanaComeca: 0, diasPorPagina: 1, horaIni: 7, horaFim: 19, financeiro: true, mesesContinuos: false, anotacoesMes: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 0, anotacoesFim: 1 } },
+  { id: "popcont", nome: tl("Pop Color 2dpp"), desc: tl("Meses contínuos, 2 dias por página, horário 7h–13h, contatos"), cfg: { estilo: "pop", cor: "#ff5d8f", semanaComeca: 0, diasPorPagina: 2, horaIni: 7, horaFim: 13, mesesContinuos: true, anotacoesMes: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 3, contatosModelo: "lista", contatosPos: "fim", anotacoesIni: 1, anotacoesFim: 2 } },
+  { id: "agendamento", nome: tl("Agendamento datado A5 – azul"), desc: tl("Segunda a domingo, horários, clientes, financeiro do dia e do mês, análise mensal"), cfg: { estilo: "agendamento", cor: "#2f6fb5", semanaComeca: 1, diasPorPagina: 1, extrasPlanner: false, mesesContinuos: false, anotacoesMes: false, calendarios: 0, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
+  { id: "executiva", nome: tl("Executiva azul 1dpp"), desc: tl("Segunda a sexta 1 dia por página, sáb. e dom. juntos, 6h–22h, estação, semana, mini calendário, Notas e Importante"), cfg: { estilo: "executiva", cor: "#0f4a8f", semanaComeca: 1, diasPorPagina: 1, horaIni: 6, horaFim: 22, fimSemanaJunto: true, gradeMensal: true, mesesContinuos: false, anotacoesMes: false, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
+  { id: "aurora", nome: tl("Aurora sálvia"), desc: tl("Foco do dia, manhã/tarde/noite, água, humor e gratidão. 1 ou 2 dias por página nos ajustes"), cfg: { estilo: "aurora", cor: "#5f8f7e", semanaComeca: 1, diasPorPagina: 1, mesesContinuos: false, anotacoesMes: false, gradeMensal: true, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
+  { id: "professor", nome: tl("Professor maçã"), desc: tl("Aulas, lembretes, correções, presença, notas, horário e dias letivos. 1 ou 2 dias por página nos ajustes"), cfg: { estilo: "professor", cor: "#c4493f", semanaComeca: 1, diasPorPagina: 2, incluirSabado: false, presencaPorMes: 1, notasPorBim: 1, gradeMensal: true, extrasPlanner: false, anotacoesMes: false, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
+  { id: "estudante", nome: tl("Estudante índigo"), desc: tl("Metas do ano, matérias, provas, dia com blocos de estudo e pomodoros, revisão espaçada e simulados. 1 ou 2 dias por página nos ajustes"), cfg: { estilo: "estudante", cor: "#5b5bd6", semanaComeca: 1, diasPorPagina: 1, mesesContinuos: false, anotacoesMes: false, gradeMensal: true, extrasPlanner: false, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
+  { id: "bemestar", nome: tl("Bem-estar lilás"), desc: tl("Intenções, roda da vida, humor do ano, hábitos do mês e dia com humor, água, sono e gratidão. 1 ou 2 dias por página nos ajustes"), cfg: { estilo: "bemestar", cor: "#8e6bb8", semanaComeca: 1, diasPorPagina: 1, mesesContinuos: false, anotacoesMes: false, gradeMensal: true, extrasPlanner: false, calendarios: 2, planejamentoAnual: false, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
+  { id: "negocios", nome: tl("Negócios petróleo"), desc: tl("Visão do negócio, metas trimestrais, fluxo de caixa, calendário de conteúdo e dia com prioridades e clientes. 1 ou 2 dias por página nos ajustes"), cfg: { estilo: "negocios", cor: "#0e6b6b", semanaComeca: 1, diasPorPagina: 1, incluirSabado: true, mesesContinuos: false, anotacoesMes: false, gradeMensal: true, extrasPlanner: false, calendarios: 2, planejamentoAnual: true, dados: true, contatosPag: 0, anotacoesIni: 1, anotacoesFim: 2 } },
 ];
 
 const UN = ["", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze", "treze", "catorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"];
@@ -90,28 +91,28 @@ export const agendaAnualCfg = criarStore("agenda-anual-cfg", {
 
 // Páginas extras que o usuário pode incluir (todas, por padrão) em qualquer estilo de agenda.
 export const EXTRAS = [
-  { id: "roda", nome: "Roda da vida", tipos: ["roda"] },
-  { id: "desejos", nome: "Meus desejos", tipos: ["desejos"] },
-  { id: "objetivos", nome: "Objetivos e metas", tipos: ["objetivos1", "objetivos2", "objetivos3"] },
-  { id: "habitos", nome: "Rastreador de hábitos", tipos: ["habitos"] },
-  { id: "aniversarios", nome: "Aniversários", tipos: ["aniversarios"] },
-  { id: "logins", nome: "Logins e senhas", tipos: ["logins1", "logins2"] },
-  { id: "livros", nome: "Livros e cursos", tipos: ["livros"] },
-  { id: "filmes", nome: "Filmes e séries", tipos: ["filmes"] },
-  { id: "viagens", nome: "Viagens", tipos: ["viagens1", "viagens2"] },
-  { id: "consultas", nome: "Consultas e exames", tipos: ["consultas"] },
-  { id: "registros", nome: "Registros especiais", tipos: ["registros"] },
+  { id: "roda", nome: tl("Roda da vida"), tipos: ["roda"] },
+  { id: "desejos", nome: tl("Meus desejos"), tipos: ["desejos"] },
+  { id: "objetivos", nome: tl("Objetivos e metas"), tipos: ["objetivos1", "objetivos2", "objetivos3"] },
+  { id: "habitos", nome: tl("Rastreador de hábitos"), tipos: ["habitos"] },
+  { id: "aniversarios", nome: tl("Aniversários"), tipos: ["aniversarios"] },
+  { id: "logins", nome: tl("Logins e senhas"), tipos: ["logins1", "logins2"] },
+  { id: "livros", nome: tl("Livros e cursos"), tipos: ["livros"] },
+  { id: "filmes", nome: tl("Filmes e séries"), tipos: ["filmes"] },
+  { id: "viagens", nome: tl("Viagens"), tipos: ["viagens1", "viagens2"] },
+  { id: "consultas", nome: tl("Consultas e exames"), tipos: ["consultas"] },
+  { id: "registros", nome: tl("Registros especiais"), tipos: ["registros"] },
 ];
 export const extraAtivo = (cfg, id) => (cfg.extrasSel || {})[id] !== false;
 
 /* ---------- nomes ---------- */
-export const DIAS_PT = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
-export const DIAS_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-export const DIAS_ES = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
-export const MESES_PT = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
-export const MESES_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-export const MESES_ES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
-export const INICIAIS = ["D", "S", "T", "Q", "Q", "S", "S"];
+export const DIAS_PT = IDIOMA === "pt" ? ["Domingo", tl("Segunda"), tl("Terça"), tl("Quarta"), tl("Quinta"), tl("Sexta"), tl("Sábado")] : nomesDias();
+export const DIAS_EN = [tl("Sunday"), tl("Monday"), tl("Tuesday"), tl("Wednesday"), tl("Thursday"), tl("Friday"), tl("Saturday")];
+export const DIAS_ES = ["Domingo", tl("Lunes"), tl("Martes"), tl("Miércoles"), tl("Jueves"), tl("Viernes"), tl("Sábado")];
+export const MESES_PT = nomesMeses();
+export const MESES_EN = [tl("January"), tl("February"), tl("March"), tl("April"), tl("May"), tl("June"), tl("July"), tl("August"), tl("September"), tl("October"), tl("November"), tl("December")];
+export const MESES_ES = [tl("Enero"), tl("Febrero"), tl("Marzo"), tl("Abril"), tl("Mayo"), tl("Junio"), tl("Julio"), tl("Agosto"), tl("Septiembre"), tl("Octubre"), tl("Noviembre"), tl("Diciembre")];
+export const INICIAIS = iniciaisDias(0);
 
 export const dois = (n) => String(n).padStart(2, "0");
 
@@ -137,7 +138,7 @@ export function estacaoDoAno(d) {
   if (v >= 1221 || v < 320) return "Verão";
   if (v < 621) return "Outono";
   if (v < 923) return "Inverno";
-  return "Primavera";
+  return tl("Primavera");
 }
 export const diasRestantesAno = (d) => (new Date(d.getFullYear(), 11, 31) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 86400000;
 

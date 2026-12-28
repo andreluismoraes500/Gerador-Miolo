@@ -8,6 +8,7 @@ import { TEMAS } from "../../themes";
 import Logo from "../Logo";
 import Watermark from "../Watermark";
 import Background from "../Background";
+import { tl } from "../../i18n";
 
 export default function DadosPessoaisLayout({
   footerName,
@@ -49,9 +50,7 @@ export default function DadosPessoaisLayout({
           <h2
             className={`text-2xl font-light tracking-widest text-gray-900 uppercase ${tema.headingFont}`}
             style={{ color: primaryColor }}
-          >
-            Pertence a:
-          </h2>
+          >{tl("Pertence a:")}</h2>
           <div
             className={`w-16 h-0.5 mx-auto ${tema.headerBorder.replace("border-", "bg-")}`}
             style={{ backgroundColor: primaryColor }}
@@ -64,12 +63,10 @@ export default function DadosPessoaisLayout({
               className={`w-4 h-4`}
               style={{ color: primaryColor }}
             />
-            <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">
-              Dados Pessoais
-            </span>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">{tl("Dados Pessoais")}</span>
           </div>
           <div className="space-y-4">
-            {["Nome:", "Telefone:", "E-mail:", "Endereço:"].map((campo) => (
+            {[tl("Nome:"), tl("Telefone:"), "E-mail:", tl("Endereço:")].map((campo) => (
               <div key={campo} className="flex items-end gap-3 w-full">
                 <span
                   className={`text-xs font-medium text-gray-600 shrink-0 min-w-16 ${tema.bodyFont}`}
@@ -88,14 +85,12 @@ export default function DadosPessoaisLayout({
               className={`w-4 h-4`}
               style={{ color: primaryColor }}
             />
-            <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">
-              Comercial / Profissional
-            </span>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">{tl("Comercial / Profissional")}</span>
           </div>
           <div className="space-y-4">
             {[
               "Empresa:",
-              "Cargo / Função:",
+              tl("Cargo / Função:"),
               "Contato Profissional:",
               "Redes Sociais:",
             ].map((campo) => (
@@ -117,34 +112,26 @@ export default function DadosPessoaisLayout({
         >
           <div className="flex items-center gap-2 border-b pb-1 border-gray-200">
             <MdOutlineEmergencyShare className="w-4 h-4 text-red-500" />
-            <span className="text-[10px] font-bold uppercase tracking-widest text-gray-800">
-              Em Caso de Emergência
-            </span>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-gray-800">{tl("Em Caso de Emergência")}</span>
           </div>
           <div className="grid grid-cols-1 gap-4">
             <div className="flex items-end gap-3 w-full">
               <span
                 className={`text-xs font-medium text-gray-600 shrink-0 ${tema.bodyFont}`}
-              >
-                Avisar a:
-              </span>
+              >{tl("Avisar a:")}</span>
               <div className="border-b border-solid border-gray-300 w-full h-5"></div>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="flex items-end gap-3 w-full">
                 <span
                   className={`text-xs font-medium text-gray-600 shrink-0 ${tema.bodyFont}`}
-                >
-                  Telefone:
-                </span>
+                >{tl("Telefone:")}</span>
                 <div className="border-b border-solid border-gray-300 w-full h-5"></div>
               </div>
               <div className="flex items-end gap-3 w-full">
                 <span
                   className={`text-xs font-medium text-gray-600 shrink-0 ${tema.bodyFont}`}
-                >
-                  Grupo Sanguíneo:
-                </span>
+                >{tl("Grupo Sanguíneo:")}</span>
                 <div className="border-b border-solid border-gray-300 w-full h-5"></div>
               </div>
             </div>

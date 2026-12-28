@@ -3,6 +3,7 @@ import Logo from "../Logo";
 import Watermark from "../Watermark";
 import Background from "../Background";
 import EditableField from "../EditableField";
+import { tl } from "../../i18n";
 
 const TOTAL_ALUNOS = 40;
 const TOTAL_DIAS = 21;
@@ -51,23 +52,19 @@ export default function ListaChamadaLayout({
             <h2
               className="text-2xl font-light tracking-[0.2em] uppercase"
               style={{ color: primaryColor }}
-            >
-              Lista de Chamada
-            </h2>
-            <p className="text-sm text-gray-500 mt-1">
-              Controle de frequência mensal da turma.
-            </p>
+            >{tl("Lista de Chamada")}</h2>
+            <p className="text-sm text-gray-500 mt-1">{tl("Controle de frequência mensal da turma.")}</p>
           </div>
         </div>
 
         {/* Dados da turma */}
         <div className="grid grid-cols-5 gap-3 mb-4">
           {[
-            { key: "chamada-escola", label: "Escola" },
-            { key: "chamada-turma", label: "Turma" },
-            { key: "chamada-disciplina", label: "Disciplina" },
-            { key: "chamada-professor", label: "Professor(a)" },
-            { key: "chamada-mes", label: "Mês / Ano" },
+            { key: "chamada-escola", label: tl("Escola") },
+            { key: "chamada-turma", label: tl("Turma") },
+            { key: "chamada-disciplina", label: tl("Disciplina") },
+            { key: "chamada-professor", label: tl("Professor(a)") },
+            { key: "chamada-mes", label: tl("Mês / Ano") },
           ].map((item) => (
             <div key={item.key}>
               <span className="text-[9px] uppercase tracking-widest text-gray-400">
@@ -92,13 +89,13 @@ export default function ListaChamadaLayout({
             }}
           >
             <span className="text-center">Nº</span>
-            <span className="pl-2 text-[8px] tracking-wide">Nome do Aluno</span>
+            <span className="pl-2 text-[8px] tracking-wide">{tl("Nome do Aluno")}</span>
             {[...Array(TOTAL_DIAS)].map((_, i) => (
               <span key={i} className="text-center">
                 {i + 1}
               </span>
             ))}
-            <span className="text-center leading-tight">Faltas</span>
+            <span className="text-center leading-tight">{tl("Faltas")}</span>
           </div>
 
           {/* Linhas dos alunos */}
@@ -138,15 +135,11 @@ export default function ListaChamadaLayout({
         {/* Legenda */}
         <div className="mt-3 flex items-center gap-5 text-[9px] text-gray-500">
           <span>
-            <strong style={{ color: primaryColor }}>P</strong> = Presente
-          </span>
+            <strong style={{ color: primaryColor }}>P</strong>{" "}{tl("= Presente")}</span>
           <span>
-            <strong style={{ color: primaryColor }}>F</strong> = Falta
-          </span>
+            <strong style={{ color: primaryColor }}>F</strong>{" "}{tl("= Falta")}</span>
           <span>
-            <strong style={{ color: primaryColor }}>FJ</strong> = Falta
-            Justificada
-          </span>
+            <strong style={{ color: primaryColor }}>{tl("FJ")}</strong>{" "}{tl("= Falta Justificada")}</span>
         </div>
       </div>
 

@@ -1,12 +1,13 @@
 import { criarStore } from "./storeSimples";
+import { tl } from "../i18n";
 
 // A imagem (data URL grande) fica só na memória, para não estourar o localStorage.
 export const pautadoImg = criarStore("pautado-img", { src: "" }, false);
 
 export const ESTILOS_PAUTA = [
-  { id: "linha", nome: "Linha contínua" },
-  { id: "pontilhada", nome: "Pontilhada" },
-  { id: "tracejada", nome: "Tracejada" },
+  { id: "linha", nome: tl("Linha contínua") },
+  { id: "pontilhada", nome: tl("Pontilhada") },
+  { id: "tracejada", nome: tl("Tracejada") },
 ];
 export const CORES_PAUTA = ["#b9b4a8", "#8f99a8", "#7a7a7a", "#6aa6d6", "#d58a8a", "#c9a24a"];
 

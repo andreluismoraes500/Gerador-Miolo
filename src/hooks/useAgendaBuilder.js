@@ -8,6 +8,7 @@
 import { useCallback } from "react";
 import { usePersistedState } from "./usePersistedState";
 import { TEMPLATE_MANIFEST } from "../templates/manifest";
+import { tl } from "../i18n";
 
 let uidCounter = 0;
 function generateUid() {
@@ -18,23 +19,23 @@ function generateUid() {
 // Presets rápidos: combinações comuns de módulos para começar mais rápido.
 export const BUILDER_PRESETS = {
   essencial: {
-    label: "Combo Essencial",
+    label: tl("Combo Essencial"),
     modules: ["capa", "dadosPessoais", "calendarios", "metas", "habitos", "anualCompleto", "semanal", "tarefas"],
   },
   profissional: {
-    label: "Combo Profissional",
+    label: tl("Combo Profissional"),
     modules: ["capa", "dadosPessoais", "mensalComercialDuplo", "semanal", "financas", "tarefas"],
   },
   bemEstar: {
-    label: "Combo Bem-estar",
+    label: tl("Combo Bem-estar"),
     modules: ["capa", "dadosPessoais", "habitos", "gratidao", "saude", "sono", "refeicoes", "metas"],
   },
   organizacao: {
-    label: "Combo Organização",
+    label: tl("Combo Organização"),
     modules: ["capa", "dadosPessoais", "estudos", "leitura", "viagem", "compras", "wishlist"],
   },
   universitario: {
-    label: "Combo Universitário",
+    label: tl("Combo Universitário"),
     modules: ["capa", "dadosPessoais", "cadernoUniversitario", "estudos", "tarefas"],
   },
 };

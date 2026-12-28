@@ -1,5 +1,6 @@
+import { tl } from "../../i18n";
 export default {
-  nome: "Advogado",
+  nome: tl("Advogado"),
   border: "border-stone-300",
   text: "text-stone-800",
   headerBorder: "border-amber-700",

@@ -1,10 +1,11 @@
 // Sílabas e Palavras — capa, 20 consonantes (B a Z) e 6 folhas de leitura.
 import { CapaMundo, SilabaPage, LeituraPage, CONSOANTES, LEITURAS } from "../components/layouts/caligrafia/Silabas";
+import { tl } from "../i18n";
 
-const capa = (rest) => <CapaMundo chip="Atividades de Caligrafia" linha1="Sílabas" linha2="Palavras" emojis={["🅱️", "📖", "🏠"]} {...rest} />;
+const capa = (rest) => <CapaMundo chip={tl("Atividades de Caligrafia")} linha1={tl("Sílabas")} linha2={tl("Palavras")} emojis={["🅱️", "📖", "🏠"]} {...rest} />;
 
 export default {
-  nome: "Sílabas e Palavras",
+  nome: tl("Sílabas e Palavras"),
   layout: (props) => {
     const { printing, ...rest } = props;
     if (!printing) return capa(rest);

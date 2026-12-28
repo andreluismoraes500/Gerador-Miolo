@@ -8,8 +8,9 @@ import Watermark from "../Watermark";
 import Background from "../Background";
 import EditableField from "../EditableField";
 import { horarioCfg } from "../../lib/configHorario";
+import { iniciaisDias, tl } from "../../i18n";
 
-const DIAS = ["D", "S", "T", "Q", "Q", "S", "S"];
+const DIAS = iniciaisDias(0);
 
 function CalendarioGrande({ data, cor, borda, tam }) {
   const ano = data.getFullYear(), mes = data.getMonth();
@@ -82,9 +83,7 @@ export default function DiarioHorario({
         <div className="shrink-0 flex flex-col items-center gap-1 pt-1">
           <Logo src={logo} />
           {orn}
-          <h1 className="font-serif tracking-wide leading-none text-[34px] text-center" style={{ color: customColors.numeroDia || primary }}>
-            {dia} DE {mes}
-          </h1>
+          <h1 className="font-serif tracking-wide leading-none text-[34px] text-center" style={{ color: customColors.numeroDia || primary }}>{tl("{0} DE {1}", { 0: dia, 1: mes })}</h1>
           <p className="tracking-[0.35em] text-[13px] font-semibold" style={{ color: customColors.diaSemana || primary }}>{semana}</p>
           {orn}
         </div>
@@ -105,7 +104,7 @@ export default function DiarioHorario({
         <div className="shrink-0 flex gap-3 items-stretch" style={{ height: cfg.calendario === "nenhum" ? "26mm" : cfg.calendario === "pequeno" ? "34mm" : "52mm" }}>
           {cfg.calendario !== "nenhum" && <CalendarioGrande data={data} cor={primary} borda={sec} tam={cfg.calendario} />}
           <div className="flex-1 border-2 rounded-md p-2 flex flex-col" style={{ borderColor: primary }}>
-            <p className="font-bold text-[13px] tracking-wide" style={{ color: primary }}>Anotações</p>
+            <p className="font-bold text-[13px] tracking-wide" style={{ color: primary }}>{tl("Anotações")}</p>
             <EditableField fieldKey={`${diaKey}-anotacoes`} className="w-full flex-1 text-[13px]" placeholder="" />
           </div>
         </div>

@@ -6,6 +6,7 @@
 import EditableField from "../EditableField";
 import Logo from "../Logo";
 import { PageShell, PageHeader, useVisual } from "./NotebookShared";
+import { tl } from "../../i18n";
 
 // ─────────────────────────────────────────────────────────────────────────
 // BOAS-VINDAS
@@ -23,15 +24,15 @@ export function BabyBoasVindasPage({ logo, ...rest }) {
         <EditableField
           fieldKey="baby-nome"
           className={`text-3xl font-bold text-center min-w-[80mm] ${tema.headingFont}`}
-          placeholder="Nome do bebê"
+          placeholder={tl("Nome do bebê")}
           style={{ color: primaryColor }}
         />
         <div className="grid grid-cols-2 gap-4 w-full max-w-[110mm]">
           {[
-            ["Data de nascimento", "data", "__/__/____"],
-            ["Horário", "horario", "__:__"],
-            ["Peso", "peso", "___ kg"],
-            ["Altura", "altura", "___ cm"],
+            [tl("Data de nascimento"), "data", "__/__/____"],
+            [tl("Horário"), "horario", "__:__"],
+            [tl("Peso"), "peso", "___ kg"],
+            [tl("Altura"), "altura", "___ cm"],
           ].map(([label, key, placeholder]) => (
             <div
               key={key}
@@ -53,9 +54,7 @@ export function BabyBoasVindasPage({ logo, ...rest }) {
           className="w-full max-w-[110mm] border rounded-sm p-3"
           style={{ borderColor: secondaryColor }}
         >
-          <p className="text-[9px] uppercase tracking-widest text-gray-400 mb-1">
-            Pais / Responsáveis
-          </p>
+          <p className="text-[9px] uppercase tracking-widest text-gray-400 mb-1">{tl("Pais / Responsáveis")}</p>
           <EditableField fieldKey="baby-pais" className="text-sm min-h-[6mm]" />
         </div>
       </div>
@@ -67,14 +66,14 @@ export function BabyBoasVindasPage({ logo, ...rest }) {
 // MARCOS IMPORTANTES
 // ─────────────────────────────────────────────────────────────────────────
 const MARCOS_PADRAO = [
-  "Primeiro sorriso",
-  "Primeira noite dormindo a noite toda",
-  "Primeiro dente",
-  "Primeira palavra",
-  "Primeiro engatinhar",
-  "Primeiros passos",
-  "Primeiro dia na creche/escola",
-  "Primeiro aniversário",
+  tl("Primeiro sorriso"),
+  tl("Primeira noite dormindo a noite toda"),
+  tl("Primeiro dente"),
+  tl("Primeira palavra"),
+  tl("Primeiro engatinhar"),
+  tl("Primeiros passos"),
+  tl("Primeiro dia na creche/escola"),
+  tl("Primeiro aniversário"),
 ];
 
 export function BabyMarcosPage({ logo, ...rest }) {
@@ -87,8 +86,8 @@ export function BabyMarcosPage({ logo, ...rest }) {
     <PageShell {...rest}>
       <PageHeader
         logo={logo}
-        title="Marcos"
-        subtitle="Momentos especiais"
+        title={tl("Marcos")}
+        subtitle={tl("Momentos especiais")}
         primaryColor={primaryColor}
         tema={tema}
       />
@@ -108,7 +107,7 @@ export function BabyMarcosPage({ logo, ...rest }) {
             <EditableField
               fieldKey={`baby-marco-${i}-obs`}
               className="text-xs text-gray-500"
-              placeholder="observação"
+              placeholder={tl("observação")}
             />
           </div>
         ))}
@@ -130,8 +129,8 @@ export function BabyCrescimentoPage({ numMeses = 12, logo, ...rest }) {
     <PageShell {...rest}>
       <PageHeader
         logo={logo}
-        title="Curva de Crescimento"
-        subtitle="Peso e altura mês a mês"
+        title={tl("Curva de Crescimento")}
+        subtitle={tl("Peso e altura mês a mês")}
         primaryColor={primaryColor}
         tema={tema}
       />
@@ -139,19 +138,19 @@ export function BabyCrescimentoPage({ numMeses = 12, logo, ...rest }) {
         className="grid grid-cols-[16mm_1fr_1fr_1fr] gap-2 pb-1.5 mb-1 border-b-2 text-[9px] font-bold uppercase tracking-widest text-gray-500"
         style={{ borderBottomColor: secondaryColor }}
       >
-        <span>Mês</span>
-        <span>Peso</span>
-        <span>Altura</span>
-        <span>Observações</span>
+        <span>{tl("Mês")}</span>
+        <span>{tl("Peso")}</span>
+        <span>{tl("Altura")}</span>
+        <span>{tl("Observações")}</span>
       </div>
       {Array.from({ length: numMeses }).map((_, i) => (
         <div
           key={i}
           className="grid grid-cols-[16mm_1fr_1fr_1fr] gap-2 py-2 border-b border-dotted border-gray-200 last:border-0"
         >
-          <span className="text-xs font-semibold text-gray-500">{i + 1}º mês</span>
-          <EditableField fieldKey={`baby-cresc-${i}-peso`} className="text-xs" placeholder="___ kg" />
-          <EditableField fieldKey={`baby-cresc-${i}-altura`} className="text-xs" placeholder="___ cm" />
+          <span className="text-xs font-semibold text-gray-500">{tl("{0}º mês", { 0: i + 1 })}</span>
+          <EditableField fieldKey={`baby-cresc-${i}-peso`} className="text-xs" placeholder={tl("___ kg")} />
+          <EditableField fieldKey={`baby-cresc-${i}-altura`} className="text-xs" placeholder={tl("___ cm")} />
           <EditableField fieldKey={`baby-cresc-${i}-obs`} className="text-xs" />
         </div>
       ))}
@@ -172,8 +171,8 @@ export function BabyAlbumPage({ pageIndex, totalPaginas, logo, ...rest }) {
     <PageShell {...rest}>
       <PageHeader
         logo={logo}
-        title="Álbum de Momentos"
-        subtitle={`Página ${pageIndex + 1} de ${totalPaginas}`}
+        title={tl("Álbum de Momentos")}
+        subtitle={tl("Página {0} de {1}", { 0: pageIndex + 1, 1: totalPaginas })}
         primaryColor={primaryColor}
         tema={tema}
       />
@@ -183,13 +182,11 @@ export function BabyAlbumPage({ pageIndex, totalPaginas, logo, ...rest }) {
             <div
               className="flex-1 border-2 border-dashed rounded-sm flex items-center justify-center text-[10px] uppercase tracking-widest text-gray-300"
               style={{ borderColor: secondaryColor }}
-            >
-              cole aqui uma foto
-            </div>
+            >{tl("cole aqui uma foto")}</div>
             <EditableField
               fieldKey={`baby-album-${pageIndex}-${i}-legenda`}
               className="text-xs text-center"
-              placeholder="legenda"
+              placeholder={tl("legenda")}
             />
           </div>
         ))}

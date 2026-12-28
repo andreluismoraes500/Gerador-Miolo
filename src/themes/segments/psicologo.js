@@ -1,5 +1,6 @@
+import { tl } from "../../i18n";
 export default {
-  nome: "Psicólogo",
+  nome: tl("Psicólogo"),
   border: "border-violet-200",
   text: "text-violet-700",
   headerBorder: "border-violet-600",

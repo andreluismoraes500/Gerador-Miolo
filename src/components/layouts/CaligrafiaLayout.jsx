@@ -23,6 +23,7 @@ import Background from "../Background";
 import EditableField from "../EditableField";
 import { TEMAS } from "../../themes";
 import { useAgendaData } from "../../context/AgendaDataContext";
+import { tl } from "../../i18n";
 
 // ─────────────────────────────────────────────────────────────────────────
 // Paleta lúdica — usada nos cartões ilustrados de cada letra/número,
@@ -45,32 +46,32 @@ export const PALETA_INFANTIL = [
 // ─────────────────────────────────────────────────────────────────────────
 
 const LETRAS_BASE = [
-  { letra: "A", palavra: "Abelha", emoji: "🐝" },
-  { letra: "B", palavra: "Bola", emoji: "⚽" },
-  { letra: "C", palavra: "Casa", emoji: "🏠" },
-  { letra: "D", palavra: "Dado", emoji: "🎲" },
-  { letra: "E", palavra: "Elefante", emoji: "🐘" },
-  { letra: "F", palavra: "Foca", emoji: "🦭" },
-  { letra: "G", palavra: "Girafa", emoji: "🦒" },
-  { letra: "H", palavra: "Hipopótamo", emoji: "🦛" },
-  { letra: "I", palavra: "Ilha", emoji: "🏝️" },
-  { letra: "J", palavra: "Jacaré", emoji: "🐊" },
-  { letra: "K", palavra: "Kiwi", emoji: "🥝" },
-  { letra: "L", palavra: "Leão", emoji: "🦁" },
-  { letra: "M", palavra: "Macaco", emoji: "🐒" },
-  { letra: "N", palavra: "Navio", emoji: "🚢" },
-  { letra: "O", palavra: "Ovo", emoji: "🥚" },
-  { letra: "P", palavra: "Pato", emoji: "🦆" },
-  { letra: "Q", palavra: "Queijo", emoji: "🧀" },
-  { letra: "R", palavra: "Rato", emoji: "🐭" },
-  { letra: "S", palavra: "Sol", emoji: "☀️" },
-  { letra: "T", palavra: "Tartaruga", emoji: "🐢" },
-  { letra: "U", palavra: "Uva", emoji: "🍇" },
-  { letra: "V", palavra: "Vaca", emoji: "🐄" },
+  { letra: "A", palavra: tl("Abelha"), emoji: "🐝" },
+  { letra: "B", palavra: tl("Bola"), emoji: "⚽" },
+  { letra: "C", palavra: tl("Casa"), emoji: "🏠" },
+  { letra: "D", palavra: tl("Dado"), emoji: "🎲" },
+  { letra: "E", palavra: tl("Elefante"), emoji: "🐘" },
+  { letra: "F", palavra: tl("Foca"), emoji: "🦭" },
+  { letra: "G", palavra: tl("Girafa"), emoji: "🦒" },
+  { letra: "H", palavra: tl("Hipopótamo"), emoji: "🦛" },
+  { letra: "I", palavra: tl("Ilha"), emoji: "🏝️" },
+  { letra: "J", palavra: tl("Jacaré"), emoji: "🐊" },
+  { letra: "K", palavra: tl("Kiwi"), emoji: "🥝" },
+  { letra: "L", palavra: tl("Leão"), emoji: "🦁" },
+  { letra: "M", palavra: tl("Macaco"), emoji: "🐒" },
+  { letra: "N", palavra: tl("Navio"), emoji: "🚢" },
+  { letra: "O", palavra: tl("Ovo"), emoji: "🥚" },
+  { letra: "P", palavra: tl("Pato"), emoji: "🦆" },
+  { letra: "Q", palavra: tl("Queijo"), emoji: "🧀" },
+  { letra: "R", palavra: tl("Rato"), emoji: "🐭" },
+  { letra: "S", palavra: tl("Sol"), emoji: "☀️" },
+  { letra: "T", palavra: tl("Tartaruga"), emoji: "🐢" },
+  { letra: "U", palavra: tl("Uva"), emoji: "🍇" },
+  { letra: "V", palavra: tl("Vaca"), emoji: "🐄" },
   { letra: "W", palavra: "Web", emoji: "🕸️" },
-  { letra: "X", palavra: "Xícara", emoji: "☕" },
+  { letra: "X", palavra: tl("Xícara"), emoji: "☕" },
   { letra: "Y", palavra: "Yo-yo", emoji: "🪀" },
-  { letra: "Z", palavra: "Zebra", emoji: "🦓" },
+  { letra: "Z", palavra: tl("Zebra"), emoji: "🦓" },
 ];
 
 const ALFABETO = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -118,17 +119,17 @@ export const LETRAS_CALIGRAFIA = LETRAS_BASE.map((item, index) => ({
 
 const EMOJIS_CONTAGEM = ["⭐", "🍎", "🐝", "🌸", "🦋", "🍓"];
 const EXTENSO = [
-  "Zero",
+  tl("Zero"),
   "Um",
-  "Dois",
-  "Três",
-  "Quatro",
-  "Cinco",
-  "Seis",
-  "Sete",
-  "Oito",
-  "Nove",
-  "Dez",
+  tl("Dois"),
+  tl("Três"),
+  tl("Quatro"),
+  tl("Cinco"),
+  tl("Seis"),
+  tl("Sete"),
+  tl("Oito"),
+  tl("Nove"),
+  tl("Dez"),
 ];
 
 export const NUMEROS_CALIGRAFIA = Array.from({ length: 11 }).map(
@@ -142,22 +143,22 @@ export const NUMEROS_CALIGRAFIA = Array.from({ length: 11 }).map(
 
 // FRASES MAIS INFANTIS (para a seção "Frases para Praticar")
 export const FRASES_CALIGRAFIA = [
-  "Eu gosto de aprender coisas novas!",
-  "Brincar e estudar é muito legal!",
-  "Cada letra é uma descoberta feliz",
-  "Com carinho e atenção, tudo fica bonito",
-  "Sorrir enquanto escrevo deixa o dia melhor",
+  tl("Eu gosto de aprender coisas novas!"),
+  tl("Brincar e estudar é muito legal!"),
+  tl("Cada letra é uma descoberta feliz"),
+  tl("Com carinho e atenção, tudo fica bonito"),
+  tl("Sorrir enquanto escrevo deixa o dia melhor"),
   "Sou capaz, vou treinar e vou melhorar",
 ];
 
 // LETTERING COM FRASES INFANTIS (substituindo os cabeçalhos antigos)
 export const LETTERING_PALAVRAS = [
-  "Aprender é divertido",
-  "Meu caderno colorido",
-  "Escrever com alegria",
-  "Cada dia um novo traço",
-  "Solta a imaginação",
-  "Você é muito especial",
+  tl("Aprender é divertido"),
+  tl("Meu caderno colorido"),
+  tl("Escrever com alegria"),
+  tl("Cada dia um novo traço"),
+  tl("Solta a imaginação"),
+  tl("Você é muito especial"),
 ];
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -411,9 +412,7 @@ export function CaligrafiaCapaPage(rest) {
         <div className="relative z-10">
           {rest.logo && <Logo src={rest.logo} className="h-16 mb-8 mx-auto" />}
 
-          <p className="text-[12pt] uppercase tracking-[0.25em] text-gray-400 mb-3">
-            Vamos aprender a escrever brincando!
-          </p>
+          <p className="text-[12pt] uppercase tracking-[0.25em] text-gray-400 mb-3">{tl("Vamos aprender a escrever brincando!")}</p>
 
           <h1
             className="text-4xl font-bold mb-2"
@@ -422,21 +421,15 @@ export function CaligrafiaCapaPage(rest) {
               fontFamily: FONTE_INFANTIL,
               fontSize: "22mm",
             }}
-          >
-            Meu Caderno de Caligrafia
-          </h1>
+          >{tl("Meu Caderno de Caligrafia")}</h1>
 
           <p
             className="text-[12pt] text-gray-500 mb-6"
             style={{ fontFamily: FONTE_INFANTIL }}
-          >
-            Letrinhas, números e muita diversão de A a Z ✨
-          </p>
+          >{tl("Letrinhas, números e muita diversão de A a Z ✨")}</p>
 
           <div className="w-72 mx-auto mb-2">
-            <span className="text-[12pt] uppercase tracking-widest text-gray-400">
-              Nome do(a) aluno(a)
-            </span>
+            <span className="text-[12pt] uppercase tracking-widest text-gray-400">{tl("Nome do(a) aluno(a)")}</span>
             <EditableField
               fieldKey="caligrafia-nome-aluno"
               className="w-full min-h-8 border-b-2 text-center text-[14pt] py-1"
@@ -445,10 +438,7 @@ export function CaligrafiaCapaPage(rest) {
             />
           </div>
 
-          <p className="text-[12pt] text-gray-500 mt-8 max-w-sm mx-auto leading-relaxed">
-            Trace as letrinhas esmaecidas com atenção ao formato e depois
-            continue sozinho(a) até o final da linha.
-          </p>
+          <p className="text-[12pt] text-gray-500 mt-8 max-w-sm mx-auto leading-relaxed">{tl("Trace as letrinhas esmaecidas com atenção ao formato e depois continue sozinho(a) até o final da linha.")}</p>
         </div>
       </div>
     </PageShell>
@@ -472,8 +462,8 @@ export function CaligrafiaLetraPage({ item, ...rest }) {
     <PageShell {...rest}>
       <PageHeader
         logo={rest.logo}
-        titulo={`Letra ${letra}`}
-        subtitulo="Alfabeto ilustrado"
+        titulo={tl("Letra {0}", { 0: letra })}
+        subtitulo={tl("Alfabeto ilustrado")}
         primaryColor={primaryColor}
         pageIndex={index}
         totalPaginas={LETRAS_CALIGRAFIA.length}
@@ -501,9 +491,7 @@ export function CaligrafiaLetraPage({ item, ...rest }) {
         <p
           className="text-xl font-bold"
           style={{ color: paleta.ink, fontFamily: FONTE_INFANTIL }}
-        >
-          {letra} de {palavra}
-        </p>
+        >{tl("{0} de {1}", { 0: letra, 1: palavra })}</p>
       </div>
 
       {/* Traçado grande — maiúscula e minúscula */}
@@ -565,9 +553,7 @@ export function CaligrafiaLetraPage({ item, ...rest }) {
         <p
           className="text-[10px] uppercase tracking-widest font-bold mb-1.5"
           style={{ color: paleta.ink }}
-        >
-          Jogo rápido: circule todas as letrinhas "{letra}"
-        </p>
+        >{tl("Jogo rápido: circule todas as letrinhas \"{0}\"", { 0: letra })}</p>
         <div className="flex flex-wrap gap-2">
           {atividade.map((c, i) => (
             <span
@@ -604,8 +590,8 @@ export function CaligrafiaNumeroPage({ item, ...rest }) {
     <PageShell {...rest}>
       <PageHeader
         logo={rest.logo}
-        titulo={`Número ${numero}`}
-        subtitulo="Vamos contar!"
+        titulo={tl("Número {0}", { 0: numero })}
+        subtitulo={tl("Vamos contar!")}
         primaryColor={primaryColor}
         pageIndex={index}
         totalPaginas={NUMEROS_CALIGRAFIA.length}
@@ -630,9 +616,7 @@ export function CaligrafiaNumeroPage({ item, ...rest }) {
             <span
               className="text-xs text-gray-400 italic"
               style={{ fontFamily: FONTE_INFANTIL }}
-            >
-              nenhum {emoji} por aqui... conte até zero! 😉
-            </span>
+            >{tl("nenhum {0} por aqui... conte até zero! 😉", { 0: emoji })}</span>
           ) : (
             Array.from({ length: numero }).map((_, i) => (
               <span key={i} style={{ fontSize: "9mm" }}>
@@ -697,8 +681,8 @@ export function CaligrafiaPersonalizadaPage({ numLinhas = 9, ...rest }) {
     <PageShell {...rest}>
       <PageHeader
         logo={rest.logo}
-        titulo="Palavra Personalizada"
-        subtitulo="Defina uma palavra ou nome-modelo para treinar"
+        titulo={tl("Palavra Personalizada")}
+        subtitulo={tl("Defina uma palavra ou nome-modelo para treinar")}
         primaryColor={primaryColor}
         tema={tema}
         pageIndex={0}
@@ -706,9 +690,7 @@ export function CaligrafiaPersonalizadaPage({ numLinhas = 9, ...rest }) {
       />
 
       <div className="mb-4 shrink-0">
-        <span className="text-[10px] uppercase tracking-widest text-gray-400">
-          Palavra ou frase-modelo (ex: nome do aluno)
-        </span>
+        <span className="text-[10px] uppercase tracking-widest text-gray-400">{tl("Palavra ou frase-modelo (ex: nome do aluno)")}</span>
         <EditableField
           fieldKey="caligrafia-palavra-modelo"
           className="w-full min-h-9 border-b-2 text-lg py-1"
@@ -757,8 +739,8 @@ export function CaligrafiaFrasesPage({
     <PageShell {...rest}>
       <PageHeader
         logo={rest.logo}
-        titulo="Frases para Praticar"
-        subtitulo="Caligrafia cursiva"
+        titulo={tl("Frases para Praticar")}
+        subtitulo={tl("Caligrafia cursiva")}
         primaryColor={primaryColor}
         pageIndex={pageIndex}
         totalPaginas={totalPaginas}
@@ -808,8 +790,8 @@ export function CaligrafiaLetteringPage({ palavras, ...rest }) {
     <PageShell {...rest}>
       <PageHeader
         logo={rest.logo}
-        titulo="Lettering"
-        subtitulo="Cabeçalhos para bullet journal e planners"
+        titulo={tl("Lettering")}
+        subtitulo={tl("Cabeçalhos para bullet journal e planners")}
         primaryColor={primaryColor}
         pageIndex={0}
         totalPaginas={1}

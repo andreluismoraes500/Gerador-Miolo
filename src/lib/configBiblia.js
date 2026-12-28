@@ -2,6 +2,7 @@
 import { criarStore } from "./storeSimples";
 import { FONTES_TODAS } from "./fontes";
 import { livrosBiblia } from "./biblia";
+import { tl } from "../i18n";
 
 const ANO_ATUAL = new Date().getFullYear() + (new Date().getMonth() >= 9 ? 1 : 0);
 
@@ -16,7 +17,7 @@ export function paginarCapitulos(tradicao) {
     lv.filter((l) => l.t === t).forEach((l) => {
       const h = ALT_BANDA + Math.ceil(l.cap / CAP_LINHA) * ALT_LINHA + ALT_GAP;
       if (!atual || atual.altura + h + (primeiro ? ALT_TEST : 0) > CAPACIDADE) { atual = { itens: [], altura: 0 }; paginas.push(atual); primeiro = true; }
-      if (primeiro) { atual.itens.push({ secao: t === "AT" ? "Antigo Testamento" : "Novo Testamento" }); atual.altura += ALT_TEST; primeiro = false; }
+      if (primeiro) { atual.itens.push({ secao: t === "AT" ? tl("Antigo Testamento") : tl("Novo Testamento") }); atual.altura += ALT_TEST; primeiro = false; }
       atual.itens.push({ livro: { nome: l.nome, cap: l.cap } });
       atual.altura += h;
     });
@@ -25,13 +26,13 @@ export function paginarCapitulos(tradicao) {
 }
 
 export const PALETAS_BIB = {
-  indigo: { nome: "Índigo", banda: "#e4e6f7", suave: "#f4f5fc", linha: "#3d4165", destaque: "#4a52b5", titulo: "#2b2f5e" },
-  bordo: { nome: "Bordô", banda: "#f3e1e4", suave: "#fbf3f4", linha: "#4d3a3e", destaque: "#9b2c3f", titulo: "#5a1f2b" },
-  floresta: { nome: "Floresta", banda: "#e1efe5", suave: "#f3f9f5", linha: "#35493c", destaque: "#2f7a4d", titulo: "#1f4a31" },
-  ouro: { nome: "Bege e dourado", banda: "#f6ecd7", suave: "#fcf8ee", linha: "#4f4638", destaque: "#b8862d", titulo: "#4f4638" },
-  azul: { nome: "Azul céu", banda: "#dfeefa", suave: "#f2f8fd", linha: "#3f4e60", destaque: "#2f7fc1", titulo: "#24405c" },
-  lavanda: { nome: "Lavanda", banda: "#ece4f8", suave: "#f7f3fc", linha: "#4a4560", destaque: "#7b5cc4", titulo: "#3d3560" },
-  grafite: { nome: "Grafite", banda: "#ececec", suave: "#f7f7f7", linha: "#333333", destaque: "#555555", titulo: "#222222" },
+  indigo: { nome: tl("Índigo"), banda: "#e4e6f7", suave: "#f4f5fc", linha: "#3d4165", destaque: "#4a52b5", titulo: "#2b2f5e" },
+  bordo: { nome: tl("Bordô"), banda: "#f3e1e4", suave: "#fbf3f4", linha: "#4d3a3e", destaque: "#9b2c3f", titulo: "#5a1f2b" },
+  floresta: { nome: tl("Floresta"), banda: "#e1efe5", suave: "#f3f9f5", linha: "#35493c", destaque: "#2f7a4d", titulo: "#1f4a31" },
+  ouro: { nome: tl("Bege e dourado"), banda: "#f6ecd7", suave: "#fcf8ee", linha: "#4f4638", destaque: "#b8862d", titulo: "#4f4638" },
+  azul: { nome: tl("Azul céu"), banda: "#dfeefa", suave: "#f2f8fd", linha: "#3f4e60", destaque: "#2f7fc1", titulo: "#24405c" },
+  lavanda: { nome: tl("Lavanda"), banda: "#ece4f8", suave: "#f7f3fc", linha: "#4a4560", destaque: "#7b5cc4", titulo: "#3d3560" },
+  grafite: { nome: tl("Grafite"), banda: "#ececec", suave: "#f7f7f7", linha: "#333333", destaque: "#555555", titulo: "#222222" },
 };
 
 export const FONTES_BIB = FONTES_TODAS.map(([v, n]) => ({ v, n }));
@@ -44,8 +45,8 @@ export const CONTAGENS = {
 export const bibliaCfg = criarStore("biblia-cfg", {
   versao: "simplificada", // simplificada | completa
   ano: ANO_ATUAL,
-  titulo: "Minha Bíblia",
-  subtitulo: "Estudo e leitura",
+  titulo: tl("Minha Bíblia"),
+  subtitulo: tl("Estudo e leitura"),
   frase: "Lâmpada para os meus pés é a tua palavra. (Sl 119:105)",
   paleta: "indigo",
   fonteTitulo: "'DM Serif Display', serif",

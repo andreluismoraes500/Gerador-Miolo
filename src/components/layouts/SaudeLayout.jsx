@@ -3,6 +3,7 @@ import Logo from "../Logo";
 import Watermark from "../Watermark";
 import Background from "../Background";
 import EditableField from "../EditableField";
+import { tl } from "../../i18n";
 
 function HealthCard({ icon, title, fieldKey, placeholder, primaryColor }) {
   return (
@@ -88,9 +89,7 @@ export default function SaudeLayout({
               <h1
                 className="text-2xl font-light uppercase tracking-[0.2em]"
                 style={{ color: primaryColor }}
-              >
-                Registro de Saúde
-              </h1>
+              >{tl("Registro de Saúde")}</h1>
 
               <p className="mt-1 text-sm text-gray-500"></p>
             </div>
@@ -102,16 +101,14 @@ export default function SaudeLayout({
               backgroundColor: `${primaryColor}15`,
               color: primaryColor,
             }}
-          >
-            ❤️ Cuide de você
-          </div>
+          >{tl("❤️ Cuide de você")}</div>
         </div>
 
         <main className="flex flex-1 flex-col gap-5">
           <div className="grid grid-cols-2 gap-4">
             <HealthCard
               icon="⚖️"
-              title="Peso"
+              title={tl("Peso")}
               fieldKey="saude-peso"
               placeholder=""
               primaryColor={primaryColor}
@@ -119,7 +116,7 @@ export default function SaudeLayout({
 
             <HealthCard
               icon="🩺"
-              title="Pressão"
+              title={tl("Pressão")}
               fieldKey="saude-pressao"
               placeholder=""
               primaryColor={primaryColor}
@@ -127,7 +124,7 @@ export default function SaudeLayout({
 
             <HealthCard
               icon="😴"
-              title="Sono"
+              title={tl("Sono")}
               fieldKey="saude-sono"
               placeholder=""
               primaryColor={primaryColor}
@@ -135,7 +132,7 @@ export default function SaudeLayout({
 
             <HealthCard
               icon="🏃"
-              title="Exercício"
+              title={tl("Exercício")}
               fieldKey="saude-exercicio"
               placeholder=""
               primaryColor={primaryColor}
@@ -157,13 +154,9 @@ export default function SaudeLayout({
               </div>
 
               <div>
-                <h3 className="text-sm font-semibold text-gray-700">
-                  Humor e Bem-estar
-                </h3>
+                <h3 className="text-sm font-semibold text-gray-700">{tl("Humor e Bem-estar")}</h3>
 
-                <p className="text-xs text-gray-400">
-                  Como você se sentiu hoje?
-                </p>
+                <p className="text-xs text-gray-400">{tl("Como você se sentiu hoje?")}</p>
               </div>
             </div>
 

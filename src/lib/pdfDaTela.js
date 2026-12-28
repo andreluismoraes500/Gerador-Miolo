@@ -7,6 +7,7 @@ import { PDFDocument } from "pdf-lib";
 import { gerarPdfLeve } from "./pdfLeve";
 import { aguardarImagens } from "./configImpressao";
 import { fotografarRapido, prepararCaptura, fontesEmUso } from "./capturaRapida";
+import { tl } from "../i18n";
 
 const PX_MM = 96 / 25.4;
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -26,7 +27,7 @@ async function emParalelo(itens, n, fn, aoFeito) {
   return out;
 }
 // Qualidade do "Baixar PDF": rascunho (rápido/leve), normal e alta (sem reduzir resolução em documentos grandes).
-export const QUALIDADES_PDF = [["rascunho", "Rascunho", 0.65], ["normal", "Normal", 1], ["alta", "Alta", 1.4]];
+export const QUALIDADES_PDF = [["rascunho", tl("Rascunho"), 0.65], ["normal", tl("Normal"), 1], ["alta", tl("Alta"), 1.4]];
 export const qualidadePdf = criarStore("qualidadePdf", { nivel: "normal" });
 const multQualidade = () => (QUALIDADES_PDF.find((q) => q[0] === qualidadePdf.get().nivel) || QUALIDADES_PDF[1])[2];
 // Quantas folhas fotografar ao mesmo tempo: acompanha os núcleos do aparelho (3 a 8).
@@ -144,7 +145,7 @@ export async function baixarPdfLeveFolhas({ raiz, folhas, nome = "impressao", mm
   }
   const bytes = await doc.save();
   baixar(bytes, nome);
-  toast.success(`PDF baixado: ${fotos.length} folha(s), ${(bytes.length / 1048576).toFixed(1)} MB.`);
+  toast.success(tl("PDF baixado: {0} folha(s), {1} MB.", { 0: fotos.length, 1: (bytes.length / 1048576).toFixed(1) }));
   return fotos.length;
 }
 
@@ -170,8 +171,8 @@ export async function baixarPdfLeveMiolo({ raiz = ".print-container", paginas = 
   const imp = impressao.get();
   const bytes = await gerarPdfLeve({ paginas: fotos, indices: fotos.map((_, i) => i), formato: imp.formato, lados: imp.lados, ajuste: "caber", girar: false, imp });
   baixar(bytes, nome);
-  toast.success(`PDF baixado: ${fotos.length} página(s), ${(bytes.length / 1048576).toFixed(1)} MB.`);
+  toast.success(tl("PDF baixado: {0} página(s), {1} MB.", { 0: fotos.length, 1: (bytes.length / 1048576).toFixed(1) }));
   return fotos.length;
 }
 
-export const comAviso = (fn) => async (...a) => { try { await fn(...a); } catch (e) { console.error(e); toast.error("Não consegui gerar o PDF. Tente de novo ou use Imprimir."); } };
+export const comAviso = (fn) => async (...a) => { try { await fn(...a); } catch (e) { console.error(e); toast.error(tl("Não consegui gerar o PDF. Tente de novo ou use Imprimir.")); } };

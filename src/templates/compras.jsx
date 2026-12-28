@@ -1,4 +1,5 @@
 import { singlePageTemplate } from "./singlePageTemplate";
 import ComprasLayout from "../components/layouts/ComprasLayout";
+import { tl } from "../i18n";
 
-export default singlePageTemplate("Lista de Compras", ComprasLayout);
+export default singlePageTemplate(tl("Lista de Compras"), ComprasLayout);

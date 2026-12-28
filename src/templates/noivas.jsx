@@ -16,11 +16,12 @@ import {
   NoivasInspiracaoPage,
   CHECKLIST_NOIVAS,
 } from "../components/layouts/NoivasLayout";
+import { tl } from "../i18n";
 
 const TOTAL_PAGINAS_CONVIDADOS = 3;
 
 export default {
-  nome: "Planner de Noivas",
+  nome: tl("Planner de Noivas"),
   layout: (props) => {
     const { printing, ...rest } = props;
 

@@ -6,6 +6,7 @@
 
 import EditableField from "../EditableField";
 import { PageShell, PageHeader, DottedPage, useVisual } from "./NotebookShared";
+import { tl } from "../../i18n";
 
 // ─────────────────────────────────────────────────────────────────────────
 // ÍNDICE (lista de coleções/páginas, como no método Bullet Journal original)
@@ -20,7 +21,7 @@ export function BulletIndicePage({ numLinhas, logo, ...rest }) {
     <PageShell {...rest}>
       <PageHeader
         logo={logo}
-        title="Índice"
+        title={tl("Índice")}
         subtitle="Bullet Journal"
         primaryColor={primaryColor}
         tema={tema}
@@ -34,11 +35,9 @@ export function BulletIndicePage({ numLinhas, logo, ...rest }) {
             <EditableField
               fieldKey={`bullet-indice-colecao-${i}`}
               className="flex-1 text-sm"
-              placeholder="Coleção / assunto"
+              placeholder={tl("Coleção / assunto")}
             />
-            <span className="text-[9px] uppercase tracking-wide text-gray-400 shrink-0">
-              pág.
-            </span>
+            <span className="text-[9px] uppercase tracking-wide text-gray-400 shrink-0">{tl("pág.")}</span>
             <EditableField
               fieldKey={`bullet-indice-pagina-${i}`}
               className="w-12 text-xs text-center border-b border-dashed border-gray-300 shrink-0"
@@ -65,8 +64,8 @@ export function BulletLegendaPage({ logo, ...rest }) {
     <PageShell {...rest}>
       <PageHeader
         logo={logo}
-        title="Legenda"
-        subtitle="Chave de símbolos"
+        title={tl("Legenda")}
+        subtitle={tl("Chave de símbolos")}
         primaryColor={primaryColor}
         tema={tema}
       />
@@ -85,7 +84,7 @@ export function BulletLegendaPage({ logo, ...rest }) {
             <EditableField
               fieldKey={`bullet-legenda-significado-${i}`}
               className="flex-1 text-sm"
-              placeholder="significado"
+              placeholder={tl("significado")}
             />
           </div>
         ))}
@@ -93,9 +92,7 @@ export function BulletLegendaPage({ logo, ...rest }) {
           className="mt-5 border rounded-sm p-3"
           style={{ borderColor: secondaryColor }}
         >
-          <p className="text-[9px] uppercase tracking-widest text-gray-400 mb-1">
-            Notas rápidas sobre o método
-          </p>
+          <p className="text-[9px] uppercase tracking-widest text-gray-400 mb-1">{tl("Notas rápidas sobre o método")}</p>
           <EditableField
             fieldKey="bullet-legenda-notas"
             className="text-xs leading-relaxed min-h-[16mm]"
@@ -112,7 +109,7 @@ export function BulletLegendaPage({ logo, ...rest }) {
 export function BulletPontilhadaPage({ pageIndex, totalPaginas, ...rest }) {
   return (
     <DottedPage
-      title={`Página ${pageIndex + 1}`}
+      title={tl("Página {0}", { 0: pageIndex + 1 })}
       pageIndex={pageIndex}
       totalPaginas={totalPaginas}
       {...rest}

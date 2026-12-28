@@ -5,22 +5,10 @@ import { TEMAS } from "../../themes";
 import Logo from "../Logo";
 import Watermark from "../Watermark";
 import Background from "../Background";
+import { iniciaisDias, nomesMeses, tl } from "../../i18n";
 
-const NOMES_MESES = [
-  "Janeiro",
-  "Fevereiro",
-  "Março",
-  "Abril",
-  "Maio",
-  "Junho",
-  "Julho",
-  "Agosto",
-  "Setembro",
-  "Outubro",
-  "Novembro",
-  "Dezembro",
-];
-const DIAS_SEMANA = ["D", "S", "T", "Q", "Q", "S", "S"];
+const NOMES_MESES = nomesMeses();
+const DIAS_SEMANA = iniciaisDias(0);
 
 function obterDiasDoMes(ano, mes) {
   const primeiroDiaData = new Date(ano, mes, 1);
@@ -120,9 +108,7 @@ export default function CalendarioLayout({
               <h2
                 className={`text-[15px] font-semibold tracking-widest text-gray-900 uppercase ${tema.headingFont}`}
                 style={{ color: primaryColor }}
-              >
-                Calendário
-              </h2>
+              >{tl("Calendário")}</h2>
               <p className="text-[10px] uppercase tracking-wider text-gray-400 font-sans font-bold"></p>
             </div>
           </div>
@@ -244,16 +230,12 @@ export default function CalendarioLayout({
           style={{ borderColor: secondaryColor }}
         >
           <div className="text-[9px] font-bold uppercase tracking-wider text-gray-400 border-b pb-1 border-gray-200 mb-1.5 flex items-center justify-between">
-            <span>Feriados e datas comemorativas</span>
+            <span>{tl("Feriados e datas comemorativas")}</span>
             <div className="flex items-center gap-3 font-sans normal-case text-[8px] text-gray-500 font-normal">
               <div className="flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-red-100 border border-red-300"></span>{" "}
-                Feriado Nacional
-              </div>
+                <span className="w-2 h-2 rounded-full bg-red-100 border border-red-300"></span>{tl("{0}Feriado Nacional", { 0: " " })}</div>
               <div className="flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-amber-50 border border-dashed border-amber-300"></span>{" "}
-                Data Comemorativa
-              </div>
+                <span className="w-2 h-2 rounded-full bg-amber-50 border border-dashed border-amber-300"></span>{tl("{0}Data Comemorativa", { 0: " " })}</div>
             </div>
           </div>
           <div className="flex-1 grid grid-cols-4 gap-x-4 gap-y-0.5 overflow-hidden text-[8.5px] font-sans">

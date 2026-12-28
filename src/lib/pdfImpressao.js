@@ -1,3 +1,4 @@
+import { tl } from "../i18n";
 // Utilidades da página "Imprimir PDF": leitura das páginas e intervalo "1-3, 7".
 export function parseIntervalo(txt, total) {
   const t = (txt || "").trim();
@@ -14,7 +15,7 @@ export function parseIntervalo(txt, total) {
 }
 
 // Renderiza cada página do PDF em JPEG (dpi conforme a qualidade). Chama onPagina(i, {url, larg, alt}).
-export const QUALIDADES = { rascunho: { nome: "Rascunho (leve, ~110 dpi)", lado: 1280, q: 0.75 }, normal: { nome: "Normal (recomendado, ~150 dpi)", lado: 1754, q: 0.8 }, alta: { nome: "Alta (pesado, ~200 dpi)", lado: 2339, q: 0.9 } };
+export const QUALIDADES = { rascunho: { nome: tl("Rascunho (leve, ~110 dpi)"), lado: 1280, q: 0.75 }, normal: { nome: tl("Normal (recomendado, ~150 dpi)"), lado: 1754, q: 0.8 }, alta: { nome: tl("Alta (pesado, ~200 dpi)"), lado: 2339, q: 0.9 } };
 
 export async function lerPdf(arquivo, { onTotal, onPagina, cancelado, qualidade = "normal" }) {
   const Q = QUALIDADES[qualidade] || QUALIDADES.normal;

@@ -4,9 +4,10 @@
 // cantos com ilustração floral e versículo no rodapé.
 
 import DiarioFloralLayout from "../components/layouts/DiarioFloralLayout";
+import { tl } from "../i18n";
 
 export default {
-  nome: "Agenda Floral",
+  nome: tl("Agenda Floral"),
   layout: (props) => {
     const { selectedDate, ...rest } = props;
     const [y, m, d] = selectedDate.split("-").map(Number);

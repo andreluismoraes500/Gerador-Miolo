@@ -4,11 +4,12 @@
 // cor, margem e número de folhas ficam em lib/configPautado (painel "Caderno pautado").
 import { PautadoPage } from "../components/layouts/PautadoLayout";
 import { pautadoCfg } from "../lib/configPautado";
+import { tl } from "../i18n";
 
 const PAGINAS_NA_TELA = 3;
 
 export default {
-  nome: "Caderno Pautado (só linhas)",
+  nome: tl("Caderno Pautado (só linhas)"),
   layout: (props) => {
     const { printing, ...rest } = props;
     const total = Math.max(1, pautadoCfg.get().paginas);
@@ -20,7 +21,7 @@ export default {
           {Array.from({ length: amostra }).map((_, i) => (
             <PautadoPage key={`previa-${i}`} pageIndex={i} totalPaginas={total} {...rest} />
           ))}
-          {total > amostra && <p className="text-center text-xs text-gray-500">Mostrando {amostra} folhas; o arquivo completo terá {total}.</p>}
+          {total > amostra && <p className="text-center text-xs text-gray-500">{tl("Mostrando {0} folhas; o arquivo completo terá {1}.", { 0: amostra, 1: total })}</p>}
         </div>
       );
     }

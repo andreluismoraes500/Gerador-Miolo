@@ -1,3 +1,4 @@
+import { tl } from "../i18n";
 // Monta o texto que vai dentro do QR Code para cada tipo (link, WhatsApp, contato com CNPJ, Pix, Wi-Fi…).
 export const soNumeros = (s) => String(s ?? "").replace(/\D/g, "");
 
@@ -19,7 +20,7 @@ export function mascaraTel(v) {
   return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
 }
 const tel55 = (v) => { const d = soNumeros(v); return d.length >= 12 ? d : d ? `55${d}` : ""; };
-const semAcento = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const semAcento = (s) => String(s ?? "").normalize(tl("NFD")).replace(/[\u0300-\u036f]/g, "");
 const vEsc = (s) => String(s ?? "").replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
 const wEsc = (s) => String(s ?? "").replace(/([;,:"])/g, "\\$1");
 const comHttp = (u) => { const t = String(u ?? "").trim(); return !t ? "" : /^[a-z][a-z0-9+.-]*:/i.test(t) ? t : `https://${t}`; };
@@ -36,8 +37,8 @@ export function pixPayload(d) {
   if (!chave) return "";
   const dig = soNumeros(chave);
   if (/^[\d.\-/() +]+$/.test(chave)) chave = dig.length === 11 && /^\(?\d{2}\)?\s?9/.test(chave) && !/^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(chave) ? `+55${dig}` : dig; // telefone, CPF ou CNPJ
-  const nome = semAcento(d.pixNome || "RECEBEDOR").toUpperCase().replace(/[^A-Z0-9 ]/g, "").slice(0, 25) || "RECEBEDOR";
-  const cidade = semAcento(d.pixCidade || "BRASIL").toUpperCase().replace(/[^A-Z0-9 ]/g, "").slice(0, 15) || "BRASIL";
+  const nome = semAcento(d.pixNome || tl("RECEBEDOR")).toUpperCase().replace(/[^A-Z0-9 ]/g, "").slice(0, 25) || tl("RECEBEDOR");
+  const cidade = semAcento(d.pixCidade || tl("BRASIL")).toUpperCase().replace(/[^A-Z0-9 ]/g, "").slice(0, 15) || tl("BRASIL");
   const conta = tlv("00", "br.gov.bcb.pix") + tlv("01", chave) + (d.descricao ? tlv("02", semAcento(d.descricao).slice(0, 40)) : "");
   const valor = Number(String(d.valor ?? "").replace(",", "."));
   let p = tlv("00", "01") + tlv("26", conta) + tlv("52", "0000") + tlv("53", "986") + (valor > 0 ? tlv("54", valor.toFixed(2)) : "") + tlv("58", "BR") + tlv("59", nome) + tlv("60", cidade) + tlv("62", tlv("05", "***")) + "6304";
@@ -45,45 +46,45 @@ export function pixPayload(d) {
 }
 
 export const TIPOS_QR = [
-  { id: "url", nome: "Link / Site", dica: "Abre uma página da internet" },
-  { id: "whatsapp", nome: "WhatsApp", dica: "Abre conversa com mensagem pronta" },
-  { id: "contato", nome: "Contato / Empresa", dica: "Nome, CNPJ, telefone, e-mail, endereço…" },
-  { id: "pix", nome: "Pix", dica: "Pagamento com chave, nome e valor" },
-  { id: "instagram", nome: "Instagram", dica: "Abre o perfil" },
-  { id: "telefone", nome: "Telefone", dica: "Liga para o número" },
-  { id: "email", nome: "E-mail", dica: "Abre e-mail já preenchido" },
-  { id: "sms", nome: "SMS", dica: "Mensagem de texto pronta" },
-  { id: "wifi", nome: "Wi-Fi", dica: "Conecta na rede sem digitar senha" },
-  { id: "local", nome: "Localização", dica: "Abre o endereço no mapa" },
-  { id: "texto", nome: "Texto livre", dica: "Qualquer texto" },
+  { id: "url", nome: tl("Link / Site"), dica: tl("Abre uma página da internet") },
+  { id: "whatsapp", nome: tl("WhatsApp"), dica: tl("Abre conversa com mensagem pronta") },
+  { id: "contato", nome: tl("Contato / Empresa"), dica: tl("Nome, CNPJ, telefone, e-mail, endereço…") },
+  { id: "pix", nome: tl("Pix"), dica: tl("Pagamento com chave, nome e valor") },
+  { id: "instagram", nome: tl("Instagram"), dica: tl("Abre o perfil") },
+  { id: "telefone", nome: tl("Telefone"), dica: tl("Liga para o número") },
+  { id: "email", nome: tl("E-mail"), dica: tl("Abre e-mail já preenchido") },
+  { id: "sms", nome: tl("SMS"), dica: tl("Mensagem de texto pronta") },
+  { id: "wifi", nome: tl("Wi-Fi"), dica: tl("Conecta na rede sem digitar senha") },
+  { id: "local", nome: tl("Localização"), dica: tl("Abre o endereço no mapa") },
+  { id: "texto", nome: tl("Texto livre"), dica: tl("Qualquer texto") },
 ];
 
 export const CAMPOS_QR = {
-  url: [{ k: "url", rotulo: "Endereço do site", ph: "www.seusite.com.br" }],
-  whatsapp: [{ k: "telefone", rotulo: "WhatsApp (com DDD)", ph: "(11) 91234-5678", tipo: "tel" }, { k: "mensagem", rotulo: "Mensagem pronta (opcional)", ph: "Olá! Vim pelo QR Code.", tipo: "area" }],
+  url: [{ k: "url", rotulo: tl("Endereço do site"), ph: "www.seusite.com.br" }],
+  whatsapp: [{ k: "telefone", rotulo: tl("WhatsApp (com DDD)"), ph: "(11) 91234-5678", tipo: "tel" }, { k: "mensagem", rotulo: tl("Mensagem pronta (opcional)"), ph: tl("Olá! Vim pelo QR Code."), tipo: "area" }],
   contato: [
-    { k: "nome", rotulo: "Nome", ph: "Maria da Silva" }, { k: "empresa", rotulo: "Empresa / razão social", ph: "Silva Papelaria LTDA" },
-    { k: "cnpj", rotulo: "CNPJ", ph: "00.000.000/0000-00", tipo: "cnpj" }, { k: "cargo", rotulo: "Cargo (opcional)", ph: "Proprietária" },
-    { k: "telefone", rotulo: "Telefone / WhatsApp", ph: "(11) 91234-5678", tipo: "tel" }, { k: "email", rotulo: "E-mail", ph: "contato@empresa.com.br" },
-    { k: "site", rotulo: "Site", ph: "www.empresa.com.br" }, { k: "endereco", rotulo: "Rua e número", ph: "Rua das Flores, 123" },
-    { k: "cidade", rotulo: "Cidade", ph: "São Paulo" }, { k: "uf", rotulo: "UF", ph: "SP", curto: true }, { k: "cep", rotulo: "CEP", ph: "00000-000", curto: true },
+    { k: "nome", rotulo: tl("Nome"), ph: tl("Maria da Silva") }, { k: "empresa", rotulo: tl("Empresa / razão social"), ph: tl("Silva Papelaria LTDA") },
+    { k: "cnpj", rotulo: tl("CNPJ"), ph: "00.000.000/0000-00", tipo: "cnpj" }, { k: "cargo", rotulo: tl("Cargo (opcional)"), ph: tl("Proprietária") },
+    { k: "telefone", rotulo: tl("Telefone / WhatsApp"), ph: "(11) 91234-5678", tipo: "tel" }, { k: "email", rotulo: tl("E-mail"), ph: "contato@empresa.com.br" },
+    { k: "site", rotulo: tl("Site"), ph: "www.empresa.com.br" }, { k: "endereco", rotulo: tl("Rua e número"), ph: tl("Rua das Flores, 123") },
+    { k: "cidade", rotulo: tl("Cidade"), ph: tl("São Paulo") }, { k: "uf", rotulo: tl("UF"), ph: "SP", curto: true }, { k: "cep", rotulo: tl("CEP"), ph: "00000-000", curto: true },
   ],
   pix: [
-    { k: "chave", rotulo: "Chave Pix", ph: "CPF, CNPJ, e-mail, telefone ou chave aleatória" }, { k: "pixNome", rotulo: "Nome do recebedor", ph: "Maria da Silva" },
-    { k: "pixCidade", rotulo: "Cidade", ph: "São Paulo" }, { k: "valor", rotulo: "Valor (opcional)", ph: "0,00" }, { k: "descricao", rotulo: "Descrição (opcional)", ph: "Pedido 123" },
+    { k: "chave", rotulo: tl("Chave Pix"), ph: tl("CPF, CNPJ, e-mail, telefone ou chave aleatória") }, { k: "pixNome", rotulo: tl("Nome do recebedor"), ph: tl("Maria da Silva") },
+    { k: "pixCidade", rotulo: tl("Cidade"), ph: tl("São Paulo") }, { k: "valor", rotulo: tl("Valor (opcional)"), ph: "0,00" }, { k: "descricao", rotulo: tl("Descrição (opcional)"), ph: "Pedido 123" },
   ],
-  instagram: [{ k: "usuario", rotulo: "Usuário", ph: "@seuperfil" }],
-  telefone: [{ k: "telefone", rotulo: "Telefone (com DDD)", ph: "(11) 91234-5678", tipo: "tel" }],
-  email: [{ k: "email", rotulo: "E-mail de destino", ph: "contato@empresa.com.br" }, { k: "assunto", rotulo: "Assunto (opcional)", ph: "Orçamento" }, { k: "mensagem", rotulo: "Mensagem (opcional)", ph: "Olá…", tipo: "area" }],
-  sms: [{ k: "telefone", rotulo: "Telefone (com DDD)", ph: "(11) 91234-5678", tipo: "tel" }, { k: "mensagem", rotulo: "Mensagem", ph: "Olá…", tipo: "area" }],
-  wifi: [{ k: "ssid", rotulo: "Nome da rede (SSID)", ph: "MinhaRede" }, { k: "senha", rotulo: "Senha", ph: "••••••••" }, { k: "seguranca", rotulo: "Segurança", tipo: "sel", ops: [["WPA", "WPA/WPA2/WPA3"], ["WEP", "WEP"], ["nopass", "Sem senha"]] }],
-  local: [{ k: "local", rotulo: "Endereço ou lugar", ph: "Av. Paulista, 1000, São Paulo" }],
-  texto: [{ k: "texto", rotulo: "Texto", ph: "Digite o que quiser", tipo: "area" }],
+  instagram: [{ k: "usuario", rotulo: tl("Usuário"), ph: "@seuperfil" }],
+  telefone: [{ k: "telefone", rotulo: tl("Telefone (com DDD)"), ph: "(11) 91234-5678", tipo: "tel" }],
+  email: [{ k: "email", rotulo: tl("E-mail de destino"), ph: "contato@empresa.com.br" }, { k: "assunto", rotulo: tl("Assunto (opcional)"), ph: tl("Orçamento") }, { k: "mensagem", rotulo: tl("Mensagem (opcional)"), ph: "Olá…", tipo: "area" }],
+  sms: [{ k: "telefone", rotulo: tl("Telefone (com DDD)"), ph: "(11) 91234-5678", tipo: "tel" }, { k: "mensagem", rotulo: tl("Mensagem"), ph: "Olá…", tipo: "area" }],
+  wifi: [{ k: "ssid", rotulo: tl("Nome da rede (SSID)"), ph: tl("MinhaRede") }, { k: "senha", rotulo: tl("Senha"), ph: "••••••••" }, { k: "seguranca", rotulo: tl("Segurança"), tipo: "sel", ops: [[tl("WPA"), "WPA/WPA2/WPA3"], [tl("WEP"), tl("WEP")], ["nopass", tl("Sem senha")]] }],
+  local: [{ k: "local", rotulo: tl("Endereço ou lugar"), ph: tl("Av. Paulista, 1000, São Paulo") }],
+  texto: [{ k: "texto", rotulo: tl("Texto"), ph: tl("Digite o que quiser"), tipo: "area" }],
 };
 
 export const DADOS_PADRAO = {
   url: "", telefone: "", mensagem: "", nome: "", empresa: "", cnpj: "", cargo: "", email: "", site: "", endereco: "", cidade: "", uf: "", cep: "",
-  chave: "", pixNome: "", pixCidade: "", valor: "", descricao: "", usuario: "", assunto: "", ssid: "", senha: "", seguranca: "WPA", local: "", texto: "",
+  chave: "", pixNome: "", pixCidade: "", valor: "", descricao: "", usuario: "", assunto: "", ssid: "", senha: "", seguranca: tl("WPA"), local: "", texto: "",
 };
 
 export function montarConteudo(tipo, d) {

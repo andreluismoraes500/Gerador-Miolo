@@ -1,6 +1,7 @@
 // Bíblia: estudo e leitura (versões simplificada e completa). Ordem e quantidade vêm de lib/configBiblia.
 import { PaginaBiblia } from "../components/layouts/BibliaLayout";
 import { bibliaCfg, montarPaginasBiblia } from "../lib/configBiblia";
+import { tl } from "../i18n";
 
 const AMOSTRA = 12;
 
@@ -18,7 +19,7 @@ function Documento(props) {
     return (
       <div className="flex flex-col gap-6">
         {amostra.map(([it, i]) => <PaginaBiblia key={i} item={it} idx={i} {...rest} />)}
-        <p className="text-center text-xs text-gray-500">Amostra de {amostra.length} tipos de página. O arquivo completo terá {paginas.length} páginas.</p>
+        <p className="text-center text-xs text-gray-500">{tl("Amostra de {0} tipos de página. O arquivo completo terá {1} páginas.", { 0: amostra.length, 1: paginas.length })}</p>
       </div>
     );
   }
@@ -29,4 +30,4 @@ function Documento(props) {
   );
 }
 
-export default { nome: "Bíblia: estudo e leitura", layout: (props) => <Documento {...props} /> };
+export default { nome: tl("Bíblia: estudo e leitura"), layout: (props) => <Documento {...props} /> };

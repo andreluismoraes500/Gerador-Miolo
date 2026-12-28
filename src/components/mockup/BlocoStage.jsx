@@ -7,12 +7,13 @@
 import { forwardRef } from "react";
 import { MockupDefs, caminhoArredondado } from "./bindings";
 import { Cena, STAGE_W, STAGE_H } from "./MockupStage";
+import { tl } from "../../i18n";
 
 export const FORMATOS_BLOCO = {
-  retrato: { nome: "Retrato", w: 520, h: 720 },
-  paisagem: { nome: "Paisagem", w: 760, h: 520 },
-  quadrado: { nome: "Quadrado", w: 600, h: 600 },
-  a6: { nome: "Pequeno", w: 400, h: 560 },
+  retrato: { nome: tl("Retrato"), w: 520, h: 720 },
+  paisagem: { nome: tl("Paisagem"), w: 760, h: 520 },
+  quadrado: { nome: tl("Quadrado"), w: 600, h: 600 },
+  a6: { nome: tl("Pequeno"), w: 400, h: 560 },
 };
 
 export const PAPELAO = {

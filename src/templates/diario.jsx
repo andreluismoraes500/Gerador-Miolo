@@ -1,7 +1,8 @@
 import DiaCompleto from "../components/layouts/DiaCompleto";
+import { tl } from "../i18n";
 
 export default {
-  nome: "Diário",
+  nome: tl("Diário"),
   layout: (props) => {
     const { selectedDate, ...rest } = props;
     const [y, m, d] = selectedDate.split("-").map(Number);

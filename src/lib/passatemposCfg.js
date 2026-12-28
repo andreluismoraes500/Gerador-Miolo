@@ -4,20 +4,21 @@ import { gerarCruzada } from "./cruzadas.js";
 import { TEMAS_DICAS } from "./dicasCruzadas.js";
 import { criarStore } from "./storeSimples";
 import { gerarCaca, gerarSudoku, hash, mulberry32, NIVEIS_CACA, novaSemente, ORDEM_NIVEIS, sortearPalavras, TAM_PADRAO_CACA, TEMAS_CACA, TODOS_TEMAS } from "./passatempos";
+import { PAPEL_CARTA, tl } from "../i18n";
 
-export const PAPEIS_PA = { a4: { nome: "A4 (210 × 297 mm)", W: 210, H: 297 }, a5: { nome: "A5 (148 × 210 mm)", W: 148, H: 210 }, carta: { nome: "Carta (216 × 279 mm)", W: 216, H: 279 } };
+export const PAPEIS_PA = { a4: { nome: tl("A4 (210 × 297 mm)"), W: 210, H: 297 }, a5: { nome: tl("A5 (148 × 210 mm)"), W: 148, H: 210 }, carta: { nome: tl("Carta (216 × 279 mm)"), W: 216, H: 279 } };
 export const PALETAS_PA = [
-  { id: "indigo", nome: "Índigo", c1: "#3B4A9C", c2: "#E8A33D", suave: "#EEF0FB" },
-  { id: "rosa", nome: "Rosa", c1: "#C2417A", c2: "#4FB3A5", suave: "#FCEBF3" },
-  { id: "verde", nome: "Verde", c1: "#2F7D5B", c2: "#E07A3F", suave: "#E8F5EE" },
-  { id: "laranja", nome: "Laranja", c1: "#D9631E", c2: "#2E6F9E", suave: "#FDEEE2" },
-  { id: "lilas", nome: "Lilás", c1: "#7B4FB8", c2: "#2FA58A", suave: "#F1EAFB" },
-  { id: "petroleo", nome: "Petróleo", c1: "#1F5F6B", c2: "#D14B5A", suave: "#E4F2F4" },
-  { id: "grafite", nome: "Preto e branco", c1: "#222222", c2: "#666666", suave: "#F2F2F2" },
+  { id: "indigo", nome: tl("Índigo"), c1: "#3B4A9C", c2: "#E8A33D", suave: "#EEF0FB" },
+  { id: "rosa", nome: tl("Rosa"), c1: "#C2417A", c2: "#4FB3A5", suave: "#FCEBF3" },
+  { id: "verde", nome: tl("Verde"), c1: "#2F7D5B", c2: "#E07A3F", suave: "#E8F5EE" },
+  { id: "laranja", nome: tl("Laranja"), c1: "#D9631E", c2: "#2E6F9E", suave: "#FDEEE2" },
+  { id: "lilas", nome: tl("Lilás"), c1: "#7B4FB8", c2: "#2FA58A", suave: "#F1EAFB" },
+  { id: "petroleo", nome: tl("Petróleo"), c1: "#1F5F6B", c2: "#D14B5A", suave: "#E4F2F4" },
+  { id: "grafite", nome: tl("Preto e branco"), c1: "#222222", c2: "#666666", suave: "#F2F2F2" },
 ];
 export const passaCfg = criarStore("passatempos-cfg", {
   semente: novaSemente(), trocas: {},
-  papel: "a4", titulo: "", cabecalho: true, gabarito: true, paleta: "indigo", fonte: "",
+  papel: PAPEL_CARTA, titulo: "", cabecalho: true, gabarito: true, paleta: "indigo", fonte: "",
   usarSudoku: true, qtdSudoku: 4, tamSudoku: 9, modoNivel: "unico", nivelSudoku: "medio", ppSudoku: 2,
   usarCruz: false, qtdCruz: 2, modoCruz: "dicas", temaCruz: "animais", nPalavrasCruz: 14,
   usarCaca: true, qtdCaca: 2, temaCaca: "animais", nivelCaca: "medio", tamCaca: 0, nPalavras: 12, extras: "", ppCaca: 1,

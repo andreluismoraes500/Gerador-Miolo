@@ -1,5 +1,6 @@
+import { tl } from "../../i18n";
 export default {
-  nome: "Manicure",
+  nome: tl("Manicure"),
   border: "border-rose-200",
   text: "text-rose-600",
   headerBorder: "border-rose-500",

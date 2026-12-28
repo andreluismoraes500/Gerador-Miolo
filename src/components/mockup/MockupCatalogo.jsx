@@ -2,6 +2,7 @@
 import { claro, escuro } from "../../lib/cores";
 import { MODELOS_CAT, COR_LIGA } from "../../lib/mockupCatalogo";
 import { assetImg } from "../../lib/mockupAssets";
+import { tl } from "../../i18n";
 
 // Espiral real recortado dos mockups de referência. No quadro local a borda do papel é a linha x=0 (y de 0 a len);
 // as voltas ficam à esquerda e as pontas com os furinhos pretos entram `entra` unidades sobre o papel.
@@ -51,7 +52,7 @@ function PaginaPadrao({ w, h, lado }) {
     <g>
       <rect width={w} height={h} fill="#fffefb" />
       <rect x={lado === "e" ? w - 16 : 0} width="16" height={h} fill="#000" opacity=".05" />
-      <text x={w / 2} y="52" textAnchor="middle" fontSize="22" fontFamily="Georgia,serif" fill="#8a7f6a" opacity=".8">{lado === "e" ? "Segunda-feira" : "Terça-feira"}</text>
+      <text x={w / 2} y="52" textAnchor="middle" fontSize="22" fontFamily="Georgia,serif" fill="#8a7f6a" opacity=".8">{lado === "e" ? "Segunda-feira" : tl("Terça-feira")}</text>
       {linhas.map((y, i) => <line key={i} x1="34" x2={w - 34} y1={y} y2={y} stroke="#c9c2b0" strokeWidth="1.1" />)}
     </g>
   );

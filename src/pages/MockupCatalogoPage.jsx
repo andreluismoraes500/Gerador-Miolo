@@ -8,8 +8,9 @@ import { COR_ELASTICO, COR_LIGA, LIGACOES, MODELOS_CAT } from "../lib/mockupCata
 import { lerImagem } from "../lib/lerImagem";
 import { abrirPdf, renderPagina } from "../lib/pdfPagina";
 import Etapa, { Passos, NavEtapas } from "../components/ui/Etapa";
+import { tl } from "../i18n";
 
-const FUNDOS = [["Creme", "#fffdf8"], ["Branco", "#ffffff"], ["Rosa", "#fde8ee"], ["Azul bebê", "#e3f3fb"], ["Menta", "#e4f6ec"], ["Lavanda", "#eeeaf9"], ["Bege", "#f3e9db"], ["Cinza", "#eceef0"], ["Grafite", "#2b2d33"]];
+const FUNDOS = [[tl("Creme"), "#fffdf8"], [tl("Branco"), "#ffffff"], [tl("Rosa"), "#fde8ee"], [tl("Azul bebê"), "#e3f3fb"], [tl("Menta"), "#e4f6ec"], [tl("Lavanda"), "#eeeaf9"], [tl("Bege"), "#f3e9db"], [tl("Cinza"), "#eceef0"], [tl("Grafite"), "#2b2d33"]];
 const Chip = ({ ativo, onClick, children }) => (
   <button type="button" onClick={onClick} className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${ativo ? "bg-[#24344D] text-white border-[#24344D]" : "bg-white text-[#24344D] border-[#D8CBA8]"}`}>{children}</button>
 );
@@ -63,7 +64,7 @@ export default function MockupCatalogoPage() {
 
   // páginas do miolo a partir de um PDF (esquerda = página N, direita = N+1)
   const abrirMiolo = async (f) => {
-    try { const d = await abrirPdf(f); setPdfDoc(d); setPdfN(1); } catch { toast.error("Não consegui abrir esse PDF."); }
+    try { const d = await abrirPdf(f); setPdfDoc(d); setPdfN(1); } catch { toast.error(tl("Não consegui abrir esse PDF.")); }
   };
   useEffect(() => {
     if (!pdfDoc) return undefined;
@@ -77,7 +78,7 @@ export default function MockupCatalogoPage() {
     })();
     return () => { vivo = false; };
   }, [pdfDoc, pdfN]);
-  const lerPagina = (set) => async (f) => { try { setPdfDoc(null); set(await lerImagem(f, 1600)); } catch { toast.error("Não consegui ler a imagem."); } };
+  const lerPagina = (set) => async (f) => { try { setPdfDoc(null); set(await lerImagem(f, 1600)); } catch { toast.error(tl("Não consegui ler a imagem.")); } };
 
   const baixar = async (parte = "inteira") => {
     setGerando(true);
@@ -93,63 +94,61 @@ export default function MockupCatalogoPage() {
       const blob = await new Promise((ok) => cv.toBlob(ok, "image/png"));
       const saida = URL.createObjectURL(blob);
       const a = document.createElement("a"); a.href = saida; a.download = `mockup-${modelo}${aberto && parte !== "inteira" ? `-${parte}` : ""}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(saida), 4000);
-    } catch { toast.error("Não consegui gerar a imagem."); }
+    } catch { toast.error(tl("Não consegui gerar a imagem.")); }
     setGerando(false);
   };
 
-  const PASSOS = ["Formato", "Encadernação", ...(semElastico ? [] : ["Elástico"]), aberto ? "Páginas" : "Capa", "Fundo", "Baixar"];
+  const PASSOS = [tl("Formato"), tl("Encadernação"), ...(semElastico ? [] : [tl("Elástico")]), aberto ? tl("Páginas") : tl("Capa"), tl("Fundo"), "Baixar"];
   const iEl = semElastico ? -1 : 2, iCapa = semElastico ? 2 : 3, iFundo = iCapa + 1, iBaixar = iCapa + 2;
   const et = Math.min(etapa, PASSOS.length - 1);
 
   return (
     <div className="max-w-[1250px] mx-auto px-3 sm:px-5 py-5 flex flex-col gap-4">
       <header>
-        <h1 className="text-xl sm:text-2xl font-bold text-[#24344D]">Mockup de catálogo — wire-o, espiral e elástico</h1>
-        <p className="text-sm text-[#6B6458]">Siga as etapas: formato, encadernação, capa, fundo e download. Sai uma imagem quadrada pronta para vitrine.</p>
+        <h1 className="text-xl sm:text-2xl font-bold text-[#24344D]">{tl("Mockup de catálogo — wire-o, espiral e elástico")}</h1>
+        <p className="text-sm text-[#6B6458]">{tl("Siga as etapas: formato, encadernação, capa, fundo e download. Sai uma imagem quadrada pronta para vitrine.")}</p>
       </header>
       <div className="grid lg:grid-cols-[400px_1fr] gap-4 items-start">
         <div className="flex flex-col gap-3 order-2 lg:order-1">
           <Passos etapa={et} setEtapa={setEtapa} passos={PASSOS} />
-          <Etapa n={0} atual={et} titulo="1 · Formato" dica="Escolha o tipo de caderno.">
+          <Etapa n={0} atual={et} titulo={tl("1 · Formato")} dica={tl("Escolha o tipo de caderno.")}>
             <div className="flex flex-wrap gap-1.5">{MODELOS_CAT.map((x) => <Chip key={x.id} ativo={modelo === x.id} onClick={() => trocarModelo(x.id)}>{x.nome}</Chip>)}</div>
           </Etapa>
-          <Etapa n={1} atual={et} titulo="2 · Encadernação" dica={`${COR_LIGA.length} cores disponíveis.`}>
+          <Etapa n={1} atual={et} titulo={tl("2 · Encadernação")} dica={tl("{0} cores disponíveis.", { 0: COR_LIGA.length })}>
             <div className="flex flex-wrap gap-1.5">
               {LIGACOES.map(([v, nome]) => <Chip key={v} ativo={ligaEf === v} onClick={() => setLiga(v)}>{nome}</Chip>)}
             </div>
             <Cores lista={COR_LIGA} sel={cor} onSel={setCor} />
           </Etapa>
           {!semElastico && (
-            <Etapa n={iEl} atual={et} titulo="3 · Elástico" dica="Cor do elástico do caderno.">
-              <div className="flex gap-1.5"><Chip ativo={elastico} onClick={() => setElastico(true)}>Com elástico</Chip><Chip ativo={!elastico} onClick={() => setElastico(false)}>Sem elástico</Chip></div>
+            <Etapa n={iEl} atual={et} titulo={tl("3 · Elástico")} dica={tl("Cor do elástico do caderno.")}>
+              <div className="flex gap-1.5"><Chip ativo={elastico} onClick={() => setElastico(true)}>{tl("Com elástico")}</Chip><Chip ativo={!elastico} onClick={() => setElastico(false)}>{tl("Sem elástico")}</Chip></div>
               {elastico && <Cores lista={COR_ELASTICO} sel={corEl} onSel={setCorEl} />}
             </Etapa>
           )}
-          <Etapa n={iCapa} atual={et} titulo={`${iCapa + 1} · ${aberto ? "Páginas do meio" : "Sua capa"}`} dica={aberto ? "Envie as folhas do miolo (esquerda e direita) ou um PDF." : "Envie a imagem da capa."}>
+          <Etapa n={iCapa} atual={et} titulo={`${iCapa + 1} · ${aberto ? tl("Páginas do meio") : tl("Sua capa")}`} dica={aberto ? tl("Envie as folhas do miolo (esquerda e direita) ou um PDF.") : tl("Envie a imagem da capa.")}>
             {!aberto ? (
               <div className="flex flex-wrap gap-2 items-center">
-                <Up primario rotulo="Enviar capa (imagem)" onFile={async (f) => { try { setCapa(await lerImagem(f, 1800)); } catch { toast.error("Não consegui ler a imagem."); } }} />
-                {capa && <Remover onClick={() => setCapa("")}>Usar capa de exemplo</Remover>}
+                <Up primario rotulo={tl("Enviar capa (imagem)")} onFile={async (f) => { try { setCapa(await lerImagem(f, 1800)); } catch { toast.error(tl("Não consegui ler a imagem.")); } }} />
+                {capa && <Remover onClick={() => setCapa("")}>{tl("Usar capa de exemplo")}</Remover>}
               </div>
             ) : (
               <div className="flex flex-col gap-3">
                 <div className="flex flex-wrap gap-2 items-center">
-                  <Up primario accept="application/pdf" rotulo="Enviar PDF do miolo" onFile={abrirMiolo} />
+                  <Up primario accept="application/pdf" rotulo={tl("Enviar PDF do miolo")} onFile={abrirMiolo} />
                   {pdfDoc && (
-                    <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#24344D]">Começar na página
-                      <input type="number" min="1" max={pdfDoc.numPages} value={pdfN} onChange={(e) => setPdfN(Math.max(1, Math.min(pdfDoc.numPages, parseInt(e.target.value, 10) || 1)))} className="w-16 border border-[#D8CBA8] rounded-lg px-2 py-1 text-sm" /> de {pdfDoc.numPages}
-                    </label>
+                    <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#24344D]">{tl("Começar na página")}<input type="number" min="1" max={pdfDoc.numPages} value={pdfN} onChange={(e) => setPdfN(Math.max(1, Math.min(pdfDoc.numPages, parseInt(e.target.value, 10) || 1)))} className="w-16 border border-[#D8CBA8] rounded-lg px-2 py-1 text-sm" />{" "}{tl("de {0}", { 0: pdfDoc.numPages })}</label>
                   )}
                 </div>
                 <div className="flex flex-wrap gap-2 items-center">
-                  <Up rotulo="Página esquerda (imagem)" onFile={lerPagina(setPaginaE)} />
-                  <Up rotulo="Página direita (imagem)" onFile={lerPagina(setPaginaD)} />
-                  {(paginaE || paginaD) && <Remover onClick={() => { setPaginaE(""); setPaginaD(""); setPdfDoc(null); }}>Usar páginas de exemplo</Remover>}
+                  <Up rotulo={tl("Página esquerda (imagem)")} onFile={lerPagina(setPaginaE)} />
+                  <Up rotulo={tl("Página direita (imagem)")} onFile={lerPagina(setPaginaD)} />
+                  {(paginaE || paginaD) && <Remover onClick={() => { setPaginaE(""); setPaginaD(""); setPdfDoc(null); }}>{tl("Usar páginas de exemplo")}</Remover>}
                 </div>
               </div>
             )}
           </Etapa>
-          <Etapa n={iFundo} atual={et} titulo={`${iFundo + 1} · Fundo`} dica="Cor, quadriculado ou uma foto.">
+          <Etapa n={iFundo} atual={et} titulo={`${iFundo + 1} · Fundo`} dica={tl("Cor, quadriculado ou uma foto.")}>
             <div className="flex flex-wrap gap-2 items-center">
               {FUNDOS.map(([nome, c]) => (
                 <button key={c} type="button" title={nome} aria-label={nome} onClick={() => { setCorFundo(c); setFundoUrl(""); }} className="flex flex-col items-center gap-1 w-[54px]">
@@ -157,21 +156,21 @@ export default function MockupCatalogoPage() {
                   <span className="text-[9.5px] text-[#6B6458]">{nome}</span>
                 </button>
               ))}
-              <label className="flex flex-col items-center gap-1 w-[54px] cursor-pointer"><input type="color" value={corFundo} onChange={(e) => { setCorFundo(e.target.value); setFundoUrl(""); }} className="w-8 h-8 p-0 border border-[#D8CBA8] rounded-full cursor-pointer" /><span className="text-[9.5px] text-[#6B6458]">Outra cor</span></label>
+              <label className="flex flex-col items-center gap-1 w-[54px] cursor-pointer"><input type="color" value={corFundo} onChange={(e) => { setCorFundo(e.target.value); setFundoUrl(""); }} className="w-8 h-8 p-0 border border-[#D8CBA8] rounded-full cursor-pointer" /><span className="text-[9.5px] text-[#6B6458]">{tl("Outra cor")}</span></label>
             </div>
-            <label className="flex items-center gap-2 text-xs font-semibold text-[#24344D]"><input type="checkbox" checked={grade} onChange={(e) => setGrade(e.target.checked)} /> Mostrar quadriculado</label>
+            <label className="flex items-center gap-2 text-xs font-semibold text-[#24344D]"><input type="checkbox" checked={grade} onChange={(e) => setGrade(e.target.checked)} />{" "}{tl("Mostrar quadriculado")}</label>
             <div className="flex flex-wrap gap-2 items-center">
-              <Up rotulo="Usar uma foto de fundo" onFile={async (f) => { try { setFundoUrl(await lerImagem(f, 2000)); } catch { toast.error("Não consegui ler a imagem."); } }} />
-              {fundoUrl && <Remover onClick={() => setFundoUrl("")}>Tirar a foto</Remover>}
+              <Up rotulo={tl("Usar uma foto de fundo")} onFile={async (f) => { try { setFundoUrl(await lerImagem(f, 2000)); } catch { toast.error(tl("Não consegui ler a imagem.")); } }} />
+              {fundoUrl && <Remover onClick={() => setFundoUrl("")}>{tl("Tirar a foto")}</Remover>}
             </div>
           </Etapa>
-          <Etapa n={iBaixar} atual={et} titulo={`${iBaixar + 1} · Baixar`} dica={aberto ? "Baixe o caderno inteiro ou só um dos lados." : "Imagem PNG de 2000 × 2000 px."}>
+          <Etapa n={iBaixar} atual={et} titulo={`${iBaixar + 1} · Baixar`} dica={aberto ? tl("Baixe o caderno inteiro ou só um dos lados.") : tl("Imagem PNG de 2000 × 2000 px.")}>
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={() => baixar("inteira")} disabled={gerando} className="inline-flex items-center justify-center gap-2 bg-[#8B1D2C] disabled:opacity-60 text-white font-semibold text-sm py-3 px-5 rounded-xl">
-                <MdDownload className="text-lg" /> {gerando ? "Gerando…" : aberto ? "Baixar inteira" : "Baixar PNG"}
+                <MdDownload className="text-lg" /> {gerando ? "Gerando…" : aberto ? "Baixar inteira" : tl("Baixar PNG")}
               </button>
-              {aberto && <button type="button" onClick={() => baixar("esquerda")} disabled={gerando} className="inline-flex items-center justify-center gap-2 border border-[#8B1D2C] text-[#8B1D2C] disabled:opacity-60 font-semibold text-sm py-3 px-5 rounded-xl"><MdDownload className="text-lg" /> Só o lado esquerdo</button>}
-              {aberto && <button type="button" onClick={() => baixar("direita")} disabled={gerando} className="inline-flex items-center justify-center gap-2 border border-[#8B1D2C] text-[#8B1D2C] disabled:opacity-60 font-semibold text-sm py-3 px-5 rounded-xl"><MdDownload className="text-lg" /> Só o lado direito</button>}
+              {aberto && <button type="button" onClick={() => baixar("esquerda")} disabled={gerando} className="inline-flex items-center justify-center gap-2 border border-[#8B1D2C] text-[#8B1D2C] disabled:opacity-60 font-semibold text-sm py-3 px-5 rounded-xl"><MdDownload className="text-lg" />{" "}{tl("Só o lado esquerdo")}</button>}
+              {aberto && <button type="button" onClick={() => baixar("direita")} disabled={gerando} className="inline-flex items-center justify-center gap-2 border border-[#8B1D2C] text-[#8B1D2C] disabled:opacity-60 font-semibold text-sm py-3 px-5 rounded-xl"><MdDownload className="text-lg" />{" "}{tl("Só o lado direito")}</button>}
             </div>
           </Etapa>
           <NavEtapas etapa={et} setEtapa={setEtapa} total={PASSOS.length} />

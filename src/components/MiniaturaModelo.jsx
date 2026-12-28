@@ -1,3 +1,4 @@
+import { tl } from "../i18n";
 // src/components/MiniaturaModelo.jsx
 //
 // Miniatura desenhada em CSS que mostra, de forma esquemática, como é a página de cada
@@ -22,9 +23,9 @@ const PADRAO = {
 const POR_CATEGORIA = { agendas: "linhas", floral: "floral", bemestar: "check", organizacao: "check", escolar: "pauta", criativos: "pontos", avulsas: "dados" };
 
 export const ROTULO_PADRAO = {
-  linhas: "Linhas", horas: "Horários", duplo: "2 dias por página", mes: "Mensal", ano: "Anual", semana: "Semanal",
-  check: "Checklist", pontos: "Pontilhado", capa: "Capa", dados: "Formulário", tabela: "Tabela", floral: "Floral",
-  pauta: "Pautado", tracado: "Caligrafia", partitura: "Partitura",
+  linhas: "Linhas", horas: tl("Horários"), duplo: tl("2 dias por página"), mes: "Mensal", ano: "Anual", semana: tl("Semanal"),
+  check: "Checklist", pontos: "Pontilhado", capa: tl("Capa"), dados: tl("Formulário"), tabela: "Tabela", floral: tl("Floral"),
+  pauta: "Pautado", tracado: tl("Caligrafia"), partitura: "Partitura",
 };
 
 export const padraoDe = (key, categoria) => PADRAO[key] || POR_CATEGORIA[categoria] || "linhas";

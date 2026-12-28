@@ -8,6 +8,7 @@
 import EditableField from "../EditableField";
 import Logo from "../Logo";
 import { PageShell, PageHeader, DividerPage, useVisual } from "./NotebookShared";
+import { tl } from "../../i18n";
 
 export const PALETA_CATEGORIAS = [
   "#DC2626", // Entradas
@@ -31,8 +32,8 @@ export function ReceitasSumarioPage({ numReceitas, logo, ...rest }) {
     <PageShell {...rest}>
       <PageHeader
         logo={logo}
-        title="Sumário"
-        subtitle="Caderno de Receitas"
+        title={tl("Sumário")}
+        subtitle={tl("Caderno de Receitas")}
         primaryColor={primaryColor}
         tema={tema}
       />
@@ -49,9 +50,7 @@ export function ReceitasSumarioPage({ numReceitas, logo, ...rest }) {
               fieldKey={`receita-sumario-nome-${i}`}
               className="flex-1 text-sm font-medium"
             />
-            <span className="text-[9px] uppercase tracking-wide text-gray-400 shrink-0">
-              pág.
-            </span>
+            <span className="text-[9px] uppercase tracking-wide text-gray-400 shrink-0">{tl("pág.")}</span>
             <EditableField
               fieldKey={`receita-sumario-pagina-${i}`}
               className="w-12 text-xs text-center border-b border-dashed border-gray-300 shrink-0"
@@ -74,7 +73,7 @@ export function ReceitasDivisoriaPage({ index, defaultTitle, logo, ...rest }) {
       cor={cor}
       fieldKey={`receita-categoria-${index}`}
       defaultTitle={defaultTitle}
-      subtitle="Categoria"
+      subtitle={tl("Categoria")}
       logo={logo}
       {...rest}
     />
@@ -104,7 +103,7 @@ export function ReceitaFichaPage({ categoriaIndex, receitaIndex, logo, ...rest }
           <EditableField
             fieldKey={`${fk}-titulo`}
             className={`text-xl font-bold ${tema.headingFont}`}
-            placeholder="Nome da receita"
+            placeholder={tl("Nome da receita")}
             style={{ color: primaryColor }}
           />
         </div>
@@ -117,9 +116,9 @@ export function ReceitaFichaPage({ categoriaIndex, receitaIndex, logo, ...rest }
       {/* Tempo / porções / dificuldade */}
       <div className="grid grid-cols-3 gap-3 mb-4 shrink-0">
         {[
-          ["Tempo de preparo", "tempo", "__ min"],
-          ["Rendimento", "porcoes", "__ porções"],
-          ["Dificuldade", "dificuldade", "Fácil / Médio / Difícil"],
+          [tl("Tempo de preparo"), "tempo", "__ min"],
+          [tl("Rendimento"), "porcoes", tl("__ porções")],
+          [tl("Dificuldade"), "dificuldade", tl("Fácil / Médio / Difícil")],
         ].map(([label, key, placeholder]) => (
           <div
             key={key}
@@ -144,9 +143,7 @@ export function ReceitaFichaPage({ categoriaIndex, receitaIndex, logo, ...rest }
           <h3
             className="text-[10px] font-bold uppercase tracking-widest mb-2 border-b pb-1.5"
             style={{ color: cor, borderColor: secondaryColor }}
-          >
-            Ingredientes
-          </h3>
+          >{tl("Ingredientes")}</h3>
           <div className="flex-1 flex flex-col">
             {Array.from({ length: 12 }).map((_, i) => (
               <div
@@ -171,9 +168,7 @@ export function ReceitaFichaPage({ categoriaIndex, receitaIndex, logo, ...rest }
           <h3
             className="text-[10px] font-bold uppercase tracking-widest mb-2 border-b pb-1.5"
             style={{ color: cor, borderColor: secondaryColor }}
-          >
-            Modo de preparo
-          </h3>
+          >{tl("Modo de preparo")}</h3>
           <div className="flex-1 flex flex-col">
             {Array.from({ length: 8 }).map((_, i) => (
               <div key={i} className="flex items-start gap-2 py-1.5">

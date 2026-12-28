@@ -1,3 +1,4 @@
+import { tl } from "../../../i18n";
 // src/components/layouts/caligrafia/graficos.jsx
 //
 // Biblioteca de gráficos 100% originais (SVG gerado por código) usada pelas
@@ -372,7 +373,7 @@ export function Desenho({ indice, altura = "30mm" }) {
 // ─────────────────────────────────────────────────────────────────────────
 
 export const caminhos = {
-  reta: (x0, x1, y) => `M${f(x0)} ${f(y)} L${f(x1)} ${f(y)}`,
+  reta: (x0, x1, y) => tl("M{0} {1} L{2} {3}", { 0: f(x0), 1: f(y), 2: f(x1), 3: f(y) }),
 
   zigzag: (x0, x1, yc, amp, n) => {
     const pts = [];
@@ -549,23 +550,23 @@ export function Labirinto({ cols = 12, linhas = 4, seed = 1, celula = 10, cor = 
 // ─────────────────────────────────────────────────────────────────────────
 
 export const FIGURAS_PONTOS = [
-  { nome: "Estrela", pts: estrelaPts(40, 32, 27, 11.5).map(([x, y]) => [f(x), f(y)]) },
+  { nome: tl("Estrela"), pts: estrelaPts(40, 32, 27, 11.5).map(([x, y]) => [f(x), f(y)]) },
   {
-    nome: "Casa",
+    nome: tl("Casa"),
     pts: [
       [40, 5], [66, 27], [66, 55], [52, 55], [52, 40],
       [28, 40], [28, 55], [14, 55], [14, 27], [27, 16],
     ],
   },
   {
-    nome: "Balão",
+    nome: tl("Balão"),
     pts: Array.from({ length: 10 }).map((_, i) => {
       const a = ((i * 36 - 90) * Math.PI) / 180;
       return [f(40 + 23 * Math.cos(a)), f(28 + 25 * Math.sin(a))];
     }),
   },
   {
-    nome: "Foguete",
+    nome: tl("Foguete"),
     pts: [
       [40, 4], [47, 14], [52, 24], [52, 42], [64, 56],
       [52, 52], [28, 52], [16, 56], [28, 42], [28, 24],

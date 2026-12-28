@@ -5,11 +5,12 @@
 
 import { NavLink, useLocation } from "react-router-dom";
 import { MdCheck } from "react-icons/md";
+import { tl } from "../i18n";
 
 const ETAPAS = [
-  { to: "/templates", titulo: "Modelo", dica: "Escolha o miolo" },
-  { to: "/config", titulo: "Configurações", dica: "Cores, fonte e páginas" },
-  { to: "/preview", titulo: "Visualização", dica: "Confira e baixe o PDF" },
+  { to: "/templates", titulo: tl("Modelo"), dica: tl("Escolha o miolo") },
+  { to: "/config", titulo: tl("Configurações"), dica: tl("Cores, fonte e páginas") },
+  { to: "/preview", titulo: tl("Visualização"), dica: tl("Confira e baixe o PDF") },
 ];
 
 export default function EtapasAgenda() {
@@ -17,7 +18,7 @@ export default function EtapasAgenda() {
   const atual = ETAPAS.findIndex((e) => e.to === pathname);
   if (atual < 0) return null;
   return (
-    <nav aria-label="Etapas da agenda" className="print:hidden max-w-6xl mx-auto px-5 sm:px-6 pt-5">
+    <nav aria-label={tl("Etapas da agenda")} className="print:hidden max-w-6xl mx-auto px-5 sm:px-6 pt-5">
       <ol className="flex items-center gap-2 sm:gap-3">
         {ETAPAS.map((e, i) => {
           const feito = i < atual, ativo = i === atual;

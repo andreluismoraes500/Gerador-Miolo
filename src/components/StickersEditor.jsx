@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { toast } from "react-hot-toast";
 import { EMOJIS, WASHI, adicionar, atualizar, limitar, limparTudo, remover, repetirEmTodas, copiarParaVerso, paginaPar, trazerParaFrente, enviarParaTras, stickersDados, stickersUi } from "../lib/stickers";
+import { tl } from "../i18n";
 
 function Visual({ s }) {
   if (s.tipo === "washi")
@@ -48,9 +49,9 @@ function PreviaSticker({ s }) {
   const larg = s.tipo === "washi" ? s.tam * 3 : s.tam, alt = s.tipo === "washi" ? s.tam * 0.6 : s.tam;
   const k = Math.min(1, 92 / (Math.max(larg, alt) * 3.78));
   return (
-    <div className="relative shrink-0 grid place-items-center rounded-xl border border-[#D8CBA8] overflow-hidden" style={{ width: 120, height: 120, background: "repeating-conic-gradient(#f3efe4 0% 25%, #fff 0% 50%) 50% / 14px 14px" }} aria-label="Prévia do sticker">
+    <div className="relative shrink-0 grid place-items-center rounded-xl border border-[#D8CBA8] overflow-hidden" style={{ width: 120, height: 120, background: "repeating-conic-gradient(#f3efe4 0% 25%, #fff 0% 50%) 50% / 14px 14px" }} aria-label={tl("Prévia do sticker")}>
       <div style={{ transform: `rotate(${s.rot}deg) scale(${k})`, transformOrigin: "center", transition: "transform .12s" }}><Visual s={s} /></div>
-      <span className="absolute top-0.5 left-1/2 -translate-x-1/2 text-[9px] text-[#8B6A1F]">▲ topo</span>
+      <span className="absolute top-0.5 left-1/2 -translate-x-1/2 text-[9px] text-[#8B6A1F]">{tl("▲ topo")}</span>
     </div>
   );
 }
@@ -267,7 +268,7 @@ export function PainelStickers({ talonario = false, prefixo = "", semRepetir = f
     if (!f) return;
     const r = new FileReader();
     r.onload = () => armar({ tipo: "img", v: r.result, tam: 30 });
-    r.onerror = () => toast.error("Não foi possível ler a imagem.");
+    r.onerror = () => toast.error(tl("Não foi possível ler a imagem."));
     r.readAsDataURL(f);
   };
 
@@ -277,8 +278,7 @@ export function PainelStickers({ talonario = false, prefixo = "", semRepetir = f
         type="button"
         onClick={() => stickersUi.set({ editando: true })}
         className="self-start bg-[#FBF8F1] border border-[#D8CBA8] hover:border-[#B8933D] text-[#24344D] text-sm font-semibold py-2 px-4 rounded-xl flex items-center gap-2 transition"
-      >
-        🎨 Stickers {itens.length > 0 && <span className="text-[10px] bg-[#EFE4C8] border border-[#DEC98B] rounded-full px-2 py-0.5">{itens.length}</span>}
+      >{tl("🎨 Stickers")}{" "}{itens.length > 0 && <span className="text-[10px] bg-[#EFE4C8] border border-[#DEC98B] rounded-full px-2 py-0.5">{itens.length}</span>}
       </button>
     );
   }
@@ -289,12 +289,10 @@ export function PainelStickers({ talonario = false, prefixo = "", semRepetir = f
     <div style={{ top: "calc(var(--cab-h, 64px) + 8px)" }} className="bg-[#FBF8F1] border border-[#D8CBA8] rounded-xl p-4 flex flex-col gap-3 sticky z-30 shadow-md max-h-[46vh] overflow-auto">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-bold text-[#24344D]">🎨 Stickers — escolha um e clique {talonario ? "no talão" : "na página"}</h3>
-          <p className="text-[11px] text-[#8B6A1F]">{talonario ? "Valem para todas as vias desta aba. " : ""}Arraste para mover (setas dão ajuste fino). Selecione para ajustar tamanho e giro (digite os graus ao lado, ex.: 90 ou 180). Delete remove.</p>
+          <h3 className="text-sm font-bold text-[#24344D]">{tl("🎨 Stickers — escolha um e clique {0}", { 0: talonario ? "no talão" : "na página" })}</h3>
+          <p className="text-[11px] text-[#8B6A1F]">{tl("{0}Arraste para mover (setas dão ajuste fino). Selecione para ajustar tamanho e giro (digite os graus ao lado, ex.: 90 ou 180). Delete remove.", { 0: talonario ? "Valem para todas as vias desta aba. " : "" })}</p>
         </div>
-        <button type="button" onClick={() => stickersUi.set({ editando: false, armado: null, sel: null })} className="bg-[#24344D] text-[#F6F1E7] text-xs font-semibold py-2 px-4 rounded-lg">
-          Concluir
-        </button>
+        <button type="button" onClick={() => stickersUi.set({ editando: false, armado: null, sel: null })} className="bg-[#24344D] text-[#F6F1E7] text-xs font-semibold py-2 px-4 rounded-lg">{tl("Concluir")}</button>
       </div>
 
       <div className="flex flex-wrap gap-1 max-h-24 overflow-auto">
@@ -311,39 +309,33 @@ export function PainelStickers({ talonario = false, prefixo = "", semRepetir = f
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-[#8B6A1F]">Fitas</span>
+        <span className="text-[10px] font-bold uppercase tracking-wider text-[#8B6A1F]">{tl("Fitas")}</span>
         {WASHI.map((c) => (
           <button
             key={c}
             type="button"
-            aria-label="Fita washi"
+            aria-label={tl("Fita washi")}
             onClick={() => armar({ tipo: "washi", v: c, tam: 12 })}
             className={`w-9 h-4 rounded-sm border ${armado?.v === c ? "border-[#24344D]" : "border-black/10"}`}
             style={{ background: `repeating-linear-gradient(45deg, ${c}, ${c} 4px, ${c}cc 4px, ${c}cc 8px)` }}
           />
         ))}
-        <button type="button" onClick={() => arquivo.current?.click()} className="text-xs border border-[#D8CBA8] bg-white rounded-lg px-3 py-1.5 hover:border-[#B8933D]">
-          🖼️ Enviar imagem
-        </button>
+        <button type="button" onClick={() => arquivo.current?.click()} className="text-xs border border-[#D8CBA8] bg-white rounded-lg px-3 py-1.5 hover:border-[#B8933D]">{tl("🖼️ Enviar imagem")}</button>
         <input ref={arquivo} type="file" accept="image/*" className="hidden" onChange={enviar} />
         {!talonario && itens.length > 0 && (
           <button
             type="button"
             className="text-xs border border-[#D8CBA8] bg-white rounded-lg px-3 py-1.5 hover:border-[#B8933D]"
-            title="Copia os stickers da página selecionada (ou da 1ª) para o verso, espelhados"
+            title={tl("Copia os stickers da página selecionada (ou da 1ª) para o verso, espelhados")}
             onClick={() => {
               const pg = atual ? atual.pagina : itens[0].pagina;
               const n = copiarParaVerso(itens.filter((i) => i.pagina === pg).map((i) => i.id), true);
-              n ? toast.success(`${n} sticker(s) copiados no verso (espelhados)`) : toast.error("Nada para copiar");
+              n ? toast.success(tl("{0} sticker(s) copiados no verso (espelhados)", { 0: n })) : toast.error(tl("Nada para copiar"));
             }}
-          >
-            ↔ Copiar stickers para o verso
-          </button>
+          >{tl("↔ Copiar stickers para o verso")}</button>
         )}
         {armado && (
-          <button type="button" onClick={() => stickersUi.set({ armado: null })} className="text-xs text-[#8B2E3F] underline">
-            parar de colocar
-          </button>
+          <button type="button" onClick={() => stickersUi.set({ armado: null })} className="text-xs text-[#8B2E3F] underline">{tl("parar de colocar")}</button>
         )}
       </div>
 
@@ -352,60 +344,42 @@ export function PainelStickers({ talonario = false, prefixo = "", semRepetir = f
           <PreviaSticker s={atual} />
           <div className="flex flex-col gap-2 min-w-[260px] flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-semibold">Giro</span>
+              <span className="font-semibold">{tl("Giro")}</span>
               <NumCampo valor={atual.rot} min={-360} max={360} onChange={(n) => atualizar(atual.id, { rot: n })} />
-              <span>graus</span>
+              <span>{tl("graus")}</span>
               {[0, 90, 180, 270, -90].map((g) => (
                 <button key={g} type="button" onClick={() => atualizar(atual.id, { rot: g })} className={`rounded-lg border px-2 py-1 ${atual.rot === g ? "border-[#24344D] bg-[#24344D] text-white" : "border-[#D8CBA8] bg-white"}`}>{g}°</button>
               ))}
-              <button type="button" onClick={() => atualizar(atual.id, { rot: atual.rot - 15 })} className="rounded-lg border border-[#D8CBA8] bg-white px-2 py-1" title="Girar 15° para a esquerda">↺ 15°</button>
-              <button type="button" onClick={() => atualizar(atual.id, { rot: atual.rot + 15 })} className="rounded-lg border border-[#D8CBA8] bg-white px-2 py-1" title="Girar 15° para a direita">↻ 15°</button>
+              <button type="button" onClick={() => atualizar(atual.id, { rot: atual.rot - 15 })} className="rounded-lg border border-[#D8CBA8] bg-white px-2 py-1" title={tl("Girar 15° para a esquerda")}>↺ 15°</button>
+              <button type="button" onClick={() => atualizar(atual.id, { rot: atual.rot + 15 })} className="rounded-lg border border-[#D8CBA8] bg-white px-2 py-1" title={tl("Girar 15° para a direita")}>↻ 15°</button>
             </div>
-            <input type="range" min="-180" max="180" value={Math.max(-180, Math.min(180, atual.rot))} onChange={(e) => atualizar(atual.id, { rot: Number(e.target.value) })} aria-label="Giro" />
+            <input type="range" min="-180" max="180" value={Math.max(-180, Math.min(180, atual.rot))} onChange={(e) => atualizar(atual.id, { rot: Number(e.target.value) })} aria-label={tl("Giro")} />
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-semibold">Tamanho</span>
+              <span className="font-semibold">{tl("Tamanho")}</span>
               <NumCampo valor={atual.tam} min={5} max={150} onChange={(n) => atualizar(atual.id, { tam: n })} largura="w-16" />
-              <span>mm</span>
-              <input type="range" min="5" max="90" value={Math.min(90, atual.tam)} onChange={(e) => atualizar(atual.id, { tam: Number(e.target.value) })} aria-label="Tamanho" className="flex-1 min-w-[100px]" />
+              <span>{tl("mm")}</span>
+              <input type="range" min="5" max="90" value={Math.min(90, atual.tam)} onChange={(e) => atualizar(atual.id, { tam: Number(e.target.value) })} aria-label={tl("Tamanho")} className="flex-1 min-w-[100px]" />
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <button type="button" className="border border-[#D8CBA8] rounded-lg px-2.5 py-1 bg-white" onClick={() => stickersUi.set({ sel: adicionar({ ...atual, id: undefined, x: Math.min(95, atual.x + 4), y: Math.min(95, atual.y + 4) }) })}>
-                Duplicar
-              </button>
-              <button type="button" className="border border-[#D8CBA8] rounded-lg px-2.5 py-1 bg-white" title="Coloca este sticker por cima dos outros" onClick={() => trazerParaFrente(atual.id)}>
-                Para frente
-              </button>
-              <button type="button" className="border border-[#D8CBA8] rounded-lg px-2.5 py-1 bg-white" title="Coloca este sticker por baixo dos outros" onClick={() => enviarParaTras(atual.id)}>
-                Para trás
-              </button>
+              <button type="button" className="border border-[#D8CBA8] rounded-lg px-2.5 py-1 bg-white" onClick={() => stickersUi.set({ sel: adicionar({ ...atual, id: undefined, x: Math.min(95, atual.x + 4), y: Math.min(95, atual.y + 4) }) })}>{tl("Duplicar")}</button>
+              <button type="button" className="border border-[#D8CBA8] rounded-lg px-2.5 py-1 bg-white" title={tl("Coloca este sticker por cima dos outros")} onClick={() => trazerParaFrente(atual.id)}>{tl("Para frente")}</button>
+              <button type="button" className="border border-[#D8CBA8] rounded-lg px-2.5 py-1 bg-white" title={tl("Coloca este sticker por baixo dos outros")} onClick={() => enviarParaTras(atual.id)}>{tl("Para trás")}</button>
               {!talonario && paginaPar(atual.pagina) !== null && (
                 <>
-                  <button type="button" className="border border-[#D8CBA8] rounded-lg px-2.5 py-1 bg-white" title="Copia para a página do outro lado da folha, espelhado: a borda externa e a margem de encadernação continuam do mesmo jeito" onClick={() => { copiarParaVerso(atual.id, true); toast.success("Copiado no verso (espelhado)"); }}>
-                    Copiar no verso (espelhado)
-                  </button>
-                  <button type="button" className="border border-[#D8CBA8] rounded-lg px-2.5 py-1 bg-white" onClick={() => { copiarParaVerso(atual.id, false); toast.success("Copiado no verso (mesma posição)"); }}>
-                    Copiar no verso (igual)
-                  </button>
-                  <button type="button" className="border border-[#D8CBA8] rounded-lg px-2.5 py-1 bg-white" title="Copia todos os stickers desta página para o verso, espelhados" onClick={() => { const n = copiarParaVerso(itens.filter((i) => i.pagina === atual.pagina).map((i) => i.id), true); toast.success(`${n} sticker(s) copiados no verso`); }}>
-                    Copiar todos desta página no verso
-                  </button>
+                  <button type="button" className="border border-[#D8CBA8] rounded-lg px-2.5 py-1 bg-white" title={tl("Copia para a página do outro lado da folha, espelhado: a borda externa e a margem de encadernação continuam do mesmo jeito")} onClick={() => { copiarParaVerso(atual.id, true); toast.success(tl("Copiado no verso (espelhado)")); }}>{tl("Copiar no verso (espelhado)")}</button>
+                  <button type="button" className="border border-[#D8CBA8] rounded-lg px-2.5 py-1 bg-white" onClick={() => { copiarParaVerso(atual.id, false); toast.success(tl("Copiado no verso (mesma posição)")); }}>{tl("Copiar no verso (igual)")}</button>
+                  <button type="button" className="border border-[#D8CBA8] rounded-lg px-2.5 py-1 bg-white" title={tl("Copia todos os stickers desta página para o verso, espelhados")} onClick={() => { const n = copiarParaVerso(itens.filter((i) => i.pagina === atual.pagina).map((i) => i.id), true); toast.success(tl("{0} sticker(s) copiados no verso", { 0: n })); }}>{tl("Copiar todos desta página no verso")}</button>
                 </>
               )}
-              {!talonario && !semRepetir && <button type="button" className="border border-[#D8CBA8] rounded-lg px-2.5 py-1 bg-white" onClick={() => { repetirEmTodas(atual.id, prefixo ? [...document.querySelectorAll(".print-container > .page-break")].map((el) => el.dataset.stkey) : total()); toast.success("Repetido em todas as páginas"); }}>
-                Repetir em todas as páginas
-              </button>}
-              <button type="button" className="border border-[#8B2E3F]/40 text-[#8B2E3F] rounded-lg px-2.5 py-1 bg-white" onClick={() => remover(atual.id)}>
-                Excluir
-              </button>
+              {!talonario && !semRepetir && <button type="button" className="border border-[#D8CBA8] rounded-lg px-2.5 py-1 bg-white" onClick={() => { repetirEmTodas(atual.id, prefixo ? [...document.querySelectorAll(".print-container > .page-break")].map((el) => el.dataset.stkey) : total()); toast.success(tl("Repetido em todas as páginas")); }}>{tl("Repetir em todas as páginas")}</button>}
+              <button type="button" className="border border-[#8B2E3F]/40 text-[#8B2E3F] rounded-lg px-2.5 py-1 bg-white" onClick={() => remover(atual.id)}>{tl("Excluir")}</button>
             </div>
           </div>
         </div>
       )}
 
       {itens.length > 0 && (
-        <button type="button" onClick={() => { if (window.confirm("Remover todos os stickers?")) limparTudo(); }} className="self-start text-[11px] text-[#8B2E3F] underline">
-          Remover todos os stickers ({itens.length})
-        </button>
+        <button type="button" onClick={() => { if (window.confirm(tl("Remover todos os stickers?"))) limparTudo(); }} className="self-start text-[11px] text-[#8B2E3F] underline">{tl("Remover todos os stickers ({0})", { 0: itens.length })}</button>
       )}
     </div>
   );

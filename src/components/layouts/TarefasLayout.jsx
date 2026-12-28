@@ -8,6 +8,7 @@ import { TEMAS } from "../../themes";
 import Logo from "../Logo";
 import Watermark from "../Watermark";
 import Background from "../Background";
+import { iniciaisDias, tl } from "../../i18n";
 
 export default function TarefasLayout({
   footerName,
@@ -27,7 +28,7 @@ export default function TarefasLayout({
   const primaryColor = customColors.primary || tema.text || "#000000";
   const secondaryColor = customColors.secondary || tema.border || "#cbd5e1";
 
-  const diasSemana = ["S", "T", "Q", "Q", "S", "S", "D"];
+  const diasSemana = iniciaisDias(1);
 
   return (
     <div
@@ -56,12 +57,8 @@ export default function TarefasLayout({
                 <h2
                   className={`text-[15px] font-semibold tracking-widest text-gray-900 uppercase ${tema.headingFont}`}
                   style={{ color: primaryColor }}
-                >
-                  Lista de Tarefas
-                </h2>
-                <p className="text-[10px] uppercase tracking-wide text-gray-400 font-sans font-semibold">
-                  Gerenciamento de Ações e Fluxo de Trabalho
-                </p>
+                >{tl("Lista de Tarefas")}</h2>
+                <p className="text-[10px] uppercase tracking-wide text-gray-400 font-sans font-semibold">{tl("Gerenciamento de Ações e Fluxo de Trabalho")}</p>
               </div>
             </div>
           </div>
@@ -78,9 +75,7 @@ export default function TarefasLayout({
                   className={`w-4 h-4`}
                   style={{ color: primaryColor }}
                 />
-                <span className="text-[11px] font-bold uppercase tracking-wider text-gray-800 font-sans">
-                  Ações para Executar
-                </span>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-gray-800 font-sans">{tl("Ações para Executar")}</span>
               </div>
               <div className="flex-1 flex flex-col justify-between py-1">
                 {[...Array(14)].map((_, i) => (
@@ -103,9 +98,7 @@ export default function TarefasLayout({
             >
               <div className="flex items-center gap-1.5 border-b pb-1.5 border-gray-200 mb-3">
                 <MdOutlineStarBorder className="w-4 h-4 text-amber-500" />
-                <span className="text-[10px] font-bold uppercase tracking-widest text-gray-800 font-sans">
-                  Prioridades Críticas
-                </span>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-gray-800 font-sans">{tl("Prioridades Críticas")}</span>
               </div>
               <div className="space-y-4 py-1">
                 {[...Array(3)].map((_, i) => (
@@ -125,9 +118,7 @@ export default function TarefasLayout({
               className={`border border-solid ${tema.border} rounded-sm p-4 flex flex-col flex-1 justify-between`}
               style={{ borderColor: secondaryColor }}
             >
-              <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400 font-sans border-b pb-1 border-gray-100">
-                Insights & Anotações
-              </span>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400 font-sans border-b pb-1 border-gray-100">{tl("Insights & Anotações")}</span>
               <div className="flex-1 mt-2 flex flex-col justify-between">
                 {[...Array(10)].map((_, idx) => (
                   <div
@@ -144,9 +135,7 @@ export default function TarefasLayout({
           className={`mt-4 border border-solid ${tema.border} rounded-sm p-3.5 shrink-0 ${tema.bgLight} h-[34mm] flex flex-col justify-between`}
           style={{ borderColor: secondaryColor }}
         >
-          <span className="text-[10px] font-bold uppercase tracking-widest text-gray-800 font-sans border-b pb-1 border-gray-200">
-            Monitoramento de Rotinas Diárias (Foco Semanal)
-          </span>
+          <span className="text-[10px] font-bold uppercase tracking-widest text-gray-800 font-sans border-b pb-1 border-gray-200">{tl("Monitoramento de Rotinas Diárias (Foco Semanal)")}</span>
           <div className="grid grid-cols-2 gap-x-6 mt-2 flex-1 items-center">
             {[...Array(2)].map((_, rowIdx) => (
               <div

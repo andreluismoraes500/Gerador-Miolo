@@ -8,12 +8,13 @@ import {
   BulletLegendaPage,
   BulletPontilhadaPage,
 } from "../components/layouts/BulletJournalLayout";
+import { tl } from "../i18n";
 
 const NUM_LINHAS_INDICE = 30;
 const NUM_PAGINAS_PONTILHADAS = 60;
 
 export default {
-  nome: "Bullet Journal / Caderno Pontilhado",
+  nome: tl("Bullet Journal / Caderno Pontilhado"),
   layout: (props) => {
     const { printing, ...rest } = props;
 

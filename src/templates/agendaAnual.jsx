@@ -1,9 +1,10 @@
 // Agenda Anual Completa: Clássica / Pop Color / Planner, para o ano escolhido.
 import { PaginaAnual } from "../components/layouts/AgendaAnualLayout";
 import { agendaAnualCfg, montarPaginasAnual } from "../lib/configAgendaAnual";
+import { tl } from "../i18n";
 
 export default {
-  nome: "Agenda Anual Completa",
+  nome: tl("Agenda Anual Completa"),
   layout: (props) => {
     const { printing, ...rest } = props;
     const cfg = agendaAnualCfg.get();
@@ -17,7 +18,7 @@ export default {
       return (
         <div className="flex flex-col gap-6">
           {amostra.map((it, i) => <PaginaAnual key={i} item={it} cfg={cfg} {...rest} />)}
-          <p className="text-center text-xs text-gray-500">Amostra de {amostra.length} tipos de página — o arquivo completo terá {paginas.length} páginas.</p>
+          <p className="text-center text-xs text-gray-500">{tl("Amostra de {0} tipos de página — o arquivo completo terá {1} páginas.", { 0: amostra.length, 1: paginas.length })}</p>
         </div>
       );
     }

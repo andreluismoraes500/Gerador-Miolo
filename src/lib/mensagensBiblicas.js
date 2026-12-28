@@ -1,12 +1,13 @@
 // Mensagens bíblicas para as páginas da agenda: temas, sorteio fixo (sempre a mesma ordem) e versículos do usuário.
 // Os textos seguem a redação tradicional de Almeida; a pessoa pode colocar os versículos da Bíblia que preferir em "Meus versículos".
 import { VERSICULOS_BIBLICOS } from "../utils/versiculos";
+import { tl } from "../i18n";
 
 export const TEMAS_MB = [
-  { id: "fe", nome: "Fé" }, { id: "esperanca", nome: "Esperança" }, { id: "amor", nome: "Amor" }, { id: "paz", nome: "Paz" },
-  { id: "forca", nome: "Força e coragem" }, { id: "sabedoria", nome: "Sabedoria" }, { id: "gratidao", nome: "Gratidão e louvor" },
-  { id: "familia", nome: "Família e lar" }, { id: "proposito", nome: "Propósito e trabalho" }, { id: "perdao", nome: "Graça e perdão" },
-  { id: "mais", nome: "Salmos e outras mensagens" },
+  { id: "fe", nome: tl("Fé") }, { id: "esperanca", nome: tl("Esperança") }, { id: "amor", nome: tl("Amor") }, { id: "paz", nome: tl("Paz") },
+  { id: "forca", nome: tl("Força e coragem") }, { id: "sabedoria", nome: tl("Sabedoria") }, { id: "gratidao", nome: tl("Gratidão e louvor") },
+  { id: "familia", nome: tl("Família e lar") }, { id: "proposito", nome: tl("Propósito e trabalho") }, { id: "perdao", nome: tl("Graça e perdão") },
+  { id: "mais", nome: tl("Salmos e outras mensagens") },
 ];
 
 const V = [

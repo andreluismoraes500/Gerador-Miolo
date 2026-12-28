@@ -9,12 +9,13 @@ import {
   ReceitasDivisoriaPage,
   ReceitaFichaPage,
 } from "../components/layouts/CadernoReceitasLayout";
+import { tl } from "../i18n";
 
-const CATEGORIAS = ["Entradas", "Pratos Principais", "Sobremesas", "Bebidas"];
+const CATEGORIAS = [tl("Entradas"), tl("Pratos Principais"), tl("Sobremesas"), tl("Bebidas")];
 const RECEITAS_POR_CATEGORIA = 8;
 
 export default {
-  nome: "Caderno de Receitas Culinárias",
+  nome: tl("Caderno de Receitas Culinárias"),
   layout: (props) => {
     const { printing, ...rest } = props;
     const numReceitasTotal = CATEGORIAS.length * RECEITAS_POR_CATEGORIA;
