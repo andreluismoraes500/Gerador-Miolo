@@ -17,12 +17,14 @@ import BarraEditor, { useAbaMobile } from "../components/ui/BarraEditor";
 import { useHistorico } from "../lib/historico";
 import { temImagem } from "../lib/projetos";
 import OpcoesFonte from "../components/ui/OpcoesFonte";
+import { csvParaCartazes, MODELO_CSV, lerArquivoTexto } from "../lib/csvCartaz";
 import { tl } from "../i18n";
 
 const MM = 3.7795;
 const entrada = "w-full rounded-lg border border-[#D8CBA8] bg-white px-2 py-1.5 text-sm";
 const Campo = ({ rotulo, children }) => (<div className="flex flex-col gap-1 text-xs text-[#24344D]"><span className="font-semibold">{rotulo}</span>{children}</div>);
 const Cor = ({ rotulo, valor, onChange }) => (<label className="flex items-center gap-2 text-xs text-[#24344D]"><input type="color" value={valor} onChange={(e) => onChange(e.target.value)} className="h-7 w-10 rounded" />{rotulo}</label>);
+const MOSAICOS = { "1x1": tl("1 folha (normal)"), "2x1": tl("2 folhas lado a lado"), "1x2": tl("2 folhas, uma sobre a outra"), "3x1": tl("3 folhas lado a lado"), "1x3": tl("3 folhas, uma sobre a outra"), "2x2": tl("4 folhas (2 × 2)"), "3x2": tl("6 folhas (3 × 2)"), "2x3": tl("6 folhas (2 × 3)"), "3x3": tl("9 folhas (3 × 3)") };
 const AMOSTRA = itemNovo({ nome: tl("ARROZ TIPO 1 5KG"), de: "29,90", por: "24,99", unid: "un" });
 
 export default function CartazesPage() {
@@ -33,7 +35,10 @@ export default function CartazesPage() {
   const [fotos, setFotos] = useState({});
   const [logo, setLogo] = useState(null);
   const [selId, setSelId] = useState(cfg.itens[0]?.id);
-  const fotoInp = useRef(null), logoInp = useRef(null);
+  const fotoInp = useRef(null), logoInp = useRef(null), csvInp = useRef(null);
+  const [colar, setColar] = useState(false);
+  const [texto, setTexto] = useState("");
+  const [substituir, setSubstituir] = useState(true);
 
   const itens = cfg.itens;
   const item = itens.find((i) => i.id === selId) || itens[0];
@@ -43,37 +48,65 @@ export default function CartazesPage() {
   const remover = () => { if (itens.length < 2) { toast.error(tl("Mantenha pelo menos um cartaz.")); return; } const r = itens.filter((i) => i.id !== item.id); set({ itens: r }); setSelId(r[0].id); };
   const aplicarModelo = (m) => { const { id, nome, ...estilo } = m; void nome; set({ ...estilo, modelo: id }); };
 
+  // mosaico: um cartaz grande dividido em várias folhas (cola com durex)
+  const [mc, mr] = (cfg.mosaico || "1x1").split("x").map(Number);
+  const mos = mc * mr > 1;
+  const P = PAPEIS[cfg.papel] || PAPEIS.a4;
+  const [Sw, Sh] = cfg.orient === "paisagem" ? [Math.max(P.w, P.h), Math.min(P.w, P.h)] : [Math.min(P.w, P.h), Math.max(P.w, P.h)];
+  const col = Math.max(0, Number(cfg.colagem) || 0);
+  const aw = Sw - 2 * col, ah = Sh - 2 * col;
   const [fw, fh] = useMemo(() => {
+    if (mos) return [aw * mc, ah * mr];
     const [, w, h] = FORMATOS_CZ[cfg.formato];
     return cfg.orient === "paisagem" ? [h, w] : [w, h];
-  }, [cfg.formato, cfg.orient]);
+  }, [cfg.formato, cfg.orient, mos, aw, ah, mc, mr]);
 
   // folhas de impressão: cada cartaz × cópias, encaixados no papel escolhido
   const todos = useMemo(() => itens.flatMap((i) => Array.from({ length: Math.max(1, Number(i.copias) || 1) }, () => i)), [itens]);
-  const P = PAPEIS[cfg.papel] || PAPEIS.a4;
-  const igual = (fw === P.w && fh === P.h) || (fw === P.h && fh === P.w);
-  const N = useMemo(() => encaixar(cfg.papel, fw, fh, igual ? 0 : cfg.margem, igual ? 0 : cfg.espaco), [cfg.papel, fw, fh, igual, cfg.margem, cfg.espaco]);
-  const semMargem = useMemo(() => (igual ? 0 : encaixar(cfg.papel, fw, fh, 0, 0).porFolha), [cfg.papel, fw, fh, igual]);
+  const igual = !mos && ((fw === P.w && fh === P.h) || (fw === P.h && fh === P.w));
+  const N = useMemo(() => (mos ? { W: Sw, H: Sh, porFolha: 1, pos: [{ x: 0, y: 0 }] } : encaixar(cfg.papel, fw, fh, igual ? 0 : cfg.margem, igual ? 0 : cfg.espaco)), [mos, Sw, Sh, cfg.papel, fw, fh, igual, cfg.margem, cfg.espaco]);
+  const semMargem = useMemo(() => (igual || mos ? 0 : encaixar(cfg.papel, fw, fh, 0, 0).porFolha), [cfg.papel, fw, fh, igual, mos]);
   const folhas = useMemo(() => {
     if (!N.porFolha) return [];
+    if (mos) return todos.flatMap((it) => Array.from({ length: mc * mr }, (_, t) => ({ it, c: t % mc, r: Math.floor(t / mc), n: t + 1 })));
     const f = [];
     for (let i = 0; i < todos.length; i += N.porFolha) f.push(todos.slice(i, i + N.porFolha));
     return f;
-  }, [N, todos]);
+  }, [N, todos, mos, mc, mr]);
 
   const enviarFoto = async (f) => { if (!f) return; try { const s = await lerImagem(f, 1400); setFotos((o) => ({ ...o, [item.id]: s })); toast.success(tl("Imagem carregada.")); } catch { toast.error(tl("Não foi possível ler a imagem.")); } };
   const enviarLogo = async (f) => { if (!f) return; try { setLogo(await lerImagem(f, 700)); toast.success(tl("Logo carregado.")); } catch { toast.error(tl("Não foi possível ler o logo.")); } };
+  const importar = (txt) => {
+    const { itens: novos, ignoradas } = csvParaCartazes(txt);
+    if (!novos.length) { toast.error(tl("Não encontrei produtos. Use uma linha por produto, com o nome na primeira coluna.")); return; }
+    const lista = substituir ? novos : [...itens, ...novos];
+    set({ itens: lista }); setSelId(novos[0].id);
+    if (substituir) setFotos({});
+    toast.success(tl("{0} cartaz(es) importado(s).", { 0: novos.length }) + (ignoradas ? " " + tl("{0} linha(s) ignorada(s).", { 0: ignoradas }) : ""));
+    setColar(false); setTexto("");
+  };
+  const lerCsv = async (f) => { if (!f) return; try { importar(await lerArquivoTexto(f)); } catch { toast.error(tl("Não foi possível ler o arquivo.")); } };
+  const baixarModelo = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\uFEFF" + MODELO_CSV()], { type: "text/csv;charset=utf-8" })); a.download = "cartazes-modelo.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
   const imprimir = () => { if (!folhas.length) { toast.error(tl("O cartaz não cabe nesse papel.")); return; } window.print(); };
   const escala = Math.min(1, 560 / (fw * MM), 640 / (fh * MM));
 
-  const folha = (fl, i) => (
+  const folha = (fl, i) => (mos ? (
+    <div key={i} className="cz-folha" style={{ position: "relative", width: `${Sw}mm`, height: `${Sh}mm`, background: "#fff", overflow: "hidden" }}>
+      <div style={{ position: "absolute", left: `${col}mm`, top: `${col}mm`, width: `${aw}mm`, height: `${ah}mm`, overflow: "hidden", outline: cfg.guias && col > 0 ? "0.1mm dashed #999" : "none", outlineOffset: "0" }}>
+        <div style={{ position: "absolute", left: `${-fl.c * aw}mm`, top: `${-fl.r * ah}mm` }}>
+          <Cartaz cfg={cfg} item={fl.it} foto={fotos[fl.it.id]} logo={logo} w={fw} h={fh} />
+        </div>
+      </div>
+      {col >= 3.5 && cfg.guias && <div style={{ position: "absolute", left: `${col}mm`, top: "0.6mm", fontSize: "2.4mm", lineHeight: 1.2, color: "#777", fontFamily: "Arial, sans-serif" }}>{tl("Folha {0} de {1} · linha {2}, coluna {3} · cole sobrepondo a borda", { 0: fl.n, 1: mc * mr, 2: fl.r + 1, 3: fl.c + 1 })}</div>}
+    </div>
+  ) : (
     <div key={i} className="cz-folha" style={{ position: "relative", width: `${N.W}mm`, height: `${N.H}mm`, background: "#fff", overflow: "hidden" }}>
       {fl.map((it, k) => N.pos[k] && (
         <div key={k} style={{ position: "absolute", left: `${N.pos[k].x}mm`, top: `${N.pos[k].y}mm`, outline: cfg.guias && !igual ? "0.1mm dashed #888" : "none" }}>
           <Cartaz cfg={cfg} item={it} foto={fotos[it.id]} logo={logo} w={fw} h={fh} />
         </div>))}
     </div>
-  );
+  ));
 
   const adaptador = {
     nome: tl("Cartazes"),
@@ -100,6 +133,7 @@ export default function CartazesPage() {
         }
       `}</style>
       <input ref={fotoInp} type="file" accept="image/*" hidden onChange={(e) => { enviarFoto(e.target.files[0]); e.target.value = ""; }} />
+      <input ref={csvInp} type="file" accept=".csv,.txt,text/csv,text/plain" hidden onChange={(e) => { lerCsv(e.target.files[0]); e.target.value = ""; }} />
       <input ref={logoInp} type="file" accept="image/*" hidden onChange={(e) => { enviarLogo(e.target.files[0]); e.target.value = ""; }} />
 
       <div className="cz-tela grid gap-5 lg:grid-cols-[400px_minmax(0,1fr)]">
@@ -116,13 +150,33 @@ export default function CartazesPage() {
           </Painel>
 
           <Painel titulo={tl("🛒 Cartazes")}>
-            <div className="flex flex-wrap gap-1.5">
+            {itens.length > 14 ? (
+              <select className={entrada} value={item.id} onChange={(e) => setSelId(e.target.value)} aria-label={tl("Cartaz")}>{itens.map((i, k) => <option key={i.id} value={i.id}>{k + 1}. {i.nome}</option>)}</select>
+            ) : (
+              <div className="flex flex-wrap gap-1.5">
               {itens.map((i, k) => <button key={i.id} type="button" onClick={() => setSelId(i.id)} className={`px-2.5 py-1 rounded-lg text-xs border ${i.id === item.id ? "bg-[#24344D] text-white border-[#24344D]" : "bg-white border-[#D8CBA8]"}`}>{k + 1}. {i.nome.slice(0, 14)}</button>)}
             </div>
+            )}
             <div className="flex gap-2">
               <button type="button" onClick={novo} className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#24344D] text-white text-xs font-semibold"><MdAdd size={15} />{" "}{tl("Novo")}</button>
               <button type="button" onClick={duplicar} className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#D8CBA8] text-xs"><MdContentCopy size={14} />{" "}{tl("Duplicar")}</button>
               <button type="button" onClick={remover} className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#D8CBA8] text-xs"><MdDeleteOutline size={15} />{" "}{tl("Excluir")}</button>
+            </div>
+            <div className="rounded-xl border border-dashed border-[#D8CBA8] bg-[#FBF8F1] p-3 flex flex-col gap-2">
+              <div className="text-xs font-semibold text-[#24344D]">{tl("📋 Muitos produtos de uma vez (CSV / Excel)")}</div>
+              <p className="text-[11px] text-[#6B6458] leading-relaxed">{tl("Monte a lista no Excel ou Google Planilhas, salve como CSV e envie aqui. Colunas: nome, descrição, de, por, unidade, selo, obs, cópias (só o nome é obrigatório). Cada linha vira um cartaz.")}</p>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={() => csvInp.current?.click()} className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#24344D] text-white text-xs font-semibold"><MdUploadFile size={15} />{" "}{tl("Enviar CSV")}</button>
+                <button type="button" onClick={() => setColar((v) => !v)} className="px-3 py-1.5 rounded-lg border border-[#D8CBA8] bg-white text-xs">{tl("Colar lista")}</button>
+                <button type="button" onClick={baixarModelo} className="px-3 py-1.5 rounded-lg border border-[#D8CBA8] bg-white text-xs">{tl("Baixar modelo .csv")}</button>
+              </div>
+              <label className="flex gap-2 items-center text-xs"><input type="checkbox" checked={substituir} onChange={(e) => setSubstituir(e.target.checked)} />{tl("Substituir os cartazes atuais (desmarque para adicionar ao final)")}</label>
+              {colar && (
+                <>
+                  <textarea className={`${entrada} font-mono`} rows={6} value={texto} onChange={(e) => setTexto(e.target.value)} placeholder={"ARROZ 5KG;;29,90;24,99;un\nFEIJÃO 1KG;;;6,99;kg"} />
+                  <button type="button" onClick={() => importar(texto)} className="self-start px-3 py-1.5 rounded-lg bg-[#8B1D2C] text-white text-xs font-semibold">{tl("Criar cartazes da lista")}</button>
+                </>
+              )}
             </div>
             <Campo rotulo={tl("Nome do produto")}><input className={entrada} value={item.nome} onChange={(e) => setItem({ nome: e.target.value })} /></Campo>
             <Campo rotulo={tl("Descrição (opcional)")}><input className={entrada} value={item.desc} onChange={(e) => setItem({ desc: e.target.value })} /></Campo>
@@ -184,17 +238,20 @@ export default function CartazesPage() {
           <Painel titulo={tl("📄 Papel e impressão")}>
             <BotaoPadrao onClick={() => { cartazCfg.resetar(["formato", "orient", "papel", "margem", "espaco", "guias"]); setItem({ fotoModo: "caber", fotoZoom: 1, fotoX: 0, fotoY: 0 }); toast.success(tl("Medidas padrão restauradas")); }} />
             <div className="grid gap-3 sm:grid-cols-3">
-              <Campo rotulo={tl("Tamanho do cartaz")}><select className={entrada} value={cfg.formato} onChange={(e) => set({ formato: e.target.value })}>{Object.entries(FORMATOS_CZ).map(([k, v]) => <option key={k} value={k}>{v[0]}</option>)}</select></Campo>
-              <Campo rotulo={tl("Posição")}><select className={entrada} value={cfg.orient} onChange={(e) => set({ orient: e.target.value })}><option value="retrato">{tl("Em pé")}</option><option value="paisagem">{tl("Deitado")}</option></select></Campo>
+              <Campo rotulo={tl("Dividir o cartaz em")}><select className={entrada} value={cfg.mosaico || "1x1"} onChange={(e) => set({ mosaico: e.target.value })}>{Object.entries(MOSAICOS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></Campo>
+              {!mos && <Campo rotulo={tl("Tamanho do cartaz")}><select className={entrada} value={cfg.formato} onChange={(e) => set({ formato: e.target.value })}>{Object.entries(FORMATOS_CZ).map(([k, v]) => <option key={k} value={k}>{v[0]}</option>)}</select></Campo>}
+              <Campo rotulo={mos ? tl("Posição das folhas") : tl("Posição")}><select className={entrada} value={cfg.orient} onChange={(e) => set({ orient: e.target.value })}><option value="retrato">{tl("Em pé")}</option><option value="paisagem">{tl("Deitado")}</option></select></Campo>
               <Campo rotulo={tl("Papel da impressora")}><select className={entrada} value={cfg.papel} onChange={(e) => set({ papel: e.target.value })}>{Object.entries(PAPEIS).map(([k, v]) => <option key={k} value={k}>{v.nome}</option>)}</select></Campo>
-              {!igual && <Campo rotulo={tl("Margem (mm)")}><NumInput min={0} className={entrada} value={cfg.margem} onChange={(e) => set({ margem: Math.max(0, Number(e.target.value) || 0) })} /></Campo>}
-              {!igual && <Campo rotulo={tl("Espaço (mm)")}><NumInput min={0} className={entrada} value={cfg.espaco} onChange={(e) => set({ espaco: Math.max(0, Number(e.target.value) || 0) })} /></Campo>}
-              {!igual && <label className="flex gap-2 items-center text-xs mt-5"><input type="checkbox" checked={cfg.guias} onChange={(e) => set({ guias: e.target.checked })} />{tl("Guias de corte")}</label>}
+              {mos && <Campo rotulo={tl("Margem da folha (mm)")}><NumInput min={0} max={30} className={entrada} value={cfg.colagem} onChange={(e) => set({ colagem: Math.max(0, Math.min(30, Number(e.target.value) || 0)) })} /></Campo>}
+              {!igual && !mos && <Campo rotulo={tl("Margem (mm)")}><NumInput min={0} className={entrada} value={cfg.margem} onChange={(e) => set({ margem: Math.max(0, Number(e.target.value) || 0) })} /></Campo>}
+              {!igual && !mos && <Campo rotulo={tl("Espaço (mm)")}><NumInput min={0} className={entrada} value={cfg.espaco} onChange={(e) => set({ espaco: Math.max(0, Number(e.target.value) || 0) })} /></Campo>}
+              {(!igual || mos) && <label className="flex gap-2 items-center text-xs mt-5"><input type="checkbox" checked={cfg.guias} onChange={(e) => set({ guias: e.target.checked })} />{tl("Guias de corte")}</label>}
             </div>
-            <div className="text-xs text-[#24344D]">{N.porFolha ? <><b>{todos.length}</b> {todos.length === 1 ? tl("cartaz") : tl("cartazes")} · <b>{tl("{0} por folha", { 0: N.porFolha })}</b> → <b>{folhas.length}</b> {folhas.length === 1 ? tl("folha") : tl("folhas")}.{semMargem > N.porFolha ? tl(" Dica: com margem e espaço 0, cabem {0} por folha.", { 0: semMargem }) : ""}</> : <span className="text-red-700">{tl("Esse cartaz não cabe nesse papel.")}</span>}</div>
+            {mos && <div className="text-xs text-[#24344D] bg-[#FBF4E0] border border-[#DEC98B] rounded-lg px-3 py-2 leading-relaxed">{tl("Cartaz final: {0} × {1} mm, impresso em {2} folhas {3}. Imprima, recorte a margem branca de um lado de cada folha e cole com durex sobrepondo as bordas, seguindo a numeração.", { 0: Math.round(fw), 1: Math.round(fh), 2: mc * mr, 3: P.nome })}</div>}
+            <div className="text-xs text-[#24344D]">{N.porFolha ? <><b>{todos.length}</b> {todos.length === 1 ? tl("cartaz") : tl("cartazes")} · {mos ? <b>{tl("{0} folhas por cartaz", { 0: mc * mr })}</b> : <b>{tl("{0} por folha", { 0: N.porFolha })}</b>} → <b>{folhas.length}</b> {folhas.length === 1 ? tl("folha") : tl("folhas")}.{semMargem > N.porFolha ? tl(" Dica: com margem e espaço 0, cabem {0} por folha.", { 0: semMargem }) : ""}</> : <span className="text-red-700">{tl("Esse cartaz não cabe nesse papel.")}</span>}</div>
           </Painel>
           <Painel titulo={tl("👀 Pré-visualização")} cls="pre-fixa">
-            <div className="overflow-auto rounded-lg bg-[#ddd] p-3 flex justify-center"><div style={{ zoom: escala, width: "fit-content", boxShadow: "0 4px 16px #0004" }}><Cartaz cfg={cfg} item={item} foto={fotos[item.id]} logo={logo} w={fw} h={fh} /></div></div>
+            <div className="overflow-auto rounded-lg bg-[#ddd] p-3 flex justify-center"><div style={{ zoom: escala, width: "fit-content", boxShadow: "0 4px 16px #0004" }}><div style={{ position: "relative" }}><Cartaz cfg={cfg} item={item} foto={fotos[item.id]} logo={logo} w={fw} h={fh} />{mos && Array.from({ length: mc * mr }, (_, t) => (<div key={t} style={{ position: "absolute", left: `${(t % mc) * aw}mm`, top: `${Math.floor(t / mc) * ah}mm`, width: `${aw}mm`, height: `${ah}mm`, outline: "0.4mm dashed rgba(0,0,0,.55)", outlineOffset: "-0.2mm", pointerEvents: "none", display: "flex", alignItems: "flex-start", justifyContent: "flex-start" }}><span style={{ background: "rgba(0,0,0,.6)", color: "#fff", fontSize: "5mm", padding: "0.5mm 2mm", fontFamily: "Arial" }}>{t + 1}</span></div>))}</div></div></div>
           </Painel>
         </div>
       </div>
