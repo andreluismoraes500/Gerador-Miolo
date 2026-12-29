@@ -4655,5 +4655,6 @@
  "Fácil (→ e ↓)": "Easy (→ and ↓)",
  "Médio (+ diagonais)": "Medium (+ diagonals)",
  "Difícil (todas as direções)": "Hard (all directions)",
- "Palavras cruzadas.": "Crossword."
+ "Palavras cruzadas.": "Crossword.",
+ "Mostrar o retângulo da placa (desmarque para imprimir sem ele)": "Show the board rectangle (untick to print without it)"
 }

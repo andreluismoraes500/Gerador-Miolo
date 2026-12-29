@@ -104,7 +104,7 @@ export default function CapasPage() {
     forca((n) => n + 1);
     toast.success(tl("Capa restaurada ao padrão."));
   };
-  const restaurar = () => { set({ orient: "retrato", placaW: 160, placaH: 220, dobra: 17.5, molde: "linhas", corMolde: CAPA_CFG_PADRAO.corMolde, moldeFrente: true, verso: "molde" }); };
+  const restaurar = () => { set({ orient: "retrato", placaW: 160, placaH: 220, dobra: 17.5, molde: "linhas", corMolde: CAPA_CFG_PADRAO.corMolde, moldeFrente: true, retangulo: true, verso: "molde" }); };
 
   const paginas = [];
   nomes.forEach((d, n) => {
@@ -345,6 +345,7 @@ export default function CapasPage() {
               <Chip ativo={c.molde === "marcas"} onClick={() => set({ molde: "marcas" })}>{tl("Só marcas de canto")}</Chip>
               <Chip ativo={c.molde === "nenhum"} onClick={() => set({ molde: "nenhum" })}>{tl("Sem molde")}</Chip>
             </div>
+            <label className="flex items-center gap-2 text-xs text-[#24344D]"><input type="checkbox" checked={c.retangulo !== false} onChange={(e) => set({ retangulo: e.target.checked })} />{" "}{tl("Mostrar o retângulo da placa (desmarque para imprimir sem ele)")}</label>
             <label className="flex items-center gap-2 text-xs text-[#24344D]"><input type="checkbox" checked={c.moldeFrente} onChange={(e) => set({ moldeFrente: e.target.checked })} />{" "}{tl("Imprimir o molde também na frente (por cima da arte)")}</label>
             <div className="grid grid-cols-3 gap-2">
               <Campo rotulo={tl("Placa largura (mm)")}><NumInput className={entrada} value={c.placaW} onChange={(e) => set({ placaW: Math.max(40, Number(e.target.value) || 0) })} /></Campo>
@@ -421,6 +422,7 @@ export default function CapasPage() {
             </div>
           </div>
           )}
+          <label className="flex items-center justify-center gap-2 text-xs font-semibold text-[#24344D] bg-[#FBF4E0] border border-[#DEC98B] rounded-lg px-3 py-1.5 self-center"><input type="checkbox" checked={c.retangulo !== false} onChange={(e) => set({ retangulo: e.target.checked })} />{" "}{tl("Mostrar o retângulo da placa (desmarque para imprimir sem ele)")}</label>
           <p className="text-[11px] text-[#6B6458] text-center">{tl("Arraste os textos na prévia para posicionar. A linha preta é a placa; a cinza, o recorte do papel.")}</p>
         </div>
       </div>
