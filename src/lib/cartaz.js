@@ -25,7 +25,7 @@ export const itemNovo = (o = {}) => ({ id: Math.random().toString(36).slice(2, 9
 
 export const cartazCfg = criarStore("cartaz-cfg", {
   ...ESTILO_INICIAL, modelo: "vermelho", mercado: tl("SUPERMERCADO BOM PREÇO"), mostrarLogo: true, mostrarSelo: true, borda: true,
-  formato: "a4", orient: "retrato", papel: PAPEL_CARTA, margem: 5, espaco: 0, guias: true,
+  formato: "a4", orient: "retrato", papel: PAPEL_CARTA, mosaico: "1x1", colagem: 5, margem: 5, espaco: 0, guias: true,
   itens: [itemNovo({ nome: tl("ARROZ TIPO 1 5KG"), desc: tl("Pacote com 5 kg"), de: "29,90", por: "24,99", unid: "un", obs: "Oferta válida enquanto durarem os estoques." })],
 });
 
