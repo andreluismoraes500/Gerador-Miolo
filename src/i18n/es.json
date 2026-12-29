@@ -4293,5 +4293,9 @@
  "(foto individual)": "(foto individual)",
  "sem foto": "sin foto",
  "Fotos sem cartaz": "Fotos sin cartel",
- "colocar em…": "poner en…"
+ "colocar em…": "poner en…",
+ "Remover a foto deste cartaz": "Quitar la foto de este cartel",
+ "Remover todas as fotos": "Quitar todas las fotos",
+ "Remover todas as fotos dos cartazes e as enviadas em lote?": "¿Quitar todas las fotos de los carteles y las subidas en lote?",
+ "Fotos removidas.": "Fotos quitadas."
 }

@@ -103,6 +103,10 @@ export default function CartazesPage() {
     setFotos((o) => { const n = { ...o }; sem.forEach((it, k) => { if (livres[k]) n[it.id] = livres[k].src; }); return n; });
     toast.success(tl("{0} foto(s) distribuída(s) na ordem.", { 0: Math.min(livres.length, sem.length) }));
   };
+  const removerTodas = () => {
+    if (!window.confirm(tl("Remover todas as fotos dos cartazes e as enviadas em lote?"))) return;
+    setFotos({}); setPool([]); toast.success(tl("Fotos removidas."));
+  };
   const aplicarAjusteTodos = () => { set({ itens: itens.map((i) => ({ ...i, fotoModo: item.fotoModo, fotoZoom: item.fotoZoom, fotoX: item.fotoX, fotoY: item.fotoY })) }); toast.success(tl("Ajuste da foto aplicado a todos os cartazes.")); };
   const enviarLogo = async (f) => { if (!f) return; try { setLogo(await lerImagem(f, 700)); toast.success(tl("Logo carregado.")); } catch { toast.error(tl("Não foi possível ler o logo.")); } };
   const importar = (txt) => {
@@ -239,16 +243,18 @@ export default function CartazesPage() {
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={() => lote.current?.click()} className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#24344D] text-white text-xs font-semibold"><MdUploadFile size={15} />{" "}{tl("Enviar várias fotos")}</button>
               <button type="button" onClick={distribuir} disabled={!pool.length} className="px-3 py-1.5 rounded-lg border border-[#D8CBA8] bg-white text-xs disabled:opacity-40">{tl("Distribuir as sobras na ordem")}</button>
+              <button type="button" onClick={removerTodas} disabled={!pool.length && !itens.some((i) => fotos[i.id])} className="px-3 py-1.5 rounded-lg border border-[#E9A7A7] bg-white text-[#8B2E3F] text-xs disabled:opacity-40">{tl("Remover todas as fotos")}</button>
               <button type="button" onClick={aplicarAjusteTodos} className="px-3 py-1.5 rounded-lg border border-[#D8CBA8] bg-white text-xs" title={tl("Copia o ajuste (caber/preencher, zoom e posição) do cartaz selecionado para todos")}>{tl("Aplicar o ajuste do cartaz atual a todos")}</button>
             </div>
             <div className="text-xs text-[#24344D]">{tl("{0} de {1} cartazes com foto", { 0: itens.filter((i) => fotos[i.id]).length, 1: itens.length })}{pool.length ? " · " + tl("{0} foto(s) enviada(s)", { 0: pool.length }) : ""}</div>
             <div className="flex flex-col gap-1 max-h-72 overflow-auto rounded-lg border border-[#E8DFC8] bg-white p-1.5">
               {itens.map((i, k) => (
-                <div key={i.id} className={`flex items-center gap-2 rounded-md p-1 ${i.id === item.id ? "bg-[#F3ECD8]" : ""}`}>
+                <div key={i.id} className={`flex items-center gap-2 rounded-md p-1 ${i.id === item.id ? "ring-1 ring-[#8B1D2C] bg-[#8B1D2C]/15" : ""}`}>
                   <button type="button" onClick={() => setSelId(i.id)} className="w-10 h-10 shrink-0 rounded border border-[#D8CBA8] bg-[#F7F2E4] overflow-hidden flex items-center justify-center text-[10px] text-[#8B6A1F]" aria-label={tl("Selecionar cartaz")}>
                     {fotos[i.id] ? <img src={fotos[i.id]} alt="" className="w-full h-full object-cover" /> : "—"}
                   </button>
                   <button type="button" onClick={() => setSelId(i.id)} className="flex-1 min-w-0 text-left text-xs text-[#24344D] truncate">{k + 1}. {i.nome}</button>
+                  {fotos[i.id] && <button type="button" onClick={() => atribuir(i.id, "")} className="shrink-0 w-7 h-7 rounded border border-[#D8CBA8] bg-white text-[#8B2E3F] text-sm leading-none" title={tl("Remover a foto deste cartaz")} aria-label={tl("Remover a foto deste cartaz")}>✕</button>}
                   <select className="w-32 rounded border border-[#D8CBA8] bg-white text-[11px] px-1 py-1" value={idFotoDe(i.id)} onChange={(e) => atribuir(i.id, e.target.value)} aria-label={tl("Foto do cartaz")}>
                     <option value="">{fotos[i.id] && !idFotoDe(i.id) ? tl("(foto individual)") : tl("sem foto")}</option>
                     {pool.map((p) => <option key={p.id} value={p.id}>{p.nome}</option>)}
