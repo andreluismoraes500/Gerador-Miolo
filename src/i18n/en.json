@@ -4711,5 +4711,9 @@
  "(foto individual)": "(individual photo)",
  "sem foto": "no photo",
  "Fotos sem cartaz": "Photos without a poster",
- "colocar em…": "put on…"
+ "colocar em…": "put on…",
+ "Remover a foto deste cartaz": "Remove this poster's photo",
+ "Remover todas as fotos": "Remove all photos",
+ "Remover todas as fotos dos cartazes e as enviadas em lote?": "Remove all poster photos and the batch-uploaded ones?",
+ "Fotos removidas.": "Photos removed."
 }
