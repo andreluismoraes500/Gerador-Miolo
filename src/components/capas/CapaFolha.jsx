@@ -20,7 +20,7 @@ function Molde({ c, g }) {
   return (
     <>
       <polygon points={poligono(g.pts.map(([x, y]) => [x + g.ox, y + g.oy]))} fill="none" stroke={cor} strokeOpacity="0.55" strokeWidth="0.25" />
-      <rect x={bx} y={by} width={w} height={h} fill="none" stroke={cor} strokeWidth="0.3" />
+      {c.retangulo !== false && <rect x={bx} y={by} width={w} height={h} fill="none" stroke={cor} strokeWidth="0.3" />}
     </>
   );
 }
