@@ -17,6 +17,7 @@ import BarraEditor, { useAbaMobile } from "../components/ui/BarraEditor";
 import { useHistorico } from "../lib/historico";
 import { temImagem } from "../lib/projetos";
 import OpcoesFonte from "../components/ui/OpcoesFonte";
+import { combinar, ordemNatural } from "../lib/fotosCartaz";
 import { csvParaCartazes, MODELO_CSV, lerArquivoTexto } from "../lib/csvCartaz";
 import { tl } from "../i18n";
 
@@ -36,6 +37,8 @@ export default function CartazesPage() {
   const [logo, setLogo] = useState(null);
   const [selId, setSelId] = useState(cfg.itens[0]?.id);
   const fotoInp = useRef(null), logoInp = useRef(null), csvInp = useRef(null);
+  const [pool, setPool] = useState([]); // todas as fotos enviadas em lote: { id, nome, src }
+  const lote = useRef(null);
   const [colar, setColar] = useState(false);
   const [texto, setTexto] = useState("");
   const [substituir, setSubstituir] = useState(true);
@@ -75,13 +78,41 @@ export default function CartazesPage() {
   }, [N, todos, mos, mc, mr]);
 
   const enviarFoto = async (f) => { if (!f) return; try { const s = await lerImagem(f, 1400); setFotos((o) => ({ ...o, [item.id]: s })); toast.success(tl("Imagem carregada.")); } catch { toast.error(tl("Não foi possível ler a imagem.")); } };
+  const idFotoDe = (itId) => pool.find((p) => p.src === fotos[itId])?.id || "";
+  const enviarLote = async (arquivos) => {
+    const lista = Array.from(arquivos || []).filter((f) => /^image\//.test(f.type) || /\.(jpe?g|png|webp)$/i.test(f.name)).slice(0, 300);
+    if (!lista.length) return;
+    const tid = toast.loading(tl("Lendo {0} foto(s)…", { 0: lista.length }));
+    const novas = [];
+    for (const f of lista.sort(ordemNatural.bind(null))) {
+      try { novas.push({ id: Math.random().toString(36).slice(2, 10), nome: f.name, src: await lerImagem(f, 1400) }); } catch { /* ignora a foto ilegível */ }
+    }
+    const comb = combinar(novas, itens, (id) => !!fotos[id]);
+    const porId = Object.fromEntries(novas.map((n) => [n.id, n]));
+    setPool((p) => [...p, ...novas]);
+    setFotos((o) => { const n = { ...o }; Object.entries(comb).forEach(([it, f]) => { n[it] = porId[f].src; }); return n; });
+    toast.dismiss(tid);
+    toast.success(tl("{0} foto(s) enviada(s); {1} já encaixada(s) pelo nome.", { 0: novas.length, 1: Object.keys(comb).length }));
+  };
+  const atribuir = (itId, fotoId) => setFotos((o) => { const n = { ...o }; const f = pool.find((p) => p.id === fotoId); if (f) n[itId] = f.src; else delete n[itId]; return n; });
+  const distribuir = () => {
+    const usadas = new Set(Object.values(fotos));
+    const livres = pool.filter((p) => !usadas.has(p.src)).sort(ordemNatural);
+    const sem = itens.filter((i) => !fotos[i.id]);
+    if (!livres.length || !sem.length) { toast.error(tl("Não há fotos livres ou cartazes sem foto.")); return; }
+    setFotos((o) => { const n = { ...o }; sem.forEach((it, k) => { if (livres[k]) n[it.id] = livres[k].src; }); return n; });
+    toast.success(tl("{0} foto(s) distribuída(s) na ordem.", { 0: Math.min(livres.length, sem.length) }));
+  };
+  const aplicarAjusteTodos = () => { set({ itens: itens.map((i) => ({ ...i, fotoModo: item.fotoModo, fotoZoom: item.fotoZoom, fotoX: item.fotoX, fotoY: item.fotoY })) }); toast.success(tl("Ajuste da foto aplicado a todos os cartazes.")); };
   const enviarLogo = async (f) => { if (!f) return; try { setLogo(await lerImagem(f, 700)); toast.success(tl("Logo carregado.")); } catch { toast.error(tl("Não foi possível ler o logo.")); } };
   const importar = (txt) => {
     const { itens: novos, ignoradas } = csvParaCartazes(txt);
     if (!novos.length) { toast.error(tl("Não encontrei produtos. Use uma linha por produto, com o nome na primeira coluna.")); return; }
     const lista = substituir ? novos : [...itens, ...novos];
     set({ itens: lista }); setSelId(novos[0].id);
-    if (substituir) setFotos({});
+    const base = substituir ? {} : fotos;
+    const comb = pool.length ? combinar(pool, novos, () => false) : {};
+    setFotos({ ...base, ...Object.fromEntries(Object.entries(comb).map(([it, fid]) => [it, pool.find((p) => p.id === fid).src])) });
     toast.success(tl("{0} cartaz(es) importado(s).", { 0: novos.length }) + (ignoradas ? " " + tl("{0} linha(s) ignorada(s).", { 0: ignoradas }) : ""));
     setColar(false); setTexto("");
   };
@@ -110,11 +141,11 @@ export default function CartazesPage() {
 
   const adaptador = {
     nome: tl("Cartazes"),
-    imgs: () => ({ fotos, logo }),
-    aplicarImgs: (i) => { setFotos(i?.fotos || {}); setLogo(i?.logo || null); },
-    vazio: () => !temImagem(fotos) && !logo,
-    ler: () => ({ cfg: cartazCfg.get(), imgs: { fotos, logo }, stk: [] }),
-    aplicar: (pr) => { setFotos(pr.imgs?.fotos || {}); setLogo(pr.imgs?.logo || null); setSelId(pr.cfg.itens?.[0]?.id); cartazCfg.set(pr.cfg); },
+    imgs: () => ({ fotos, logo, pool }),
+    aplicarImgs: (i) => { setFotos(i?.fotos || {}); setLogo(i?.logo || null); setPool(i?.pool || []); },
+    vazio: () => !temImagem(fotos) && !logo && !pool.length,
+    ler: () => ({ cfg: cartazCfg.get(), imgs: { fotos, logo, pool }, stk: [] }),
+    aplicar: (pr) => { setFotos(pr.imgs?.fotos || {}); setLogo(pr.imgs?.logo || null); setPool(pr.imgs?.pool || []); setSelId(pr.cfg.itens?.[0]?.id); cartazCfg.set(pr.cfg); },
   };
 
   return (
@@ -133,6 +164,7 @@ export default function CartazesPage() {
         }
       `}</style>
       <input ref={fotoInp} type="file" accept="image/*" hidden onChange={(e) => { enviarFoto(e.target.files[0]); e.target.value = ""; }} />
+      <input ref={lote} type="file" accept="image/*,.jpg,.jpeg,.png,.webp" multiple hidden onChange={(e) => { enviarLote(e.target.files); e.target.value = ""; }} />
       <input ref={csvInp} type="file" accept=".csv,.txt,text/csv,text/plain" hidden onChange={(e) => { lerCsv(e.target.files[0]); e.target.value = ""; }} />
       <input ref={logoInp} type="file" accept="image/*" hidden onChange={(e) => { enviarLogo(e.target.files[0]); e.target.value = ""; }} />
 
@@ -200,6 +232,45 @@ export default function CartazesPage() {
               <Faixa rotulo={tl("Foto ↔")} valor={item.fotoX} min={-100} max={100} onChange={(v) => setItem({ fotoX: v })} />
               <Faixa rotulo={tl("Foto ↕")} valor={item.fotoY} min={-100} max={100} onChange={(v) => setItem({ fotoY: v })} />
             </div>
+          </Painel>
+
+          <Painel titulo={tl("📷 Fotos dos produtos")}>
+            <p className="text-[11px] text-[#6B6458] leading-relaxed">{tl("Envie todas as fotos de uma vez (selecione vários arquivos). Se o nome do arquivo lembrar o produto (arroz.jpg, feijao-1kg.png) ou for o número do cartaz (3.jpg), a foto já entra sozinha. As que sobrarem você encaixa aqui na lista.")}</p>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={() => lote.current?.click()} className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#24344D] text-white text-xs font-semibold"><MdUploadFile size={15} />{" "}{tl("Enviar várias fotos")}</button>
+              <button type="button" onClick={distribuir} disabled={!pool.length} className="px-3 py-1.5 rounded-lg border border-[#D8CBA8] bg-white text-xs disabled:opacity-40">{tl("Distribuir as sobras na ordem")}</button>
+              <button type="button" onClick={aplicarAjusteTodos} className="px-3 py-1.5 rounded-lg border border-[#D8CBA8] bg-white text-xs" title={tl("Copia o ajuste (caber/preencher, zoom e posição) do cartaz selecionado para todos")}>{tl("Aplicar o ajuste do cartaz atual a todos")}</button>
+            </div>
+            <div className="text-xs text-[#24344D]">{tl("{0} de {1} cartazes com foto", { 0: itens.filter((i) => fotos[i.id]).length, 1: itens.length })}{pool.length ? " · " + tl("{0} foto(s) enviada(s)", { 0: pool.length }) : ""}</div>
+            <div className="flex flex-col gap-1 max-h-72 overflow-auto rounded-lg border border-[#E8DFC8] bg-white p-1.5">
+              {itens.map((i, k) => (
+                <div key={i.id} className={`flex items-center gap-2 rounded-md p-1 ${i.id === item.id ? "bg-[#F3ECD8]" : ""}`}>
+                  <button type="button" onClick={() => setSelId(i.id)} className="w-10 h-10 shrink-0 rounded border border-[#D8CBA8] bg-[#F7F2E4] overflow-hidden flex items-center justify-center text-[10px] text-[#8B6A1F]" aria-label={tl("Selecionar cartaz")}>
+                    {fotos[i.id] ? <img src={fotos[i.id]} alt="" className="w-full h-full object-cover" /> : "—"}
+                  </button>
+                  <button type="button" onClick={() => setSelId(i.id)} className="flex-1 min-w-0 text-left text-xs text-[#24344D] truncate">{k + 1}. {i.nome}</button>
+                  <select className="w-32 rounded border border-[#D8CBA8] bg-white text-[11px] px-1 py-1" value={idFotoDe(i.id)} onChange={(e) => atribuir(i.id, e.target.value)} aria-label={tl("Foto do cartaz")}>
+                    <option value="">{fotos[i.id] && !idFotoDe(i.id) ? tl("(foto individual)") : tl("sem foto")}</option>
+                    {pool.map((p) => <option key={p.id} value={p.id}>{p.nome}</option>)}
+                  </select>
+                </div>))}
+            </div>
+            {pool.some((p) => !Object.values(fotos).includes(p.src)) && (
+              <div className="flex flex-col gap-1">
+                <div className="text-xs font-semibold text-[#24344D]">{tl("Fotos sem cartaz")}</div>
+                <div className="flex flex-wrap gap-1.5">
+                  {pool.filter((p) => !Object.values(fotos).includes(p.src)).map((p) => (
+                    <label key={p.id} className="w-20 flex flex-col gap-0.5 text-[10px] text-[#6B6458]">
+                      <img src={p.src} alt="" className="w-20 h-16 object-cover rounded border border-[#D8CBA8]" />
+                      <span className="truncate" title={p.nome}>{p.nome}</span>
+                      <select className="rounded border border-[#D8CBA8] bg-white px-0.5 py-0.5" value="" onChange={(e) => e.target.value && atribuir(e.target.value, p.id)}>
+                        <option value="">{tl("colocar em…")}</option>
+                        {itens.map((i, k) => <option key={i.id} value={i.id}>{k + 1}. {i.nome}</option>)}
+                      </select>
+                    </label>))}
+                </div>
+              </div>
+            )}
           </Painel>
 
           <Painel titulo={tl("🏪 Mercado")}>
