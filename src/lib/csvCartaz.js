@@ -10,9 +10,10 @@ const ALIAS = {
   unid: ["unid", "unidade", "un", "unit", "unidad"],
   selo: ["selo", "badge", "stamp", "sello", "etiqueta"],
   obs: ["obs", "observacao", "observação", "note", "notes", "nota", "observación"],
+  foto: ["foto", "imagem", "image", "photo", "arquivo", "arquivo da foto", "imagen"],
   copias: ["copias", "cópias", "qtd", "quantidade", "copies", "cantidad", "qty"],
 };
-const SEM_CABECALHO = ["nome", "por", "de", "unid", "desc", "selo", "obs", "copias"];
+const SEM_CABECALHO = ["nome", "por", "de", "unid", "desc", "selo", "obs", "copias", "foto"];
 const norm = (s) => String(s || "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 export function lerLinhas(texto) {
@@ -69,13 +70,13 @@ export function csvParaCartazes(texto, max = 500) {
     if (itens.length >= max) { ignoradas += 1; continue; }
     itens.push(itemNovo({
       nome, desc: get(l, "desc"), de: preco(get(l, "de")), por: preco(get(l, "por")), unid: get(l, "unid"),
-      selo: get(l, "selo"), obs: get(l, "obs"), copias: Math.max(1, Math.min(500, parseInt(get(l, "copias"), 10) || 1)),
+      selo: get(l, "selo"), obs: get(l, "obs"), fotoArq: get(l, "foto"), copias: Math.max(1, Math.min(500, parseInt(get(l, "copias"), 10) || 1)),
     }));
   }
   return { itens, ignoradas };
 }
 
-export const MODELO_CSV = () => `${tl("nome;descricao;de;por;unidade;selo;obs;copias")}\nARROZ TIPO 1 5KG;${tl("Pacote com 5 kg")};29,90;24,99;un;;${tl("Oferta válida enquanto durarem os estoques.")};2\nFEIJÃO CARIOCA 1KG;;8,99;6,99;kg;${tl("OFERTA")};;1\nLEITE INTEGRAL 1L;;;4,79;un;;;3\n`;
+export const MODELO_CSV = () => `${tl("nome;descricao;de;por;unidade;selo;obs;copias;foto")}\nARROZ TIPO 1 5KG;${tl("Pacote com 5 kg")};29,90;24,99;un;;${tl("Oferta válida enquanto durarem os estoques.")};2;arroz.jpg\nFEIJÃO CARIOCA 1KG;;8,99;6,99;kg;${tl("OFERTA")};;1;feijao.jpg\nLEITE INTEGRAL 1L;;;4,79;un;;;3;leite.png\n`;
 
 export async function lerArquivoTexto(file) {
   const buf = await file.arrayBuffer();
