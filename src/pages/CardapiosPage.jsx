@@ -34,6 +34,8 @@ export default function CardapiosPage() {
   const hist = useHistorico(cardapioCfg);
   const fundoInp = useRef(null);
   const [pg, setPg] = useState(0);
+  const [slot, setSlot] = useState(null);
+  const [editando, setEditando] = useState(false);
   const [selSec, setSelSec] = useState(cfg.secoes[0]?.id);
 
   const secoes = cfg.secoes;
@@ -165,9 +167,9 @@ export default function CardapiosPage() {
               <label className="flex gap-2 items-center"><input type="checkbox" checked={!!cfg.semConteudo} onChange={(e) => set({ semConteudo: e.target.checked })} />{tl("Sem o conteúdo automático (só o que eu montar)")}</label>
               <label className="flex gap-2 items-center"><input type="checkbox" checked={!!cfg.camPrimeira} onChange={(e) => set({ camPrimeira: e.target.checked })} />{tl("Itens só na primeira página")}</label>
             </div>
-            <EditorCamadas camadas={cfg.camadas || []} onChange={(l) => set({ camadas: l })} w={fw} h={fh} campos={CAMPOS_CD()} fonteIni={cfg.fonteTitulo} corIni={cfg.texto}
+            <EditorCamadas slot={slot} zoom={escala} onMontado={setEditando} camadas={cfg.camadas || []} onChange={(l) => set({ camadas: l })} w={fw} h={fh} campos={CAMPOS_CD()} fonteIni={cfg.fonteTitulo} corIni={cfg.texto}
               ajuda={tl("Os campos entre chaves, como {0}, {1} e {2}, mostram o texto do cardápio.", { 0: "{titulo}", 1: "{subtitulo}", 2: "{rodape}" })}
-              render={(ed) => renderPg(paginas[0], 0, ed)} />
+              render={(ed) => renderPg(paginas[pgAtual], pgAtual, ed)} />
           </Painel>
         </Fluxo>
 
@@ -187,7 +189,7 @@ export default function CardapiosPage() {
           </Painel>
           <Painel titulo={tl("👀 Pré-visualização")} cls="pre-fixa">
             {paginas.length > 1 && <div className="flex flex-wrap gap-1.5">{paginas.map((_, i) => <button key={i} type="button" onClick={() => setPg(i)} className={`px-2.5 py-1 rounded-lg text-xs border ${i === pgAtual ? "bg-[#24344D] text-white border-[#24344D]" : "bg-white border-[#D8CBA8]"}`}>{tl("Página {0}", { 0: i + 1 })}</button>)}</div>}
-            <div className="overflow-auto rounded-lg bg-[#ddd] p-3 flex justify-center"><div style={{ zoom: escala, width: "fit-content", boxShadow: "0 4px 16px #0004" }}>{renderPg(paginas[pgAtual], pgAtual)}</div></div>
+            <div className="overflow-auto rounded-lg bg-[#ddd] p-3 flex justify-center"><div ref={setSlot} style={{ display: editando ? "block" : "none" }} /><div style={{ zoom: escala, width: "fit-content", boxShadow: "0 4px 16px #0004", display: editando ? "none" : "block" }}>{renderPg(paginas[pgAtual], pgAtual)}</div></div>
           </Painel>
         </div>
       </div>
