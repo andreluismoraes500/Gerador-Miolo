@@ -10,6 +10,7 @@ import { cssFonte, fonteCfg } from "../lib/configFonte";
 import { MdExtension } from "react-icons/md";
 import { MdLabel } from "react-icons/md";
 import { useEffect, useRef, useState } from "react";
+import { Suspense } from "react";
 import { Outlet, NavLink, Link, useNavigate, useLocation } from "react-router-dom";
 import { MdHome, MdPrint, MdGridView, MdTune, MdVisibility, MdReceiptLong, MdFavorite, MdPictureAsPdf, MdBadge, MdRadioButtonChecked, MdCalendarMonth, MdAutoStories, MdLocalOffer, MdSell, MdMenuBook, MdInventory2, MdViewModule, MdExpandMore, MdQrCode2, MdPin, MdFolderOpen } from "react-icons/md";
 import { Toaster } from "react-hot-toast";
@@ -247,7 +248,9 @@ export default function AppLayout() {
       <main ref={mainRef} className="flex-1 print:p-0 print:overflow-visible">
         <EtapasAgenda />
         <ErrorBoundary key={location.pathname}>
-          <Outlet context={{ settings, builder }} />
+          <Suspense fallback={<div role="status" aria-live="polite" style={{ minHeight: "40vh", display: "grid", placeItems: "center", opacity: 0.6, fontSize: 14 }}>{tl("Carregando…")}</div>}>
+            <Outlet context={{ settings, builder }} />
+          </Suspense>
         </ErrorBoundary>
       </main>
     </div>
