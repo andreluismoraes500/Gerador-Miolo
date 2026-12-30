@@ -58,7 +58,20 @@ export default function CardapiosPage() {
   const todas = useMemo(() => { const c = Math.max(1, Number(cfg.copias) || 1); return paginas.flatMap((p, i) => Array.from({ length: c }, () => ({ p, i }))); }, [paginas, cfg.copias]);
   const folhas = useMemo(() => { const f = []; if (!N.porFolha) return f; for (let i = 0; i < todas.length; i += N.porFolha) f.push(todas.slice(i, i + N.porFolha)); return f; }, [N, todas]);
   const escala = Math.min(1, 560 / (fw * MM), 700 / (fh * MM));
-  const renderPg = (p, i, ed) => <Cardapio cfg={cfg} secoes={p} primeira={i === 0} ultima={i === paginas.length - 1} w={fw} h={fh} ed={ed} />;
+  const escalaRef = useRef(1); escalaRef.current = escala;
+  const cur = useRef(cfg); cur.current = cfg;
+  const arrastar = (e, k) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    e.preventDefault(); e.stopPropagation();
+    const o = (cur.current.pos || {})[k] || { x: 0, y: 0 };
+    const x0 = e.clientX, y0 = e.clientY, f = MM * (escalaRef.current || 1);
+    const alvo = e.currentTarget;
+    try { alvo.setPointerCapture(e.pointerId); } catch { /* ignora */ }
+    const mv = (ev) => set({ pos: { ...(cur.current.pos || {}), [k]: { x: Math.round((o.x + (ev.clientX - x0) / f) * 10) / 10, y: Math.round((o.y + (ev.clientY - y0) / f) * 10) / 10 } } });
+    const up = () => { alvo.removeEventListener("pointermove", mv); alvo.removeEventListener("pointerup", up); alvo.removeEventListener("pointercancel", up); };
+    alvo.addEventListener("pointermove", mv); alvo.addEventListener("pointerup", up); alvo.addEventListener("pointercancel", up);
+  };
+  const renderPg = (p, i, ed, mv) => <Cardapio cfg={cfg} secoes={p} primeira={i === 0} ultima={i === paginas.length - 1} w={fw} h={fh} ed={ed} mover={mv === false ? undefined : arrastar} />;
   const imprimir = () => { if (!folhas.length) { toast.error(tl("O cardápio não cabe nesse papel.")); return; } window.print(); };
   const enviarFundo = async (f) => { if (!f) return; try { set({ fundoImg: await lerImagem(f, 1800) }); toast.success(tl("Imagem carregada.")); } catch { toast.error(tl("Não foi possível ler a imagem.")); } };
 
@@ -91,7 +104,7 @@ export default function CardapiosPage() {
             <div className="grid grid-cols-3 gap-2">
               {MODELOS_CD.map((m) => (
                 <button key={m.id} type="button" onClick={() => aplicarModelo(m)} className={`rounded-lg overflow-hidden border-2 text-left bg-white ${cfg.modelo === m.id ? "border-[#8B1D2C]" : "border-[#E8DFC8]"}`}>
-                  <div style={{ zoom: 0.2, pointerEvents: "none" }}><Cardapio cfg={{ ...cfg, ...m, camadas: [], fundoImg: "", semConteudo: false, colunas: 1 }} secoes={exemploSecoes().slice(0, 2)} w={210} h={297} /></div>
+                  <div style={{ zoom: 0.2, pointerEvents: "none" }}><Cardapio cfg={{ ...cfg, ...m, camadas: [], pos: {}, fundoImg: "", semConteudo: false, colunas: 1 }} secoes={exemploSecoes().slice(0, 2)} w={210} h={297} /></div>
                   <div className="px-1.5 py-1 text-[11px] font-semibold text-[#24344D] truncate">{m.nome}</div>
                 </button>))}
             </div>
@@ -188,6 +201,7 @@ export default function CardapiosPage() {
             <div className="text-xs text-[#24344D]">{N.porFolha ? <><b>{paginas.length}</b> {paginas.length === 1 ? tl("página") : tl("páginas")} · <b>{tl("{0} por folha", { 0: N.porFolha })}</b> → <b>{folhas.length}</b> {folhas.length === 1 ? tl("folha") : tl("folhas")}</> : <span className="text-[#8B1D2C] font-semibold">{tl("Não cabe nesse papel.")}</span>}</div>
           </Painel>
           <Painel titulo={tl("👀 Pré-visualização")} cls="pre-fixa">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#6B6458]"><span>{tl("💡 Arraste o título, as seções e o rodapé direto na prévia.")}</span>{Object.keys(cfg.pos || {}).length > 0 && <button type="button" onClick={() => set({ pos: {} })} className="px-2 py-1 rounded border border-[#D8CBA8] bg-white text-[#24344D]">{tl("Desfazer posições")}</button>}</div>
             {paginas.length > 1 && <div className="flex flex-wrap gap-1.5">{paginas.map((_, i) => <button key={i} type="button" onClick={() => setPg(i)} className={`px-2.5 py-1 rounded-lg text-xs border ${i === pgAtual ? "bg-[#24344D] text-white border-[#24344D]" : "bg-white border-[#D8CBA8]"}`}>{tl("Página {0}", { 0: i + 1 })}</button>)}</div>}
             <div className="overflow-auto rounded-lg bg-[#ddd] p-3 flex justify-center"><div ref={setSlot} style={{ display: editando ? "block" : "none" }} /><div style={{ zoom: escala, width: "fit-content", boxShadow: "0 4px 16px #0004", display: editando ? "none" : "block" }}>{renderPg(paginas[pgAtual], pgAtual)}</div></div>
           </Painel>
@@ -197,7 +211,7 @@ export default function CardapiosPage() {
         {folhas.map((f, i) => (
           <div key={i} className="cz-folha" style={{ position: "relative", width: `${N.W}mm`, height: `${N.H}mm`, background: "#fff", overflow: "hidden" }}>
             {f.map((x, k) => N.pos[k] && (
-              <div key={k} style={{ position: "absolute", left: `${N.pos[k].x}mm`, top: `${N.pos[k].y}mm`, outline: cfg.guias && !igual ? "0.1mm dashed #888" : "none" }}>{renderPg(x.p, x.i)}</div>))}
+              <div key={k} style={{ position: "absolute", left: `${N.pos[k].x}mm`, top: `${N.pos[k].y}mm`, outline: cfg.guias && !igual ? "0.1mm dashed #888" : "none" }}>{renderPg(x.p, x.i, undefined, false)}</div>))}
           </div>))}
       </div>
     </div>

@@ -43,13 +43,13 @@ function Item({ c, it }) {
   );
 }
 
-export default function Cardapio({ cfg: c, secoes, primeira = true, ultima = true, w, h, ed }) {
+export default function Cardapio({ cfg: c, secoes, primeira = true, ultima = true, w, h, ed, mover }) {
   const conteudo = useRef(null);
   const margem = Number(c.margem) || 0;
   const aw = w - 2 * margem, ah = h - 2 * margem;
   const cols = repartirColunas(secoes, c.colunas || 1);
   const vars = { titulo: c.titulo, subtitulo: c.subtitulo, rodape: c.rodape };
-  const sig = JSON.stringify([secoes, c.colunas, c.fonte, c.estiloItem, c.separador, c.fonteCorpo, c.fonteTitulo, w, h, margem, c.titulo, c.subtitulo, c.rodape, c.ajusteAuto, primeira, ultima, c.semConteudo]);
+  const sig = JSON.stringify([secoes, c.colunas, c.fonte, c.estiloItem, c.separador, c.fonteCorpo, c.fonteTitulo, w, h, margem, c.titulo, c.subtitulo, c.rodape, c.ajusteAuto, primeira, ultima, c.semConteudo, c.pos]);
 
   useLayoutEffect(() => {
     const el = conteudo.current;
@@ -57,18 +57,23 @@ export default function Cardapio({ cfg: c, secoes, primeira = true, ultima = tru
     let vivo = true;
     const ajusta = () => {
       if (!vivo || !el.isConnected) return;
+      const mv = [...el.querySelectorAll("[data-mv]")];
+      const guarda = mv.map((n) => n.style.transform);
+      mv.forEach((n) => { n.style.transform = "none"; });
+      const volta = () => mv.forEach((n, i) => { n.style.transform = guarda[i]; });
       let fs = Number(c.fonte) || 3.6;
       el.style.fontSize = `${fs}mm`;
-      if (!c.ajusteAuto) return;
+      if (!c.ajusteAuto) { volta(); return; }
       let lo = fs * 0.35, hi = fs * 1.8;
       el.style.fontSize = `${hi}mm`;
-      if (el.scrollHeight <= el.clientHeight + 0.5) return;
+      if (el.scrollHeight <= el.clientHeight + 0.5) { volta(); return; }
       for (let i = 0; i < 10; i += 1) {
         const mid = (lo + hi) / 2;
         el.style.fontSize = `${mid}mm`;
         if (el.scrollHeight <= el.clientHeight + 0.5) lo = mid; else hi = mid;
       }
       el.style.fontSize = `${lo}mm`;
+      volta();
     };
     ajusta();
     if (document.fonts?.ready) document.fonts.ready.then(ajusta).catch(() => {});
@@ -79,6 +84,16 @@ export default function Cardapio({ cfg: c, secoes, primeira = true, ultima = tru
     border: `${c.moldura === "dupla" ? 1.2 : 0.8}mm ${c.moldura === "dupla" ? "double" : "solid"} ${c.destaque}`,
     borderRadius: c.moldura === "redonda" ? "6mm" : 0,
   };
+  const pos = c.pos || {};
+  const M = (k, filho, extra = {}) => {
+    const o = pos[k] || { x: 0, y: 0 };
+    const mv = o.x || o.y;
+    return (
+      <div data-mv={mv ? "1" : undefined} onPointerDown={mover ? (e) => mover(e, k) : undefined}
+        style={{ transform: mv ? `translate(${o.x}mm, ${o.y}mm)` : undefined, cursor: mover ? "move" : undefined, userSelect: mover ? "none" : undefined, touchAction: mover ? "none" : undefined, position: "relative", ...extra }}
+        className={mover ? "hover:outline hover:outline-1 hover:outline-dashed hover:outline-[#3b82f6]" : undefined}>{filho}</div>
+    );
+  };
   const mostrarCam = !(c.camPrimeira && !primeira);
   return (
     <div style={{ position: "relative", width: `${w}mm`, height: `${h}mm`, overflow: "hidden", background: c.fundo, color: c.texto, boxSizing: "border-box", ...(FUNDOS[c.padrao]?.(c.destaque) || {}) }}>
@@ -88,14 +103,14 @@ export default function Cardapio({ cfg: c, secoes, primeira = true, ultima = tru
         <div ref={conteudo} style={{ position: "absolute", left: `${margem}mm`, top: `${margem}mm`, width: `${aw}mm`, height: `${ah}mm`, overflow: "hidden", display: "flex", flexDirection: "column" }}>
           {primeira && (
             <div style={{ textAlign: "center", marginBottom: "0.4em", flexShrink: 0 }}>
-              <div style={{ fontFamily: c.fonteTitulo, color: c.destaque, fontSize: "2.4em", lineHeight: 1.1 }}>{c.titulo}</div>
-              {c.subtitulo && <div style={{ fontFamily: c.fonteCorpo, fontStyle: "italic", opacity: 0.8, fontSize: "0.95em" }}>{c.subtitulo}</div>}
+              {M("titulo", <div style={{ fontFamily: c.fonteTitulo, color: c.destaque, fontSize: "2.4em", lineHeight: 1.1 }}>{c.titulo}</div>)}
+              {c.subtitulo && M("subtitulo", <div style={{ fontFamily: c.fonteCorpo, fontStyle: "italic", opacity: 0.8, fontSize: "0.95em" }}>{c.subtitulo}</div>)}
             </div>
           )}
           <div style={{ display: "grid", gridTemplateColumns: `repeat(${cols.length}, minmax(0, 1fr))`, columnGap: "1.6em", alignItems: "start", flex: "0 0 auto", flexShrink: 0 }}>
-            {cols.map((cs, k) => (<div key={k}>{cs.map((s) => (<div key={s.id}><Titulo c={c} s={s} />{s.itens.map((it) => <Item key={it.id} c={c} it={it} />)}</div>))}</div>))}
+            {cols.map((cs, k) => (<div key={k}>{cs.map((s) => (<div key={s.id}>{M("s:" + s.id, <><Titulo c={c} s={s} />{s.itens.map((it) => <Item key={it.id} c={c} it={it} />)}</>)}</div>))}</div>))}
           </div>
-          {ultima && c.rodape && <div style={{ flexShrink: 0, marginTop: "auto", paddingTop: "0.8em", textAlign: "center", fontFamily: c.fonteCorpo, fontSize: "0.8em", opacity: 0.8 }}>{c.rodape}</div>}
+          {ultima && c.rodape && <div style={{ flexShrink: 0, marginTop: "auto", paddingTop: "0.8em" }}>{M("rodape", <div style={{ textAlign: "center", fontFamily: c.fonteCorpo, fontSize: "0.8em", opacity: 0.8 }}>{c.rodape}</div>)}</div>}
         </div>
       )}
       {mostrarCam && <CamadasRender camadas={c.camadas || []} vars={vars} ed={ed} />}
