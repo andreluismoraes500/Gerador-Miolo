@@ -40,6 +40,8 @@ export default function CartazesPage() {
   const fotoInp = useRef(null), logoInp = useRef(null), csvInp = useRef(null);
   const [pool, setPool] = useState([]); // todas as fotos enviadas em lote: { id, nome, src }
   const lote = useRef(null);
+  const [slot, setSlot] = useState(null);
+  const [editando, setEditando] = useState(false);
   const [colar, setColar] = useState(false);
   const [texto, setTexto] = useState("");
   const [substituir, setSubstituir] = useState(true);
@@ -316,7 +318,7 @@ export default function CartazesPage() {
               <label className="flex gap-2 items-start"><input type="radio" name="czmodo" checked={!!cfg.livre} onChange={() => { set({ livre: true }); if (!(cfg.camadas || []).length) set({ camadas: camadasIniciais(fw, fh, cfg) }); }} /><span><b>{tl("Cartaz em branco")}</b> · {tl("eu monto tudo: textos, foto, preço, formas e imagens")}</span></label>
               {cfg.livre && <button type="button" className="self-start px-3 py-1.5 rounded-lg border border-[#D8CBA8] bg-white text-xs" onClick={() => { if (!(cfg.camadas || []).length || window.confirm(tl("Substituir os itens atuais pelo layout inicial?"))) set({ camadas: camadasIniciais(fw, fh, cfg) }); }}>{tl("Inserir layout inicial (nome, foto e preço)")}</button>}
             </div>
-            <EditorCamadas camadas={cfg.camadas || []} onChange={(l) => set({ camadas: l })} w={fw} h={fh} campos={CAMPOS_CZ()} temFoto fonteIni={cfg.fonteNome} corIni={cfg.texto}
+            <EditorCamadas slot={slot} zoom={escala} onMontado={setEditando} camadas={cfg.camadas || []} onChange={(l) => set({ camadas: l })} w={fw} h={fh} campos={CAMPOS_CZ()} temFoto fonteIni={cfg.fonteNome} corIni={cfg.texto}
               ajuda={tl("Os itens valem para todos os cartazes da lista: os campos entre chaves, como {0} e {1}, mudam de produto para produto.", { 0: "{nome}", 1: "{por}" })}
               render={(ed) => <Cartaz cfg={cfg} item={item} foto={fotos[item.id]} logo={logo} w={fw} h={fh} ed={ed} />} />
           </Painel>
@@ -339,7 +341,7 @@ export default function CartazesPage() {
             <div className="text-xs text-[#24344D]">{N.porFolha ? <><b>{todos.length}</b> {todos.length === 1 ? tl("cartaz") : tl("cartazes")} · {mos ? <b>{tl("{0} folhas por cartaz", { 0: mc * mr })}</b> : <b>{tl("{0} por folha", { 0: N.porFolha })}</b>} → <b>{folhas.length}</b> {folhas.length === 1 ? tl("folha") : tl("folhas")}.{semMargem > N.porFolha ? tl(" Dica: com margem e espaço 0, cabem {0} por folha.", { 0: semMargem }) : ""}</> : <span className="text-red-700">{tl("Esse cartaz não cabe nesse papel.")}</span>}</div>
           </Painel>
           <Painel titulo={tl("👀 Pré-visualização")} cls="pre-fixa">
-            <div className="overflow-auto rounded-lg bg-[#ddd] p-3 flex justify-center"><div style={{ zoom: escala, width: "fit-content", boxShadow: "0 4px 16px #0004" }}><div style={{ position: "relative" }}><Cartaz cfg={cfg} item={item} foto={fotos[item.id]} logo={logo} w={fw} h={fh} />{mos && Array.from({ length: mc * mr }, (_, t) => (<div key={t} style={{ position: "absolute", left: `${(t % mc) * aw}mm`, top: `${Math.floor(t / mc) * ah}mm`, width: `${aw}mm`, height: `${ah}mm`, outline: "0.4mm dashed rgba(0,0,0,.55)", outlineOffset: "-0.2mm", pointerEvents: "none", display: "flex", alignItems: "flex-start", justifyContent: "flex-start" }}><span style={{ background: "rgba(0,0,0,.6)", color: "#fff", fontSize: "5mm", padding: "0.5mm 2mm", fontFamily: "Arial" }}>{t + 1}</span></div>))}</div></div></div>
+            <div className="overflow-auto rounded-lg bg-[#ddd] p-3 flex justify-center"><div ref={setSlot} style={{ display: editando ? "block" : "none" }} /><div style={{ zoom: escala, width: "fit-content", boxShadow: "0 4px 16px #0004", display: editando ? "none" : "block" }}><div style={{ position: "relative" }}><Cartaz cfg={cfg} item={item} foto={fotos[item.id]} logo={logo} w={fw} h={fh} />{mos && Array.from({ length: mc * mr }, (_, t) => (<div key={t} style={{ position: "absolute", left: `${(t % mc) * aw}mm`, top: `${Math.floor(t / mc) * ah}mm`, width: `${aw}mm`, height: `${ah}mm`, outline: "0.4mm dashed rgba(0,0,0,.55)", outlineOffset: "-0.2mm", pointerEvents: "none", display: "flex", alignItems: "flex-start", justifyContent: "flex-start" }}><span style={{ background: "rgba(0,0,0,.6)", color: "#fff", fontSize: "5mm", padding: "0.5mm 2mm", fontFamily: "Arial" }}>{t + 1}</span></div>))}</div></div></div>
           </Painel>
         </div>
       </div>

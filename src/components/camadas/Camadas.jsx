@@ -1,6 +1,7 @@
 // Camadas livres: textos, campos do produto, emojis, formas, faixas e imagens que o usuário arrasta onde quiser.
 // CamadasRender desenha por cima de qualquer base (cartaz, cardápio, polaroide); EditorCamadas é o painel de edição.
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { toast } from "react-hot-toast";
 import { MdAdd, MdDeleteOutline, MdContentCopy, MdUploadFile, MdFlipToFront, MdFlipToBack } from "react-icons/md";
 import { Forma, FORMAS_ADORNO } from "../etiqueta/Etiqueta";
@@ -54,11 +55,12 @@ export function CamadasRender({ camadas = [], vars = {}, foto, ed }) {
 }
 
 const TIPOS_FIXOS = ["texto"];
-export default function EditorCamadas({ camadas, onChange, w, h, render, campos = [], temFoto = false, fonteIni, corIni = "#111111", ajuda }) {
+export default function EditorCamadas({ camadas, onChange, w, h, render, campos = [], temFoto = false, fonteIni, corIni = "#111111", ajuda, slot, zoom, onMontado }) {
   const cvRef = useRef(null), inp = useRef(null);
   const [sel, setSel] = useState(null);
   const [aba, setAba] = useState("texto");
-  const Z = Math.min(1.6, 360 / (w * MM), 420 / (h * MM));
+  const Z = slot && zoom ? zoom : Math.min(1.6, 360 / (w * MM), 420 / (h * MM));
+  useEffect(() => { onMontado?.(true); return () => onMontado?.(false); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const m = Math.min(w, h);
   const cur = useRef(camadas); cur.current = camadas;
   const upd = (id, p) => onChange(cur.current.map((x) => (x.id === id ? { ...x, ...p } : x)));
@@ -99,9 +101,16 @@ export default function EditorCamadas({ camadas, onChange, w, h, render, campos 
   return (
     <div className="flex flex-col gap-3">
       <p className="text-[11px] text-[#8B6A1F]">{ajuda || tl("Arraste qualquer item na prévia para posicionar. Clique para ajustar tamanho, giro e cor.")}</p>
+      {slot ? (
+        <>
+          <div className="rounded-lg bg-[#FBF4E0] border border-[#DEC98B] px-3 py-2 text-xs text-[#24344D]">{tl("👉 Arraste os itens direto na pré-visualização ao lado (ou acima, no celular).")}</div>
+          {createPortal(<div ref={cvRef} style={{ zoom: Z, width: "fit-content", boxShadow: "0 4px 16px #0004" }} onPointerDown={() => setSel(null)}>{render({ sel, down })}</div>, slot)}
+        </>
+      ) : (
       <div className="grid place-items-center overflow-auto rounded-xl bg-[repeating-conic-gradient(#e9e4d6_0%_25%,#f6f2e6_0%_50%)] [background-size:16px_16px] p-4" onPointerDown={() => setSel(null)}>
         <div ref={cvRef} style={{ zoom: Z, width: "fit-content", boxShadow: "0 3px 14px #0004" }}>{render({ sel, down })}</div>
       </div>
+      )}
 
       {x && (
         <div className="rounded-xl border border-[#D8CBA8] bg-white p-3 flex flex-col gap-3">
