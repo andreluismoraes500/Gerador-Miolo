@@ -40,7 +40,7 @@ export const cardapioCfg = criarStore("cardapio-cfg", {
   moeda: "R$", mostrarMoeda: true, fonte: 3.8, margem: 12, ajusteAuto: true,
   secoes: exemploSecoes(),
   formato: "a4", orient: "retrato", papel: PAPEL_CARTA, margemFolha: 5, espaco: 0, guias: true, copias: 1,
-  fundoImg: "", semConteudo: false, camPrimeira: false, camadas: [],
+  pos: {}, fundoImg: "", semConteudo: false, camPrimeira: false, camadas: [],
 });
 
 // Divide as seções em páginas (cada seção marcada "nova página" começa uma folha).
