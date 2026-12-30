@@ -10,7 +10,7 @@ import { tl } from "../i18n";
 const FERRAMENTAS = {
   capas: [tl("Capas"), "/capas"], embalagens: [tl("Embalagens"), "/embalagens"], encarte: [tl("Encarte"), "/encarte"],
   etiquetas: [tl("Etiquetas escolares"), "/etiquetas"], adesivos: [tl("Adesivos"), "/adesivos"], bottons: [tl("Bottons"), "/bottons"],
-  cartazes: [tl("Cartazes"), "/cartazes"], calendario: [tl("Calendários"), "/calendarios"], cartao: [tl("Cartão de visita"), "/cartao-de-visita"],
+  cartazes: [tl("Cartazes"), "/cartazes"], cardapios: [tl("Cardápios"), "/cardapios"], polaroides: [tl("Polaroides"), "/polaroides"], calendario: [tl("Calendários"), "/calendarios"], cartao: [tl("Cartão de visita"), "/cartao-de-visita"],
   talonario: [tl("Talonário"), "/talonario"], passatempos: [tl("Passatempos"), "/passatempos"], mockup: [tl("Mockup de agenda"), "/mockup-catalogo"],
 };
 

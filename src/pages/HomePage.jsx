@@ -10,7 +10,7 @@ import { MdLabel } from "react-icons/md";
 import { Link } from "react-router-dom";
 import {
   MdArrowForward, MdSearch, MdAutoStories, MdCalendarMonth, MdViewInAr, MdMenuBook, MdBadge, MdQrCode2,
-  MdRadioButtonChecked, MdSell, MdInventory2, MdReceiptLong, MdLocalOffer, MdViewModule, MdPictureAsPdf, MdPin,
+  MdRadioButtonChecked, MdSell, MdInventory2, MdReceiptLong, MdLocalOffer, MdRestaurantMenu, MdPhotoLibrary, MdViewModule, MdPictureAsPdf, MdPin,
   MdTouchApp, MdTune, MdDownload, MdLockOutline,
 } from "react-icons/md";
 import { staggerIn } from "../utils/gsapAnimations";
@@ -44,6 +44,8 @@ const GRUPOS = [
     id: "comercio", nome: tl("Comércio"), cor: "#B8933D", desc: tl("Para a rotina da sua loja"),
     itens: [
       { to: "/talonario", label: tl("Talonário"), desc: tl("Pedidos de venda, receituários e receitas com numeração automática."), icon: MdReceiptLong },
+      { to: "/cardapios", label: tl("Cardápios"), desc: tl("Cardápios com seções, preços e modelos prontos, ou monte do seu jeito."), icon: MdRestaurantMenu },
+      { to: "/polaroides", label: tl("Polaroides"), desc: tl("Envie várias fotos e imprima polaroides e Instax de uma vez."), icon: MdPhotoLibrary },
       { to: "/cartazes", label: tl("Cartazes"), desc: tl("Cartazes de oferta com foto do produto, logo e cores ajustáveis."), icon: MdLocalOffer },
       { to: "/encarte", label: tl("Encarte"), desc: tl("Grade de ofertas com foto, nome e preço de cada produto."), icon: MdViewModule },
     ],

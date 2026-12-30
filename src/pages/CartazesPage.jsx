@@ -4,7 +4,8 @@ import { useMemo, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import { MdContentCopy, MdDeleteOutline, MdAdd, MdPrint, MdUploadFile } from "react-icons/md";
 import Cartaz from "../components/cartaz/Cartaz";
-import { cartazCfg, FONTES_CZ, FORMATOS_CZ, itemNovo, LAYOUTS_CZ, MODELOS_CZ, PADROES_CZ } from "../lib/cartaz";
+import EditorCamadas from "../components/camadas/Camadas";
+import { camadasIniciais, CAMPOS_CZ, cartazCfg, FONTES_CZ, FORMATOS_CZ, itemNovo, LAYOUTS_CZ, MODELOS_CZ, PADROES_CZ } from "../lib/cartaz";
 import { encaixar } from "../lib/calendario";
 import { PAPEIS } from "../lib/cartaoVisita";
 import { lerImagem } from "../lib/lerImagem";
@@ -179,7 +180,7 @@ export default function CartazesPage() {
             <div className="grid grid-cols-3 gap-2">
               {MODELOS_CZ.map((m) => (
                 <button key={m.id} type="button" onClick={() => aplicarModelo(m)} className={`rounded-lg overflow-hidden border-2 text-left bg-white ${cfg.modelo === m.id ? "border-[#8B1D2C]" : "border-[#E8DFC8]"}`}>
-                  <div style={{ zoom: 0.26, pointerEvents: "none" }}><Cartaz cfg={{ ...cfg, ...m, mostrarLogo: false, mercado: tl("SEU MERCADO") }} item={AMOSTRA} foto={null} logo={null} w={210} h={297} /></div>
+                  <div style={{ zoom: 0.26, pointerEvents: "none" }}><Cartaz cfg={{ ...cfg, ...m, camadas: [], livre: false, mostrarLogo: false, mercado: tl("SEU MERCADO") }} item={AMOSTRA} foto={null} logo={null} w={210} h={297} /></div>
                   <div className="px-1.5 py-1 text-[11px] font-semibold text-[#24344D] truncate">{m.nome}</div>
                 </button>))}
             </div>
@@ -308,6 +309,16 @@ export default function CartazesPage() {
               <Cor rotulo={tl("Selo")} valor={cfg.seloBg} onChange={(v) => set({ seloBg: v })} />
               <Cor rotulo={tl("Texto do selo")} valor={cfg.seloTxt} onChange={(v) => set({ seloTxt: v })} />
             </div>
+          </Painel>
+          <Painel titulo={tl("✏️ Montar do seu jeito")}>
+            <div className="flex flex-col gap-2 text-xs text-[#24344D]">
+              <label className="flex gap-2 items-start"><input type="radio" name="czmodo" checked={!cfg.livre} onChange={() => set({ livre: false })} /><span><b>{tl("Modelo pronto")}</b> · {tl("e, se quiser, itens extras por cima")}</span></label>
+              <label className="flex gap-2 items-start"><input type="radio" name="czmodo" checked={!!cfg.livre} onChange={() => { set({ livre: true }); if (!(cfg.camadas || []).length) set({ camadas: camadasIniciais(fw, fh, cfg) }); }} /><span><b>{tl("Cartaz em branco")}</b> · {tl("eu monto tudo: textos, foto, preço, formas e imagens")}</span></label>
+              {cfg.livre && <button type="button" className="self-start px-3 py-1.5 rounded-lg border border-[#D8CBA8] bg-white text-xs" onClick={() => { if (!(cfg.camadas || []).length || window.confirm(tl("Substituir os itens atuais pelo layout inicial?"))) set({ camadas: camadasIniciais(fw, fh, cfg) }); }}>{tl("Inserir layout inicial (nome, foto e preço)")}</button>}
+            </div>
+            <EditorCamadas camadas={cfg.camadas || []} onChange={(l) => set({ camadas: l })} w={fw} h={fh} campos={CAMPOS_CZ()} temFoto fonteIni={cfg.fonteNome} corIni={cfg.texto}
+              ajuda={tl("Os itens valem para todos os cartazes da lista: os campos entre chaves, como {0} e {1}, mudam de produto para produto.", { 0: "{nome}", 1: "{por}" })}
+              render={(ed) => <Cartaz cfg={cfg} item={item} foto={fotos[item.id]} logo={logo} w={fw} h={fh} ed={ed} />} />
           </Painel>
         </Fluxo>
 

@@ -2,6 +2,7 @@
 import { claro, escuro } from "../../lib/cores";
 import { useEffect, useState } from "react";
 import { fitTexto, limparCacheMedida, splitPreco } from "../../lib/cartaz";
+import { CamadasRender } from "../camadas/Camadas";
 import { tl } from "../../i18n";
 
 const MONT = "'Montserrat', sans-serif";
@@ -55,7 +56,7 @@ function Selo({ txt, c, d }) {
 
 const abs = (r, extra = {}) => ({ position: "absolute", left: mm(r.x), top: mm(r.y), width: mm(r.w), height: mm(r.h), ...extra });
 
-export default function Cartaz({ cfg: c, item, foto, logo, w, h }) {
+export default function Cartaz({ cfg: c, item, foto, logo, w, h, ed }) {
   const [, refaz] = useState(0);
   useEffect(() => { // remede os textos quando as fontes web terminarem de carregar
     const f = () => { limparCacheMedida(); refaz((n) => n + 1); };
@@ -103,6 +104,15 @@ export default function Cartaz({ cfg: c, item, foto, logo, w, h }) {
   const mercado = (c.mercado || "").trim();
   const fsMerc = fitTexto(mercado, hdr.w * 0.62, hdr.h * 0.5 * 1.05, hdr.h * 0.5, c.fonteNome, { upper: true, lh: 1 });
 
+  const vars = { nome: item.nome, desc: item.desc, de: item.de, por: item.por, unid: item.unid, selo: item.selo, obs: item.obs, mercado: c.mercado };
+  if (c.livre) { // cartaz em branco: só fundo, moldura e os itens livres do usuário
+    return (
+      <div style={{ position: "relative", width: mm(w), height: mm(h), overflow: "hidden", background: fundoCss(c), fontFamily: c.fonteNome }}>
+        {c.borda && <div style={{ position: "absolute", inset: mm(p * 0.3), border: `${mm(R * 0.012)} solid ${c.destaque}`, borderRadius: mm(R * 0.03), pointerEvents: "none" }} />}
+        <CamadasRender camadas={c.camadas} vars={vars} foto={foto} ed={ed} />
+      </div>
+    );
+  }
   return (
     <div style={{ position: "relative", width: mm(w), height: mm(h), overflow: "hidden", background: fundoCss(c), fontFamily: c.fonteNome }}>
       {c.borda && <div style={{ position: "absolute", inset: mm(p * 0.3), border: `${mm(R * 0.012)} solid ${c.destaque}`, borderRadius: mm(R * 0.03), pointerEvents: "none" }} />}
@@ -136,6 +146,7 @@ export default function Cartaz({ cfg: c, item, foto, logo, w, h }) {
       {seloTxt && <div style={{ position: "absolute", left: mm(seloPos.x), top: mm(seloPos.y) }}><Selo txt={seloTxt} c={c} d={seloD} /></div>}
 
       {item.obs && <div style={abs(obs, { display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", color: c.texto, fontFamily: "'Montserrat', sans-serif", fontSize: mm(fitTexto(item.obs, obs.w, obs.h, obs.h * 0.7, MONT, { lh: 1.1 })), lineHeight: 1.1, opacity: 0.92 })}>{item.obs}</div>}
+      <CamadasRender camadas={c.camadas} vars={vars} foto={foto} ed={ed} />
     </div>
   );
 }

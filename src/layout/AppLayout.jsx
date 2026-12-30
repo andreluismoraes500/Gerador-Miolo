@@ -7,7 +7,7 @@
 // nada se perde ao trocar de rota.
 
 import { cssFonte, fonteCfg } from "../lib/configFonte";
-import { MdExtension } from "react-icons/md";
+import { MdExtension, MdRestaurantMenu, MdPhotoLibrary } from "react-icons/md";
 import { MdLabel } from "react-icons/md";
 import { useEffect, useRef, useState } from "react";
 import { Suspense } from "react";
@@ -46,6 +46,8 @@ const NAV_ITEMS = [
   { to: "/mockup-catalogo", label: tl("Mockup catálogo"), icon: MdAutoStories },
   { to: "/qr-code", label: tl("QR Code"), icon: MdQrCode2 },
   { to: "/cartazes", label: tl("Cartazes"), icon: MdLocalOffer },
+  { to: "/cardapios", label: tl("Cardápios"), icon: MdRestaurantMenu },
+  { to: "/polaroides", label: tl("Polaroides"), icon: MdPhotoLibrary },
   { to: "/encarte", label: tl("Encarte"), icon: MdViewModule },
   { to: "/adesivos", label: tl("Adesivos"), icon: MdSell },
   { to: "/passatempos", label: tl("Passatempos"), icon: MdExtension },
@@ -60,8 +62,8 @@ const NAV_ITEMS = [
 const GRUPOS = [
   { id: "inicio", nome: tl("Início"), icon: MdHome, itens: ["/", "/projetos"] },
   { id: "agenda", nome: tl("Agenda"), icon: MdAutoStories, itens: ["/templates", "/config", "/preview", "/calendarios", "/mockup-catalogo"] },
-  { id: "papelaria", nome: tl("Papelaria"), icon: MdMenuBook, itens: ["/capas", "/cartao-de-visita", "/qr-code", "/bottons", "/adesivos", "/etiquetas", "/passatempos", "/embalagens"] },
-  { id: "comercio", nome: tl("Comércio"), icon: MdLocalOffer, itens: ["/talonario", "/cartazes", "/encarte"] },
+  { id: "papelaria", nome: tl("Papelaria"), icon: MdMenuBook, itens: ["/capas", "/cartao-de-visita", "/qr-code", "/bottons", "/adesivos", "/etiquetas", "/polaroides", "/passatempos", "/embalagens"] },
+  { id: "comercio", nome: tl("Comércio"), icon: MdLocalOffer, itens: ["/talonario", "/cartazes", "/cardapios", "/encarte"] },
   { id: "imprimir", nome: tl("Imprimir PDF"), curto: tl("Imprimir"), icon: MdPictureAsPdf, itens: ["/imprimir-pdf", "/numerar-pdf"] },
   { id: "sobre", nome: tl("Sobre"), icon: MdFavorite, itens: ["/sobre"] },
 ];
@@ -135,7 +137,7 @@ export default function AppLayout() {
     return () => st.remove();
   }, [escalaFonte]);
 
-  const rotaPropria = ["/", "/talonario", "/sobre", "/imprimir-pdf", "/numerar-pdf", "/cartao-de-visita", "/bottons", "/calendarios", "/mockup-catalogo", "/qr-code", "/cartazes", "/encarte", "/adesivos", "/etiquetas", "/passatempos", "/capas", "/embalagens"].includes(location.pathname);
+  const rotaPropria = ["/", "/talonario", "/sobre", "/imprimir-pdf", "/numerar-pdf", "/cartao-de-visita", "/bottons", "/calendarios", "/mockup-catalogo", "/qr-code", "/cartazes", "/cardapios", "/polaroides", "/encarte", "/adesivos", "/etiquetas", "/passatempos", "/capas", "/embalagens"].includes(location.pathname);
   const headerRef = useRef(null);
   const mainRef = useRef(null);
 
