@@ -25,6 +25,7 @@ export const itemNovo = (o = {}) => ({ id: Math.random().toString(36).slice(2, 9
 
 export const cartazCfg = criarStore("cartaz-cfg", {
   ...ESTILO_INICIAL, modelo: "vermelho", mercado: tl("SUPERMERCADO BOM PREÇO"), mostrarLogo: true, mostrarSelo: true, borda: true,
+  livre: false, camadas: [],
   formato: "a4", orient: "retrato", papel: PAPEL_CARTA, mosaico: "1x1", colagem: 5, margem: 5, espaco: 0, guias: true,
   itens: [itemNovo({ nome: tl("ARROZ TIPO 1 5KG"), desc: tl("Pacote com 5 kg"), de: "29,90", por: "24,99", unid: "un", obs: "Oferta válida enquanto durarem os estoques." })],
 });
@@ -70,3 +71,18 @@ export function fitTexto(txt, w, h, maxFs, fonte = "'Montserrat', sans-serif", {
   }
   return min;
 }
+
+// Campos que o usuário pode inserir no cartaz livre (trocados pelos dados de cada produto).
+export const CAMPOS_CZ = () => [["nome", tl("Nome"), { negrito: true, maiusc: true }], ["desc", tl("Descrição")], ["de", tl("Preço de")], ["por", tl("Preço por")], ["unid", tl("Unidade")], ["selo", tl("Selo")], ["obs", tl("Observação")], ["mercado", tl("Mercado")]];
+export const camadasIniciais = (w, h, c) => {
+  const id = () => Math.random().toString(36).slice(2, 9);
+  const m = Math.min(w, h);
+  return [
+    { id: id(), tipo: "texto", v: "{mercado}", x: 50, y: 6, tam: m * 0.06, rot: 0, op: 100, c: c.texto, fonte: c.fonteNome, negrito: true, maiusc: true },
+    { id: id(), tipo: "texto", v: "{nome}", x: 50, y: 17, tam: m * 0.11, larg: w * 0.9, rot: 0, op: 100, c: c.texto, fonte: c.fonteNome, negrito: true, maiusc: true },
+    { id: id(), tipo: "foto", x: 50, y: 45, tam: w * 0.78, alt: h * 0.34, rot: 0, op: 100, modo: "caber" },
+    { id: id(), tipo: "faixa", x: 50, y: 82, tam: w * 0.86, alt: h * 0.2, raio: 4, rot: 0, op: 100, c: c.precoBg },
+    { id: id(), tipo: "texto", v: "R$ {por}", x: 50, y: 82, tam: m * 0.2, rot: 0, op: 100, c: c.precoTxt, fonte: c.fontePreco, negrito: true },
+    { id: id(), tipo: "texto", v: "{unid}", x: 50, y: 93, tam: m * 0.04, rot: 0, op: 100, c: c.precoTxt, fonte: c.fonteNome },
+  ];
+};

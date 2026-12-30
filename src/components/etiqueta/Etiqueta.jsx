@@ -78,7 +78,7 @@ export const FORMAS_ADORNO = {
   flor: { nome: tl("Flor"), flor: true },
   arco: { nome: tl("Arco-íris"), arco: true },
 };
-function Forma({ k, cor, tam }) {
+export function Forma({ k, cor, tam }) {
   const f = FORMAS_ADORNO[k] || FORMAS_ADORNO.estrela;
   return (
     <svg viewBox="0 0 24 24" width={`${tam}mm`} height={`${tam}mm`} style={{ display: "block", overflow: "visible" }}>

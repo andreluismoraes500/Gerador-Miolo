@@ -16,6 +16,8 @@ const CalendarioPage = lazy(() => import("./pages/CalendarioPage"));
 const MockupCatalogoPage = lazy(() => import("./pages/MockupCatalogoPage"));
 const QrCodePage = lazy(() => import("./pages/QrCodePage"));
 const CartazesPage = lazy(() => import("./pages/CartazesPage"));
+const CardapiosPage = lazy(() => import("./pages/CardapiosPage"));
+const PolaroidesPage = lazy(() => import("./pages/PolaroidesPage"));
 const EncartePage = lazy(() => import("./pages/EncartePage"));
 const AdesivosPage = lazy(() => import("./pages/AdesivosPage"));
 const EtiquetasPage = lazy(() => import("./pages/EtiquetasPage"));
@@ -60,6 +62,8 @@ export default function App() {
                 <Route path="mockup-catalogo" element={<MockupCatalogoPage />} />
                 <Route path="qr-code" element={<QrCodePage />} />
                 <Route path="cartazes" element={<CartazesPage />} />
+                <Route path="cardapios" element={<CardapiosPage />} />
+                <Route path="polaroides" element={<PolaroidesPage />} />
                 <Route path="encarte" element={<EncartePage />} />
                 <Route path="adesivos" element={<AdesivosPage />} />
                 <Route path="etiquetas" element={<EtiquetasPage />} />
