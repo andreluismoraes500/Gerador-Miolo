@@ -11,6 +11,13 @@
   --erro:#8B1D2C; --erro-bg:#FDECEC; --erro-borda:#E9A7A7; --ok:#2F6B45; --ok-bg:#E4F3EA; --ok-borda:#B7DEC7;
   --sombra:rgba(36,52,77,.14); --brilho:rgba(184,147,61,.22); --scheme:light;
 }
+/* Moderno: identidade SaaS (padrão). Cinza-azulado claro, azul-marinho e dourado discreto. */
+html[data-tema="moderno"] { --fundo:#F7F8FA; --fundo-grad:linear-gradient(180deg,#FFFFFF 0%,#F7F8FA 280px,#F7F8FA 100%);
+  --surf:#FFFFFF; --surf2:#F1F3F8; --surf3:#E8ECF4; --realce:#F3F6FC; --campo:#FFFFFF; --poco:#E3E7EF;
+  --borda:#E5E8EF; --borda2:#EDEFF4; --borda3:#CBD3E1; --txt:#202938; --forte:#24344D; --suave:#697386; --dica:#7C5E1B;
+  --acento:#24344D; --acento-hover:#354B6B; --on-acento:#FFFFFF; --acento-borda:#24344D; --ouro:#B8933D;
+  --destaque:#9B3A4E; --dbg:#24344D; --dbg2:#354B6B; --dsombra:#16202F;
+  --sombra:rgba(32,41,56,.12); --brilho:rgba(53,75,107,.18); --scheme:light; --raio:14px; }
 html[data-tema="oceano"] { --fundo:#EEF4F8; --fundo-grad:radial-gradient(circle at top,#F9FCFE 0%,#E8F1F7 55%,#D9E8F1 100%);
   --surf:#F9FCFE; --surf2:#E8F1F7; --surf3:#DCEAF3; --realce:#E1F1FB; --campo:#FFFFFF; --poco:#CFDBE3;
   --borda:#BFD3E0; --borda2:#D9E6EE; --borda3:#A9C7DA; --txt:#1D2A33; --forte:#0F3B57; --suave:#52697A; --dica:#1F6C94;
@@ -201,3 +208,39 @@ html[data-tema]:not([data-tema="papel"]) .hover\:text-\[\#6B4F10\]:hover{color:v
 html[data-tema]:not([data-tema="papel"]) .hover\:text-\[\#6E2432\]:hover{color:var(--erro)}
 html[data-tema]:not([data-tema="papel"]) .placeholder\:text-\[\#a79f8c\]::placeholder{color:var(--suave)}
 }
+
+/* ---------- Tema Moderno: acabamento SaaS (só na tela; nada disso vale para impressão) ---------- */
+@media screen {
+  html[data-tema="moderno"] body { font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; letter-spacing: -0.003em; }
+  html[data-tema="moderno"] :is(h1, h2, h3)[style*="Cormorant"]:not(:is(.printable-page *, .et-folha *, .pa-folha *, [style*="zoom"] *)),
+  html[data-tema="moderno"] header p[style*="Cormorant"] { font-family: "Inter", ui-sans-serif, system-ui, sans-serif !important; letter-spacing: -0.025em; font-weight: 700; }
+  html[data-tema="moderno"] header p[style*="Cormorant"] { font-weight: 700; letter-spacing: -0.02em; }
+  html[data-tema="moderno"] :focus-visible { outline: 2px solid var(--acento-hover); outline-offset: 2px; }
+  html[data-tema="moderno"] :is(input:not([type=color],[type=range],[type=checkbox],[type=radio],[type=file],[type=button]), select, textarea):not(:is(.printable-page *, .et-folha *, .pa-folha *, [style*="zoom"] *)):focus { border-color: var(--acento-hover); box-shadow: 0 0 0 3px var(--brilho); }
+  html[data-tema="moderno"] ::selection { background: color-mix(in srgb, var(--acento-hover) 22%, transparent); }
+
+  /* cabeçalho: limpo, sem a barra colorida */
+  html[data-tema="moderno"] header > div[aria-hidden="true"] { display: none; }
+  html[data-tema="moderno"] header { background: color-mix(in srgb, #fff 86%, transparent); border-bottom-color: var(--borda); box-shadow: 0 1px 0 var(--borda), 0 8px 24px -20px var(--sombra); }
+  html[data-tema="moderno"] header a[aria-label] > div:first-child { box-shadow: none; background: linear-gradient(135deg, #24344D, #354B6B); border-radius: 11px; }
+  html[data-tema="moderno"] header a[aria-label] > div:first-child span { font-family: "Inter", sans-serif !important; font-weight: 800; font-size: .95rem; }
+  html[data-tema="moderno"] header nav[aria-label] { background: var(--surf2); border-color: var(--borda); border-radius: 14px; padding: 4px; }
+  html[data-tema="moderno"] header nav[aria-label] > * { border-radius: 10px; }
+  html[data-tema="moderno"] header [role="menu"] { border-radius: 14px; border-color: var(--borda); background: #fff; padding: 6px; }
+  html[data-tema="moderno"] header [role="menu"] a { border-radius: 10px; }
+
+  /* painéis, cartões e controles */
+  html[data-tema="moderno"] main section.rounded-2xl.border, html[data-tema="moderno"] main section.rounded-2xl.border-2 { border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(32,41,56,.04), 0 6px 20px -14px var(--sombra); }
+  html[data-tema="moderno"] main section.border-2.rounded-2xl { border-width: 1px; border-color: var(--borda3); box-shadow: 0 1px 2px rgba(32,41,56,.05), 0 14px 34px -22px var(--sombra); }
+  html[data-tema="moderno"] main :is(button, a).rounded-lg, html[data-tema="moderno"] main :is(input, select, textarea).rounded-lg { border-radius: 10px; }
+  html[data-tema="moderno"] main :is(button, a).rounded-xl { border-radius: 12px; }
+  html[data-tema="moderno"] main :is(input:not([type=color],[type=range],[type=checkbox],[type=radio],[type=file]), select, textarea):not(:is([style*="zoom"] *)) { min-height: 2.25rem; }
+  html[data-tema="moderno"] main button.bg-\[\#24344D\] { box-shadow: 0 1px 2px rgba(22,32,47,.25); }
+  html[data-tema="moderno"] main button.bg-\[\#24344D\]:hover { background-color: var(--acento-hover); }
+  html[data-tema="moderno"] main label { font-weight: 600; }
+  html[data-tema="moderno"] nav[aria-label="Etapas"] button { border-radius: 14px; }
+  html[data-tema="moderno"] .fixed.bottom-0.inset-x-0.z-30 { background: color-mix(in srgb, #fff 92%, transparent); backdrop-filter: blur(10px); border-top: 1px solid var(--borda); }
+  html[data-tema="moderno"] .toast-tema { border-radius: 12px; }
+  html[data-tema="moderno"] .bg-\[\#EFE4C8\].text-\[\#8B6A1F\] { background: #EEF1F8; color: #354B6B; }
+}
+@media (prefers-reduced-motion: reduce) { html * { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
