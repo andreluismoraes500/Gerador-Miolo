@@ -82,10 +82,14 @@ function FolhasHero() {
     </div>
   );
   return (
-    <div aria-hidden="true" className="relative w-full h-72 sm:h-80 hidden md:block">
+    <div aria-hidden="true" className="relative w-full h-72 sm:h-80 hidden lg:block">
       <Folha cls="left-4 top-6 -rotate-6" faixa="#B8933D" />
       <Folha cls="left-24 top-2 rotate-3" faixa="#8B2E3F" />
       <Folha cls="left-44 top-10 rotate-[10deg]" faixa="#24344D" />
+      <span className="absolute right-2 top-2 rounded-full bg-[#FBF8F1] border border-[#D8CBA8] shadow-md px-3 py-1.5 text-xs font-bold text-[#24344D]">📅 {tl("Agendas")}</span>
+      <span className="absolute right-0 top-28 rounded-full bg-[#FBF8F1] border border-[#D8CBA8] shadow-md px-3 py-1.5 text-xs font-bold text-[#24344D]">🍽️ {tl("Cardápios")}</span>
+      <span className="absolute right-10 bottom-8 rounded-full bg-[#FBF8F1] border border-[#D8CBA8] shadow-md px-3 py-1.5 text-xs font-bold text-[#24344D]">📷 {tl("Polaroides")}</span>
+      <span className="absolute left-2 bottom-0 rounded-full bg-[#FBF8F1] border border-[#D8CBA8] shadow-md px-3 py-1.5 text-xs font-bold text-[#24344D]">🏷️ {tl("Etiquetas")}</span>
     </div>
   );
 }
@@ -143,21 +147,44 @@ export default function HomePage() {
   return (
     <div ref={raiz} className="max-w-6xl mx-auto px-5 sm:px-6 py-8 sm:py-12 flex flex-col gap-12">
       {/* Hero */}
-      <section className="relative grid md:grid-cols-[1.15fr_1fr] gap-8 items-center">
-        <div aria-hidden="true" className="pointer-events-none absolute -z-10 -top-16 -left-24 h-72 w-72 rounded-full blur-3xl" style={{ background: "var(--brilho)" }} />
-        <div aria-hidden="true" className="pointer-events-none absolute -z-10 -top-10 right-0 h-80 w-80 rounded-full blur-3xl opacity-60" style={{ background: "color-mix(in srgb, var(--acento) 22%, transparent)" }} />
+      <section className="relative grid lg:grid-cols-[1.1fr_1fr] gap-10 items-center pt-2 sm:pt-6">
+        <div aria-hidden="true" className="pointer-events-none absolute -z-10 -top-24 -left-24 h-80 w-80 rounded-full blur-3xl" style={{ background: "var(--brilho)" }} />
+        <div aria-hidden="true" className="pointer-events-none absolute -z-10 top-0 right-0 h-80 w-80 rounded-full blur-3xl opacity-50" style={{ background: "color-mix(in srgb, var(--ouro) 28%, transparent)" }} />
         <div>
-          <span className="inline-block text-[10px] uppercase tracking-[0.2em] font-semibold text-[#8B6A1F] bg-[#EFE4C8] border border-[#DEC98B] px-3 py-1 rounded-full">{tl("Gerador de miolos e materiais gráficos")}</span>
-          <h1 className="mt-4 text-4xl sm:text-5xl leading-[1.05] font-semibold tracking-tight text-[#24344D]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{tl("Gerador de")}{" "}<em className="text-[#8B2E3F] not-italic">{tl("miolo de agenda")}</em>{" "}{tl("online")}</h1>
-          <p className="mt-4 text-base text-[#6B6458] max-w-xl leading-relaxed">{tl("Monte agendas, capas, adesivos, talonários e muito mais em poucos cliques. Você personaliza na tela e baixa um PDF pronto para imprimir.")}</p>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Link to="/templates" className="bg-[#24344D] hover:bg-[#1B2740] text-[#F6F1E7] font-semibold text-sm py-3.5 px-6 rounded-xl inline-flex items-center gap-2 shadow-[0_2px_0_0_#111B2B] hover:translate-y-px transition-all">{tl("Criar minha agenda")}{" "}<MdArrowForward className="w-4 h-4" />
-            </Link>
-            <a href="#ferramentas" className="text-sm font-semibold text-[#24344D] py-3.5 px-5 rounded-xl border border-[#D8CBA8] bg-[#FBF8F1] hover:border-[#24344D] transition-colors">{tl("Ver todas as ferramentas")}</a>
+          <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] font-semibold text-[#8B6A1F] bg-[#EFE4C8] border border-[#DEC98B] px-3 py-1 rounded-full"><span className="w-1.5 h-1.5 rounded-full bg-[#B8933D]" />{tl("Gerador de miolo de agenda e materiais gráficos")}</span>
+          <h1 className="mt-5 text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.04] font-semibold tracking-tight text-[#24344D]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{tl("Suas ideias ganham")}{" "}<em className="text-[#8B2E3F] not-italic">{tl("forma aqui.")}</em></h1>
+          <p className="mt-5 text-base sm:text-lg text-[#6B6458] max-w-xl leading-relaxed">{tl("Crie agendas, planners, calendários e materiais gráficos personalizados com ferramentas práticas e profissionais.")}</p>
+          <form role="search" onSubmit={(e) => { e.preventDefault(); document.getElementById("ferramentas")?.scrollIntoView({ behavior: "smooth" }); }} className="mt-6 flex flex-col sm:flex-row gap-3 max-w-xl">
+            <label className="relative flex-1">
+              <span className="sr-only">{tl("Buscar ferramenta")}</span>
+              <MdSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-[#8B6A1F]" />
+              <input type="search" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder={tl("Buscar: capa, QR, cardápio…")} className="w-full h-12 border border-[#D8CBA8] rounded-xl pl-11 pr-3 text-sm bg-[#FBF8F1] focus:outline-none transition" />
+            </label>
+            <a href="#ferramentas" className="h-12 bg-[#24344D] hover:bg-[#1B2740] text-[#F6F1E7] font-semibold text-sm px-6 rounded-xl inline-flex items-center justify-center gap-2 shadow-sm transition-all">{tl("Explorar ferramentas")}<MdArrowForward className="w-4 h-4" /></a>
+          </form>
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#8B6A1F]">
+            <Link to="/templates" className="font-semibold text-[#24344D] underline underline-offset-4 decoration-[#B8933D]">{tl("Criar minha agenda")}</Link>
+            <span className="flex items-center gap-1.5"><MdLockOutline className="w-3.5 h-3.5" />{tl("Tudo roda no seu navegador, sem enviar arquivos para servidores.")}</span>
           </div>
-          <p className="mt-4 flex items-center gap-1.5 text-xs text-[#8B6A1F]"><MdLockOutline className="w-3.5 h-3.5" />{" "}{tl("Tudo roda no seu navegador, sem enviar arquivos para servidores.")}</p>
         </div>
         <FolhasHero />
+      </section>
+
+      {/* Categorias */}
+      <section aria-labelledby="categorias" className="-mt-2">
+        <h2 id="categorias" className="sr-only">{tl("Categorias")}</h2>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          {GRUPOS.map((g) => (
+            <a key={g.id} href={`#g-${g.id}`} className="group flex flex-col gap-3 p-4 sm:p-5 rounded-2xl bg-[#FBF8F1] border border-[#D8CBA8] shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-[#24344D] transition-all">
+              <span className="w-10 h-10 rounded-xl grid place-items-center text-white" style={{ background: g.cor }}>{(() => { const I = g.itens[0].icon; return <I className="w-5 h-5" />; })()}</span>
+              <span>
+                <span className="block text-sm font-bold text-[#24344D]">{g.nome}</span>
+                <span className="block text-xs text-[#6B6458] mt-0.5 leading-snug">{g.desc}</span>
+              </span>
+              <span className="mt-auto text-[11px] font-semibold text-[#8B6A1F]">{tl("{0} ferramentas", { 0: g.itens.length })}</span>
+            </a>
+          ))}
+        </div>
       </section>
 
       {recentes.length > 0 && (
@@ -222,7 +249,7 @@ export default function HomePage() {
         )}
 
         {grupos.map((g) => (
-          <div key={g.id} className="flex flex-col gap-3">
+          <div key={g.id} id={`g-${g.id}`} className="flex flex-col gap-3 scroll-mt-28">
             <div className="flex items-center gap-3">
               <span className="w-1.5 h-6 rounded-full" style={{ background: g.cor }} />
               <h3 className="text-sm font-bold text-[#24344D]">{g.nome}</h3>

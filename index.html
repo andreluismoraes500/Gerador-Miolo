@@ -33,8 +33,8 @@
       // aplica o tema salvo antes de pintar a página (evita o "piscar" claro → escuro)
       (function () {
         try {
-          var e = (JSON.parse(localStorage.getItem("tema-cfg")) || {}).escolha || "papel";
-          if (e === "auto") e = matchMedia("(prefers-color-scheme: dark)").matches ? "noite" : "papel";
+          var e = (JSON.parse(localStorage.getItem("tema-cfg")) || {}).escolha || "moderno";
+          if (e === "auto") e = matchMedia("(prefers-color-scheme: dark)").matches ? "noite" : "moderno";
           document.documentElement.setAttribute("data-tema", e);
         } catch (_) {}
       })();
