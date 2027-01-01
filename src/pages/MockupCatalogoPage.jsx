@@ -33,16 +33,31 @@ const Up = ({ rotulo, onFile, primario = false, accept = "image/*" }) => (
 );
 const Remover = ({ onClick, children }) => <button type="button" onClick={onClick} className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B1D2C]"><MdDeleteOutline /> {children}</button>;
 
+function LinAj({ r, v, min, max, step, k, onChange, pct }) {
+  const mostra = pct ? Math.round(v * 100) : Math.round(v);
+  const [txt, setTxt] = useState(null);
+  const aplicar = (t) => { const n = parseFloat(String(t).replace(",", ".")); if (Number.isFinite(n)) onChange({ [k]: Math.max(min, Math.min(max, pct ? n / 100 : n)) }); };
+  return (
+    <label className="flex items-center gap-2 text-[11px] font-semibold text-[#24344D]">
+      <span className="w-20">{r}</span>
+      <input type="range" min={min} max={max} step={step} value={v} onChange={(e) => onChange({ [k]: Number(e.target.value) })} className="flex-1" />
+      <input type="number" inputMode="decimal" value={txt ?? mostra} min={pct ? min * 100 : min} max={pct ? max * 100 : max}
+        onChange={(e) => { setTxt(e.target.value); aplicar(e.target.value); }} onBlur={() => setTxt(null)}
+        className="w-14 rounded-md border border-[#D8CBA8] bg-white px-1 py-0.5 text-right text-[11px] tabular-nums" />
+      {pct && <span>%</span>}
+    </label>
+  );
+}
+
 function AjusteImagem({ valor, onChange }) {
   const a = { z: 1, x: 0, y: 0, ...valor };
-  const Lin = ({ r, v, min, max, step, k }) => (<label className="flex items-center gap-2 text-[11px] font-semibold text-[#24344D]"><span className="w-20">{r}</span><input type="range" min={min} max={max} step={step} value={v} onChange={(e) => onChange({ [k]: Number(e.target.value) })} className="flex-1" /><span className="w-10 text-right tabular-nums">{k === "z" ? `${Math.round(v * 100)}%` : Math.round(v)}</span></label>);
   return (
     <div className="flex flex-col gap-1.5 rounded-xl border border-dashed border-[#D8CBA8] bg-[#FBF8F1] p-3">
       <div className="text-[11px] text-[#6B6458]">{tl("💡 Arraste a imagem direto na prévia para reposicionar, ou use os controles.")}</div>
       <div className="flex gap-1.5"><button type="button" onClick={() => onChange({ f: "inteira" })} className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold ${a.f !== "preencher" ? "bg-[#24344D] text-white border-[#24344D]" : "bg-white border-[#D8CBA8]"}`}>{tl("Imagem inteira")}</button><button type="button" onClick={() => onChange({ f: "preencher" })} className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold ${a.f === "preencher" ? "bg-[#24344D] text-white border-[#24344D]" : "bg-white border-[#D8CBA8]"}`}>{tl("Preencher tudo")}</button></div>
-      <Lin r={tl("Zoom")} v={a.z} min={1} max={3} step={0.05} k="z" />
-      <Lin r={tl("Horizontal")} v={a.x} min={-50} max={50} step={1} k="x" />
-      <Lin r={tl("Vertical")} v={a.y} min={-50} max={50} step={1} k="y" />
+      <LinAj r={tl("Zoom")} v={a.z} min={1} max={3} step={0.05} k="z" pct onChange={onChange} />
+      <LinAj r={tl("Horizontal")} v={a.x} min={-50} max={50} step={1} k="x" onChange={onChange} />
+      <LinAj r={tl("Vertical")} v={a.y} min={-50} max={50} step={1} k="y" onChange={onChange} />
       <button type="button" onClick={() => onChange({ z: 1, x: 0, y: 0 })} className="self-start rounded-lg border border-[#D8CBA8] bg-white px-2.5 py-1 text-[11px] font-semibold">{tl("Centralizar")}</button>
     </div>
   );
@@ -65,7 +80,16 @@ export default function MockupCatalogoPage() {
   const [gerando, setGerando] = useState(false);
   const [aj, setAj] = useState({});
   const [alvoPag, setAlvoPag] = useState("pagE");
-  const setA = (k, p) => setAj((o) => ({ ...o, [k]: { z: 1, x: 0, y: 0, ...(o[k] || {}), ...p } }));
+  // junta as mudanças e aplica no máximo uma vez por quadro (deixa o arrastar e os controles fluidos)
+  const pend = useRef({}); const raf = useRef(0);
+  const setA = (k, p) => {
+    pend.current[k] = { ...(pend.current[k] || {}), ...p };
+    if (raf.current) return;
+    raf.current = requestAnimationFrame(() => {
+      raf.current = 0; const q = pend.current; pend.current = {};
+      setAj((o) => { const n = { ...o }; for (const kk in q) n[kk] = { z: 1, x: 0, y: 0, ...(o[kk] || {}), ...q[kk] }; return n; });
+    });
+  };
   const [etapa, setEtapa] = useState(0);
   const ref = useRef(null);
 
