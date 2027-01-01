@@ -43,7 +43,6 @@ const NAV_ITEMS = [
   { to: "/cartao-de-visita", label: tl("Cartão de visita"), icon: MdBadge },
   { to: "/bottons", label: tl("Bottons"), icon: MdRadioButtonChecked },
   { to: "/calendarios", label: tl("Calendários"), icon: MdCalendarMonth },
-  { to: "/estudio", label: tl("Estúdio de impressão"), icon: MdTune },
   { to: "/mockup-catalogo", label: tl("Mockup catálogo"), icon: MdAutoStories },
   { to: "/qr-code", label: tl("QR Code"), icon: MdQrCode2 },
   { to: "/cartazes", label: tl("Cartazes"), icon: MdLocalOffer },
@@ -62,7 +61,7 @@ const NAV_ITEMS = [
 // Menu agrupado por assunto: cada grupo abre uma lista com as ferramentas dele.
 const GRUPOS = [
   { id: "inicio", nome: tl("Início"), icon: MdHome, itens: ["/", "/projetos"] },
-  { id: "agenda", nome: tl("Agenda"), icon: MdAutoStories, itens: ["/templates", "/config", "/preview", "/calendarios", "/estudio", "/mockup-catalogo"] },
+  { id: "agenda", nome: tl("Agenda"), icon: MdAutoStories, itens: ["/templates", "/config", "/preview", "/calendarios", "/mockup-catalogo"] },
   { id: "papelaria", nome: tl("Papelaria"), icon: MdMenuBook, itens: ["/capas", "/cartao-de-visita", "/qr-code", "/bottons", "/adesivos", "/etiquetas", "/polaroides", "/passatempos", "/embalagens"] },
   { id: "comercio", nome: tl("Comércio"), icon: MdLocalOffer, itens: ["/talonario", "/cartazes", "/cardapios", "/encarte"] },
   { id: "imprimir", nome: tl("Imprimir PDF"), curto: tl("Imprimir"), icon: MdPictureAsPdf, itens: ["/imprimir-pdf", "/numerar-pdf"] },
@@ -138,7 +137,7 @@ export default function AppLayout() {
     return () => st.remove();
   }, [escalaFonte]);
 
-  const rotaPropria = ["/", "/talonario", "/sobre", "/imprimir-pdf", "/numerar-pdf", "/cartao-de-visita", "/bottons", "/calendarios", "/mockup-catalogo", "/estudio", "/estudio/caligrafia", "/estudio/mockup", "/qr-code", "/cartazes", "/cardapios", "/polaroides", "/encarte", "/adesivos", "/etiquetas", "/passatempos", "/capas", "/embalagens"].includes(location.pathname);
+  const rotaPropria = ["/", "/talonario", "/sobre", "/imprimir-pdf", "/numerar-pdf", "/cartao-de-visita", "/bottons", "/calendarios", "/mockup-catalogo", "/qr-code", "/cartazes", "/cardapios", "/polaroides", "/encarte", "/adesivos", "/etiquetas", "/passatempos", "/capas", "/embalagens"].includes(location.pathname);
   const headerRef = useRef(null);
   const mainRef = useRef(null);
 
