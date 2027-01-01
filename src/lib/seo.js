@@ -35,6 +35,8 @@ export const SEO_ROTAS = {
     "Crie talonários de pedido de venda, receituários e receitas com numeração automática e baixe o PDF pronto para a gráfica.", { prioridade: "0.8" }),
   "/cartazes": R("Cartazes de Oferta para Imprimir com Foto do Produto",
     "Monte cartazes de oferta com foto do produto, logo e cores ajustáveis. Baixe em PDF e imprima.", { prioridade: "0.6" }),
+  "/estudio": R("Estúdio de Impressão: miolo com sangria, margem e wire-o em PDF",
+    "Defina formato, sangria, margem, encadernação e gramatura, veja a página com furos de wire-o e exporte o PDF com marcas de corte. Inclui caligrafia cursiva e mockup 2D/3D.", { prioridade: "0.7" }),
   "/cardapios": R("Cardápio para Imprimir: modelos prontos e editor livre",
     "Crie o cardápio do seu restaurante, pizzaria, café ou lanchonete com seções, preços, modelos prontos e monte do seu jeito. Baixe em PDF.", { prioridade: "0.6" }),
   "/polaroides": R("Polaroides para Imprimir: envie as fotos e imprima de uma vez",

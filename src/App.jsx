@@ -16,6 +16,10 @@ const CalendarioPage = lazy(() => import("./pages/CalendarioPage"));
 const MockupCatalogoPage = lazy(() => import("./pages/MockupCatalogoPage"));
 const QrCodePage = lazy(() => import("./pages/QrCodePage"));
 const CartazesPage = lazy(() => import("./pages/CartazesPage"));
+const EstudioShell = lazy(() => import("./studio/shell/EstudioShell"));
+const WorkspacePage = lazy(() => import("./studio/WorkspacePage"));
+const CaligrafiaStudio = lazy(() => import("./studio/CaligrafiaStudio"));
+const StudioMockup = lazy(() => import("./studio/StudioPage"));
 const CardapiosPage = lazy(() => import("./pages/CardapiosPage"));
 const PolaroidesPage = lazy(() => import("./pages/PolaroidesPage"));
 const EncartePage = lazy(() => import("./pages/EncartePage"));
@@ -63,6 +67,11 @@ export default function App() {
                 <Route path="qr-code" element={<QrCodePage />} />
                 <Route path="cartazes" element={<CartazesPage />} />
                 <Route path="cardapios" element={<CardapiosPage />} />
+                <Route path="estudio" element={<EstudioShell />}>
+                  <Route index element={<WorkspacePage />} />
+                  <Route path="caligrafia" element={<CaligrafiaStudio />} />
+                  <Route path="mockup" element={<StudioMockup />} />
+                </Route>
                 <Route path="polaroides" element={<PolaroidesPage />} />
                 <Route path="encarte" element={<EncartePage />} />
                 <Route path="adesivos" element={<AdesivosPage />} />
