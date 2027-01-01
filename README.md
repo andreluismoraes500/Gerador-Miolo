@@ -4,6 +4,8 @@ Gerador de miolos personalizáveis para agendas, com múltiplos layouts e temas 
 
 ![Preview](./public/preview.png) _(adicione uma imagem se desejar)_
 
+teste
+
 ---
 
 ## ✨ Funcionalidades
