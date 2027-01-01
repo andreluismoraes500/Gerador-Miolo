@@ -1,4 +1,5 @@
 // Mockup de catálogo em SVG (1000×1000): capa + wire-o / espiral + elástico sobre fundo quadriculado.
+import { useState, useEffect } from "react";
 import { claro, escuro } from "../../lib/cores";
 import { MODELOS_CAT, COR_LIGA } from "../../lib/mockupCatalogo";
 import { assetImg } from "../../lib/mockupAssets";
@@ -80,15 +81,50 @@ export default function MockupCatalogo({ modelo = "agenda", liga = "wireo", corL
   const [x, y, w, h] = m.cover;
   const aberto = m.id === "aberto";
   const A = (k) => ({ z: 1, x: 0, y: 0, ...(aj[k] || {}) });
-  // imagem com zoom e posição (recortada pela própria caixa): z = zoom, x/y = deslocamento em % da caixa
-  const Img = ({ href, x: ix, y: iy, w: iw, h: ih, k }) => { const a = A(k); const W = iw * a.z, H = ih * a.z; return (<svg key={k} x={ix} y={iy} width={iw} height={ih} overflow="hidden"><image href={href} x={(iw - W) / 2 + (a.x / 100) * iw} y={(ih - H) / 2 + (a.y / 100) * ih} width={W} height={H} preserveAspectRatio="xMidYMid slice" /></svg>); };
+  // dimensões e cor das bordas de cada imagem (para mostrar inteira, sem cortar)
+  const [info, setInfo] = useState({});
+  useEffect(() => {
+    [capaUrl, paginaE, paginaD, fundoUrl].filter((u) => u && !info[u]).forEach((u) => {
+      const im = new window.Image();
+      im.onload = () => {
+        let cor = "#ffffff";
+        try {
+          const c = document.createElement("canvas"); const W = 24, H = Math.max(2, Math.round(24 * im.naturalHeight / im.naturalWidth));
+          c.width = W; c.height = H; const g = c.getContext("2d"); g.drawImage(im, 0, 0, W, H);
+          const d = g.getImageData(0, 0, W, H).data; let r = 0, gg = 0, b = 0, n = 0;
+          for (let yy = 0; yy < H; yy++) for (let xx = 0; xx < W; xx++) { if (yy > 0 && yy < H - 1 && xx > 0 && xx < W - 1) continue; const o = (yy * W + xx) * 4; r += d[o]; gg += d[o + 1]; b += d[o + 2]; n++; }
+          cor = `rgb(${Math.round(r / n)},${Math.round(gg / n)},${Math.round(b / n)})`;
+        } catch { /* mantém branco */ }
+        setInfo((o) => ({ ...o, [u]: { w: im.naturalWidth, h: im.naturalHeight, cor } }));
+      };
+      im.src = u;
+    });
+  }, [capaUrl, paginaE, paginaD, fundoUrl]); // eslint-disable-line react-hooks/exhaustive-deps
+  // geometria: a imagem nunca sai da caixa deixando vão (ampliada) nem é cortada (inteira)
+  const geo = (href, k, iw, ih) => {
+    const a = A(k), inf = info[href]; const inteira = a.f !== "preencher";
+    const nw = inf?.w || iw, nh = inf?.h || ih;
+    const s = (inteira ? Math.min : Math.max)(iw / nw, ih / nh) * a.z;
+    const bw = nw * s, bh = nh * s;
+    const mx = Math.abs(bw - iw) / 2 / iw * 100, my = Math.abs(bh - ih) / 2 / ih * 100;
+    const ox = Math.max(-mx, Math.min(mx, a.x)), oy = Math.max(-my, Math.min(my, a.y));
+    return { bw, bh, mx, my, ox, oy, cor: inf?.cor || "#ffffff", inteira };
+  };
+  const Img = ({ href, x: ix, y: iy, w: iw, h: ih, k }) => {
+    const g = geo(href, k, iw, ih);
+    return (<svg key={k} x={ix} y={iy} width={iw} height={ih} overflow="hidden">
+      <rect width={iw} height={ih} fill={g.cor} />
+      <image href={href} x={(iw - g.bw) / 2 + (g.ox / 100) * iw} y={(ih - g.bh) / 2 + (g.oy / 100) * ih} width={g.bw} height={g.bh} preserveAspectRatio="none" />
+    </svg>);
+  };
   const caixa = { capa: [w, h], pagE: [w, h], pagD: [w, h], fundo: [1000, 1000] };
+  const urlDe = { capa: capaUrl, pagE: paginaE, pagD: paginaD, fundo: fundoUrl };
   const arrastar = (e) => {
     if (!alvo || !onAj || !caixa[alvo] || (alvo === "capa" && aberto) || ((alvo === "pagE" || alvo === "pagD") && !aberto)) return;
     const svg = e.currentTarget; const ctm = svg.getScreenCTM(); if (!ctm) return;
     e.preventDefault(); svg.setPointerCapture?.(e.pointerId);
-    const a0 = A(alvo), [bw, bh] = caixa[alvo], x0 = e.clientX, y0 = e.clientY, f = 1 / ctm.a;
-    const mv = (ev) => onAj(alvo, { x: a0.x + ((ev.clientX - x0) * f / bw) * 100, y: a0.y + ((ev.clientY - y0) * f / bh) * 100 });
+    const [bw, bh] = caixa[alvo], g0 = geo(urlDe[alvo], alvo, bw, bh), x0 = e.clientX, y0 = e.clientY, f = 1 / ctm.a;
+    const mv = (ev) => { const g = geo(urlDe[alvo], alvo, bw, bh); onAj(alvo, { x: Math.max(-g.mx, Math.min(g.mx, g0.ox + ((ev.clientX - x0) * f / bw) * 100)), y: Math.max(-g.my, Math.min(g.my, g0.oy + ((ev.clientY - y0) * f / bh) * 100)) }); };
     const up = () => { svg.removeEventListener("pointermove", mv); svg.removeEventListener("pointerup", up); svg.removeEventListener("pointercancel", up); };
     svg.addEventListener("pointermove", mv); svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
   };
