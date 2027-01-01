@@ -39,6 +39,7 @@ function AjusteImagem({ valor, onChange }) {
   return (
     <div className="flex flex-col gap-1.5 rounded-xl border border-dashed border-[#D8CBA8] bg-[#FBF8F1] p-3">
       <div className="text-[11px] text-[#6B6458]">{tl("💡 Arraste a imagem direto na prévia para reposicionar, ou use os controles.")}</div>
+      <div className="flex gap-1.5"><button type="button" onClick={() => onChange({ f: "inteira" })} className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold ${a.f !== "preencher" ? "bg-[#24344D] text-white border-[#24344D]" : "bg-white border-[#D8CBA8]"}`}>{tl("Imagem inteira")}</button><button type="button" onClick={() => onChange({ f: "preencher" })} className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold ${a.f === "preencher" ? "bg-[#24344D] text-white border-[#24344D]" : "bg-white border-[#D8CBA8]"}`}>{tl("Preencher tudo")}</button></div>
       <Lin r={tl("Zoom")} v={a.z} min={1} max={3} step={0.05} k="z" />
       <Lin r={tl("Horizontal")} v={a.x} min={-50} max={50} step={1} k="x" />
       <Lin r={tl("Vertical")} v={a.y} min={-50} max={50} step={1} k="y" />
