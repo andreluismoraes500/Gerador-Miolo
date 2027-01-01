@@ -53,11 +53,11 @@ export default function StudioPage() {
 
   const [topo, setTopo] = useState(64);
   useLayoutEffect(() => {
-    const medir = () => { const hd = document.querySelector("[data-estudio-bar]") || document.querySelector("header"); if (hd) setTopo(Math.max(0, Math.round(hd.getBoundingClientRect().bottom))); };
+    const medir = () => { const hd = document.querySelector("header"); if (hd) setTopo(Math.max(0, Math.round(hd.getBoundingClientRect().bottom))); };
     medir();
     window.addEventListener("resize", medir);
-    window.addEventListener("scroll", medir, { passive: true }); const ro = new ResizeObserver(medir); const hd = document.querySelector("[data-estudio-bar]") || document.querySelector("header"); hd && ro.observe(hd);
-    return () => { window.removeEventListener("resize", medir); window.removeEventListener("scroll", medir); ro.disconnect(); };
+    const ro = new ResizeObserver(medir); const hd = document.querySelector("header"); hd && ro.observe(hd);
+    return () => { window.removeEventListener("resize", medir); ro.disconnect(); };
   }, []);
   const is2d = modo === "2d";
   const temaClasse = tema === "escuro" ? "st-escuro" : "";
