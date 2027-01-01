@@ -33,6 +33,20 @@ const Up = ({ rotulo, onFile, primario = false, accept = "image/*" }) => (
 );
 const Remover = ({ onClick, children }) => <button type="button" onClick={onClick} className="inline-flex items-center gap-1 text-xs font-semibold text-[#8B1D2C]"><MdDeleteOutline /> {children}</button>;
 
+function AjusteImagem({ valor, onChange }) {
+  const a = { z: 1, x: 0, y: 0, ...valor };
+  const Lin = ({ r, v, min, max, step, k }) => (<label className="flex items-center gap-2 text-[11px] font-semibold text-[#24344D]"><span className="w-20">{r}</span><input type="range" min={min} max={max} step={step} value={v} onChange={(e) => onChange({ [k]: Number(e.target.value) })} className="flex-1" /><span className="w-10 text-right tabular-nums">{k === "z" ? `${Math.round(v * 100)}%` : Math.round(v)}</span></label>);
+  return (
+    <div className="flex flex-col gap-1.5 rounded-xl border border-dashed border-[#D8CBA8] bg-[#FBF8F1] p-3">
+      <div className="text-[11px] text-[#6B6458]">{tl("💡 Arraste a imagem direto na prévia para reposicionar, ou use os controles.")}</div>
+      <Lin r={tl("Zoom")} v={a.z} min={1} max={3} step={0.05} k="z" />
+      <Lin r={tl("Horizontal")} v={a.x} min={-50} max={50} step={1} k="x" />
+      <Lin r={tl("Vertical")} v={a.y} min={-50} max={50} step={1} k="y" />
+      <button type="button" onClick={() => onChange({ z: 1, x: 0, y: 0 })} className="self-start rounded-lg border border-[#D8CBA8] bg-white px-2.5 py-1 text-[11px] font-semibold">{tl("Centralizar")}</button>
+    </div>
+  );
+}
+
 export default function MockupCatalogoPage() {
   const [modelo, setModelo] = useState("agenda");
   const [liga, setLiga] = useState("espiralGrosso");
@@ -48,6 +62,9 @@ export default function MockupCatalogoPage() {
   const [grade, setGrade] = useState(true);
   const [fundoUrl, setFundoUrl] = useState("");
   const [gerando, setGerando] = useState(false);
+  const [aj, setAj] = useState({});
+  const [alvoPag, setAlvoPag] = useState("pagE");
+  const setA = (k, p) => setAj((o) => ({ ...o, [k]: { z: 1, x: 0, y: 0, ...(o[k] || {}), ...p } }));
   const [etapa, setEtapa] = useState(0);
   const ref = useRef(null);
 
@@ -128,9 +145,11 @@ export default function MockupCatalogoPage() {
           )}
           <Etapa n={iCapa} atual={et} titulo={`${iCapa + 1} · ${aberto ? tl("Páginas do meio") : tl("Sua capa")}`} dica={aberto ? tl("Envie as folhas do miolo (esquerda e direita) ou um PDF.") : tl("Envie a imagem da capa.")}>
             {!aberto ? (
-              <div className="flex flex-wrap gap-2 items-center">
+              <div className="flex flex-col gap-3"><div className="flex flex-wrap gap-2 items-center">
                 <Up primario rotulo={tl("Enviar capa (imagem)")} onFile={async (f) => { try { setCapa(await lerImagem(f, 1800)); } catch { toast.error(tl("Não consegui ler a imagem.")); } }} />
                 {capa && <Remover onClick={() => setCapa("")}>{tl("Usar capa de exemplo")}</Remover>}
+              </div>
+              {capa && <AjusteImagem valor={aj.capa} onChange={(p) => setA("capa", p)} />}
               </div>
             ) : (
               <div className="flex flex-col gap-3">
@@ -145,6 +164,10 @@ export default function MockupCatalogoPage() {
                   <Up rotulo={tl("Página direita (imagem)")} onFile={lerPagina(setPaginaD)} />
                   {(paginaE || paginaD) && <Remover onClick={() => { setPaginaE(""); setPaginaD(""); setPdfDoc(null); }}>{tl("Usar páginas de exemplo")}</Remover>}
                 </div>
+                {(paginaE || paginaD) && (<>
+                  <div className="flex gap-1.5"><Chip ativo={alvoPag === "pagE"} onClick={() => setAlvoPag("pagE")}>{tl("Ajustar esquerda")}</Chip><Chip ativo={alvoPag === "pagD"} onClick={() => setAlvoPag("pagD")}>{tl("Ajustar direita")}</Chip></div>
+                  <AjusteImagem valor={aj[alvoPag]} onChange={(p) => setA(alvoPag, p)} />
+                </>)}
               </div>
             )}
           </Etapa>
@@ -163,6 +186,7 @@ export default function MockupCatalogoPage() {
               <Up rotulo={tl("Usar uma foto de fundo")} onFile={async (f) => { try { setFundoUrl(await lerImagem(f, 2000)); } catch { toast.error(tl("Não consegui ler a imagem.")); } }} />
               {fundoUrl && <Remover onClick={() => setFundoUrl("")}>{tl("Tirar a foto")}</Remover>}
             </div>
+            {fundoUrl && <AjusteImagem valor={aj.fundo} onChange={(p) => setA("fundo", p)} />}
           </Etapa>
           <Etapa n={iBaixar} atual={et} titulo={`${iBaixar + 1} · Baixar`} dica={aberto ? tl("Baixe o caderno inteiro ou só um dos lados.") : tl("Imagem PNG de 2000 × 2000 px.")}>
             <div className="flex flex-wrap gap-2">
@@ -177,7 +201,7 @@ export default function MockupCatalogoPage() {
         </div>
         <div className="order-1 lg:order-2 lg:sticky lg:top-[calc(var(--cab-h,64px)+8px)]">
           <div ref={ref} className="rounded-xl overflow-hidden border border-[#E8DFC8] shadow-sm bg-white">
-            <MockupCatalogo modelo={modelo} liga={ligaEf} corLiga={COR_LIGA[cor][1]} elastico={!semElastico && elastico} corElastico={COR_ELASTICO[corEl][1]} capaUrl={capa} paginaE={paginaE} paginaD={paginaD} corFundo={corFundo} grade={grade} fundoUrl={fundoUrl} />
+            <MockupCatalogo modelo={modelo} liga={ligaEf} corLiga={COR_LIGA[cor][1]} elastico={!semElastico && elastico} corElastico={COR_ELASTICO[corEl][1]} capaUrl={capa} paginaE={paginaE} paginaD={paginaD} corFundo={corFundo} grade={grade} fundoUrl={fundoUrl} aj={aj} onAj={setA} alvo={et === iCapa ? (aberto ? alvoPag : "capa") : et === iFundo ? "fundo" : ""} />
           </div>
         </div>
       </div>
