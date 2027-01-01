@@ -75,21 +75,34 @@ function WireImg({ img, n, passo, y, xDir, k }) {
   );
 }
 
-export default function MockupCatalogo({ modelo = "agenda", liga = "wireo", corLiga = "#f6f6f6", elastico = false, corElastico = "#7a5043", capaUrl = "", corFundo = "#fffdf8", grade = true, fundoUrl = "", paginaE = "", paginaD = "", svgRef }) {
+export default function MockupCatalogo({ modelo = "agenda", liga = "wireo", corLiga = "#f6f6f6", elastico = false, corElastico = "#7a5043", capaUrl = "", corFundo = "#fffdf8", grade = true, fundoUrl = "", paginaE = "", paginaD = "", svgRef, aj = {}, alvo = "", onAj }) {
   const m = MODELOS_CAT.find((x) => x.id === modelo) || MODELOS_CAT[0];
   const [x, y, w, h] = m.cover;
   const aberto = m.id === "aberto";
+  const A = (k) => ({ z: 1, x: 0, y: 0, ...(aj[k] || {}) });
+  // imagem com zoom e posição (recortada pela própria caixa): z = zoom, x/y = deslocamento em % da caixa
+  const Img = ({ href, x: ix, y: iy, w: iw, h: ih, k }) => { const a = A(k); const W = iw * a.z, H = ih * a.z; return (<svg key={k} x={ix} y={iy} width={iw} height={ih} overflow="hidden"><image href={href} x={(iw - W) / 2 + (a.x / 100) * iw} y={(ih - H) / 2 + (a.y / 100) * ih} width={W} height={H} preserveAspectRatio="xMidYMid slice" /></svg>); };
+  const caixa = { capa: [w, h], pagE: [w, h], pagD: [w, h], fundo: [1000, 1000] };
+  const arrastar = (e) => {
+    if (!alvo || !onAj || !caixa[alvo] || (alvo === "capa" && aberto) || ((alvo === "pagE" || alvo === "pagD") && !aberto)) return;
+    const svg = e.currentTarget; const ctm = svg.getScreenCTM(); if (!ctm) return;
+    e.preventDefault(); svg.setPointerCapture?.(e.pointerId);
+    const a0 = A(alvo), [bw, bh] = caixa[alvo], x0 = e.clientX, y0 = e.clientY, f = 1 / ctm.a;
+    const mv = (ev) => onAj(alvo, { x: a0.x + ((ev.clientX - x0) * f / bw) * 100, y: a0.y + ((ev.clientY - y0) * f / bh) * 100 });
+    const up = () => { svg.removeEventListener("pointermove", mv); svg.removeEventListener("pointerup", up); svg.removeEventListener("pointercancel", up); };
+    svg.addEventListener("pointermove", mv); svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
+  };
   const capa = (cx, cy, cw, ch, k) => (
     <g key={k} clipPath={`url(#clip-${k})`}>
       <clipPath id={`clip-${k}`}><rect x={cx} y={cy} width={cw} height={ch} /></clipPath>
-      {capaUrl ? <image href={capaUrl} x={cx} y={cy} width={cw} height={ch} preserveAspectRatio="xMidYMid slice" /> : <g transform={`translate(${cx} ${cy})`}><CapaPadrao w={cw} h={ch} /></g>}
+      {capaUrl ? Img({ href: capaUrl, x: cx, y: cy, w: cw, h: ch, k: "capa" }) : <g transform={`translate(${cx} ${cy})`}><CapaPadrao w={cw} h={ch} /></g>}
       <rect x={cx} y={cy} width={cw} height={ch} fill="url(#brilho)" />
     </g>
   );
   const pagina = (cx, cy, cw, ch, k, url) => (
     <g key={k} clipPath={`url(#clip-${k})`}>
       <clipPath id={`clip-${k}`}><rect x={cx} y={cy} width={cw} height={ch} /></clipPath>
-      {url ? <image href={url} x={cx} y={cy} width={cw} height={ch} preserveAspectRatio="xMidYMid slice" /> : <g transform={`translate(${cx} ${cy})`}><PaginaPadrao w={cw} h={ch} lado={k} /></g>}
+      {url ? Img({ href: url, x: cx, y: cy, w: cw, h: ch, k: k === "e" ? "pagE" : "pagD" }) : <g transform={`translate(${cx} ${cy})`}><PaginaPadrao w={cw} h={ch} lado={k} /></g>}
       <rect x={cx} y={cy} width={cw} height={ch} fill="url(#brilho)" transform={k === "d" ? `translate(${2 * cx + cw} 0) scale(-1 1)` : undefined} />
     </g>
   );
@@ -97,7 +110,7 @@ export default function MockupCatalogo({ modelo = "agenda", liga = "wireo", corL
   const nomeCor = (COR_LIGA.find((c) => c[1] === corLiga) || COR_LIGA[9])[0];
   const linhaGrade = lum(corFundo) > 0.5 ? escuro(corFundo, 0.06) : claro(corFundo, 0.1);
   return (
-    <svg ref={svgRef} viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" style={{ width: "100%", height: "auto", display: "block", background: corFundo }}>
+    <svg ref={svgRef} viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" style={{ width: "100%", height: "auto", display: "block", background: corFundo, cursor: alvo ? "grab" : undefined, touchAction: alvo ? "none" : undefined }} onPointerDown={arrastar}>
       <defs>
         <pattern id="grade" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke={linhaGrade} strokeWidth="1.1" /></pattern>
         <linearGradient id="brilho" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#000" stopOpacity=".12" /><stop offset=".05" stopColor="#000" stopOpacity="0" /><stop offset=".92" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity=".08" /></linearGradient>
@@ -111,7 +124,7 @@ export default function MockupCatalogo({ modelo = "agenda", liga = "wireo", corL
         <pattern id="fio" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1.1" height="3" fill="#000" opacity=".07" /></pattern>
       </defs>
       <rect width="1000" height="1000" fill={corFundo} />
-      {fundoUrl && <image href={fundoUrl} x="0" y="0" width="1000" height="1000" preserveAspectRatio="xMidYMid slice" />}
+      {fundoUrl && Img({ href: fundoUrl, x: 0, y: 0, w: 1000, h: 1000, k: "fundo" })}
       {grade && <rect width="1000" height="1000" fill="url(#grade)" />}
       {/* sombra do caderno */}
       {aberto ? <rect x={x + 14} y={y + 26} width={w * 2 + 20} height={h} fill="#000" opacity=".2" filter="url(#sombra)" />
