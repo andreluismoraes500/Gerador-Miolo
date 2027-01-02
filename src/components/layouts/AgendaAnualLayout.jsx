@@ -8,10 +8,38 @@ import Watermark from "../Watermark";
 import Background from "../Background";
 import { mensagemDaPagina } from "../../lib/mensagensBiblicas";
 import {
-  DIAS_PT, DIAS_EN, DIAS_ES, MESES_PT, MESES_EN, MESES_ES, dois, mix,
-  semanaDoAno, celulasMes, cabecalhoSemana, mapaFeriados, anoPorExtenso, INICIAIS, estacaoDoAno, diasRestantesAno,
+  DIAS_PT as DIAS_PT0, DIAS_EN as DIAS_EN0, DIAS_ES as DIAS_ES0, MESES_PT as MESES_PT0, MESES_EN as MESES_EN0, MESES_ES as MESES_ES0, dois as dois0, mix,
+  semanaDoAno as semanaDoAno0, celulasMes as celulasMes0, cabecalhoSemana, mapaFeriados as mapaFeriados0, anoPorExtenso as anoPorExtenso0, INICIAIS, estacaoDoAno as estacaoDoAno0, diasRestantesAno as diasRestantesAno0,
 } from "../../lib/configAgendaAnual";
-import { SUF_FEIRA, diasCurtos, iniciaisDias, tl } from "../../i18n";
+import { SUF_FEIRA as SUF_FEIRA0, diasCurtos, iniciaisDias, tl } from "../../i18n";
+
+/* ---------- Versão SEM DATA ----------
+   Com cfg.semData todas as datas saem em branco (dia, dia da semana, mês, ano, semana, feriados,
+   números dos calendários) para a pessoa preencher à mão e reaproveitar a agenda em qualquer ano. */
+let SDATA = false;
+const SD = () => SDATA;
+const blankArr = (arr, txt) => new Proxy(arr, { get: (t, k) => (typeof k === "string" && /^\d+$/.test(k) && SDATA ? txt : t[k]) });
+const DIAS_PT = blankArr(DIAS_PT0, "__________");
+const MESES_PT = blankArr(MESES_PT0, "__________");
+const DIAS_EN = blankArr(DIAS_EN0, "");
+const DIAS_ES = blankArr(DIAS_ES0, "");
+const MESES_EN = blankArr(MESES_EN0, "");
+const MESES_ES = blankArr(MESES_ES0, "");
+const SUF = () => (SDATA ? "" : SUF_FEIRA0);
+const sep = (a, b) => (SDATA ? "" : `${a} · ${b}`);
+const dois = (n) => (typeof n === "number" && Number.isNaN(n) ? "__" : dois0(n));
+const dn = (n) => (typeof n === "number" && Number.isNaN(n) ? "__" : n);
+const gd = (d) => (SDATA ? NaN : d.getDate());
+const gm = (d) => (SDATA ? NaN : d.getMonth() + 1);
+const nd = (d) => (SDATA ? "\u00A0" : d || "");
+const semanaDoAno = (d, i) => (SDATA ? NaN : semanaDoAno0(d, i));
+const estacaoDoAno = (d) => (SDATA ? "" : estacaoDoAno0(d));
+const diasRestantesAno = (d) => (SDATA ? NaN : diasRestantesAno0(d));
+const mapaFeriados = (a) => (SDATA ? {} : mapaFeriados0(a));
+const anoPorExtenso = (a) => (SDATA ? "" : anoPorExtenso0(a));
+const celulasMes = (a, m, i) => (SDATA ? Array.from({ length: 42 }, (_, k) => k + 1) : celulasMes0(a, m, i));
+// ano de exibição: "20____" no modo sem data (continua valendo como número nas contas)
+const anoSD = (n) => { const o = new Number(n); o.toString = () => "20____"; return o; };
 
 const TXT = "#3a3a46";
 // Escala do texto (configurável): multiplica os tamanhos de fonte em mm de todas as páginas.
@@ -98,7 +126,7 @@ function MiniMes({ ano, mes, cfg, destaque, tam = "2.6mm", feriados }) {
             <span key={i} style={{
               color: hoje ? "#fff" : fer || col === 0 ? "#d6455d" : TXT,
               background: hoje ? cfg.cor : "transparent", borderRadius: "50%", fontWeight: fer ? 700 : 400,
-            }}>{d || ""}</span>
+            }}>{nd(d)}</span>
           );
         })}
       </div>
@@ -123,7 +151,7 @@ function Capa({ cfg, props }) {
         <div style={{ position: "absolute", bottom: "50mm", left: "25mm", width: "28mm", height: "28mm", borderRadius: pop ? "6mm" : "50%", background: cores[0], opacity: 0.5, transform: pop ? "rotate(-12deg)" : "none" }} />
         <div style={{ position: "absolute", left: "12mm", right: "12mm", top: "98mm", textAlign: alin, transform: `translate(${cc.x}mm, ${cc.y}mm)` }}>
           {logo && <div style={{ display: "flex", justifyContent: alin === "left" ? "flex-start" : alin === "right" ? "flex-end" : "center", marginBottom: "6mm" }}><Logo src={logo} /></div>}
-          <div style={{ fontFamily: fam || cfg.fonteTitulo, fontSize: fs("30mm"), lineHeight: 1, color: "#2a2a35", zoom: cc.tamAno / 100 }}>{cfg.ano}</div>
+          <div style={{ fontFamily: fam || cfg.fonteTitulo, fontSize: fs("30mm"), lineHeight: 1, color: "#2a2a35", zoom: cc.tamAno / 100 }}>{String(cfg.ano)}</div>
           <div style={{ fontFamily: fam, fontSize: fs("7mm"), letterSpacing: "2.5mm", color: cc.corNome || "#2a2a35", marginTop: "5mm", zoom: cc.tamNome / 100 }}>{(capaNome || (cfg.estilo === "professor" ? tl("AGENDA DO PROFESSOR") : cfg.estilo === "estudante" ? tl("AGENDA DO ESTUDANTE") : cfg.estilo === "bemestar" ? tl("DIÁRIO DE BEM-ESTAR") : cfg.estilo === "negocios" ? tl("PLANNER DE NEGÓCIOS") : cfg.estilo === "planner" ? "PLANNER" : cfg.estilo === "agendamento" ? tl("AGENDAMENTOS") : tl("AGENDA"))).toUpperCase()}</div>
           <div style={{ fontFamily: fam, fontSize: fs("3.4mm"), color: "#555", marginTop: `${3 + cc.espaco}mm`, letterSpacing: "0.6mm", zoom: cc.tamFrase / 100 }}>{capaFrase || (cfg.estilo === "joy" || cfg.estilo === "agendamento" ? anoPorExtenso(cfg.ano) : cfg.estilo === "professor" ? tl("PLANEJAMENTO DO PROFESSOR") : cfg.estilo === "estudante" ? tl("ESTUDE COM FOCO, CONQUISTE COM CALMA") : cfg.estilo === "bemestar" ? tl("HÁBITOS · HUMOR · AUTOCUIDADO") : cfg.estilo === "negocios" ? tl("METAS · CLIENTES · CAIXA · CONTEÚDO") : cfg.estilo === "aurora" ? tl("UM DIA DE CADA VEZ") : cfg.estilo === "executiva" ? "EXECUTIVA · 6H ÀS 22H" : cfg.estilo === "classica" ? tl("COM HORÁRIO") : cfg.estilo === "pop" ? tl("POP COLOR") : "DATADO · SEMANAL E MENSAL")}</div>
         </div>
@@ -165,7 +193,7 @@ function Calendarios({ item, cfg, props }) {
   const lista = Object.entries(fer).map(([k, nome]) => { const [m, d] = k.split("-").map(Number); return { m, d, nome }; }).sort((a, b) => a.m - b.m || a.d - b.d);
   return (
     <Shell cfg={cfg} props={props}>
-      <Titulo cfg={cfg} sub={tl("Feriados nacionais e datas comemorativas em vermelho")}>{item.ano}</Titulo>
+      <Titulo cfg={cfg} sub={tl("Feriados nacionais e datas comemorativas em vermelho")}>{SDATA ? "20____" : String(item.ano)}</Titulo>
       <div className="grid grid-cols-3 gap-x-5 gap-y-4" style={{ marginBottom: "4mm" }}>
         {Array.from({ length: 12 }).map((_, m) => <MiniMes key={m} ano={item.ano} mes={m} cfg={cfg} tam={`${2.9 * (cfg.escalaCal || 115) / 100}mm`} feriados={fer} />)}
       </div>
@@ -262,16 +290,16 @@ function DiaBloco({ ms, cfg, compacto }) {
   return (
     <div className="flex flex-col flex-1 min-h-0" style={{ gap: compacto ? "1.5mm" : "3mm" }}>
       <div className="shrink-0" style={{ display: "flex", alignItems: "center", gap: "3mm", background: cab, borderRadius: pop ? "3mm" : 0, padding: pop ? "1.5mm 3mm" : "0 0 1.5mm", borderBottom: pop ? "none" : `0.5mm solid ${cfg.cor}` }}>
-        <div style={{ fontFamily: cfg.fonteTitulo, fontSize: fs(compacto ? "11mm" : "16mm"), lineHeight: 1, color: dom ? "#d6455d" : cfg.cor }}>{dois(d.getDate())}</div>
+        <div style={{ fontFamily: cfg.fonteTitulo, fontSize: fs(compacto ? "11mm" : "16mm"), lineHeight: 1, color: dom ? "#d6455d" : cfg.cor }}>{dois(gd(d))}</div>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontWeight: 700, fontSize: fs(compacto ? "4.6mm" : "5mm"), color: TXT }}>{DIAS_PT[dow]}{dow > 0 && dow < 6 ? SUF_FEIRA : ""}</div>
-          <div style={{ fontSize: fs("2.5mm"), color: "#888" }}>{DIAS_EN[dow]} · {DIAS_ES[dow]}</div>
+          <div style={{ fontWeight: 700, fontSize: fs(compacto ? "4.6mm" : "5mm"), color: TXT }}>{DIAS_PT[dow]}{dow > 0 && dow < 6 ? SUF() : ""}</div>
+          <div style={{ fontSize: fs("2.5mm"), color: "#888" }}>{sep(DIAS_EN[dow], DIAS_ES[dow])}</div>
           {fer && <div style={{ fontSize: fs("2.8mm"), color: "#d6455d", fontWeight: 700 }}>★ {typeof fer === "string" ? fer : fer.nome}</div>}
         </div>
         <div style={{ textAlign: "right" }}>
           <div style={{ fontWeight: 700, fontSize: fs(compacto ? "4mm" : "5mm"), color: cfg.cor, textTransform: "uppercase", letterSpacing: "0.3mm" }}>{MESES_PT[d.getMonth()]}</div>
-          <div style={{ fontSize: fs("2.5mm"), color: "#888" }}>{MESES_EN[d.getMonth()]} · {MESES_ES[d.getMonth()]}</div>
-          <div style={{ fontSize: fs("2.8mm"), color: "#666" }}>{tl("{0} | Semana {1}", { 0: String(diaDoAno(d)).padStart(3, "0"), 1: dois(sem) })}</div>
+          <div style={{ fontSize: fs("2.5mm"), color: "#888" }}>{sep(MESES_EN[d.getMonth()], MESES_ES[d.getMonth()])}</div>
+          <div style={{ fontSize: fs("2.8mm"), color: "#666" }}>{tl("{0} | Semana {1}", { 0: dn(diaDoAno(d)) === "__" ? "___" : String(diaDoAno(d)).padStart(3, "0"), 1: dois(sem) })}</div>
         </div>
       </div>
       <div className="flex flex-1 min-h-0" style={{ gap: "3mm" }}>
@@ -283,7 +311,7 @@ function DiaBloco({ ms, cfg, compacto }) {
           ))}
         </div>
         <div className="flex flex-col" style={{ flex: "1 1 36%", gap: "2mm", minWidth: 0 }}>
-          <MiniMes ano={d.getFullYear()} mes={d.getMonth()} cfg={cfg} destaque={d.getDate()} tam={compacto ? (pop ? "2.4mm" : "2.9mm") : "2.6mm"} feriados={mapaFeriados(d.getFullYear())} />
+          <MiniMes ano={d.getFullYear()} mes={d.getMonth()} cfg={cfg} destaque={gd(d)} tam={compacto ? (pop ? "2.4mm" : "2.9mm") : "2.6mm"} feriados={mapaFeriados(d.getFullYear())} />
           {(compacto ? (pop ? ["Notas", tl("Prioridades"), tl("Gratidão")] : [tl("Anotações")]) : [tl("Prioridades"), tl("Tarefas"), tl("Gratidão"), "Notas"]).map((t) => (
             <Caixa key={t} cfg={cfg} titulo={t} flex style={{ borderRadius: pop ? "3mm" : "1mm", ...(compacto && pop ? { flex: t === "Notas" ? "0.8 0 auto" : "1.2 0 auto", minHeight: t === "Notas" ? "17mm" : "21mm" } : {}) }}>
               {compacto && pop && t !== "Notas"
@@ -297,6 +325,7 @@ function DiaBloco({ ms, cfg, compacto }) {
   );
 }
 function diaDoAno(d) {
+  if (SDATA) return NaN;
   return Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(d.getFullYear(), 0, 1)) / 86400000) + 1;
 }
 
@@ -318,7 +347,7 @@ function Dia({ item, cfg, props }) {
 
 /* ---------- Estilo Agendamento (azul) ---------- */
 const AG_FRASES = [tl("O que você faz hoje pode melhorar todos os amanhãs."), tl("Pequenos passos todos os dias levam longe."), tl("Organização é o primeiro passo para o sucesso."), tl("Cuide de cada cliente como se fosse único."), tl("Foque no que importa e o resto se ajeita."), tl("Disciplina transforma planos em resultados."), tl("Cada atendimento é uma nova oportunidade."), "Quem planeja, conquista.", tl("Gratidão abre portas."), tl("Faça o seu melhor, sempre."), tl("Constância vence o talento."), tl("Termine o ano com orgulho do caminho.")];
-const nomeDia = (dow) => `${DIAS_PT[dow]}${dow > 0 && dow < 6 ? SUF_FEIRA : ""}`;
+const nomeDia = (dow) => `${DIAS_PT[dow]}${dow > 0 && dow < 6 ? SUF() : ""}`;
 function AgFeriados({ item, cfg, props }) {
   const a = item.ano;
   const f = Object.entries(mapaFeriados(a)).map(([k, v]) => { const [m, d] = k.split("-").map(Number); return [m, d, typeof v === "string" ? v : v.nome]; });
@@ -352,13 +381,13 @@ function AgMes({ item, cfg, props }) {
       <div className="flex flex-col flex-1 min-h-0" style={{ gap: "4mm", paddingBottom: "4mm" }}>
         <div className="shrink-0 text-center" style={{ background: cfg.cor, color: "#fff", borderRadius: "4mm", padding: "7mm 4mm" }}>
           <div style={{ fontFamily: cfg.fonteTitulo, fontSize: fs("17mm"), lineHeight: 1 }}>{MESES_PT[m]}</div>
-          <div style={{ fontSize: fs("3.4mm"), letterSpacing: "1mm", marginTop: "2mm" }}>{ano}</div>
+          <div style={{ fontSize: fs("3.4mm"), letterSpacing: "1mm", marginTop: "2mm" }}>{SDATA ? "20____" : ano}</div>
         </div>
         <div className="shrink-0 text-center" style={{ fontStyle: "italic", fontSize: fs("3.4mm"), color: cfg.cor }}>{AG_FRASES[m]}</div>
         <Caixa cfg={cfg} titulo={tl("Calendário do mês")}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", textAlign: "center", fontSize: fs("3.2mm"), gap: "1mm" }}>
             {diasCurtos(1).map((c) => <b key={c} style={{ color: cfg.cor }}>{c}</b>)}
-            {cel.map((d, i) => { const f = d && fer[`${m + 1}-${d}`]; return <span key={i} style={{ padding: "1mm 0", color: f || i % 7 === 6 ? "#d6455d" : TXT, fontWeight: f ? 700 : 400 }}>{d || ""}</span>; })}
+            {cel.map((d, i) => { const f = d && fer[`${m + 1}-${d}`]; return <span key={i} style={{ padding: "1mm 0", color: f || i % 7 === 6 ? "#d6455d" : TXT, fontWeight: f ? 700 : 400 }}>{nd(d)}</span>; })}
           </div>
           {feriadosMes.map(([d, n]) => <div key={d} style={{ fontSize: fs("2.8mm"), color: "#d6455d", marginTop: "1mm" }}>{dois(d)} · {n}</div>)}
         </Caixa>
@@ -408,7 +437,7 @@ function AgDia({ item, cfg, props }) {
     <Shell cfg={cfg} props={props} pad="9mm">
       <div className="flex flex-col flex-1 min-h-0" style={{ gap: "3mm", paddingBottom: "4mm" }}>
         <div className="shrink-0" style={{ display: "flex", alignItems: "center", gap: "3mm", background: cfg.cor, color: "#fff", borderRadius: "3mm", padding: "2.5mm 4mm" }}>
-          <div style={{ fontFamily: cfg.fonteTitulo, fontSize: fs("13mm"), lineHeight: 1, color: dom ? "#ffd3da" : "#fff" }}>{dois(d.getDate())}</div>
+          <div style={{ fontFamily: cfg.fonteTitulo, fontSize: fs("13mm"), lineHeight: 1, color: dom ? "#ffd3da" : "#fff" }}>{dois(gd(d))}</div>
           <div style={{ flex: 1 }}>
             <div style={{ fontWeight: 700, fontSize: fs("4.6mm") }}>{nomeDia(dow)}</div>
             {fer && <div style={{ fontSize: fs("2.8mm"), color: "#ffd3da" }}>★ {typeof fer === "string" ? fer : fer.nome}</div>}
@@ -466,7 +495,7 @@ function DiaJoy({ item, cfg, props }) {
     <div className="shrink-0" style={{ width: "9mm", background: cfg.cor, borderRadius: "3mm", color: "#fff", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "space-between", padding: "3mm 0" }}>
       <div style={{ display: "flex", flexDirection: "column", gap: "1.2mm", fontSize: fs("2.6mm"), fontWeight: 700 }}>
         {Array.from({ length: 7 }, (_, i) => (i + cfg.semanaComeca) % 7).map((w) => (
-          <span key={w} style={{ width: "5mm", height: "5mm", borderRadius: "50%", display: "grid", placeItems: "center", background: w === dow ? "#fff" : "transparent", color: w === dow ? cfg.cor : "#fff" }}>{iniciaisDias(0)[w]}</span>
+          <span key={w} style={{ width: "5mm", height: "5mm", borderRadius: "50%", display: "grid", placeItems: "center", background: !SDATA && w === dow ? "#fff" : "transparent", color: !SDATA && w === dow ? cfg.cor : "#fff" }}>{iniciaisDias(0)[w]}</span>
         ))}
       </div>
       <div style={{ writingMode: "vertical-rl", transform: "rotate(180deg)", letterSpacing: "1mm", fontSize: fs("3.6mm"), fontWeight: 700 }}>{MESES_PT[d.getMonth()].toUpperCase()}</div>
@@ -478,10 +507,10 @@ function DiaJoy({ item, cfg, props }) {
         {lateral}
         <div className="flex flex-col flex-1 min-h-0 min-w-0" style={{ gap: "2.5mm" }}>
           <div className="shrink-0" style={{ display: "flex", alignItems: "center", gap: "3mm", borderBottom: `0.5mm solid ${cfg.cor}`, paddingBottom: "1.5mm" }}>
-            <div style={{ fontFamily: cfg.fonteTitulo, fontSize: fs("16mm"), lineHeight: 1, color: dom ? "#d6455d" : cfg.cor }}>{dois(d.getDate())}</div>
+            <div style={{ fontFamily: cfg.fonteTitulo, fontSize: fs("16mm"), lineHeight: 1, color: dom ? "#d6455d" : cfg.cor }}>{dois(gd(d))}</div>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontWeight: 700, fontSize: fs("5mm") }}>{DIAS_PT[dow]}{dow > 0 && dow < 6 ? SUF_FEIRA : ""}</div>
-              <div style={{ fontSize: fs("2.6mm"), color: "#888" }}>{DIAS_EN[dow]} · {DIAS_ES[dow]}</div>
+              <div style={{ fontWeight: 700, fontSize: fs("5mm") }}>{DIAS_PT[dow]}{dow > 0 && dow < 6 ? SUF() : ""}</div>
+              <div style={{ fontSize: fs("2.6mm"), color: "#888" }}>{sep(DIAS_EN[dow], DIAS_ES[dow])}</div>
               {fer && <div style={{ fontSize: fs("2.8mm"), color: "#d6455d", fontWeight: 700 }}>★ {typeof fer === "string" ? fer : fer.nome}</div>}
             </div>
             {!par && <div style={{ fontSize: fs("2.8mm"), fontWeight: 700, color: cfg.cor, border: `0.3mm solid ${cfg.cor}`, borderRadius: "5mm", padding: "0.8mm 3mm", whiteSpace: "nowrap" }}>{tl("☐ importante")}</div>}
@@ -499,7 +528,7 @@ function DiaJoy({ item, cfg, props }) {
               ))}
             </div>
             <div className="flex flex-col" style={{ flex: "1 1 44%", gap: "2mm", minWidth: 0 }}>
-              {par && <div className="shrink-0"><MiniMes ano={d.getFullYear()} mes={d.getMonth()} cfg={cfg} destaque={d.getDate()} tam="2.3mm" feriados={mapaFeriados(d.getFullYear())} /></div>}
+              {par && <div className="shrink-0"><MiniMes ano={d.getFullYear()} mes={d.getMonth()} cfg={cfg} destaque={gd(d)} tam="2.3mm" feriados={mapaFeriados(d.getFullYear())} /></div>}
               {[tl("Prioridades"), tl("Tarefas"), "Notas"].map((t) => (
                 <Caixa key={t} cfg={cfg} titulo={t} flex style={{ minHeight: "24mm" }}><Linhas n={4} flex alt={tl("5mm")} /></Caixa>
               ))}
@@ -523,7 +552,7 @@ function MesJoy({ item, cfg, props }) {
       <div className="flex flex-col flex-1 min-h-0" style={{ gap: "4mm", paddingBottom: "4mm" }}>
         <div className="shrink-0 text-center">
           <div style={{ fontFamily: cfg.fonteTitulo, fontSize: fs("14mm"), color: cfg.cor, lineHeight: 1 }}>{MESES_PT[m]}</div>
-          <div style={{ fontSize: fs("3mm"), color: "#888", letterSpacing: "0.5mm" }}>{ano}</div>
+          <div style={{ fontSize: fs("3mm"), color: "#888", letterSpacing: "0.5mm" }}>{SDATA ? "20____" : ano}</div>
         </div>
         <Caixa cfg={cfg} titulo={tl("Este mês eu preciso fazer")} flex style={{ minHeight: "48mm" }}><Linhas n={8} flex alt={tl("5mm")} /></Caixa>
         <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: "1.5fr 1fr", gap: "4mm" }}>
@@ -533,7 +562,7 @@ function MesJoy({ item, cfg, props }) {
               {cel.map((d, i) => {
                 const col = (i % 7 + cfg.semanaComeca) % 7;
                 const f = d && fer[`${m + 1}-${d}`];
-                return <span key={i} style={{ padding: "0.5mm 0", color: f || col === 0 ? "#d6455d" : TXT, fontWeight: f ? 700 : 400 }}>{d || ""}</span>;
+                return <span key={i} style={{ padding: "0.5mm 0", color: f || col === 0 ? "#d6455d" : TXT, fontWeight: f ? 700 : 400 }}>{nd(d)}</span>;
               })}
             </div>
             {feriadosMes.map(([d, n]) => <div key={d} style={{ fontSize: fs("2.8mm"), color: "#d6455d" }}>{dois(d)} · {n}</div>)}
@@ -585,11 +614,11 @@ function BlocoLinhas({ ms, cfg, n }) {
       <div className="shrink-0" style={{ marginBottom: "1mm" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "3mm" }}>
           <Filete cfg={cfg} />
-          <span style={{ fontSize: fs("4.2mm"), letterSpacing: "0.3mm", fontWeight: 700, color: vermelho ? "#d6455d" : cfg.cor, whiteSpace: "nowrap", textTransform: "uppercase" }}>{tl("{0} de {1}", { 0: dois(d.getDate()), 1: MESES_PT[d.getMonth()] })}</span>
+          <span style={{ fontSize: fs("4.2mm"), letterSpacing: "0.3mm", fontWeight: 700, color: vermelho ? "#d6455d" : cfg.cor, whiteSpace: "nowrap", textTransform: "uppercase" }}>{tl("{0} de {1}", { 0: dois(gd(d)), 1: MESES_PT[d.getMonth()] })}</span>
           <Filete cfg={cfg} />
         </div>
         <div style={{ textAlign: "center", fontSize: fs("3mm"), color: fer ? "#d6455d" : "#888", marginTop: "0.8mm" }}>
-          {DIAS_PT[dow]}{dow > 0 && dow < 6 ? SUF_FEIRA : ""}{fer ? ` · ★ ${typeof fer === "string" ? fer : fer.nome}` : ""}
+          {DIAS_PT[dow]}{dow > 0 && dow < 6 ? SUF() : ""}{fer ? ` · ★ ${typeof fer === "string" ? fer : fer.nome}` : ""}
         </div>
       </div>
       <Linhas n={n} flex cor={mix(cfg.cor, 0.45)} />
@@ -604,7 +633,7 @@ function DiaLinhas({ item, cfg, props }) {
       <div className="flex flex-col flex-1 min-h-0" style={{ gap: "4mm", paddingBottom: "3mm" }}>
         {item.dias.map((ms, i) => <BlocoLinhas key={i} ms={ms} cfg={cfg} n={item.dias.length === 2 ? 9 : 20} />)}
         <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: "1fr 2.3fr", gap: "4mm", height: item.dias.length === 2 ? "30mm" : "36mm", alignItems: "stretch" }}>
-          <MiniMes ano={ref.getFullYear()} mes={ref.getMonth()} cfg={cfg} destaque={item.dias.length === 1 ? ref.getDate() : 0} tam="2.8mm" feriados={feriados} />
+          <MiniMes ano={ref.getFullYear()} mes={ref.getMonth()} cfg={cfg} destaque={item.dias.length === 1 ? gd(ref) : 0} tam="2.8mm" feriados={feriados} />
           <div style={{ border: `0.4mm solid ${cfg.cor}`, borderRadius: "1.5mm", padding: "1.5mm 2.5mm", fontSize: fs("3mm"), color: cfg.cor, fontWeight: 700 }}>{tl("Anotações")}</div>
         </div>
       </div>
@@ -810,7 +839,7 @@ function MesPlanejamento({ item, cfg, props }) {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(7,1fr)", gridTemplateRows: `repeat(${linhas},1fr)`, flex: 1 }}>
           {cel.map((d, i) => (
             <div key={i} style={{ borderTop: `0.25mm solid ${mix(cfg.cor, 0.6)}`, borderLeft: i % 7 ? `0.25mm solid ${mix(cfg.cor, 0.6)}` : "none", padding: "1mm 1.5mm", fontSize: fs("3mm"), background: d ? "transparent" : mix(cfg.cor, 0.95) }}>
-              {d && <b style={{ color: i % 7 === 6 || fer[`${item.mes + 1}-${d}`] ? "#d6455d" : TXT }}>{d}</b>}
+              {d && <b style={{ color: i % 7 === 6 || fer[`${item.mes + 1}-${d}`] ? "#d6455d" : TXT }}>{nd(d)}</b>}
               {d && fer[`${item.mes + 1}-${d}`] && <div style={{ fontSize: fs("1.9mm"), color: "#d6455d", lineHeight: 1.1 }}>{fer[`${item.mes + 1}-${d}`]}</div>}
             </div>
           ))}
@@ -841,8 +870,8 @@ function MesBalanco({ item, cfg, props }) {
 
 function intervaloSemana(seg) {
   const fim = new Date(seg); fim.setDate(fim.getDate() + 6);
-  const a = `${dois(seg.getDate())}/${dois(seg.getMonth() + 1)}`;
-  return `${a} a ${dois(fim.getDate())}/${dois(fim.getMonth() + 1)}`;
+  const a = `${dois(gd(seg))}/${dois(gm(seg))}`;
+  return `${a} a ${dois(gd(fim))}/${dois(gm(fim))}`;
 }
 
 function SemanaA({ item, cfg, props }) {
@@ -856,7 +885,7 @@ function SemanaA({ item, cfg, props }) {
         {dias.map((d, i) => {
           const f = fer[`${d.getMonth() + 1}-${d.getDate()}`];
           return (
-            <Caixa key={i} cfg={cfg} flex titulo={`${DIAS_PT[d.getDay()]} ${dois(d.getDate())}/${dois(d.getMonth() + 1)}${f ? ` — ${f}` : ""}`}>
+            <Caixa key={i} cfg={cfg} flex titulo={`${DIAS_PT[d.getDay()]} ${dois(gd(d))}/${dois(gm(d))}${f ? ` — ${f}` : ""}`}>
               <Linhas n={5} flex alt={tl("5mm")} />
             </Caixa>
           );
@@ -878,7 +907,7 @@ function SemanaB({ item, cfg, props }) {
         {dias.map((d, i) => {
           const f = fer[`${d.getMonth() + 1}-${d.getDate()}`];
           return (
-            <Caixa key={i} cfg={cfg} flex titulo={`${DIAS_PT[d.getDay()]} ${dois(d.getDate())}/${dois(d.getMonth() + 1)}${f ? ` — ${f}` : ""}`}>
+            <Caixa key={i} cfg={cfg} flex titulo={`${DIAS_PT[d.getDay()]} ${dois(gd(d))}/${dois(gm(d))}${f ? ` — ${f}` : ""}`}>
               <Linhas n={3} flex alt={tl("5mm")} />
             </Caixa>
           );
@@ -994,7 +1023,7 @@ function MiniExec({ ano, mes, cfg, destaque, tam = "2.1mm", larg = "36mm" }) {
           const hoje = d && destaque === d;
           const vermelho = d && (fer[`${mes + 1}-${d}`] || dow === 0);
           return (
-            <span key={i} style={{ textAlign: "center", padding: "0.6mm 0", background: hoje ? cfg.cor : d ? EX_FUNDO : "transparent", color: hoje ? "#fff" : vermelho ? "#c53a52" : cfg.cor, fontWeight: hoje || vermelho ? 700 : 500 }}>{d || ""}</span>
+            <span key={i} style={{ textAlign: "center", padding: "0.6mm 0", background: hoje ? cfg.cor : d ? EX_FUNDO : "transparent", color: hoje ? "#fff" : vermelho ? "#c53a52" : cfg.cor, fontWeight: hoje || vermelho ? 700 : 500 }}>{nd(d)}</span>
           );
         })}
       </div>
@@ -1010,7 +1039,7 @@ function CabecalhoExec({ ms, cfg, info, mini, grande, compacto }) {
   const doAno = diaDoAno(d);
   const resta = diasRestantesAno(d);
   const sem = semanaDoAno(d, cfg.semanaComeca);
-  const nomeDiaSemana = `${DIAS_PT[dow]}${dow > 0 && dow < 6 ? SUF_FEIRA : ""}`;
+  const nomeDiaSemana = `${DIAS_PT[dow]}${dow > 0 && dow < 6 ? SUF() : ""}`;
   return (
     <div className="shrink-0" style={{ display: "flex", alignItems: "flex-start", gap: compacto ? "2mm" : "3mm", paddingBottom: "2.2mm", minHeight: compacto ? "26mm" : "27mm" }}>
       {info && (
@@ -1021,17 +1050,17 @@ function CabecalhoExec({ ms, cfg, info, mini, grande, compacto }) {
           <div style={{ minWidth: 0, color: cfg.cor }}>
             <div style={{ fontFamily: cfg.fonteTitulo, fontWeight: 700, fontSize: fs(compacto ? "5.6mm" : "6.4mm"), lineHeight: 1.05 }}>{MESES_PT[d.getMonth()]}</div>
             <div style={{ display: "flex", alignItems: "center", gap: "1.2mm", fontSize: fs("2.9mm"), color: TXT, marginTop: "0.8mm" }}>{est}<IconeEstacao nome={est} cor={cfg.cor} /></div>
-            <div style={{ fontSize: fs("2.2mm"), color: "#555", marginTop: "0.9mm", lineHeight: 1.25 }}>{tl("{0}ª Semana", { 0: sem })}<br />{doAno} | {resta}</div>
+            <div style={{ fontSize: fs("2.2mm"), color: "#555", marginTop: "0.9mm", lineHeight: 1.25 }}>{tl("{0}ª Semana", { 0: dn(sem) })}<br />{dn(doAno)} | {dn(resta)}</div>
           </div>
         </>
       )}
       <div style={{ flex: 1, textAlign: "center", minWidth: 0, color: cfg.cor }}>
-        <div style={{ fontFamily: cfg.fonteTitulo, fontWeight: 700, fontSize: fs(grande ? "13.5mm" : "12mm"), lineHeight: 1 }}>{d.getDate()}</div>
+        <div style={{ fontFamily: cfg.fonteTitulo, fontWeight: 700, fontSize: fs(grande ? "13.5mm" : "12mm"), lineHeight: 1 }}>{dn(gd(d))}</div>
         <div style={{ fontSize: fs(compacto ? "3.7mm" : "4.4mm"), color: TXT, marginTop: "0.6mm", fontWeight: 500 }}>{nomeDiaSemana}</div>
-        {!info && <div style={{ fontSize: fs("2.2mm"), color: "#555", lineHeight: 1.25, marginTop: "0.5mm" }}>{tl("{0}ª Semana", { 0: sem })}<br />{doAno} | {resta}</div>}
+        {!info && <div style={{ fontSize: fs("2.2mm"), color: "#555", lineHeight: 1.25, marginTop: "0.5mm" }}>{tl("{0}ª Semana", { 0: dn(sem) })}<br />{dn(doAno)} | {dn(resta)}</div>}
         {fer && <div style={{ fontSize: fs("2.4mm"), color: "#c53a52", fontWeight: 700, marginTop: "0.6mm" }}>★ {typeof fer === "string" ? fer : fer.nome}</div>}
       </div>
-      {mini && <MiniExec ano={ano} mes={d.getMonth()} cfg={cfg} destaque={d.getDate()} larg={compacto ? "27mm" : "38mm"} tam={compacto ? "1.8mm" : "2.1mm"} />}
+      {mini && <MiniExec ano={ano} mes={d.getMonth()} cfg={cfg} destaque={gd(d)} larg={compacto ? "27mm" : "38mm"} tam={compacto ? "1.8mm" : "2.1mm"} />}
     </div>
   );
 }
@@ -1116,7 +1145,7 @@ function MesExec({ item, cfg, props }) {
               const verm = d && (f || dow === 0);
               return (
                 <div key={i} style={{ borderRight: i % 7 < 6 ? `0.2mm solid ${mix(cfg.cor, 0.6)}` : "none", borderTop: i >= 7 ? `0.2mm solid ${mix(cfg.cor, 0.6)}` : "none", padding: "1mm 1.4mm", background: d ? "transparent" : EX_FUNDO, fontSize: fs("3.2mm"), fontWeight: 700, color: verm ? "#c53a52" : cfg.cor, overflow: "hidden" }}>
-                  {d || ""}
+                  {nd(d)}
                   {f && <div style={{ fontSize: fs("1.8mm"), fontWeight: 400, lineHeight: 1.15, marginTop: "0.5mm" }}>{typeof f === "string" ? f : f.nome}</div>}
                 </div>
               );
@@ -1173,21 +1202,21 @@ function DiaAuroraUm({ item, cfg, props }) {
           <div style={{ position: "absolute", right: "-9mm", top: "-11mm", width: "34mm", height: "34mm", borderRadius: "50%", background: mix(cfg.cor, 0.7), opacity: 0.55 }} />
           <div style={{ position: "absolute", right: "14mm", top: "13mm", width: "9mm", height: "9mm", borderRadius: "50%", background: AU_ACENTO, opacity: 0.85 }} />
           <div style={{ position: "relative", display: "flex", alignItems: "center", gap: "4mm" }}>
-            <div style={{ fontFamily: cfg.fonteTitulo, fontSize: fs("21mm"), lineHeight: 0.95, color: cfg.cor }}>{dois(d.getDate())}</div>
+            <div style={{ fontFamily: cfg.fonteTitulo, fontSize: fs("21mm"), lineHeight: 0.95, color: cfg.cor }}>{dois(gd(d))}</div>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: fs("3.1mm"), letterSpacing: "0.9mm", textTransform: "uppercase", fontWeight: 700, color: TXT }}>{nomeDia(dow)}</div>
-              <div style={{ fontFamily: cfg.fonteTitulo, fontStyle: "italic", fontSize: fs("6.2mm"), lineHeight: 1.1, color: cfg.cor }}>{MESES_PT[d.getMonth()]} <span style={{ fontStyle: "normal", fontSize: fs("3.4mm"), color: "#6b7280" }}>{ano}</span></div>
-              <div style={{ display: "flex", alignItems: "center", gap: "1.2mm", fontSize: fs("2.6mm"), color: "#5b6270", marginTop: "0.8mm" }}><IconeEstacao nome={est} cor={AU_ACENTO} tam="3.6mm" />{tl("{0} · semana {1}", { 0: est, 1: sem })}</div>
+              <div style={{ fontFamily: cfg.fonteTitulo, fontStyle: "italic", fontSize: fs("6.2mm"), lineHeight: 1.1, color: cfg.cor }}>{MESES_PT[d.getMonth()]} <span style={{ fontStyle: "normal", fontSize: fs("3.4mm"), color: "#6b7280" }}>{SDATA ? "20____" : ano}</span></div>
+              <div style={{ display: "flex", alignItems: "center", gap: "1.2mm", fontSize: fs("2.6mm"), color: "#5b6270", marginTop: "0.8mm" }}><IconeEstacao nome={est} cor={AU_ACENTO} tam="3.6mm" />{tl("{0} · semana {1}", { 0: est, 1: dn(sem) })}</div>
               {fer && <div style={{ fontSize: fs("2.6mm"), color: "#c53a52", fontWeight: 700, marginTop: "0.6mm" }}>★ {typeof fer === "string" ? fer : fer.nome}</div>}
             </div>
           </div>
           <div style={{ position: "relative", marginTop: "2.6mm", display: "flex", alignItems: "center", gap: "2mm", fontSize: fs("2mm"), color: "#6b7280" }}>
-            <span>{tl("dia {0}", { 0: doAno })}</span>
+            <span>{tl("dia {0}", { 0: dn(doAno) })}</span>
             <div style={{ flex: 1, height: "0.9mm", background: "#fff", borderRadius: "1mm", position: "relative" }}>
               <div style={{ width: `${(doAno / total) * 100}%`, height: "100%", background: cfg.cor, borderRadius: "1mm" }} />
               <div style={{ position: "absolute", left: `${(doAno / total) * 100}%`, top: "50%", width: "2.4mm", height: "2.4mm", borderRadius: "50%", background: AU_ACENTO, transform: "translate(-50%,-50%)", border: "0.4mm solid #fff" }} />
             </div>
-            <span>{tl("{0} restantes", { 0: total - doAno })}</span>
+            <span>{tl("{0} restantes", { 0: dn(total - doAno) })}</span>
           </div>
         </div>
         {/* tira da semana */}
@@ -1198,7 +1227,7 @@ function DiaAuroraUm({ item, cfg, props }) {
             return (
               <div key={i} style={{ padding: "1mm 0", borderRadius: "5mm", background: hoje ? cfg.cor : "transparent", color: hoje ? "#fff" : fim ? AU_ACENTO : "#6b7280" }}>
                 <div style={{ fontSize: fs("1.9mm"), letterSpacing: "0.3mm", textTransform: "uppercase" }}>{DIAS_PT[x.getDay()].slice(0, 3)}</div>
-                <div style={{ fontSize: fs("3mm"), fontWeight: 700 }}>{x.getDate()}</div>
+                <div style={{ fontSize: fs("3mm"), fontWeight: 700 }}>{dn(gd(x))}</div>
               </div>
             );
           })}
@@ -1253,7 +1282,7 @@ function MesAurora({ item, cfg, props }) {
           <div style={{ position: "absolute", right: "22mm", top: "20mm", width: "13mm", height: "13mm", borderRadius: "50%", background: AU_ACENTO, opacity: 0.85 }} />
           <div style={{ position: "absolute", right: "6mm", top: "30mm", width: "6mm", height: "6mm", borderRadius: "50%", background: "#f2c14e" }} />
           <div style={{ position: "relative" }}>
-            <div style={{ fontSize: fs("3.2mm"), letterSpacing: "1.2mm", fontWeight: 700, color: TXT }}>{ano}</div>
+            <div style={{ fontSize: fs("3.2mm"), letterSpacing: "1.2mm", fontWeight: 700, color: TXT }}>{SDATA ? "20____" : ano}</div>
             <div style={{ fontFamily: cfg.fonteTitulo, fontStyle: "italic", fontSize: fs("20mm"), lineHeight: 1, color: cfg.cor }}>{MESES_PT[m]}</div>
             <div style={{ display: "flex", alignItems: "center", gap: "1.5mm", fontSize: fs("3.1mm"), color: "#5b6270", marginTop: "1.5mm" }}><IconeEstacao nome={est} cor={AU_ACENTO} tam="4.4mm" />{est}</div>
           </div>
@@ -1266,7 +1295,7 @@ function MesAurora({ item, cfg, props }) {
               const f = d && fer[`${m + 1}-${d}`];
               return (
                 <div key={i} style={{ borderRadius: "2.2mm", background: d ? (f ? mix(AU_ACENTO, 0.8) : suave) : "transparent", border: d ? `0.25mm solid ${mix(cfg.cor, 0.7)}` : "none", padding: "1mm 1.5mm", fontSize: fs("3.2mm"), fontWeight: 700, color: f || dow === 0 ? AU_ACENTO : cfg.cor, overflow: "hidden" }}>
-                  {d || ""}
+                  {nd(d)}
                   {f && <div style={{ fontSize: fs("1.7mm"), fontWeight: 400, color: TXT, lineHeight: 1.15 }}>{typeof f === "string" ? f : f.nome}</div>}
                 </div>
               );
@@ -1312,13 +1341,13 @@ function AuroraCompacto({ ms, cfg }) {
       <div className="shrink-0" style={{ background: fundo, borderRadius: "4.5mm 4.5mm 4.5mm 1mm", padding: "1.8mm 4.5mm", position: "relative", overflow: "hidden", display: "flex", alignItems: "center", gap: "3.5mm" }}>
         <div style={{ position: "absolute", right: "-7mm", top: "-10mm", width: "28mm", height: "28mm", borderRadius: "50%", background: mix(cfg.cor, 0.7), opacity: 0.55 }} />
         <div style={{ position: "absolute", right: "2.5mm", bottom: "2mm", width: "5mm", height: "5mm", borderRadius: "50%", background: AU_ACENTO, opacity: 0.85 }} />
-        <div style={{ position: "relative", fontFamily: cfg.fonteTitulo, fontSize: fs("13.5mm"), lineHeight: 1, color: cfg.cor }}>{dois(d.getDate())}</div>
+        <div style={{ position: "relative", fontFamily: cfg.fonteTitulo, fontSize: fs("13.5mm"), lineHeight: 1, color: cfg.cor }}>{dois(gd(d))}</div>
         <div style={{ position: "relative", flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: fs("2.8mm"), letterSpacing: "0.8mm", textTransform: "uppercase", fontWeight: 700, color: fimSem ? AU_ACENTO : TXT }}>{nomeDia(dow)}</div>
-          <div style={{ fontFamily: cfg.fonteTitulo, fontStyle: "italic", fontSize: fs("5mm"), lineHeight: 1.1, color: cfg.cor }}>{MESES_PT[d.getMonth()]} <span style={{ fontStyle: "normal", fontSize: fs("2.8mm"), color: "#6b7280" }}>{ano}</span></div>
+          <div style={{ fontFamily: cfg.fonteTitulo, fontStyle: "italic", fontSize: fs("5mm"), lineHeight: 1.1, color: cfg.cor }}>{MESES_PT[d.getMonth()]} <span style={{ fontStyle: "normal", fontSize: fs("2.8mm"), color: "#6b7280" }}>{SDATA ? "20____" : ano}</span></div>
           {fer && <div style={{ fontSize: fs("2.3mm"), color: "#c53a52", fontWeight: 700 }}>★ {typeof fer === "string" ? fer : fer.nome}</div>}
         </div>
-        <div style={{ position: "relative", textAlign: "right", fontSize: fs("2.1mm"), color: "#5b6270", lineHeight: 1.35, paddingRight: "5mm", marginBottom: "4mm" }}>{tl("semana {0}", { 0: sem })}<br />{tl("dia {0} · {1} restam", { 0: doAno, 1: total - doAno })}</div>
+        <div style={{ position: "relative", textAlign: "right", fontSize: fs("2.1mm"), color: "#5b6270", lineHeight: 1.35, paddingRight: "5mm", marginBottom: "4mm" }}>{tl("semana {0}", { 0: dn(sem) })}<br />{tl("dia {0} · {1} restam", { 0: dn(doAno), 1: dn(total - doAno) })}</div>
       </div>
       <div className="flex flex-1 min-h-0" style={{ gap: "3mm" }}>
         <div className="flex flex-col min-h-0" style={{ flex: "1 1 60%", minWidth: 0, gap: "1.2mm" }}>
@@ -1400,16 +1429,16 @@ function BlocoProf({ ms, cfg, compacto }) {
     <div className="flex flex-col flex-1 min-h-0" style={{ gap: compacto ? "1.6mm" : "3mm" }}>
       <div className="shrink-0" style={{ display: "flex", alignItems: "center", gap: "3.5mm" }}>
         <div style={{ width: compacto ? "14mm" : "19mm", height: compacto ? "14mm" : "19mm", flexShrink: 0, background: cfg.cor, color: "#fff", borderRadius: "3.6mm 3.6mm 3.6mm 0.8mm", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: cfg.fonteTitulo, fontSize: fs(compacto ? "8.4mm" : "11.5mm"), lineHeight: 1, position: "relative" }}>
-          {dois(d.getDate())}
+          {dois(gd(d))}
           <span style={{ position: "absolute", top: "-1.1mm", right: "1.4mm", width: "3mm", height: "2mm", borderRadius: "0 100% 0 100%", background: PR_VERDE, transform: "rotate(-15deg)" }} />
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: fs(compacto ? "3.1mm" : "3.6mm"), letterSpacing: "0.9mm", textTransform: "uppercase", fontWeight: 700, color: TXT }}>{nomeDia(dow)}</div>
-          <div style={{ fontFamily: cfg.fonteTitulo, fontStyle: "italic", fontSize: fs(compacto ? "5mm" : "6.2mm"), lineHeight: 1.1, color: cfg.cor }}>{MESES_PT[d.getMonth()]} <span style={{ fontStyle: "normal", fontSize: fs("2.9mm"), color: "#6b7280" }}>{ano}</span></div>
+          <div style={{ fontFamily: cfg.fonteTitulo, fontStyle: "italic", fontSize: fs(compacto ? "5mm" : "6.2mm"), lineHeight: 1.1, color: cfg.cor }}>{MESES_PT[d.getMonth()]} <span style={{ fontStyle: "normal", fontSize: fs("2.9mm"), color: "#6b7280" }}>{SDATA ? "20____" : ano}</span></div>
           {fer && <div style={{ fontSize: fs("2.5mm"), color: "#c53a52", fontWeight: 700 }}>★ {typeof fer === "string" ? fer : fer.nome}</div>}
         </div>
         <div style={{ textAlign: "right", flexShrink: 0 }}>
-          <div style={{ display: "inline-block", background: mix(PR_VERDE, 0.82), color: "#3f6b2f", borderRadius: "5mm", padding: "0.6mm 3mm", fontSize: fs("2.5mm"), fontWeight: 700 }}>{tl("Semana {0}", { 0: sem })}</div>
+          <div style={{ display: "inline-block", background: mix(PR_VERDE, 0.82), color: "#3f6b2f", borderRadius: "5mm", padding: "0.6mm 3mm", fontSize: fs("2.5mm"), fontWeight: 700 }}>{tl("Semana {0}", { 0: dn(sem) })}</div>
           <div style={{ fontSize: fs("2.3mm"), color: "#6b7280", marginTop: "0.8mm" }}>{tl("Dia letivo ☐   Aulas: ____")}</div>
         </div>
       </div>
@@ -1490,7 +1519,7 @@ function MesProf({ item, cfg, props }) {
               const fim = dow === 0 || dow === 6;
               return (
                 <div key={i} style={{ borderRadius: "2mm", background: !d ? "transparent" : f ? mix(PR_AMARELO, 0.65) : fim ? mix(cfg.cor, 0.85) : suave, border: d ? `0.25mm solid ${mix(cfg.cor, 0.65)}` : "none", padding: "1mm 1.5mm", fontSize: fs("3.1mm"), fontWeight: 700, color: f || dow === 0 ? "#c53a52" : cfg.cor, overflow: "hidden" }}>
-                  {d || ""}
+                  {nd(d)}
                   {f && <div style={{ fontSize: fs("1.7mm"), fontWeight: 400, color: TXT, lineHeight: 1.15 }}>{typeof f === "string" ? f : f.nome}</div>}
                 </div>
               );
@@ -1541,7 +1570,7 @@ function ProfPresenca({ item, cfg, props }) {
         <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: g, background: cfg.cor, color: "#fff", fontWeight: 700, fontSize: fs("2.2mm"), alignItems: "center" }}>
           <div style={{ padding: "1.2mm 0", textAlign: "center" }}>Nº</div>
           <div style={{ padding: "1.2mm 2mm" }}>{tl("Nome do aluno")}</div>
-          {dias.map(([d, w]) => <div key={d} style={{ textAlign: "center", lineHeight: 1.05, overflow: "hidden", padding: "0.6mm 0" }}>{d}<div style={{ fontWeight: 400, fontSize: fs("1.6mm"), opacity: 0.85 }}>{INICIAIS[w]}</div></div>)}
+          {dias.map(([d, w]) => <div key={d} style={{ textAlign: "center", lineHeight: 1.05, overflow: "hidden", padding: "0.6mm 0" }}>{SDATA ? "" : d}<div style={{ fontWeight: 400, fontSize: fs("1.6mm"), opacity: 0.85 }}>{SDATA ? "" : INICIAIS[w]}</div></div>)}
           <div style={{ textAlign: "center" }}>F</div>
         </div>
         {Array.from({ length: N }).map((_, i) => (
@@ -1618,14 +1647,14 @@ function CabDia({ ms, cfg, compacto, selo, extra }) {
   const t = compacto ? "14mm" : "19mm";
   return (
     <div className="shrink-0" style={{ display: "flex", alignItems: "center", gap: "3.5mm" }}>
-      <div style={{ width: t, height: t, flexShrink: 0, background: cfg.cor, color: "#fff", borderRadius: "3.6mm 3.6mm 3.6mm 0.8mm", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: cfg.fonteTitulo, fontSize: fs(compacto ? "8mm" : "11mm") }}>{dois(d.getDate())}</div>
+      <div style={{ width: t, height: t, flexShrink: 0, background: cfg.cor, color: "#fff", borderRadius: "3.6mm 3.6mm 3.6mm 0.8mm", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: cfg.fonteTitulo, fontSize: fs(compacto ? "8mm" : "11mm") }}>{dois(gd(d))}</div>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: fs(compacto ? "3.1mm" : "3.6mm"), letterSpacing: "0.9mm", textTransform: "uppercase", fontWeight: 700 }}>{nomeDia(d.getDay())}</div>
-        <div style={{ fontFamily: cfg.fonteTitulo, fontStyle: "italic", fontSize: fs(compacto ? "5mm" : "6.2mm"), lineHeight: 1.1, color: cfg.cor }}>{MESES_PT[d.getMonth()]} <span style={{ fontStyle: "normal", fontSize: fs("2.9mm"), color: "#6b7280" }}>{d.getFullYear()}</span></div>
+        <div style={{ fontFamily: cfg.fonteTitulo, fontStyle: "italic", fontSize: fs(compacto ? "5mm" : "6.2mm"), lineHeight: 1.1, color: cfg.cor }}>{MESES_PT[d.getMonth()]} <span style={{ fontStyle: "normal", fontSize: fs("2.9mm"), color: "#6b7280" }}>{SDATA ? "20____" : d.getFullYear()}</span></div>
         {fer && <div style={{ fontSize: fs("2.5mm"), color: "#c53a52", fontWeight: 700 }}>★ {nomeFer(fer)}</div>}
       </div>
       <div style={{ textAlign: "right", flexShrink: 0 }}>
-        <div style={{ display: "inline-block", background: mix(cfg.cor, 0.85), color: cfg.cor, borderRadius: "5mm", padding: "0.6mm 3mm", fontSize: fs("2.5mm"), fontWeight: 700 }}>{selo || tl("Semana {0}", { 0: semanaDoAno(d, cfg.semanaComeca) })}</div>
+        <div style={{ display: "inline-block", background: mix(cfg.cor, 0.85), color: cfg.cor, borderRadius: "5mm", padding: "0.6mm 3mm", fontSize: fs("2.5mm"), fontWeight: 700 }}>{selo || tl("Semana {0}", { 0: dn(semanaDoAno(d, cfg.semanaComeca)) })}</div>
         {extra && <div style={{ fontSize: fs("2.3mm"), color: "#6b7280", marginTop: "0.8mm" }}>{extra}</div>}
       </div>
     </div>
@@ -1679,7 +1708,7 @@ function MesNovo({ item, cfg, props, sup, direita, rodape, cor2 }) {
         <div className="shrink-0" style={{ background: fundo, borderRadius: "6mm 6mm 6mm 1.5mm", padding: "5mm 7mm 4.5mm", position: "relative", overflow: "hidden", display: "flex", alignItems: "center", gap: "5mm" }}>
           <div style={{ position: "absolute", right: "-10mm", top: "-14mm", width: "44mm", height: "44mm", borderRadius: "50%", background: mix(cfg.cor, 0.72), opacity: 0.5 }} />
           <div style={{ position: "relative", flex: 1 }}>
-            <div style={{ fontSize: fs("3mm"), letterSpacing: "1.2mm", fontWeight: 700 }}>{ano} · {sup}</div>
+            <div style={{ fontSize: fs("3mm"), letterSpacing: "1.2mm", fontWeight: 700 }}>{SDATA ? "20____" : ano} · {sup}</div>
             <div style={{ fontFamily: cfg.fonteTitulo, fontStyle: "italic", fontSize: fs("17mm"), lineHeight: 1, color: cfg.cor }}>{MESES_PT[m]}</div>
           </div>
           {direita && <div style={{ position: "relative", flexShrink: 0 }}>{direita}</div>}
@@ -1691,7 +1720,7 @@ function MesNovo({ item, cfg, props, sup, direita, rodape, cor2 }) {
               const dow = (i % 7 + cfg.semanaComeca) % 7, f = d && fer[`${m + 1}-${d}`];
               return (
                 <div key={i} style={{ borderRadius: "2mm", background: !d ? "transparent" : f ? mix(cor2, 0.7) : dow === 0 || dow === 6 ? mix(cfg.cor, 0.85) : suave, border: d ? `0.25mm solid ${mix(cfg.cor, 0.65)}` : "none", padding: "1mm 1.5mm", fontSize: fs("3.2mm"), fontWeight: 700, color: cfg.cor, overflow: "hidden" }}>
-                  {d || ""}{f && <div style={{ fontSize: fs("1.7mm"), fontWeight: 400, color: TXT, lineHeight: 1.15 }}>{nomeFer(f)}</div>}
+                  {nd(d)}{f && <div style={{ fontSize: fs("1.7mm"), fontWeight: 400, color: TXT, lineHeight: 1.15 }}>{nomeFer(f)}</div>}
                 </div>
               );
             })}
@@ -1862,7 +1891,7 @@ function BemHabitos({ item, cfg, props }) {
       <div className="flex-1 min-h-0 flex flex-col" style={{ border: `0.3mm solid ${mix(cfg.cor, 0.4)}`, borderRadius: "2.5mm", overflow: "hidden", marginBottom: "3mm" }}>
         <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: g, background: cfg.cor, color: "#fff", fontSize: fs("2.2mm"), fontWeight: 700, alignItems: "center" }}>
           <div style={{ padding: "1.2mm 2mm" }}>{tl("Hábito")}</div>
-          {Array.from({ length: n }).map((_, i) => <div key={i} style={{ textAlign: "center", lineHeight: 1.05, padding: "0.6mm 0", fontSize: fs("1.8mm"), overflow: "hidden" }}>{i + 1}<div style={{ fontWeight: 400, fontSize: fs("1.5mm"), opacity: 0.85 }}>{INICIAIS[new Date(cfg.ano, m, i + 1).getDay()]}</div></div>)}
+          {Array.from({ length: n }).map((_, i) => <div key={i} style={{ textAlign: "center", lineHeight: 1.05, padding: "0.6mm 0", fontSize: fs("1.8mm"), overflow: "hidden" }}>{i + 1}<div style={{ fontWeight: 400, fontSize: fs("1.5mm"), opacity: 0.85 }}>{SDATA ? "" : INICIAIS[new Date(cfg.ano, m, i + 1).getDay()]}</div></div>)}
         </div>
         {Array.from({ length: 14 }).map((_, i) => (
           <div key={i} className="flex-1" style={{ minHeight: "5mm", display: "grid", gridTemplateColumns: g, borderTop: `0.2mm solid ${linha}`, background: i % 2 ? mix(cfg.cor, 0.95) : "transparent" }}>
@@ -1885,7 +1914,7 @@ function BemPixels({ cfg, props }) {
       <CabPagina cfg={cfg} cor2={BEM_PECHE} titulo={tl("Meu humor no ano")} sub={tl("{0} · Pinte um quadradinho por dia", { 0: cfg.ano })} />
       <div className="flex-1 min-h-0 flex flex-col" style={{ marginBottom: "3mm" }}>
         <div className="shrink-0" style={{ display: "grid", gridTemplateColumns: "6mm repeat(12, 1fr)", gap: "0.8mm", fontSize: fs("2.2mm"), fontWeight: 700, color: cfg.cor, textAlign: "center", marginBottom: "1mm" }}>
-          <span />{MESES_PT.map((mm) => <span key={mm}>{mm.slice(0, 3)}</span>)}
+          <span />{MESES_PT.map((mm, i) => <span key={i}>{mm.slice(0, 3)}</span>)}
         </div>
         <div className="flex-1 min-h-0" style={{ display: "grid", gridTemplateColumns: "6mm repeat(12, 1fr)", gridTemplateRows: "repeat(31, 1fr)", gap: "0.8mm" }}>
           {Array.from({ length: 31 }).map((_, d) => (
@@ -1926,7 +1955,7 @@ function BlocoNeg({ ms, cfg, compacto }) {
   const d = new Date(ms), tri = Math.floor(d.getMonth() / 3) + 1;
   return (
     <div className="flex flex-col flex-1 min-h-0" style={{ gap: compacto ? "1.6mm" : "3mm" }}>
-      <CabDia ms={ms} cfg={cfg} compacto={compacto} selo={`${tri}º tri · semana ${semanaDoAno(d, cfg.semanaComeca)}`} extra="Entrou R$ ______ · Saiu R$ ______" />
+      <CabDia ms={ms} cfg={cfg} compacto={compacto} selo={`${tri}º tri · semana ${dn(semanaDoAno(d, cfg.semanaComeca))}`} extra="Entrou R$ ______ · Saiu R$ ______" />
       <Fio cfg={cfg} />
       <div className="shrink-0" style={{ background: mix(NEG_CORAL, 0.9), borderRadius: "2.5mm", borderLeft: `1.4mm solid ${NEG_CORAL}`, padding: "1.4mm 3mm" }}>
         <AuRotulo cor="#d0553a">{tl("3 prioridades do dia")}</AuRotulo>
@@ -1984,8 +2013,8 @@ function NegConteudo({ item, cfg, props }) {
         {Array.from({ length: n }).map((_, i) => {
           const w = new Date(cfg.ano, m, i + 1).getDay();
           return (
-            <div key={i} className="flex-1" style={{ minHeight: "3.4mm", display: "grid", gridTemplateColumns: g, borderTop: `0.2mm solid ${linha}`, background: w === 0 || w === 6 ? mix(cfg.cor, 0.93) : "transparent" }}>
-              <div style={{ padding: "0 1.6mm", display: "flex", alignItems: "center", gap: "1mm", fontSize: fs("2.2mm"), fontWeight: 700, color: cfg.cor }}>{dois(i + 1)}<span style={{ fontWeight: 400, color: "#9aa0aa", fontSize: fs("1.7mm") }}>{INICIAIS[w]}</span></div>
+            <div key={i} className="flex-1" style={{ minHeight: "3.4mm", display: "grid", gridTemplateColumns: g, borderTop: `0.2mm solid ${linha}`, background: !SDATA && (w === 0 || w === 6) ? mix(cfg.cor, 0.93) : "transparent" }}>
+              <div style={{ padding: "0 1.6mm", display: "flex", alignItems: "center", gap: "1mm", fontSize: fs("2.2mm"), fontWeight: 700, color: cfg.cor }}>{dois(i + 1)}<span style={{ fontWeight: 400, color: "#9aa0aa", fontSize: fs("1.7mm") }}>{SDATA ? "" : INICIAIS[w]}</span></div>
               {[1, 2, 3, 4].map((j) => <div key={j} style={{ borderLeft: `0.2mm solid ${linha}`, display: "flex", alignItems: "center", justifyContent: j === 4 ? "center" : "flex-start", gap: "1.2mm", padding: j === 4 ? 0 : "0 1mm", fontSize: fs("1.8mm"), color: "#9aa0aa" }}>{j === 4 && <>☐ <span>{tl("post")}</span> ☐ <span>{tl("feito")}</span></>}</div>)}
             </div>
           );
@@ -2045,7 +2074,8 @@ function NegVisao({ cfg, props }) {
 }
 
 export function PaginaAnual({ item, cfg: cfg0, ...props }) {
-  const cfg = item.vers != null ? { ...cfg0, _vers: item.vers } : cfg0;
+  SDATA = !!cfg0.semData;
+  const cfg = { ...cfg0, ...(item.vers != null ? { _vers: item.vers } : {}), ...(SDATA ? { ano: anoSD(2024) } : {}) };
   const c = { cfg, props };
   switch (item.tipo) {
     case "capa": return <Capa {...c} />;

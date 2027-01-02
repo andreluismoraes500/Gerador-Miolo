@@ -17,7 +17,7 @@ const PADRAO = {
   leitura: "tabela", viagem: "check", compras: "check", sonhos: "linhas", wishlist: "check",
   cadernoUniversitario: "pauta", pautado: "pauta", cadernoReceitas: "dados", bulletJournal: "pontos",
   babyBook: "floral", listaChamada: "tabela", boletim: "tabela", planoAula: "dados", caligrafia: "tracado",
-  silabas: "tracado", numerosTracados: "tracado", matematica: "tabela", noivas: "check", partituras: "partitura",
+  silabas: "tracado", caligrafiaAdulta: "tracado", numerosTracados: "tracado", matematica: "tabela", noivas: "check", partituras: "partitura",
   devocional: "linhas", agendaAnual: "horas", plannerDatado: "semana",
 };
 const POR_CATEGORIA = { agendas: "linhas", floral: "floral", bemestar: "check", organizacao: "check", escolar: "pauta", criativos: "pontos", avulsas: "dados" };

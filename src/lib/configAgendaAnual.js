@@ -73,6 +73,7 @@ export const agendaAnualCfg = criarStore("agenda-anual-cfg", {
   planejamentoAnual: true,
   anotacoesIni: 1,
   extrasPlanner: true,
+  semData: false, // versão sem data: dias, meses, ano e feriados em branco
   mensagensBiblicas: false, // uma mensagem bíblica por página
   mbEscopo: "dias", // "dias" = só páginas dos dias/semanas · "todas" = todas as páginas internas
   mbPosicao: "rodape", // rodape | topo
@@ -162,7 +163,9 @@ export function mapaFeriados(ano) {
 const diasDoMes = (ano, mes) => new Date(ano, mes + 1, 0).getDate();
 
 function montarPaginasAnualBase(cfg) {
-  const { ano, estilo } = cfg;
+  // versão sem data: usa um ano bissexto só como molde (366 dias); nenhuma data aparece nas páginas
+  const { estilo } = cfg;
+  const ano = cfg.semData ? 2024 : cfg.ano;
   const p = [{ tipo: "capa" }];
   if (cfg.dados) p.push({ tipo: "dados" });
   for (let i = 0; i < cfg.calendarios; i += 1) p.push({ tipo: "calendarios", ano: ano + i });
@@ -292,8 +295,7 @@ function montarPaginasAnualBase(cfg) {
       if (cfg.anotacoesMes && m < 11) p.push({ tipo: "anotacoes" });
     }
   } else if (estilo === "agendamento") {
-    p.push({ tipo: "agFeriados", ano });
-    p.push({ tipo: "agFeriados", ano: ano + 1 });
+    if (!cfg.semData) { p.push({ tipo: "agFeriados", ano }); p.push({ tipo: "agFeriados", ano: ano + 1 }); }
     for (let m = 0; m < 12; m += 1) {
       p.push({ tipo: "agMes", mes: m });
       p.push({ tipo: "agFin", mes: m });

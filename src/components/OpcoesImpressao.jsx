@@ -347,7 +347,8 @@ export function AgendaAnualOpcoes({ fixo = false }) {
       <div className="flex flex-col gap-1.5">
         <span className="font-semibold text-[12.5px]">{fixo ? "Ajustes" : "2 · Ajustes principais"}</span>
         <div className="flex flex-wrap items-end gap-3 rounded-xl border border-[#E8DFC8] bg-white p-3">
-          {num("ano", 2000, 2100, tl("Ano"))}
+          {!c.semData && num("ano", 2000, 2100, tl("Ano"))}
+          <label className="flex items-center gap-1.5 font-semibold self-end pb-1 w-fit"><input type="checkbox" checked={!!c.semData} onChange={(e) => agendaAnualCfg.set({ semData: e.target.checked })} />{tl("Versão sem data")}{" "}<span className="font-normal text-[#8B6A1F]">{tl("(dias, meses e ano em branco, para usar em qualquer ano)")}</span></label>
           <label className="flex flex-col gap-1">{tl("Cor principal")}<input type="color" value={c.cor} onChange={(e) => agendaAnualCfg.set(fixo ? { corRef: e.target.value } : { cor: e.target.value })} className="h-7 w-12 border rounded" />
           </label>
           {(dia || linhas || doisDpp) && (
