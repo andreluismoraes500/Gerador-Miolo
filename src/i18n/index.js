@@ -68,7 +68,7 @@ export function tl(texto, vars) {
   }
   if (!vars) return r;
   // variável que é elemento React (ex.: <span>): devolve uma lista de pedaços em vez de texto
-  if (Object.values(vars).some((v) => v && typeof v === "object")) {
+  if (Object.values(vars).some((v) => v && typeof v === "object" && !(v instanceof Number))) {
     return r.split(/(\{\w+\})/).map((parte, i) => {
       const m = /^\{(\w+)\}$/.exec(parte);
       return m && m[1] in vars ? createElement(Fragment, { key: i }, vars[m[1]]) : parte;

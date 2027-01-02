@@ -67,6 +67,7 @@ const LOADERS = {
   boletim: () => import("./boletim.jsx"),
   planoAula: () => import("./planoAula.jsx"),
   caligrafia: () => import("./caligrafia.jsx"),
+  caligrafiaAdulta: () => import("./caligrafiaAdulta.jsx"),
   matematica: () => import("./matematica.jsx"),
   silabas: () => import("./silabas.jsx"),
   numerosTracados: () => import("./numerosTracados.jsx"),
