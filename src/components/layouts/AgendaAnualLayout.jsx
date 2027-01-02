@@ -125,7 +125,8 @@ function MiniMes({ ano, mes, cfg, destaque, tam = "2.6mm", feriados }) {
           return (
             <span key={i} style={{
               color: hoje ? "#fff" : fer || col === 0 ? "#d6455d" : TXT,
-              background: hoje ? cfg.cor : "transparent", borderRadius: "50%", fontWeight: fer ? 700 : 400,
+              background: hoje ? cfg.cor : "transparent", borderRadius: SDATA ? 0 : "50%", fontWeight: fer ? 700 : 400,
+              ...(SDATA ? { border: `0.2mm solid ${mix(cfg.cor, 0.4)}`, aspectRatio: "1.25 / 1" } : {}),
             }}>{nd(d)}</span>
           );
         })}
@@ -193,7 +194,7 @@ function Calendarios({ item, cfg, props }) {
   const lista = Object.entries(fer).map(([k, nome]) => { const [m, d] = k.split("-").map(Number); return { m, d, nome }; }).sort((a, b) => a.m - b.m || a.d - b.d);
   return (
     <Shell cfg={cfg} props={props}>
-      <Titulo cfg={cfg} sub={tl("Feriados nacionais e datas comemorativas em vermelho")}>{SDATA ? "20____" : String(item.ano)}</Titulo>
+      <Titulo cfg={cfg} sub={SDATA ? undefined : tl("Feriados nacionais e datas comemorativas em vermelho")}>{SDATA ? "20____" : String(item.ano)}</Titulo>
       <div className="grid grid-cols-3 gap-x-5 gap-y-4" style={{ marginBottom: "4mm" }}>
         {Array.from({ length: 12 }).map((_, m) => <MiniMes key={m} ano={item.ano} mes={m} cfg={cfg} tam={`${2.9 * (cfg.escalaCal || 115) / 100}mm`} feriados={fer} />)}
       </div>
