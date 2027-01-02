@@ -166,11 +166,10 @@ function montarPaginasAnualBase(cfg) {
   // versão sem data: usa um ano bissexto só como molde (366 dias); nenhuma data aparece nas páginas
   const { estilo } = cfg;
   const ano = cfg.semData ? 2024 : cfg.ano;
-  // versão sem data: só as páginas de calendário (grades em branco para preencher)
-  if (cfg.semData) return Array.from({ length: Math.max(1, cfg.calendarios) }, () => ({ tipo: "calendarios", ano }));
   const p = [{ tipo: "capa" }];
   if (cfg.dados) p.push({ tipo: "dados" });
-  for (let i = 0; i < cfg.calendarios; i += 1) p.push({ tipo: "calendarios", ano: ano + i });
+  // os calendários mantêm as datas reais do ano escolhido, mesmo na versão sem data
+  for (let i = 0; i < cfg.calendarios; i += 1) p.push({ tipo: "calendarios", ano: cfg.ano + i });
   if (cfg.planejamentoAnual) {
     if (estilo === "planner") for (let i = 0; i < 4; i += 1) p.push({ tipo: "planAnualLista", parte: i });
     else for (let i = 0; i < 2; i += 1) p.push({ tipo: "planAnual", parte: i });

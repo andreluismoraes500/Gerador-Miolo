@@ -194,7 +194,7 @@ function Calendarios({ item, cfg, props }) {
   const lista = Object.entries(fer).map(([k, nome]) => { const [m, d] = k.split("-").map(Number); return { m, d, nome }; }).sort((a, b) => a.m - b.m || a.d - b.d);
   return (
     <Shell cfg={cfg} props={props}>
-      <Titulo cfg={cfg} sub={SDATA ? undefined : tl("Feriados nacionais e datas comemorativas em vermelho")}>{SDATA ? "20____" : String(item.ano)}</Titulo>
+      <Titulo cfg={cfg} sub={tl("Feriados nacionais e datas comemorativas em vermelho")}>{String(item.ano)}</Titulo>
       <div className="grid grid-cols-3 gap-x-5 gap-y-4" style={{ marginBottom: "4mm" }}>
         {Array.from({ length: 12 }).map((_, m) => <MiniMes key={m} ano={item.ano} mes={m} cfg={cfg} tam={`${2.9 * (cfg.escalaCal || 115) / 100}mm`} feriados={fer} />)}
       </div>
@@ -2075,7 +2075,7 @@ function NegVisao({ cfg, props }) {
 }
 
 export function PaginaAnual({ item, cfg: cfg0, ...props }) {
-  SDATA = !!cfg0.semData;
+  SDATA = !!cfg0.semData && item.tipo !== "calendarios"; // calendários sempre com datas
   const cfg = { ...cfg0, ...(item.vers != null ? { _vers: item.vers } : {}), ...(SDATA ? { ano: anoSD(2024) } : {}) };
   const c = { cfg, props };
   switch (item.tipo) {
